@@ -1,0 +1,35 @@
+name: Propose a problem
+description: Suggest an open math or physics hypothesis for the daily Lean pipeline
+title: "[proposal] "
+labels: ["proposal"]
+body:
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field
+      options: [math, physics]
+    validations: {required: true}
+  - type: input
+    id: name
+    attributes:
+      label: Name of the hypothesis
+      placeholder: e.g. Lonely runner conjecture
+    validations: {required: true}
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: The precise statement, as you would write it for a Lean formalization.
+    validations: {required: true}
+  - type: textarea
+    id: status
+    attributes:
+      label: Status and why it is open
+      description: Is there an accepted proof or a pending claimed resolution? If so it does not qualify.
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      placeholder: Link to a paper, survey or Wikipedia page
+    validations: {required: true}
