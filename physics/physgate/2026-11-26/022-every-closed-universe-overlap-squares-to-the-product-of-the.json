@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "S_obs": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [1.0e5, 1.0e6]},
+    "k_B":   {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [1.380649e-23, 1.380649e-23]},
+    "N_obs": {"unit": "dimensionless", "range": [7.0e27, 7.3e28]},
+    "eps":   {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "observer degrees of freedom from thermodynamic entropy (human-scale observer, ~70 kg of mostly water, S ~ 1e5-1e6 J/K)", "lhs": "N_obs", "rhs": "S_obs/k_B"},
+    {"name": "HUZ one-state hypothesis: observer-relative experience deviates from ordinary QM by errors exponentially small in N_obs", "lhs": "eps", "rhs": "exp(-N_obs)"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "exp(-S_obs/k_B)"], "eliminate": ["N_obs"]}
+  ],
+  "prediction": {
+    "expr": "exp(-S_obs/k_B)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard quantum mechanics (Born rule, no higher-order interference) predicts exactly zero fractional deviation of an observer's interference statistics. The best empirical bound on such deviation is the Sorkin parameter |kappa| <~ 1e-2 from U. Sinha et al., 'Ruling out multi-order interference in quantum mechanics', Science 329, 418 (2010). The hypothesis predicts exp(-1e28) ~ 10^(-3e27), which is 0 in floating point and far below any conceivable measurement. The intervals are therefore NOT disjoint, and this gate should FAIL. That agrees with the source's status of 'currently untestable' (Harlow, Usatyuk, Zhao, arXiv:2501.02359)."
+  }
+}

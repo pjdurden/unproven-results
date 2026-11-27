@@ -1,0 +1,4 @@
+prediction interval: [0.000557807, 0.0557886] dimensionless
+FAIL algebra: derivation 1 does not follow: Lambda**2 = M_P**2 / N
+FAIL algebra: derivation 2 does not follow: g_Z = m_Z**2 * N / M_P**2
+PHYS GATE FAILED

@@ -1,0 +1,5 @@
+prediction interval: [1.41251e+110, 5.66153e+113] joule/meter**3
+FAIL units: hypothesis clause (1): rhoL = alpha*(N - V)/V: Dimension(energy/length**3) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: rhoL = L
+FAIL algebra: derivation 2 does not follow: L**2 = f**2*rhoM**2*kappa*c**10*t0**4/(hbar**2*G**2)
+PHYS GATE FAILED

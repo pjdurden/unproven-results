@@ -1,0 +1,3 @@
+prediction interval: [4.23017e-31455821277040855327017220945, 3.65288e-3145582127704085532701722095] dimensionless
+FAIL algebra: derivation 1 does not follow: eps = exp(-S_obs/k_B)
+PHYS GATE FAILED

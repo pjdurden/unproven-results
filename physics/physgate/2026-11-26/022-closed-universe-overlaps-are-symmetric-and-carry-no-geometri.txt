@@ -1,0 +1,5 @@
+prediction interval: [0.0, 0.0] radian
+FAIL algebra: derivation 1 does not follow: x*y*z = A*B*C
+FAIL algebra: derivation 2 does not follow: cos(phi_B) = 1
+FAIL prediction [0.0, 0.0] overlaps standard physics [-3.141592653589793, 3.141592653589793]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "m_Z": {"unit": "gigaelectron_volt", "range": [91.1855, 91.1897]},
+    "M_P": {"unit": "gigaelectron_volt", "range": [1.22088e19, 1.22091e19]},
+    "N": {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "gigaelectron_volt", "range": [386.0, 3861.0]},
+    "E_BH": {"unit": "gigaelectron_volt", "range": [386.0, 3861.0]},
+    "g_Z": {"unit": "dimensionless", "range": [5.5e-4, 5.6e-2]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): gravity's strength shared among N species", "lhs": "Lambda**2 * N", "rhs": "M_P**2"},
+    {"name": "microscopic black holes form at the quantum-gravity cutoff", "lhs": "E_BH", "rhs": "Lambda"},
+    {"name": "species-summed gravitational coupling at the Z mass", "lhs": "g_Z", "rhs": "(m_Z / Lambda)**2"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2", "M_P**2 / N"], "eliminate": []},
+    {"claim": ["g_Z", "m_Z**2 * N / M_P**2"], "eliminate": ["Lambda", "E_BH"]}
+  ],
+  "prediction": {
+    "expr": "m_Z**2 * N / M_P**2",
+    "unit": "dimensionless",
+    "standard_range": [5.5e-35, 6e-32],
+    "source": "Hypothesis false: only the Standard Model field content (plus a modest hidden sector) couples to gravity, N between 1 and about 1e3 (the SM has about 1e2 degrees of freedom), so Lambda is about M_P and the summed coupling is N*(m_Z/M_P)^2. Values: m_Z = 91.1876 +/- 0.0021 GeV and Planck mass M_P = 1.220890(14)e19 GeV, from S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Physical Constants table and Gauge & Higgs Boson Summary Tables. Species bound: G. Dvali, arXiv:0706.2050; G. Dvali and M. Redi, arXiv:0710.4344."
+  }
+}

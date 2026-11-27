@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "A":     {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "B":     {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "C":     {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "x":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "y":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "z":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "phi_B": {"unit": "radian", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "pair Gram (a,b) singular, overlap real and symmetric (rank <= 1, Re-rank <= 1): A=G(a,a), B=G(b,b), x=G(a,b)=G(b,a)", "lhs": "x**2", "rhs": "A*B"},
+    {"name": "pair Gram (b,c) singular: y=G(b,c)=G(c,b)", "lhs": "y**2", "rhs": "B*C"},
+    {"name": "pair Gram (c,a) singular: z=G(c,a)=G(a,c)", "lhs": "z**2", "rhs": "C*A"},
+    {"name": "real 3x3 Gram matrix of (a,b,c) singular (Re-rank <= 1 => det Re G = 0)", "lhs": "A*B*C + 2*x*y*z - A*y**2 - B*z**2 - C*x**2", "rhs": "0"},
+    {"name": "Bargmann invariant G(a,b)G(b,c)G(c,a) = |G(a,b)G(b,c)G(c,a)| exp(i phi_B); with real overlaps and pair relations |xyz| = ABC, real part gives this", "lhs": "A*B*C*cos(phi_B)", "rhs": "x*y*z"}
+  ],
+  "derivations": [
+    {"claim": ["x*y*z", "A*B*C"], "eliminate": ["A", "B", "C"]},
+    {"claim": ["cos(phi_B)", "1"], "eliminate": ["A", "B", "C"]}
+  ],
+  "prediction": {
+    "expr": "phi_B",
+    "unit": "radian",
+    "standard_range": [-3.141592653589793, 3.141592653589793],
+    "source": "Standard QM (hypothesis false): the Pancharatnam/Bargmann phase arg[<a|b><b|c><c|a>] of three states can take any value in (-pi, pi]. See S. Pancharatnam, Proc. Indian Acad. Sci. A 44, 247 (1956); J. Samuel & R. Bhandari, Phys. Rev. Lett. 60, 2339 (1988); N. Mukunda & R. Simon, Ann. Phys. 228, 205 (1993). This range contains 0, so the predicted value phi_B = 0 is NOT disjoint from it, and the gate is expected to FAIL here. That is the honest outcome: the result is a structural statement about the closed-universe Hilbert space (arXiv:2501.02359), it has no physical constants and gives no number that differs from standard physics, and the hypothesis is untestable as stated."
+  }
+}

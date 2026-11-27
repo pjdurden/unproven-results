@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "Gamma": {"unit": "1/second**4", "range": [1.0e-590, 1.0e-582]},
+    "tau":   {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "T":     {"unit": "second", "range": [3.15576e18, 3.15576e18]},
+    "N":     {"unit": "dimensionless", "range": [1.0e-516, 1.0e-508]}
+  },
+  "equations": [
+    {"name": "lifetime_definition (Gamma*tau^4 = 1, one expected bubble in four-volume tau^4, c = 1; tau = 1e138..1e140 Julian yr, 1 yr = 3.15576e7 s)", "lhs": "Gamma*tau**4", "rhs": "1"},
+    {"name": "expected_bubbles_in_four_volume_T^4 (T = 1e11 Julian yr)", "lhs": "N", "rhs": "Gamma*T**4"}
+  ],
+  "derivations": [
+    {"claim": ["N", "T**4/tau**4"], "eliminate": ["Gamma", "N"]},
+    {"claim": ["Gamma", "1/tau**4"], "eliminate": ["Gamma"]}
+  ],
+  "prediction": {
+    "expr": "T**4/tau**4",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Hypothesis-false case: the electroweak vacuum is absolutely stable (no deeper minimum, e.g. a lower top mass or new physics that stabilises the potential below the instability scale ~1e10-1e11 GeV), so by the World axiom stable_noDecay Gamma = 0 and N = 0 exactly. Stability/metastability boundary: G. Degrassi et al., 'Higgs mass and vacuum stability in the Standard Model at NNLO', JHEP 08 (2012) 098, arXiv:1205.6497; D. Buttazzo et al., 'Investigating the near-criticality of the Higgs boson', JHEP 12 (2013) 089, arXiv:1307.3536. Hypothesis: A. Andreassen, W. Frost, M.D. Schwartz, 'Scale Invariant Instantons and the Complete Lifetime of the Standard Model', Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124. CAVEATS: (1) The predicted N is between 1e-516 and 1e-508. It differs from 0 only formally; no observation can tell the two apart, so disjointness here does not mean the claim is testable. (2) The ~1e139 yr value in the hypothesis card does not match the central value in the published AFS paper, which as far as I recall is about 1e161 yr, with an uncertainty band (driven by m_t and alpha_s) spanning many orders of magnitude. Within that band the SM-metastable N range would overlap this prediction, so the gate passes only against the Gamma = 0 alternative. (3) The interval endpoints are below the double-precision limit (~4.9e-324). Evaluate with arbitrary-exponent arithmetic (sympy/mpmath); with IEEE floats, N underflows to 0 and the gate wrongly reports overlap."
+  }
+}

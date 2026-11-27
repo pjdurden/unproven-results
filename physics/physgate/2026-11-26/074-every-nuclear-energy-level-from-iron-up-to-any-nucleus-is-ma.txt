@@ -1,0 +1,5 @@
+prediction interval: [1.32678e-10, 1.48145e-10] joule
+FAIL units: zero pressure of bulk massless u,d,s quark matter in the MIT bag model (3 flavours x 3 colours, P_f = mu^4/(4 pi^2 (hbar c)^3)): Dimension(1) vs Dimension(energy/length**3)
+FAIL algebra: derivation 1 does not follow: eps = 4*B
+FAIL algebra: derivation 2 does not follow: EA = (108*pi**2)**(1/4)*(B*hbar**3*c**3)**(1/4)
+PHYS GATE FAILED

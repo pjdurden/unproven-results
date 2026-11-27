@@ -1,0 +1,6 @@
+prediction interval: [511.437, 519.447] dimensionless
+FAIL algebra: derivation 1 does not follow: Gamma*c**3*T0**4 = (T0/tau)**4
+FAIL algebra: derivation 2 does not follow: P = 1 - exp(-(T0/tau)**4)
+FAIL algebra: derivation 3 does not follow: N = -log(1 - exp(-(T0/tau)**4))/log(10)
+FAIL prediction [511.437, 519.447] overlaps standard physics [0.0, 1e+308]: not testable against it
+PHYS GATE FAILED

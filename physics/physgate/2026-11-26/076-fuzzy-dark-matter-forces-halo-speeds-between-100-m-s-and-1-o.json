@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "m":    {"unit": "kilogram", "range": [1.78e-58, 1.79e-56]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1e-3, 299792458]}
+  },
+  "equations": [
+    {"name": "rest mass from eV mass (m c^2 = m_eV * eV)", "lhs": "m", "rhs": "m_eV*eV/c**2"},
+    {"name": "hypothesis: non-relativistic de Broglie wavelength on the kpc scale", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"], "eliminate": ["m", "v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [1e3, 2e6],
+    "source": "With the hypothesis false, standard Lambda-CDM halos still have dark-matter velocity dispersions from about 1 km/s up to about 2000 km/s. Low end: ultra-faint dwarf galaxies have sigma of about 2-4 km/s (Simon 2019, ARA&A 57, 375, arXiv:1901.05465). High end: rich galaxy clusters have sigma of about 1000-1500 km/s, for example Coma at about 1000 km/s (Colless & Dunn 1996, ApJ 458, 435, arXiv:astro-ph/9508070). The hypothesis implies v in [about 1.2e2, about 1.2e6] m/s, which overlaps this range almost completely. So the Result does not tell fuzzy dark matter apart from standard physics, and the gate should fail."
+  }
+}

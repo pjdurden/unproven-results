@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Mstar":  {"unit": "kilogram", "range": [9.9e29, 4.0e30]},
+    "rho":    {"unit": "kilogram/meter**3", "range": [2.3e-23, 2.4e-19]},
+    "v":      {"unit": "meter/second", "range": [1.0e4, 1.0e5]},
+    "f":      {"unit": "dimensionless", "range": [0.2, 0.6]},
+    "Mdot":   {"unit": "kilogram/second", "range": [1.0e2, 1.0e12]},
+    "L":      {"unit": "watt", "range": [1.0e13, 1.0e30]}
+  },
+  "equations": [
+    {"name": "Bondi-Hoyle-Lyttleton accretion of ordinary ISM onto the star (supersonic limit, v >> sound speed)", "lhs": "Mdot", "rhs": "4*pi*G**2*Mstar**2*rho/v**3"},
+    {"name": "hypothesis: accreted matter annihilates with an equal mass of the antistar, fraction f emitted as gamma rays", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*Mstar**2*rho*c**2/v**3"], "eliminate": ["Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*Mstar**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1.0e15],
+    "source": "In standard physics an isolated 0.5-2 solar-mass main-sequence star is made of matter and has no annihilation gamma emission, so the bound comes from its other gamma-ray output. Quiescent Sun: the disk component above 100 MeV has a flux of about 4.6e-7 photons/cm^2/s at 1 AU (Abdo et al. 2011, ApJ 734, 116, 'Fermi Large Area Telescope Observations of Two Gamma-Ray Emission Components from the Quiescent Sun'), which is about 1e11 W. Time-averaged emission from flares above 100 MeV (Ackermann et al. 2014, ApJ 787, 15; Ajello et al. 2021, ApJS 252, 13) stays well below 1e15 W, even with a 1e3-1e4 margin for more active Sun-like stars. Ranges used: ISM number density n = 0.01-100 cm^-3, giving rho = 1.4 m_H n; disk-star speeds relative to the ISM of 10-100 km/s; p-pbar annihilation puts about 1/3 of its energy into pi0 gamma rays, with more from secondary e+- (f = 0.2-0.6; Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073)."
+  }
+}

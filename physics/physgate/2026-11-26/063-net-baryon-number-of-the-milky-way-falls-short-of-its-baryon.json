@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "L":    {"unit": "kilogram*meter**2/second**3", "range": [1e17, 5e31]},
+    "f":    {"unit": "dimensionless", "range": [0.2, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [5.0, 5e14]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M":    {"unit": "kilogram", "range": [1.989e29, 1.989e31]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [2.3e-24, 2.3e-18]},
+    "v":    {"unit": "meter/second", "range": [5.0e3, 1.0e5]}
+  },
+  "equations": [
+    {
+      "name": "annihilation gamma luminosity of an antistar accreting ordinary matter (each accreted kg annihilates 1 kg of antimatter; fraction f leaves as gamma rays)",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    },
+    {
+      "name": "Bondi-Hoyle accretion of interstellar gas onto a star of mass M moving at effective speed v = sqrt(v_rel^2 + c_s^2) through ISM of density rho",
+      "lhs": "Mdot",
+      "rhs": "4*pi*G**2*M**2*rho/v**3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "kilogram*meter**2/second**3",
+    "standard_range": [0, 0],
+    "source": "Standard physics (no antistars, matter-only Galaxy): a star accreting ordinary interstellar matter has no matter-antimatter annihilation, so its annihilation gamma-ray luminosity is exactly 0 W. Cohen, De Rujula & Glashow, 'A Matter-Antimatter Universe?', ApJ 495, 539 (1998), arXiv:astro-ph/9707087; Dupourque, Tibaldo & von Ballmoos, 'Constraints on the antistar fraction in the Solar System neighborhood from the 10-year Fermi Large Area Telescope gamma-ray source catalog', Phys. Rev. D 103, 083016 (2021), arXiv:2103.10073 (no confirmed annihilation-spectrum point sources; the Bondi-Hoyle accretion and annihilation luminosity model follows this paper). Symbol ranges: G from CODATA 2018 (6.67430(15)e-11); c exact (SI); M = 0.1-10 solar masses; rho = 1e-3 to 1e3 H cm^-3 times 1.4 m_p (He included), covering the Galactic ISM phases; v = 5-100 km/s effective speed; f = 0.2-0.5, the fraction of p-pbar annihilation energy that goes into gamma rays through pi0 decay."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":     {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "massEV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "v":      {"unit": "meter/second", "range": [1e4, 6e5]},
+    "lam":    {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "tau":    {"unit": "second", "range": [5.1e12, 3.1e16]},
+    "T_osc":  {"unit": "second", "range": [4.1e5, 4.2e7]},
+    "Q":      {"unit": "dimensionless", "range": [2.4e11, 9.0e14]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength, m = massEV*eV/c^2 (non-relativistic)", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(massEV*eV*v)"},
+    {"name": "coherence time: granule crossing time", "lhs": "tau", "rhs": "lam/v"},
+    {"name": "Compton oscillation period", "lhs": "T_osc", "rhs": "2*pi*hbar/(massEV*eV)"},
+    {"name": "quality factor: oscillations per coherence time", "lhs": "Q", "rhs": "tau/T_osc"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "2*pi*hbar*c**2/(massEV*eV*v**2)"], "eliminate": ["lam"]},
+    {"claim": ["Q", "c**2/v**2"], "eliminate": ["tau", "T_osc", "lam"]},
+    {"claim": ["lam*massEV*eV*v", "2*pi*hbar*c**2"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "lam/v",
+    "unit": "second",
+    "standard_range": [0, 1.86e14],
+    "source": "Hypothesis false, standard physics: dark matter that is not a 1e-22 to 1e-20 eV all-DM boson. Lyman-alpha forest data (Rogers & Peiris 2021, PRL 126, 071302, arXiv:2007.12705) require m >= 2e-20 eV for ultralight bosons that make up all of the dark matter. Heavier candidates are also allowed: QCD axions around 1e-6 to 1e-3 eV, and WIMPs at GeV to TeV, whose tau is about 1e-20 s. For any of these, tau = 2*pi*hbar*c^2/(m*v^2) ranges from about 0 up to tau(m = 2e-20 eV, v = 1e4 m/s) = 5.955e-17 / (3.204e-39 * 1e8) = 1.86e14 s. Halo speed range: dwarf-spheroidal dispersions of about 10 km/s (Walker et al. 2009, ApJ 704, 1274) up to about the Milky Way escape speed of 544 km/s (Smith et al. 2007, MNRAS 379, 755), padded to 600 km/s. NOTE: the predicted interval lam/v in [5.1e12, 3.1e16] s overlaps this standard range in [5.1e12, 1.86e14] s. Bosons just above the hypothesis's mass range are allowed and give coherence times just as long, so the honest gate should FAIL. The Result does not separate this hypothesis from nearby standard ultralight dark matter."
+  }
+}

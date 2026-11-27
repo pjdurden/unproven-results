@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "T0":    {"unit": "second", "range": [4.3382e17, 4.3635e17]},
+    "tau":   {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "Gamma": {"unit": "1/(meter**3*second)", "range": [3.742e-616, 3.742e-608]},
+    "P":     {"unit": "dimensionless", "range": [3.571e-520, 3.655e-512]},
+    "N":     {"unit": "dimensionless", "range": [511.4, 519.5]}
+  },
+  "equations": [
+    {"name": "lifetime definition: one expected bubble in past-light-cone four-volume c^3 tau^4", "lhs": "Gamma*c**3*tau**4", "rhs": "1"},
+    {"name": "Poisson probability that at least one bubble nucleated in four-volume c^3 T0^4", "lhs": "P", "rhs": "1 - exp(-Gamma*c**3*T0**4)"},
+    {"name": "decay-probability exponent N = -log10(P)", "lhs": "N", "rhs": "-log(P)/log(10)"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma*c**3*T0**4", "(T0/tau)**4"], "eliminate": ["Gamma"]},
+    {"claim": ["P", "1 - exp(-(T0/tau)**4)"], "eliminate": ["Gamma"]},
+    {"claim": ["N", "-log(1 - exp(-(T0/tau)**4))/log(10)"], "eliminate": ["Gamma", "P"]}
+  ],
+  "prediction": {
+    "expr": "4*log(tau/T0)/log(10)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1e308],
+    "source": "Prediction is N = -log10(P), evaluated at leading order: P = 1 - exp(-x) is approximately x = (T0/tau)^4, with relative error about 1e-512. The exact form underflows double precision. tau is 1e138 to 1e140 yr (Julian yr = 3.15576e7 s), from Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124. T0 = 13.787 +/- 0.020 Gyr (2 sigma used), from Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209. If the hypothesis is false, there are two cases. (a) The vacuum is absolutely stable (Gamma = 0), so P = 0 and N = +infinity; 1e308 is a finite stand-in for infinity. (b) Physics beyond the SM at high scales changes the lifetime by arbitrarily large factors in either direction: Branchina & Messina, Phys. Rev. Lett. 111, 241801 (2013), arXiv:1307.5193; Branchina, Messina & Sher, Phys. Rev. D 91, 013003 (2015), arXiv:1408.5302. The only empirical constraint is that we survived, which gives P <= 1, so N >= 0. Standard physics therefore allows N anywhere in [0, +infinity). That range contains the predicted 511.4 to 519.5, so this prediction cannot be told apart from the alternatives by observation."
+  }
+}

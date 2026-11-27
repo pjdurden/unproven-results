@@ -1,0 +1,4 @@
+prediction interval: [5.11099e-20, 5.1111e-19] meter
+FAIL algebra: derivation 1 does not follow: ell = hbar*sqrt(N)/(M_P*c)
+FAIL algebra: derivation 2 does not follow: E_bh = M_P*c**2/sqrt(N)
+PHYS GATE FAILED

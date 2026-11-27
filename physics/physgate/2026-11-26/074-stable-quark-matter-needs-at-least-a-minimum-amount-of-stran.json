@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "B":    {"unit": "joule/meter**3", "range": [9.21e33, 1.437e34]},
+    "mu":   {"unit": "joule", "range": [4.42e-11, 4.95e-11]},
+    "nB":   {"unit": "1/meter**3", "range": [2.77e44, 3.88e44]},
+    "eps":  {"unit": "joule/meter**3", "range": [3.684e34, 5.748e34]},
+    "EA":   {"unit": "joule", "range": [1.32e-10, 1.485e-10]}
+  },
+  "equations": [
+    {"name": "zero_pressure_three_massless_flavours_bag_model", "lhs": "B", "rhs": "3*mu**4/(4*pi**2*(hbar*c)**3)"},
+    {"name": "baryon_density_three_flavours_spin_colour_degeneracy_6", "lhs": "nB", "rhs": "mu**3/(pi**2*(hbar*c)**3)"},
+    {"name": "energy_density_at_zero_pressure_eps_eq_3P_plus_B", "lhs": "eps", "rhs": "4*B"},
+    {"name": "energy_per_baryon", "lhs": "EA", "rhs": "eps/nB"}
+  ],
+  "derivations": [
+    {"claim": ["EA", "4*pi**2*(hbar*c)**3*B/mu**3"], "eliminate": ["eps", "nB"]},
+    {"claim": ["EA", "(4*pi**2)**(1/4)*3**(3/4)*(hbar*c)**(3/4)*B**(1/4)"], "eliminate": ["eps", "nB", "mu"]}
+  ],
+  "prediction": {
+    "expr": "(4*pi**2)**(1/4)*3**(3/4)*(hbar*c)**(3/4)*B**(1/4)",
+    "unit": "joule",
+    "standard_range": [1.4906e-10, 1.0e-9],
+    "source": "Prediction: energy per baryon of bulk zero-pressure strange quark matter in the MIT bag model with massless u,d,s (E/A = 5.714*B^(1/4), Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984), Sec. II). The B range is the Bodmer-Witten window B^(1/4) ~ 145-162 MeV (Farhi & Jaffe 1984). The lower edge comes from requiring two-flavour (u,d) matter to lie above 56Fe. The upper edge, about 162.8 MeV with m_s=0, keeps strange quark matter below 56Fe. Under that window, E/A is about 828-926 MeV, i.e. 1.327e-10 to 1.483e-10 J. Standard range (hypothesis false): bulk quark matter cannot lie below the most bound baryonic matter, the 56Fe atom per nucleon. AME2020 (Wang et al., Chinese Phys. C 45, 030003 (2021)) gives M(56Fe) = 55.934936 u, so M/56 = 930.41 MeV = 1.49068e-10 J; the lower edge is rounded down conservatively to 1.4906e-10 J. If the hypothesis is false, that is the only constraint, and it is a lower bound. The upper edge of 1e-9 J (~6.2 GeV) is just a loose cap, not a physical limit."
+  }
+}

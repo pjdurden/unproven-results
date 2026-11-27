@@ -1,0 +1,4 @@
+prediction interval: [-1.15282e+96, -5.44947e+95] kilogram/meter**3
+FAIL algebra: derivation 1 does not follow: floor = -10*rho_M*sqrt(V4/(l_P**3*t_P))
+FAIL prediction [-1.15282e+96, -5.44947e+95] overlaps standard physics [-1e+300, 6e-27]: not testable against it
+PHYS GATE FAILED

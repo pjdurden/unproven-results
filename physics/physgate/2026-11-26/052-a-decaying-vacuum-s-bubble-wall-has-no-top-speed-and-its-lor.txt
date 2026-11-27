@@ -1,0 +1,6 @@
+prediction interval: [3.33333e+32, 1.0e+60] dimensionless
+FAIL units: Coleman thin-wall bubble trajectory (O(4)-symmetric bounce continued to Minkowski: hyperbola r^2 - c^2 t^2 = R0^2, R0 = critical radius ~ hbar*c/mu with instanton scale mu ~ 1e17-1e18 GeV per Andreassen-Frost-Schwartz 2017): Dimension(1) vs Dimension(length**2)
+FAIL algebra: derivation 1 does not follow: 1 - v**2/c**2 = R0**2/r**2
+FAIL algebra: derivation 2 does not follow: gamma = r/R0
+FAIL prediction [3.33333e+32, 1.0e+60] overlaps standard physics [1, 1e+100]: not testable against it
+PHYS GATE FAILED

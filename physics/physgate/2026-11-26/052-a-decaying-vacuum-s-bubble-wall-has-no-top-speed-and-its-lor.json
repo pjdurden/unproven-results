@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "R0":    {"unit": "meter", "range": [1e-34, 3e-33]},
+    "r":     {"unit": "meter", "range": [1.0, 1e26]},
+    "t":     {"unit": "second", "range": [3.3e-9, 3.4e17]},
+    "v":     {"unit": "meter/second", "range": [0, 299792458]},
+    "gamma": {"unit": "dimensionless", "range": [1, 1e61]}
+  },
+  "equations": [
+    {"name": "Coleman thin-wall bubble trajectory (O(4)-symmetric bounce continued to Minkowski: hyperbola r^2 - c^2 t^2 = R0^2, R0 = critical radius ~ hbar*c/mu with instanton scale mu ~ 1e17-1e18 GeV per Andreassen-Frost-Schwartz 2017)",
+     "lhs": "r**2 - c**2*t**2", "rhs": "R0**2"},
+    {"name": "wall speed dr/dt from the hyperbola",
+     "lhs": "v", "rhs": "c**2*t/r"},
+    {"name": "Lorentz factor of the wall",
+     "lhs": "gamma", "rhs": "1/sqrt(1 - v**2/c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["1 - v**2/c**2", "R0**2/r**2"], "eliminate": ["v", "t"]},
+    {"claim": ["gamma", "r/R0"], "eliminate": ["v", "t"]}
+  ],
+  "prediction": {
+    "expr": "r/R0",
+    "unit": "dimensionless",
+    "standard_range": [1, 1e100],
+    "source": "S. Coleman, 'Fate of the false vacuum: semiclassical theory', Phys. Rev. D 15, 2929 (1977); S. Coleman & F. De Luccia, Phys. Rev. D 21, 3305 (1980); D. Bodeker & G. D. Moore, JCAP 05 (2017) 025, arXiv:1703.08215. With no plasma friction, standard QFT kinematics already give gamma = r/R0 for any vacuum bubble, which has no upper bound, so standard physics allows any gamma >= 1 (capped here at 1e100). The predicted interval [~3e32, 1e60] therefore lies inside standard_range. Coleman's standard result already contains the unbounded Lorentz factor, so it does not separate the hypothesis from standard physics, and the gate should FAIL the disjointness check. The quantity that actually depends on the hypothesis is the lifetime tau ~ 1e139 yr, and no experiment can reach it."
+  }
+}

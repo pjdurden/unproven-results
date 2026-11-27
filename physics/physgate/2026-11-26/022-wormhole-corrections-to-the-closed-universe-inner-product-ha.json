@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "k":      {"unit": "dimensionless", "range": [2, 1000000]},
+    "r_pert": {"unit": "dimensionless", "range": [2, 1000000]},
+    "r_G":    {"unit": "dimensionless", "range": [1, 1]},
+    "r_min":  {"unit": "dimensionless", "range": [1, 999999]}
+  },
+  "equations": [
+    {"name": "posdef_rank: a positive definite k x k perturbative Gram matrix has full rank", "lhs": "r_pert", "rhs": "k"},
+    {"name": "hypothesis (ii): nonperturbative Gram rank collapses to 1", "lhs": "r_G", "rhs": "1"},
+    {"name": "rank subadditivity, saturated: rank(pert) <= rank(G) + rank(G - pert), so the minimum correction rank is", "lhs": "r_min", "rhs": "r_pert - r_G"}
+  ],
+  "derivations": [
+    {"claim": ["r_min", "k - 1"], "eliminate": ["r_pert", "r_G"]}
+  ],
+  "prediction": {
+    "expr": "k - 1",
+    "unit": "dimensionless",
+    "standard_range": [0, 1000000],
+    "source": "Lower bound on the rank of the wormhole correction G - pert for k perturbatively independent closed-universe preparations. It is not a measurable quantity and no SI physical constants enter it. Standard range: if the hypothesis is false, the nonperturbative Hilbert space dimension is not fixed to 1. Marolf & Maxfield, 'Transcending the ensemble: baby universes, spacetime wormholes, and the order and disorder of black hole information', JHEP 08 (2020) 044, arXiv:2002.08950, give alpha-sectors of arbitrary dimension. Penington, Shenker, Stanford & Yang, 'Replica wormholes and the black hole interior', JHEP 03 (2022) 205, arXiv:1911.11977, show that the rank of a wormhole-corrected Gram matrix depends on the model. So the correction rank can take any value from 0 to k, including k - 1. The predicted interval overlaps standard_range, so the gate should FAIL: this result does not distinguish the hypothesis from standard physics. Harlow, Usatyuk & Zhao, arXiv:2501.02359."
+  }
+}

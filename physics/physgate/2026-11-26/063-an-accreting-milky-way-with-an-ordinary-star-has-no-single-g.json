@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":     {"unit": "dimensionless", "range": [0.25, 0.6]},
+    "Mdot_s": {"unit": "kilogram/second", "range": [1e6, 1e12]},
+    "L_s":   {"unit": "kilogram*meter**2/second**3", "range": [4.4e22, 1.1e29]},
+    "Y_s":   {"unit": "meter**2/second**2", "range": [4.4e16, 1.1e17]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity of accreting antistar (matter Mdot annihilates equal antimatter mass, fraction f to gamma rays)", "lhs": "L_s", "rhs": "2*f*Mdot_s*c**2"},
+    {"name": "gamma-ray yield per accreted mass", "lhs": "Y_s", "rhs": "L_s/Mdot_s"}
+  ],
+  "derivations": [
+    {"claim": ["Y_s", "2*f*c**2"], "eliminate": ["L_s"]}
+  ],
+  "prediction": {
+    "expr": "2*f*c**2",
+    "unit": "meter**2/second**2",
+    "standard_range": [0, 3.8e16],
+    "source": "Without antimatter, the most energy that accretion onto any object can release per unit accreted rest mass is the binding energy at the ISCO of a maximally spinning Kerr black hole, 1 - 1/sqrt(3) ≈ 0.4226 of c^2, about 3.80e16 J/kg. Bardeen, Press & Teukolsky 1972, ApJ 178, 347; Novikov & Thorne 1973, in Black Holes (Les Houches); Thorne 1974, ApJ 191, 507 (a/M ≤ 0.998 gives ~0.32 c^2). Gamma-ray yield is only part of the total, so it is bounded by the same number. Nuclear fusion gives ≤ ~0.009 c^2. The f range [0.25, 0.6] is the share of p-pbar annihilation energy carried by photons from pi0 decay (about 1.5-2 neutral pions per annihilation; see Klempt, Batty & Richard 2005, Phys. Rep. 413, 197)."
+  }
+}

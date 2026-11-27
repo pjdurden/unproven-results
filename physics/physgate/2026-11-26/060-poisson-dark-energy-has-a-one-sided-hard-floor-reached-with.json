@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "lP":     {"unit": "meter", "range": [1.6162e-35, 1.6164e-35]},
+    "t0":     {"unit": "second", "range": [4.32e17, 4.39e17]},
+    "kappa":  {"unit": "dimensionless", "range": [0.01, 10]},
+    "Vn":     {"unit": "dimensionless", "range": [1e241, 1e245]},
+    "rhoM":   {"unit": "joule/meter**3", "range": [2.2e-10, 2.7e-10]},
+    "f":      {"unit": "dimensionless", "range": [0.1, 10]},
+    "alpha":  {"unit": "joule/meter**3", "range": [1e109, 1e115]},
+    "L":      {"unit": "joule/meter**3", "range": [-1e115, -1e109]},
+    "N":      {"unit": "dimensionless", "range": [0, 0]},
+    "rhoL":   {"unit": "joule/meter**3", "range": [-1e115, -1e109]}
+  },
+  "equations": [
+    {"name": "Planck length", "lhs": "lP**2", "rhs": "hbar*G/c**3"},
+    {"name": "mean number of causal-set atoms in the past light cone (unit-density Poisson sprinkling in Planck units; kappa = O(1) geometric factor of the FRW past 4-volume relative to (c*t0)**4)", "lhs": "Vn", "rhs": "kappa*(c*t0)**4/lP**4"},
+    {"name": "hypothesis clause (2): r.m.s. dark energy |alpha|/sqrt(V) equals f*rhoM with f in [1/10, 10] (alpha > 0 WLOG)", "lhs": "alpha**2", "rhs": "f**2*rhoM**2*Vn"},
+    {"name": "hypothesis clause (1): rhoL = alpha*(N - V)/V", "lhs": "rhoL", "rhs": "alpha*(N - Vn)/Vn"},
+    {"name": "empty causal past (the void event, probability exp(-V))", "lhs": "N", "rhs": "0"},
+    {"name": "result: floor value L = -alpha", "lhs": "L", "rhs": "-alpha"}
+  ],
+  "derivations": [
+    {"claim": ["rhoL", "L"], "eliminate": ["rhoL", "N", "L"]},
+    {"claim": ["L**2", "f**2*rhoM**2*kappa*c**10*t0**4/(hbar**2*G**2)"], "eliminate": ["L", "alpha", "Vn", "lP"]}
+  ],
+  "prediction": {
+    "expr": "f*rhoM*sqrt(kappa)*c**5*t0**2/(hbar*G)",
+    "unit": "joule/meter**3",
+    "standard_range": [4.5e-10, 6.5e-10],
+    "source": "Predicted quantity: |L|, the magnitude of the one-sided hard bound on the present-epoch dark-energy density (the value it takes when the causal past is empty). In standard LCDM (hypothesis false) the dark energy is a fixed constant, so the bound on |rho_Lambda| is rho_Lambda itself: Omega_Lambda*rho_crit*c^2 with Omega_Lambda = 0.6847 +/- 0.0073, H0 = 67.36 +/- 0.54 km/s/Mpc, giving about 5.3e-10 J/m^3 (Planck Collaboration 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209, Table 2). The range is widened to [4.5e-10, 6.5e-10] to cover the DESI DR2 evolving-dark-energy fits (DESI Collaboration 2025, arXiv:2503.14738). Constants: CODATA 2018 for c, hbar, G; age t0 = 13.787 +/- 0.020 Gyr (Planck 2018), here widened to 13.7-13.9 Gyr; rhoM = Omega_m*rho_crit*c^2 with Omega_m = 0.315 +/- 0.007 (Planck 2018). kappa in [0.01, 10] is a generous bracket on the FRW past-light-cone 4-volume in units of (c*t0)^4 (Ahmed, Dodelson, Greene, Sorkin 2004, PRD 69, 103523, arXiv:astro-ph/0209274, use V ~ H^-4). The predicted |L| ~ 1e110-1e114 J/m^3 is near the Planck density, about 120 orders of magnitude above the standard value."
+  }
+}

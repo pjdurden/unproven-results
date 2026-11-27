@@ -1,0 +1,3 @@
+prediction interval: [1.0e-516, 1.0e-508] dimensionless
+FAIL algebra: derivation 2 does not follow: Gamma = 1/tau**4
+PHYS GATE FAILED

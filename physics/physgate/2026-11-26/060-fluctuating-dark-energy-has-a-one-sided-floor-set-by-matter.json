@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "rho_M":     {"unit": "kilogram/meter**3", "range": [2.60e-27, 2.75e-27]},
+    "V4":        {"unit": "meter**3*second", "range": [1.0e95, 4.0e95]},
+    "l_P":       {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "t_P":       {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "Vn":        {"unit": "dimensionless", "range": [1.0e242, 2.0e243]},
+    "alpha_max": {"unit": "kilogram/meter**3", "range": [1.0e94, 1.0e97]},
+    "q_min":     {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "floor":     {"unit": "kilogram/meter**3", "range": [-1.0e97, -1.0e94]}
+  },
+  "equations": [
+    {"name": "causal-past 4-volume as a count of Planck 4-volumes (unit-density sprinkling)", "lhs": "Vn", "rhs": "V4/(l_P**3*t_P)"},
+    {"name": "upper half of the comparability clause, alpha^2/V <= 100 rho_M^2, taken at saturation: |alpha| <= 10 rho_M sqrt(V)", "lhs": "alpha_max", "rhs": "10*rho_M*sqrt(Vn)"},
+    {"name": "smallest possible atom-count fluctuation, N >= 0 so q = (N - V)/V >= (0 - V)/V", "lhs": "q_min", "rhs": "(0 - Vn)/Vn"},
+    {"name": "one-sided floor on sigma*rho_Lambda = |alpha| * q_min", "lhs": "floor", "rhs": "alpha_max*q_min"}
+  ],
+  "derivations": [
+    {"claim": ["floor", "-10*rho_M*sqrt(V4/(l_P**3*t_P))"], "eliminate": ["floor", "alpha_max", "q_min", "Vn"]}
+  ],
+  "prediction": {
+    "expr": "-10*rho_M*sqrt(V4/(l_P**3*t_P))",
+    "unit": "kilogram/meter**3",
+    "standard_range": [-1.0e300, 6.0e-27],
+    "source": "Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209, Table 2 (TT,TE,EE+lowE+lensing): Omega_m h^2 = 0.1430 +/- 0.0011, Omega_Lambda = 0.6847 +/- 0.0073, H0 = 67.36 +/- 0.54 km/s/Mpc, age t0 = 13.797 +/- 0.023 Gyr. These give rho_M ~ 2.69e-27 kg/m^3 and an observed rho_Lambda ~ 5.8e-27 kg/m^3 (upper end ~6.0e-27). Planck length and time from CODATA 2018. Causal-past 4-volume V4 ~ 0.17 c^3 t0^4 (Einstein-de Sitter light-cone integral, (4pi/3)*81*B(9,4)), widened to [0.1, 0.4] c^3 t0^4 to cover Lambda-era corrections. Standard physics (LambdaCDM, hypothesis false) puts no floor on sigma*rho_Lambda: any floor value at or below the observed rho_Lambda (sigma=+1), or at or below -rho_Lambda (sigma=-1), agrees with the data. So the range of floor values standard physics allows is (-inf, ~6.0e-27] kg/m^3. The predicted floor, about -7e95 kg/m^3, falls far inside that range, roughly 1e122 times the observed dark-energy density. The bound is real but has no observable consequence today, so this gate should FAIL: the prediction cannot be told apart from standard physics."
+  }
+}

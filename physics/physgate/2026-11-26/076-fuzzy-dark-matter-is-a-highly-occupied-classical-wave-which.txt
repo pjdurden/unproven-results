@@ -1,0 +1,4 @@
+prediction interval: [1.90194e+85, 3.08115e+98] dimensionless
+FAIL algebra: derivation 1 does not follow: N = rho*(2*pi*hbar)**3/(m**4*v**3)
+FAIL prediction [1.90194e+85, 3.08115e+98] overlaps standard physics [0, 2e+89]: not testable against it
+PHYS GATE FAILED
