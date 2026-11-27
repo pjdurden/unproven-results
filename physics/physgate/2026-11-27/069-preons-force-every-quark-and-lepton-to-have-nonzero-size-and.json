@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "r":         {"unit": "meter",                "range": [1.6e-35, 2.0e-20]},
+    "hbar":      {"unit": "joule*second",         "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":         {"unit": "meter/second",         "range": [299792458, 299792458]},
+    "Lambda":    {"unit": "joule",                "range": [1.602176634e-6, 1.9561e9]},
+    "n":         {"unit": "dimensionless",        "range": [1.0e4, 1.22089e19]},
+    "GeV":       {"unit": "joule",                "range": [1.602176634e-10, 1.602176634e-10]}
+  },
+  "equations": [
+    {"name": "compositeness scale in GeV converted to SI energy (lower end 10 TeV, below every current LHC contact-interaction limit; upper end the Planck energy, since the hypothesis does not fix the scale)", "lhs": "Lambda", "rhs": "n*GeV"},
+    {"name": "size of a composite fermion is the inverse compositeness scale (Lean: radius ~ 1/Lambda, strictly positive under the preon hypothesis)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["r", "hbar*c/(n*GeV)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/(n*GeV)",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are pointlike fields with no compositeness scale, so the charge radius is exactly 0 (Lambda = infinity). See Particle Data Group, R.L. Workman et al. / S. Navas et al., Phys. Rev. D 110, 030001 (2024), 'Searches for Quark and Lepton Compositeness'. Current limits: ATLAS, JHEP 11 (2020) 005 (dilepton contact interactions, Lambda > ~20-40 TeV depending on the model); CMS, JHEP 07 (2021) 208. CAVEAT: these are disjoint only because 0 is excluded. The predicted radius runs from about 1.6e-35 m (Planck scale) to about 2e-20 m (10 TeV). Every current experiment measures a value consistent with 0, so as written this prediction cannot be falsified: the low end lies far below any reachable resolution."
+  }
+}

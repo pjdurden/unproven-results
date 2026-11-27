@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "n":        {"unit": "dimensionless", "range": [1, 10]},
+    "ln2":      {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]},
+    "Phi":      {"unit": "dimensionless", "range": [0, 69.32]},
+    "Phi_max":  {"unit": "dimensionless", "range": [0.6931, 69.32]},
+    "Q":        {"unit": "dimensionless", "range": [0, 69.32]},
+    "Q_max":    {"unit": "dimensionless", "range": [0.6931, 69.32]}
+  },
+  "equations": [
+    {"name": "hypothesis_IIT_identity: quantity of experience equals Phi (nats)", "lhs": "Q", "rhs": "Phi"},
+    {"name": "hypothesis_IIT_identity_at_bound", "lhs": "Q_max", "rhs": "Phi_max"},
+    {"name": "cut_bound: Phi <= n^2 ln2 for n binary elements (math theorem about directed cuts, independent of the hypothesis)", "lhs": "Phi_max", "rhs": "n**2 * ln2"}
+  ],
+  "derivations": [
+    {"claim": ["Q_max", "n**2 * ln2"], "eliminate": ["Phi_max"]}
+  ],
+  "prediction": {
+    "expr": "n**2 * ln2",
+    "unit": "dimensionless",
+    "standard_range": [0, 69.32],
+    "source": "The bound Phi <= n^2 ln2 nats is a property of the Phi functional on any n-element binary TPM (Albantakis et al., 'Integrated information theory (IIT) 4.0', PLOS Comput Biol 19(10):e1011465, 2023; Tononi, BMC Neurosci 5:42, 2004), so Phi obeys it with or without the hypothesis. Standard physics has no observable 'quantity of experience', so the only physically measurable quantity here, Phi, may take any value in [0, n^2 ln2] = [0, 69.32] nats for n in [1,10]. The predicted interval [0.693, 69.31] overlaps this range, so the result gives no physical prediction that differs from standard physics, and the gate should FAIL."
+  }
+}

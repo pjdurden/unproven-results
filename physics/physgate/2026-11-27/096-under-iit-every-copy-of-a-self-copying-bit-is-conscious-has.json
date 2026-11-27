@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "P_c": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_c": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "P_e": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_e": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi_c": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "phi_e": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "E": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact cause repertoire at the actual state (deterministic self-copy, ON)", "lhs": "P_c", "rhs": "1"},
+    {"name": "cut cause repertoire (self-loop replaced by uniform noise, 1/2^|M| with |M|=1)", "lhs": "Q_c", "rhs": "1/2"},
+    {"name": "intact effect repertoire at the actual state", "lhs": "P_e", "rhs": "1"},
+    {"name": "cut effect repertoire", "lhs": "Q_e", "rhs": "1/2"},
+    {"name": "cause intrinsic difference at the maximising state (the other state has P=0 and contributes 0)", "lhs": "phi_c", "rhs": "P_c*log(P_c/Q_c)"},
+    {"name": "effect intrinsic difference at the maximising state", "lhs": "phi_e", "rhs": "P_e*log(P_e/Q_e)"},
+    {"name": "Phi over the single admissible cut = min(cause, effect)", "lhs": "Phi", "rhs": "Min(phi_c, phi_e)"},
+    {"name": "HYPOTHESIS (IIT identity): quantity of experience equals Phi, in nats", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["phi_c", "log(2)"], "eliminate": ["P_c", "Q_c"]},
+    {"claim": ["phi_e", "log(2)"], "eliminate": ["P_e", "Q_e"]},
+    {"claim": ["Phi", "log(2)"], "eliminate": ["phi_c", "phi_e", "P_c", "Q_c", "P_e", "Q_e"]},
+    {"claim": ["E", "log(2)"], "eliminate": ["Phi", "phi_c", "phi_e", "P_c", "Q_c", "P_e", "Q_e"]}
+  ],
+  "prediction": {
+    "expr": "E",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e300],
+    "source": "Under standard physics (hypothesis false), 'quantity of experience' is not a physical observable: no SI unit, no measurement procedure, and nothing in physics fixes its value, so it is unconstrained (0 to effectively unbounded; 1e300 is a stand-in for no upper bound). See Chalmers, D. J. (1995), 'Facing up to the problem of consciousness', Journal of Consciousness Studies 2(3):200-219, which argues that physical facts do not entail facts about experience. The Lean file's own witness world wNo shows the same thing: the physics is identical, Phi(self-loop) = ln 2 still holds, and the quantity is 0. Phi = ln 2 nats is pure information theory and holds whether or not IIT is true; only the identification E = Phi depends on the hypothesis. The prediction interval [ln 2, ln 2] therefore lies INSIDE standard_range, so this gate SHOULD FAIL: the result makes no physical prediction that differs from standard physics. COGITATE Consortium (2025), Nature 642:133-142, doi:10.1038/s41586-025-08888-1 (PMID 40307561), tested IIT only through neural correlates, not through any measurement of a quantity of experience."
+  }
+}

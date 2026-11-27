@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M":    {"unit": "kilogram", "range": [8.913e-25, 1.783e-23]},
+    "x":    {"unit": "dimensionless", "range": [1e-3, 0.3]},
+    "ImE":  {"unit": "joule", "range": [4.0e-11, 2.7e-6]},
+    "tau":  {"unit": "second", "range": [2.0e-28, 1.4e-24]},
+    "r":    {"unit": "dimensionless", "range": [-1, -1]},
+    "s":    {"unit": "dimensionless", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "partner_pole_upper_half_plane (hypothesis: Lee-Wick partner sits at E = M c^2 + i*Gamma/2, Gamma = x*M*c^2)", "lhs": "ImE", "rhs": "x*M*c**2/2"},
+    {"name": "acausal_precursor_time (|exp(-i E t/hbar)|^2 = exp(2*ImE*t/hbar), supported at t<0: e-folding time of the probability before the source)", "lhs": "tau", "rhs": "hbar/(2*ImE)"},
+    {"name": "pair_uv_finite (p^2*D_pair -> 1 + r = 0)", "lhs": "1 + r", "rhs": "0"},
+    {"name": "superconvergence_sum_rule (1 + r_partner + sum of the other extra residues = 0)", "lhs": "1 + r + s", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "hbar/(x*M*c**2)"], "eliminate": ["ImE"]},
+    {"claim": ["r", "-1"], "eliminate": []},
+    {"claim": ["s", "0"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(x*M*c**2)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "Standard physics (hypothesis false): resonance poles of a causal, retarded propagator lie in the lower half energy plane at E = M - i*Gamma/2 (Breit-Wigner). The decay amplitude is therefore zero for t < 0, so the acausal precursor (time advance) is exactly 0. See Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, Review 'Resonances'; M.E. Peskin & D.V. Schroeder, An Introduction to Quantum Field Theory (1995), Sec. 2.4 (retarded propagator analytic in the upper half-plane). The Lee-Wick upper-half-plane partner and its time advance of order hbar/Gamma come from B. Grinstein, D. O'Connell, M.B. Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845. Ranges: M runs from 0.5 to 10 TeV/c^2 (1 GeV/c^2 = 1.78266192e-27 kg). The lower end is a rough electroweak-precision and LHC non-observation bound on Lee-Wick partners, e.g. Underwood & Zwicky, Phys. Rev. D 79, 035016 (2009), arXiv:0805.3296. The upper end is a rough naturalness ceiling for solving the hierarchy problem. Gamma/(M c^2) runs from 1e-3 to 0.3, a generous range for a heavy Higgs-like partner decaying to tt, WW and ZZ. Honest caveat: the predicted advance, about 2e-28 to 1.3e-24 s, differs from the standard value of 0 in sign and support, but it is about 10 orders of magnitude below vertex-timing and decay-length resolution, which is about 1e-13 s. It is not directly measurable at the LHC."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "L":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "q":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "intact_repertoire: a deterministic one-bit gate gives probability 1 to the actual prior/next state (C1/E1)", "lhs": "P", "rhs": "1"},
+    {"name": "cut_repertoire: the only admissible cut M=univ replaces the self-input with uniform noise, so the mechanism averages to 1/2 (cut_g)", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic_difference: loss at the actual state, P*log(P/Q), identical for cause and effect", "lhs": "L", "rhs": "P*log(P/Q)"},
+    {"name": "big_phi: one admissible cut, phi = min(cause loss, effect loss) = L", "lhs": "Phi", "rhs": "L"},
+    {"name": "hypothesis_IIT: quantity of experience equals Phi (Tononi 2004)", "lhs": "q", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["L", "log(2)"], "eliminate": ["P", "Q"]},
+    {"claim": ["Phi", "log(2)"], "eliminate": ["L", "P", "Q"]},
+    {"claim": ["q", "log(2)"], "eliminate": ["Phi", "L", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "q",
+    "unit": "dimensionless",
+    "standard_range": [-1e300, 1e300],
+    "source": "With the hypothesis false, standard physics (Standard Model + general relativity) contains no observable for a 'quantity of experience'. The Lean World leaves `quantity : ℕ → ℝ` unconstrained, and the witness wNo sets it to 0 for this exact system. So standard physics allows any real value, and [-1e300, 1e300] stands in for ℝ. The physical part, Phi = ln 2 nats for a deterministic one-bit self-loop, is ordinary Shannon information theory (Shannon, Bell Syst. Tech. J. 27:379-423, 1948) and holds whether or not IIT is true. IIT's identification q = Phi has no independent physical measurement: Tononi, Boly, Massimini & Koch, Nat. Rev. Neurosci. 17:450-461 (2016). The 2025 adversarial test measured neural correlates, not q for logic gates: Cogitate Consortium, Nature 642:133-142 (2025), PMID 40307561. HONEST NOTE: the predicted interval [ln 2, ln 2] lies inside standard_range, so this gate should FAIL. The result has no physically distinguishable consequence."
+  }
+}

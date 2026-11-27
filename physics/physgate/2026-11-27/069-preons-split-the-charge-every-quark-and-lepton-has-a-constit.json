@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q_u":    {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "N":      {"unit": "dimensionless", "range": [2, 1000]},
+    "q_mean": {"unit": "coulomb", "range": [1.0681177e-22, 5.340589e-20]}
+  },
+  "equations": [
+    {"name": "observed up-quark charge (+2/3 e)", "lhs": "Q_u", "rhs": "2*e/3"},
+    {"name": "charge additivity over N >= 2 preon constituents: mean constituent charge, which bounds the smallest one from above", "lhs": "q_mean", "rhs": "Q_u/N"}
+  ],
+  "derivations": [
+    {"claim": ["q_mean", "2*e/(3*N)"], "eliminate": ["Q_u"]}
+  ],
+  "prediction": {
+    "expr": "2*e/(3*N)",
+    "unit": "coulomb",
+    "standard_range": [1.0681e-19, 1.0682e-19],
+    "source": "Standard Model: the up quark is elementary (one pointlike constituent: itself), so its constituent charge equals its own charge, +2/3 e = 1.068117756e-19 C. Up-quark charge: Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024), Quarks summary table. e = 1.602176634e-19 C, exact: CODATA 2018 / SI redefinition (BIPM SI Brochure, 9th ed., 2019)."
+  }
+}

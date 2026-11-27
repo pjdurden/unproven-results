@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "rho_r0":  {"unit": "joule/meter**3", "range": [6.82e-14, 7.31e-14]},
+    "rho_dm0": {"unit": "joule/meter**3", "range": [1.985e-10, 2.066e-10]},
+    "C":       {"unit": "dimensionless", "range": [1e-4, 1e-2]},
+    "ap":      {"unit": "1/second", "range": [2.0e-20, 2.2e-20]},
+    "tstar":   {"unit": "second", "range": [1e-7, 5e-7]},
+    "n_c":     {"unit": "1/meter**3", "range": [1e-11, 1e-6]},
+    "m":       {"unit": "kilogram", "range": [3e-19, 3e-18]}
+  },
+  "equations": [
+    {"name": "radiation-era Friedmann equation in conformal time (a = ap*tau, rho_r*a**4 = rho_r0, a0 = 1)",
+     "lhs": "ap**2", "rhs": "8*pi*G*rho_r0/(3*c**2)"},
+    {"name": "non-adiabatic production time of a conformally coupled massive fermion: d(omega)/d(tau) ~ omega**2 with omega = m*c**2*a/hbar",
+     "lhs": "tstar", "rhs": "sqrt(hbar/(m*c**2*ap))"},
+    {"name": "comoving number density produced by CPT-symmetric vacuum (C = order-one-to-small phase-space coefficient)",
+     "lhs": "n_c", "rhs": "C/(c*tstar)**3"},
+    {"name": "today's dark-matter energy density equals rest energy of produced heavy right-handed neutrinos",
+     "lhs": "rho_dm0", "rhs": "m*c**2*n_c"}
+  ],
+  "derivations": [
+    {"claim": ["m**(5/2)", "rho_dm0*hbar**(3/2)/(C*c**2*ap**(3/2))"], "eliminate": ["n_c", "tstar"]},
+    {"claim": ["m", "(rho_dm0*hbar**(3/2)/(C*c**2*(8*pi*G*rho_r0/(3*c**2))**(3/4)))**(2/5)"], "eliminate": ["n_c", "tstar", "ap"]}
+  ],
+  "prediction": {
+    "expr": "(rho_dm0*hbar**(3/2)/(C*c**2*(8*pi*G*rho_r0/(3*c**2))**(3/4)))**(2/5)",
+    "unit": "kilogram",
+    "standard_range": [7.3e-34, 2.18e-8],
+    "source": "Predicted quantity: rest mass of the dark-matter particle (Boyle, Finn, Turok, PRL 121, 251301 (2018), arXiv:1803.08928, find m = 4.8e8 GeV = 8.6e-19 kg, inside the predicted interval here). Without the hypothesis, standard physics allows a fermionic dark-matter mass from the dwarf-galaxy phase-space (Tremaine-Gunn) lower limit of about 0.41 keV = 7.3e-34 kg (Boyarsky, Ruchayskiy, Iakubovskyi, JCAP 0903:005 (2009), arXiv:0808.3902) up to the Planck mass of 2.176e-8 kg (CODATA 2018). Non-thermal superheavy dark matter in this window is standard (Chung, Kolb, Riotto, PRD 59, 023501 (1998), arXiv:hep-ph/9802238). Inputs: Omega_c h^2 = 0.1200 +/- 0.0012 and N_eff = 2.99 +/- 0.17 (Planck 2018 VI, arXiv:1807.06209); T0 = 2.7255 K (Fixsen 2009, arXiv:0911.1955); G, hbar, c from CODATA 2018. The coefficient C is a reconstruction of BFT's calculation with a deliberately wide range. HONESTY NOTE: the predicted interval (about 3.5e-19 to 2.4e-18 kg) lies inside standard_range, so this gate is expected to FAIL the disjointness test. That is the correct result: a 4.8e8 GeV dark-matter mass is allowed by standard physics and does not set this hypothesis apart from it. The Lean Result (zero net B and L at the Bang, entropy minimum at the Bang) has no numerical quantity that can be measured against a disjoint standard range either."
+  }
+}

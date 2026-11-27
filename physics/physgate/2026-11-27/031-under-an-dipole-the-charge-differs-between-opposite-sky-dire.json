@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "ep2":    {"unit": "coulomb**2", "range": [2.566984e-38, 2.567007e-38]},
+    "em2":    {"unit": "coulomb**2", "range": [2.566933e-38, 2.566956e-38]},
+    "K":      {"unit": "coulomb**2", "range": [5.1339398e-38, 5.1339399e-38]}
+  },
+  "equations": [
+    {"name": "charge_sq_along_dipole_axis (alpha(d) = alpha0*(1+A))", "lhs": "ep2", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 + A)"},
+    {"name": "charge_sq_opposite_axis (alpha(-d) = alpha0*(1-A))", "lhs": "em2", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 - A)"},
+    {"name": "antipodal_sum", "lhs": "K", "rhs": "ep2 + em2"}
+  ],
+  "derivations": [
+    {"claim": ["K", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["ep2", "em2", "K"]},
+    {"claim": ["(ep2 - em2)/(ep2 + em2)", "A"], "eliminate": ["ep2", "em2"]},
+    {"claim": ["(ep2 - em2)/(4*pi*eps0*hbar*c*alpha0)", "2*A"], "eliminate": ["ep2", "em2"]}
+  ],
+  "prediction": {
+    "expr": "2*A",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics, with the hypothesis false, has a single universal alpha, so the fractional antipodal difference [alpha(d) - alpha(-d)]/alpha0 = (e(d)^2 - e(-d)^2)/(4*pi*eps0*hbar*c*alpha0) is exactly 0. Constants are from CODATA 2022: Mohr et al., Rev. Mod. Phys. 97, 025002 (2025). c and hbar are exact; eps0 = 8.8541878188(14)e-12 F/m and alpha = 7.2973525643(11)e-3, both taken at 1 sigma. The range for the dipole amplitude A is the 2 sigma interval of A = 0.97 (+0.22/-0.20)e-5 from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. Observational caveat: single-absorber ESPRESSO measurements, e.g. Murphy et al., A&A 658, A123 (2022), give Delta-alpha/alpha = 1.3 +/- 1.3(stat) +/- 0.4(sys) ppm. That is about the same size as the predicted difference of 1.1e-5 to 2.8e-5, so the observational separation is much weaker than this theoretical [0,0] interval suggests."
+  }
+}

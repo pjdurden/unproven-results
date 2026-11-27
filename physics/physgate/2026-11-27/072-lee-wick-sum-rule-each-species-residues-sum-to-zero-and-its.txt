@@ -1,0 +1,4 @@
+prediction interval: [2.19362e-28, 1.31647e-24] second
+FAIL algebra: derivation 2 does not follow: r = -1
+FAIL algebra: derivation 3 does not follow: s = 0
+PHYS GATE FAILED

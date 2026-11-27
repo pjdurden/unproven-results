@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":   {"unit": "coulomb**2/(joule*meter)", "range": [8.8541878187e-12, 8.8541878189e-12]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2973e-3, 7.2974e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "e0":     {"unit": "coulomb", "range": [1.60217e-19, 1.60218e-19]},
+    "ep":     {"unit": "coulomb", "range": [1.60216e-19, 1.60219e-19]},
+    "em":     {"unit": "coulomb", "range": [1.60216e-19, 1.60219e-19]},
+    "eu":     {"unit": "coulomb", "range": [1.60217e-19, 1.60218e-19]}
+  },
+  "equations": [
+    {"name": "mean charge from mean alpha, alpha0 = e0^2/(4 pi eps0 hbar c)", "lhs": "e0", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha0)"},
+    {"name": "charge along +d: alpha(d) = alpha0*(1+A) (Webb dipole), e proportional to sqrt(alpha)", "lhs": "ep", "rhs": "e0*sqrt(1 + A)"},
+    {"name": "charge along -d: alpha(-d) = alpha0*(1-A)", "lhs": "em", "rhs": "e0*sqrt(1 - A)"},
+    {"name": "charge along u perpendicular to d (t = u.d = 0): alpha(+-u) = alpha0", "lhs": "eu", "rhs": "e0"}
+  ],
+  "derivations": [
+    {
+      "claim": [
+        "(2*eu - ep - em)/(2*e0)",
+        "A**2/(2*(1 + sqrt(1 + A)*sqrt(1 - A))*(1 + (sqrt(1 + A) + sqrt(1 - A))/2))"
+      ],
+      "eliminate": ["ep", "em", "eu"]
+    }
+  ],
+  "prediction": {
+    "expr": "A**2/(2*(1 + sqrt(1 + A)*sqrt(1 - A))*(1 + (sqrt(1 + A) + sqrt(1 - A))/2))",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Fractional even-parity residual R = [e(u)+e(-u) - e(d) - e(-d)]/(2 e0), which is left over when you fit a monopole plus dipole to the inferred elementary charge (about A^2/8). Standard physics says alpha is a universal constant with no dependence on direction. That is the local position invariance part of the Einstein equivalence principle (C. M. Will, Living Rev. Relativ. 17, 4 (2014), arXiv:1403.7377), and CODATA 2022 treats alpha as one universal value, 7.2973525643(11)e-3 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)). So e(n) is isotropic and R = 0 exactly. The hypothesis range for A is about 2 sigma around Webb et al.'s dipole amplitude A = 0.97(+0.22/-0.20)e-5 (arXiv:1008.3907, PRL 107, 191101 (2011)). Caveat: the predicted R, about 4e-12 to 2.5e-11, is far below current quasar-absorber precision of about 1e-6 on delta-alpha/alpha. The gap from zero is real, but it cannot be measured yet."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [3.5e-22, 1.1e-21]},
+    "rho_PBH": {"unit": "kilogram/meter**3", "range": [3.5e-22, 1.1e-21]},
+    "M":       {"unit": "kilogram",          "range": [1e14, 1e20]},
+    "n":       {"unit": "1/meter**3",        "range": [3.5e-42, 1.1e-35]}
+  },
+  "equations": [
+    {"name": "PBH number density from mass density (single representative mass in the window; the Lean result bounds the general mass function between M = 1e14 kg and M = 1e20 kg)", "lhs": "n", "rhs": "rho_PBH/M"},
+    {"name": "Hypothesis: all dark matter is PBHs with 1e17 g <= M <= 1e23 g (1e14 to 1e20 kg)", "lhs": "rho_PBH", "rhs": "rho_DM"}
+  ],
+  "derivations": [
+    {"claim": ["n", "rho_DM/M"], "eliminate": ["n", "rho_PBH"]}
+  ],
+  "prediction": {
+    "expr": "rho_DM/M",
+    "unit": "1/meter**3",
+    "standard_range": [0, 1e-100],
+    "source": "Standard LCDM with Planck-normalized, nearly scale-invariant adiabatic perturbations (A_s = 2.10e-9, n_s = 0.965; Planck 2018 VI, A&A 641 A6, arXiv:1807.06209) gives sigma ~ 5e-5 for the density contrast at horizon entry. The PBH formation fraction is beta ~ erfc(delta_c/(sqrt(2) sigma)) with delta_c ~ 0.45 (Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84 116902 (2021), arXiv:2002.12778, Sec. 2). That is about exp(-4e7), which is effectively zero, so the PBH number density is negligible. Local rho_DM = 0.2 to 0.6 GeV/cm^3 (Read, J. Phys. G 41 063101 (2014), arXiv:1404.1938). Caveat: this range is for standard LCDM with no PBHs. It does not cover 'hypothesis false but PBHs make up a fraction f < 1 of the dark matter'. In that case n can be anywhere in [0, 1.1e-35] m^-3, which overlaps the prediction."
+  }
+}

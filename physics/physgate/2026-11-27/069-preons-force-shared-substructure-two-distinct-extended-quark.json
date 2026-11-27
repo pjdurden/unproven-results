@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "pi":     {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589794]},
+    "Lambda": {"unit": "joule", "range": [1.12152e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 2.9e-20]},
+    "eta":    {"unit": "meter**2", "range": [3.2e-69, 1.1e-38]}
+  },
+  "equations": [
+    {"name": "compositeness_radius: a composite fermion's size is the inverse of its binding (contact) scale Lambda", "lhs": "r", "rhs": "hbar*c/Lambda"},
+    {"name": "contact_interaction_strength: strong-coupling convention g**2 = 4*pi for the preon-exchange four-fermion operator, written in SI as an area", "lhs": "eta", "rhs": "4*pi*(hbar*c)**2/Lambda**2"}
+  ],
+  "derivations": [
+    {"claim": ["eta", "4*pi*r**2"], "eliminate": ["Lambda"]},
+    {"claim": ["r", "hbar*c/Lambda"], "eliminate": ["eta"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are pointlike elementary fields: no contact interaction from substructure (Lambda -> infinity), so their radius is exactly 0. See S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), review 'Searches for Quark and Lepton Compositeness'. The lower end of the Lambda range is 7 TeV, the contact-scale bound from LHC dimuon data (PHENO 2012, https://indico.cern.ch/event/156307/contributions/211030/attachments/170747/240648/PHENO2012.pdf). Newer LHC bounds are higher, so starting at 7 TeV only makes the interval wider. The upper end is the Planck energy, 1.956e9 J (CODATA 2018), which makes r at least the Planck length."
+  }
+}
