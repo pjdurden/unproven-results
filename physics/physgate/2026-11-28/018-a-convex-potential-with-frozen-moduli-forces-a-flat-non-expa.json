@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "lam": {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "w":   {"unit": "dimensionless", "range": [-1.0, -0.6]},
+    "K":   {"unit": "joule/meter**3", "range": [7.5e-13, 1.2e-10]},
+    "U":   {"unit": "joule/meter**3", "range": [4.5e-10, 6.0e-10]},
+    "H":   {"unit": "1/second", "range": [1.5e-18, 2.4e-18]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "scalar equation of state: w = (kinetic - potential)/(kinetic + potential) energy density", "lhs": "w", "rhs": "(K - U)/(K + U)"},
+    {"name": "rolling scalar-dominated attractor for potential slope lam = Mpl|V'|/V > 0 (the hypothesis forbids lam = 0 at positive V): kinetic fraction = lam^2/6", "lhs": "K/(K + U)", "rhs": "lam**2/6"},
+    {"name": "Friedmann constraint in SI units (flat FRW, scalar-dominated)", "lhs": "H**2", "rhs": "8*pi*G*(K + U)/(3*c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["w", "lam**2/3 - 1"], "eliminate": ["w", "K"]},
+    {"claim": ["H**2", "8*pi*G*U*6/(3*c**2*(6 - lam**2))"], "eliminate": ["H", "K"]}
+  ],
+  "prediction": {
+    "expr": "lam**2/3 - 1",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, -1.0],
+    "source": "Standard physics (hypothesis false): dark energy is a cosmological constant / stable de Sitter vacuum with equation of state w = -1 exactly, the baseline LambdaCDM of Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209. Hypothesis side: Obied, Ooguri, Spodyneiko, Vafa, arXiv:1806.08362, gives a slope |V'|Mpl/V >= c ~ O(1). The range lam in [0.1, 1.0] is a modelling choice: the upper end follows the observational bound c <~ 0.6-1 of Agrawal, Obied, Steinhardt, Vafa, arXiv:1806.09718, and the lower end of 0.1 is an arbitrary cutoff for 'O(1)'. w = -1 + lam^2/3 is the late-time attractor of exponential quintessence with the scalar dominating (Copeland, Liddle, Wands, PRD 57, 4686 (1998)). It is not the present-day w0, which matter dilutes toward -1. Caveat: the Lean Result itself (convex V plus frozen moduli gives H = 0 and V = 0) is a no-go with no number attached. This spec tests the hypothesis's literature consequence that dark energy must roll (w > -1). Present data are ambiguous on this, with about 3 sigma DESI preference in some dataset combinations (arXiv:2506.19053)."
+  }
+}

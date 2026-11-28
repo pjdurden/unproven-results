@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "V_min": {"unit": "kilogram/(meter*second**2)", "range": [-4.64e113, 0.0]},
+    "Lambda_eff": {"unit": "1/meter**2", "range": [-9.64e70, 0.0]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {
+      "name": "Result (hypothesis + periodicity): the global minimum of a purely periodic axion potential has energy density <= 0. V_min's range is [-rho_Planck, 0]. The lower edge is the EFT cutoff, rho_Planck = c^7/(hbar G^2) ≈ 4.64e113 J/m^3",
+      "lhs": "V_min",
+      "rhs": "V_min"
+    },
+    {
+      "name": "Effective cosmological constant from vacuum energy density at the ground state (Einstein equations, rho_vac c^2 = c^4 Lambda / (8 pi G))",
+      "lhs": "Lambda_eff",
+      "rhs": "8*pi*G*V_min/c**4"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["V_min", "c**4*Lambda_eff/(8*pi*G)"],
+      "eliminate": ["Lambda_eff"]
+    }
+  ],
+  "prediction": {
+    "expr": "V_min",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [5.0e-10, 5.6e-10],
+    "source": "Planck 2018 VI (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209), Table 2, TT,TE,EE+lowE+lensing: H0 = 67.36 ± 0.54 km/s/Mpc, Omega_Lambda = 0.6847 ± 0.0073. rho_Lambda c^2 = 3 H0^2 Omega_Lambda c^2 / (8 pi G) ≈ 5.25e-10 J/m^3, and the 1-sigma span of H0 and Omega_Lambda gives roughly [5.1e-10, 5.4e-10], widened here to [5.0e-10, 5.6e-10]. If the hypothesis is false, observed dark energy can be a cosmological constant sitting on a positive floor of the potential, so the ground-state vacuum energy equals this measured rho_Lambda. Scope caveat: the Result covers only a purely periodic (all-axion, toroidal) potential and the energy at its global minimum. It does not predict today's dark-energy density, because the universe need not have reached that minimum yet."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "H":      {"unit": "1/second", "range": [2.17e-18, 2.40e-18]},
+    "V":      {"unit": "kilogram/(meter*second**2)", "range": [4.5e-10, 7.0e-10]},
+    "Mpl2":   {"unit": "kilogram/meter", "range": [5.35e25, 5.37e25]},
+    "phidot": {"unit": "kilogram**0.5/(meter**0.5*second)", "range": [1.2e-6, 9.3e-6]},
+    "dV":     {"unit": "kilogram**0.5/(meter**0.5*second**2)", "range": [-6.7e-23, -7.8e-24]},
+    "K":      {"unit": "kilogram/(meter*second**2)", "range": [7.0e-13, 4.3e-11]},
+    "lam":    {"unit": "dimensionless", "range": [0.1, 0.6]},
+    "w":      {"unit": "dimensionless", "range": [-0.9967, -0.88]}
+  },
+  "equations": [
+    {"name": "reduced_planck_mass_squared_SI", "lhs": "Mpl2", "rhs": "c**2/(8*pi*G)"},
+    {"name": "friedmann_dark_energy_dominated_slow_roll", "lhs": "3*Mpl2*H**2", "rhs": "V"},
+    {"name": "klein_gordon_slow_roll", "lhs": "3*H*phidot", "rhs": "-dV"},
+    {"name": "refined_de_sitter_gradient_bound_saturated", "lhs": "dV**2*Mpl2", "rhs": "lam**2*V**2"},
+    {"name": "kinetic_energy_density", "lhs": "K", "rhs": "phidot**2/2"},
+    {"name": "equation_of_state_linearized_in_K_over_V", "lhs": "w", "rhs": "-1 + 2*K/V"}
+  ],
+  "derivations": [
+    {"claim": ["K", "lam**2*V/6"], "eliminate": ["Mpl2", "H", "phidot", "dV"]},
+    {"claim": ["w", "-1 + lam**2/3"], "eliminate": ["Mpl2", "H", "phidot", "dV", "K"]}
+  ],
+  "prediction": {
+    "expr": "-1 + lam**2/3",
+    "unit": "dimensionless",
+    "standard_range": [-1, -1],
+    "source": "Standard LambdaCDM (true cosmological constant / metastable de Sitter vacuum) fixes w = -1 exactly: Planck Collaboration 2018 VI, arXiv:1807.06209 (w0 = -1.03 +/- 0.03 with Planck+SNe+BAO, consistent with -1). For comparison, DESI DR2 (arXiv:2503.14738) reports a 2.8-4.2 sigma preference for w0 > -1 in w0waCDM fits. The lam range [0.1, 0.6] uses an O(1) refined-conjecture constant (Ooguri-Palti-Shiu-Vafa arXiv:1810.05506), bounded above by observations at about 0.6 (Agrawal-Obied-Steinhardt-Vafa arXiv:1806.09718). CAVEATS: (1) The Lean Hypothesis/Result only rules out positive local minima. It does not give a strictly positive lower bound on |grad V|*Mpl/V. A nonzero lower bound on w+1 needs the stronger quantitative gradient conjecture, which is entered here as an extra equation. The lower end lam = 0.1 is a modelling choice, not something the theorem implies. (2) w = -1 + lam**2/3 is the slow-roll, dark-energy-dominated, first-order-in-K/V estimate. With Omega_DE about 0.69 today, the true thawing w0 sits closer to -1."
+  }
+}

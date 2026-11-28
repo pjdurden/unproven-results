@@ -1,0 +1,39 @@
+{
+  "notes": "Honest spec, expected to FAIL the disjointness check. The hypothesis says only that the Sorkin parameter kappa is nonzero. It gives no magnitude and no lower bound on |kappa|. The only honest range is the current experimental bound |kappa| <~ 1e-2 (Sinha et al. 2010). That range contains 0, and 0 is the Born-rule value. The Lean Result (some kappa(T,o) != 0 with |T| >= 3) is combinatorial and adds no number. No interval for the prediction can be disjoint from the standard value without making up a lower bound on |kappa|.",
+  "symbols": {
+    "P_ABC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_A":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":      {"unit": "dimensionless", "range": [-0.03, 0.03]},
+    "delta":   {"unit": "dimensionless", "range": [0.001, 3.0]},
+    "kappa_S": {"unit": "dimensionless", "range": [-0.01, 0.01]}
+  },
+  "equations": [
+    {
+      "name": "Sorkin third-order interference term on disjoint slits A, B, C (the Lean I3)",
+      "lhs": "I3",
+      "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"
+    },
+    {
+      "name": "Normalised Sorkin parameter (Sinha et al. 2010): I3 divided by the summed magnitude of the pairwise (second-order) interference terms, delta = |I_AB| + |I_BC| + |I_AC| > 0",
+      "lhs": "kappa_S",
+      "rhs": "I3 / delta"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["kappa_S * delta", "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"],
+      "eliminate": ["I3"]
+    }
+  ],
+  "prediction": {
+    "expr": "kappa_S",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Born rule: I3 = 0 identically for disjoint paths, so kappa = 0 (R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Experimental bound on the hypothesis-true side: |kappa| <~ 1e-2 from three-slit photon interference (U. Sinha, C. Couteau, T. Jennewein, R. Laflamme, G. Weihs, Science 329, 418 (2010), arXiv:1007.4193)."
+  }
+}

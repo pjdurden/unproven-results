@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "nu_e":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "rho_e":   {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "rho_p":   {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "m_e":     {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_p":     {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "alpha_e": {"unit": "joule", "range": [-1e-20, -1e-23]},
+    "alpha_p": {"unit": "joule", "range": [-1e-20, -1e-23]},
+    "beta_e":  {"unit": "joule*meter**3", "range": [1e-50, 1e-47]},
+    "beta_p":  {"unit": "joule*meter**3", "range": [1e-50, 1e-47]}
+  },
+  "equations": [
+    {"name": "GL equilibrium electron condensate density (alpha_e<0, beta_e>0)", "lhs": "rho_e", "rhs": "-alpha_e/beta_e"},
+    {"name": "GL equilibrium proton condensate density (alpha_p<0, beta_p>0)", "lhs": "rho_p", "rhs": "-alpha_p/beta_p"},
+    {"name": "Flux fraction of an electron-only vortex in a two-component (charges -e,+e) condensate (Babaev 2002)", "lhs": "nu_e", "rhs": "(rho_e/m_e)/(rho_e/m_e + rho_p/m_p)"}
+  ],
+  "derivations": [
+    {"claim": ["nu_e", "1/(1 + (rho_p*m_e)/(rho_e*m_p))"], "eliminate": ["nu_e"]},
+    {"claim": ["nu_e", "alpha_e*beta_p*m_p/(alpha_e*beta_p*m_p + alpha_p*beta_e*m_e)"], "eliminate": ["nu_e", "rho_e", "rho_p"]}
+  ],
+  "prediction": {
+    "expr": "1/(1 + (rho_p*m_e)/(rho_e*m_p))",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1.0],
+    "source": "Standard physics (no proton condensate, rho_p = 0): a single charged condensate of Cooper pairs has fluxoid quantization in whole units of Phi_0 = h/(2e), so any vortex carries flux fraction exactly 1. Experiment: B. S. Deaver & W. M. Fairbank, Phys. Rev. Lett. 7, 43 (1961); R. Doll & M. Näbauer, Phys. Rev. Lett. 7, 51 (1961). Theory: M. Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004), Sec. 5.1. Fractional flux needs two charged condensates: E. Babaev, Phys. Rev. Lett. 89, 067001 (2002); Babaev, Sudbø & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408. Masses: CODATA 2022 (m_e = 9.1093837139(28)e-31 kg, m_p = 1.67262192595(52)e-27 kg). Density ranges: superfluid densities at or below the total number density of dense hydrogen at 100-500 GPa (~4e29-1e30 m^-3; McMahon, Morales, Pierleoni & Ceperley, Rev. Mod. Phys. 84, 1607 (2012))."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "h":     {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "me":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "mp":    {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "n":     {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "a":     {"unit": "1/(meter**3*kilogram)", "range": [1.0e57, 1.1e60]},
+    "b":     {"unit": "1/(meter**3*kilogram)", "range": [5.9e53, 6.0e56]},
+    "A":     {"unit": "dimensionless", "range": [-2, 2]},
+    "E":     {"unit": "1/(meter**3*kilogram)", "range": [0, 1e61]},
+    "A_min": {"unit": "dimensionless", "range": [-1, -0.99]},
+    "Phi0":  {"unit": "weber", "range": [2.0678338e-15, 2.0678339e-15]},
+    "Phi_p": {"unit": "weber", "range": [1.12e-18, 1.13e-18]}
+  },
+  "equations": [
+    {"name": "flux_quantum_cooper_pair_charge_2e", "lhs": "Phi0", "rhs": "h/(2*e)"},
+    {"name": "electron_condensate_stiffness", "lhs": "a", "rhs": "n/me"},
+    {"name": "proton_condensate_stiffness_equal_pair_density_by_charge_neutrality", "lhs": "b", "rhs": "n/mp"},
+    {"name": "co_directional_winding_energy", "lhs": "E", "rhs": "a*(1+A)**2 + b*(1-A)**2"},
+    {"name": "screening_vector_potential_minimiser", "lhs": "A_min", "rhs": "(b-a)/(a+b)"},
+    {"name": "flux_of_unit_proton_phase_winding_vortex", "lhs": "Phi_p", "rhs": "Phi0*(1+A_min)/2"}
+  ],
+  "derivations": [
+    {"claim": ["(a+b)*E - 4*a*b", "(a*(1+A) - b*(1-A))**2"], "eliminate": ["E"]},
+    {"claim": ["a*(1+A_min)**2 + b*(1-A_min)**2", "4*a*b/(a+b)"], "eliminate": ["A_min"]},
+    {"claim": ["Phi_p", "h/(2*e)*me/(me+mp)"], "eliminate": ["Phi_p", "Phi0", "A_min", "a", "b"]}
+  ],
+  "prediction": {
+    "expr": "h/(2*e)*me/(me+mp)",
+    "unit": "weber",
+    "standard_range": [2.0678338e-15, 2.0678339e-15],
+    "source": "Standard physics (no proton condensate): dense hydrogen is at most a single-component electronic superconductor, and an isolated bulk vortex there carries the full flux quantum Phi0 = h/2e = 2.067833848...e-15 Wb (exact in SI, CODATA 2018/2022, NIST). Flux quantization in units of h/2e was observed by Deaver & Fairbank, Phys. Rev. Lett. 7, 43 (1961) and Doll & Nabauer, Phys. Rev. Lett. 7, 51 (1961). Under the hypothesis, a vortex that winds only the proton phase carries the fractional flux Phi0*(|psi_p|^2/mp)/(|psi_e|^2/me + |psi_p|^2/mp), about 5.44e-4 Phi0 = 1.126e-18 Wb: Babaev, Phys. Rev. Lett. 89, 067001 (2002); Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408."
+  }
+}

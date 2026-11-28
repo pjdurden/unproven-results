@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "D_obs":  {"unit": "dimensionless", "range": [0.0105, 0.0206]},
+    "x":      {"unit": "dimensionless", "range": [1.6, 1.9]},
+    "alpha":  {"unit": "dimensionless", "range": [1.0, 1.5]},
+    "v_Mat":  {"unit": "meter/second", "range": [4.6e5, 1.19e6]},
+    "D_T":    {"unit": "dimensionless", "range": [1.2325e-3, 1.2347e-3]},
+    "v_CMB":  {"unit": "meter/second", "range": [3.6949e5, 3.7015e5]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_number_count_dipole", "lhs": "D_obs", "rhs": "(2 + x*(1 + alpha))*v_Mat/c"},
+    {"name": "kinematic_cmb_temperature_dipole", "lhs": "D_T", "rhs": "v_CMB/c"}
+  ],
+  "derivations": [
+    {"claim": ["v_Mat", "D_obs*c/(2 + x*(1 + alpha))"], "eliminate": ["D_obs"]},
+    {"claim": ["v_CMB", "D_T*c"], "eliminate": ["D_T"]}
+  ],
+  "prediction": {
+    "expr": "D_obs*c/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [3.6949e5, 3.7015e5],
+    "source": "Standard range: with the cosmological principle true, the matter rest frame is the CMB rest frame, so v_Mat = v_CMB = 369.82 +/- 0.11 km/s (3 sigma band shown), from Planck 2018 results I, A&A 641, A1 (2020), arXiv:1807.06205. Inputs: D_obs = 0.01554 (+/- ~3 sigma), x ~ 1.7, alpha ~ 1.26 come from the CatWISE2020 quasar dipole, Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826. Caveat: the hypothesis (v_Mat != v_CMB) fixes no magnitude by itself. This number is the matter-frame velocity implied by the contested quasar dipole, so the disjointness restates that measurement and is not an independent prediction. The DESI 2026 analysis (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess, which would put D_obs near the kinematic value of about 0.0072, and then the gate would not pass."
+  }
+}

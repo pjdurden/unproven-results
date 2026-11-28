@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "P_A":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_AA":  {"unit": "dimensionless", "range": [0.0, 0.3333333333]},
+    "D_BB":  {"unit": "dimensionless", "range": [0.0, 0.3333333333]},
+    "D_CC":  {"unit": "dimensionless", "range": [0.0, 0.3333333333]},
+    "D_AB":  {"unit": "dimensionless", "range": [-0.3333333333, 0.3333333333]},
+    "D_BC":  {"unit": "dimensionless", "range": [-0.3333333333, 0.3333333333]},
+    "D_AC":  {"unit": "dimensionless", "range": [-0.3333333333, 0.3333333333]},
+    "eps":   {"unit": "dimensionless", "range": [-0.02, 0.02]},
+    "I3":    {"unit": "dimensionless", "range": [-0.02, 0.02]},
+    "delta": {"unit": "dimensionless", "range": [0.001, 2.0]},
+    "kappa": {"unit": "dimensionless", "range": [-0.01, 0.01]}
+  },
+  "equations": [
+    {"name": "single slit A (quadratic part)", "lhs": "P_A", "rhs": "D_AA"},
+    {"name": "single slit B (quadratic part)", "lhs": "P_B", "rhs": "D_BB"},
+    {"name": "single slit C (quadratic part)", "lhs": "P_C", "rhs": "D_CC"},
+    {"name": "slits A,B open (quadratic part)", "lhs": "P_AB", "rhs": "D_AA + D_BB + 2*D_AB"},
+    {"name": "slits B,C open (quadratic part)", "lhs": "P_BC", "rhs": "D_BB + D_CC + 2*D_BC"},
+    {"name": "slits A,C open (quadratic part)", "lhs": "P_AC", "rhs": "D_AA + D_CC + 2*D_AC"},
+    {"name": "hypothesis: all three open = quadratic part + irreducible third-order term eps", "lhs": "P_ABC", "rhs": "D_AA + D_BB + D_CC + 2*D_AB + 2*D_BC + 2*D_AC + eps"},
+    {"name": "Sorkin third-order term", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Sinha normalisation: kappa = eps/delta, delta = |I_AB|+|I_BC|+|I_AC| at the central maximum", "lhs": "eps", "rhs": "kappa*delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "eps"], "eliminate": ["P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC"]},
+    {"claim": ["(D_AA + D_BB + D_CC + 2*D_AB + 2*D_BC + 2*D_AC) - (D_AA + D_BB + 2*D_AB) - (D_BB + D_CC + 2*D_BC) - (D_AA + D_CC + 2*D_AC) + D_AA + D_BB + D_CC", "0"], "eliminate": []},
+    {"claim": ["I3/delta", "kappa"], "eliminate": ["P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC", "eps"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-0.01, 0.01],
+    "source": "Standard QM (Born rule) gives kappa = 0 exactly for ideal disjoint paths (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). In real three-slit setups, standard QM still gives a nonzero apparent kappa from looped or nonclassical paths. It is small for typical far-field photon setups and larger in near-field or plasmonic ones: Sawant et al., PRL 113, 120406 (2014), arXiv:1308.2022; Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). The width +/-1e-2 used here is a conservative envelope, not a precise number. The hypothesis range for kappa is the experimental bound |kappa| <~ 1e-2 (Sinha et al., Science 329, 418 (2010), arXiv:1007.4193). The hypothesis says only that kappa != 0 and fixes no magnitude. An interval cannot exclude 0, so the prediction interval honestly overlaps standard_range and the gate is expected to FAIL the disjointness check. The Lean result is a logical no-go (no quadratic model), not a number that differs from standard physics."
+  }
+}

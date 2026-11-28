@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "T0":      {"unit": "kelvin", "range": [2.7243, 2.7267]},
+    "Delta_T": {"unit": "kelvin", "range": [3.36010e-3, 3.36406e-3]},
+    "vCMB":    {"unit": "meter/second", "range": [3.6940e5, 3.7025e5]},
+    "D":       {"unit": "dimensionless", "range": [0.0121, 0.0189]},
+    "x":       {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha":   {"unit": "dimensionless", "range": [1.20, 1.30]},
+    "vMat":    {"unit": "meter/second", "range": [6.0e5, 1.01e6]},
+    "delta":   {"unit": "dimensionless", "range": [3.8e-4, 1.1e-3]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic_dipole", "lhs": "Delta_T", "rhs": "T0*vCMB/c"},
+    {"name": "ellis_baldwin_count_dipole", "lhs": "D", "rhs": "(2 + x*(1 + alpha))*vMat/c"},
+    {"name": "anisotropy_floor", "lhs": "delta", "rhs": "(vMat - vCMB)/(2*c)"}
+  ],
+  "derivations": [
+    {"claim": ["vCMB", "c*Delta_T/T0"], "eliminate": ["Delta_T"]},
+    {"claim": ["vMat", "c*D/(2 + x*(1 + alpha))"], "eliminate": ["D"]},
+    {"claim": ["2*c*delta", "vMat - vCMB"], "eliminate": ["delta"]}
+  ],
+  "prediction": {
+    "expr": "c*D/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [3.694e5, 3.703e5],
+    "source": "Standard cosmology (cosmological principle holds) requires the matter rest frame to coincide with the CMB frame, so vMat = vCMB = c*Delta_T/T0. Planck 2018 results I (arXiv:1807.06205) give Delta_T = 3362.08 +/- 0.99 uK, so v = 369.82 +/- 0.11 km/s. Fixsen 2009 (ApJ 707, 916; arXiv:0911.1955) gives T0 = 2.7255 +/- 0.0006 K. The range shown is the 2-sigma envelope with both uncertainties propagated. The prediction inputs (D = 0.01554, x = 1.7, alpha = 1.26 for CatWISE2020 quasars, with a 2-sigma range on D) come from Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826). Caveat: the DESI 2026 analysis (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess, so the input range on D is still contested."
+  }
+}

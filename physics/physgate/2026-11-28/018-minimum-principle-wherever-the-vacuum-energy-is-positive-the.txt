@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: K = lam**2*V/6
+FAIL algebra: derivation 2 does not follow: w = -1 + lam**2/3
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

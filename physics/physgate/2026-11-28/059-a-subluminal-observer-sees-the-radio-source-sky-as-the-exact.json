@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "vCMB":  {"unit": "meter/second", "range": [369710, 369930]},
+    "vMat":  {"unit": "meter/second", "range": [574000, 1063000]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "K":     {"unit": "dimensionless", "range": [5.36, 6.32]},
+    "s":     {"unit": "dimensionless", "range": [0.1366, 0.1573]},
+    "v":     {"unit": "meter/second", "range": [470000, 1115000]},
+    "dT":    {"unit": "dimensionless", "range": [-0.0026, -0.0003]},
+    "dN":    {"unit": "dimensionless", "range": [0.0003, 0.0026]},
+    "D":     {"unit": "dimensionless", "range": [0.0102, 0.0225]}
+  },
+  "equations": [
+    {"name": "Ellis-Baldwin amplification factor K = 2 + x(1+alpha)", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "weight s = 1/(1+K)", "lhs": "s", "rhs": "1/(1 + K)"},
+    {"name": "mirror observer velocity, projected on d = vCMB - vMat (collinear first-order model)", "lhs": "v", "rhs": "s*(vCMB + K*vMat)"},
+    {"name": "fractional count contrast seen by the observer (first-order Ellis-Baldwin)", "lhs": "dN", "rhs": "K*(vMat - v)/c"},
+    {"name": "fractional CMB temperature contrast seen by the observer (first-order Doppler)", "lhs": "dT", "rhs": "(vCMB - v)/c"},
+    {"name": "count dipole amplitude seen from the heliocentric frame", "lhs": "D", "rhs": "K*vMat/c"}
+  ],
+  "derivations": [
+    {"claim": ["dN + dT", "0"], "eliminate": ["dN", "dT", "v", "s"]},
+    {"claim": ["dT", "K*(vCMB - vMat)/((1 + K)*c)"], "eliminate": ["dT", "v", "s"]},
+    {"claim": ["D", "(2 + x*(1 + alpha))*vMat/c"], "eliminate": ["D", "K"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0066, 0.0078],
+    "source": "Standard (hypothesis false, vMat = vCMB): D = [2 + x(1+alpha)] vCMB/c (Ellis & Baldwin 1984, MNRAS 206, 377). vCMB = 369.82 +/- 0.11 km/s from the CMB dipole (Planck 2018 I, A&A 641, A1, arXiv:1807.06205). CatWISE2020 quasars x ~ 1.7, alpha ~ 1.26 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826), which gives an expected kinematic D ~ 0.0073; taking x in [1.6,1.8] and alpha in [1.1,1.4] gives D in [0.0066, 0.0078]. Under the hypothesis, the vMat range comes from Secrest et al.'s measured D = 0.0155, about +/-2 sigma (sigma ~ 0.0017, from their 4.9 sigma excess), divided by the same K range. Note: this vMat range is taken from that one contested measurement, not predicted from first principles. arXiv:2510.23769 and DESI 2026 (A&A, aa56955-25) report no significant excess."
+  }
+}

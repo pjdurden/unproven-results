@@ -1,0 +1,4 @@
+FAIL units: zero_far_field_current_proton_vortex (ge=0, gp=1): Dimension(1) vs Dimension(magnetic_flux/(length**3*mass))
+FAIL algebra: derivation 4 does not follow: -Phi_e = h/(2*e)/(1 + rho_p*m_e/(rho_e*m_p))
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "kappa_abs": {"unit": "dimensionless", "range": [1e-6, 1e-2]},
+    "delta":     {"unit": "dimensionless", "range": [1e-3, 3.0]},
+    "I3_abs":    {"unit": "dimensionless", "range": [1e-9, 3e-2]},
+    "eps":       {"unit": "dimensionless", "range": [1.25e-10, 3.75e-3]},
+    "a":         {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "b":         {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c":         {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "I3_born":   {"unit": "dimensionless", "range": [-1e-12, 1e-12]}
+  },
+  "equations": [
+    {"name": "sorkin_normalization_kappa_eq_I3_over_delta", "lhs": "I3_abs", "rhs": "kappa_abs*delta"},
+    {"name": "result_tolerance_eps_eq_I3_over_8", "lhs": "eps", "rhs": "I3_abs/8"},
+    {"name": "born_rule_third_order_term_real_amplitudes", "lhs": "I3_born", "rhs": "(a+b+c)**2 - (a+b)**2 - (b+c)**2 - (a+c)**2 + a**2 + b**2 + c**2"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "kappa_abs*delta/8"], "eliminate": ["I3_abs"]},
+    {"claim": ["I3_born", "0"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "kappa_abs",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003: under the Born rule the third-order term I3 is exactly zero for disjoint path sets (this is the born_I3 step above). Here kappa_abs means the genuine Sorkin parameter |kappa| = |I3|/delta, with delta = |I_AB|+|I_BC|+|I_AC| as in Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. It is what remains after subtracting the standard-QM looped-path (non-classical-path) correction, which on its own can make the measured kappa nonzero (Sawant et al., PRL 113, 120406 (2014); Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016)). The upper limit of 1e-2 on the hypothesis range is the experimental bound from Sinha et al. 2010. CAVEAT: the lower limit of 1e-6 is an assumed sensitivity floor and does not come from the hypothesis. The hypothesis only says I3 is nonzero, so it allows any |kappa| > 0. Disjointness from [0,0] therefore holds only because that floor was assumed."
+  }
+}
