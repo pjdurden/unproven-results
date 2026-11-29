@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":   {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "r_s": {"unit": "meter", "range": [0.1773, 0.1775]},
+    "rho": {"unit": "kilogram/meter**3", "range": [5.0e27, 5.2e27]}
+  },
+  "equations": [
+    {"name": "black hole condition at its limit: the radius equals the Schwarzschild radius", "lhs": "r_s", "rhs": "2*G*m/c**2"},
+    {"name": "upper end of the few-Earth-mass range (the least dense case)", "lhs": "m", "rhs": "20*M_E"},
+    {"name": "mean density of the ball that holds the mass", "lhs": "rho", "rhs": "m/(4*pi*r_s**3/3)"}
+  ],
+  "derivations": [
+    {"claim": ["rho", "3*c**6/(32*pi*G**3*m**2)"], "eliminate": ["r_s"]},
+    {"claim": ["rho", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["r_s", "m"]}
+  ],
+  "prediction": {
+    "expr": "3*c**6/(12800*pi*G**3*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [100, 30000],
+    "source": "Seager, Kuchner, Hier-Majumder & Militzer 2007, 'Mass-Radius Relationships for Solid Exoplanets', ApJ 669, 1279 (arXiv:0707.2895): for 0.5-20 Earth-mass bodies of ordinary matter, mean density ranges from puffy H/He-envelope planets near 1e2-1e3 kg/m^3 up to about 2-3e4 kg/m^3 for pure compressed iron. Batygin et al. 2019, 'The Planet Nine Hypothesis', Phys. Rep. 805, 1 (arXiv:1902.10103) models Planet Nine as a 5-10 Earth-mass ice-giant or super-Earth with radius about 2-4 Earth radii, which falls inside this range."
+  }
+}

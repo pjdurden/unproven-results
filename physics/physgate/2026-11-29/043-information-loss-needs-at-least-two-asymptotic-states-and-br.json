@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [4.0e11, 6.0e11]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.3333, 1.4850]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [5.8e16, 1.34e17]},
+    "S_rad": {"unit": "joule/kelvin", "range": [7.5e16, 2.0e17]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of a Schwarzschild black hole, S = k_B c^3 A / (4 G hbar) with A = 16 pi G^2 M^2 / c^4",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (information loss): nothing purifies the radiation, so the fine-grained (von Neumann) entropy of the final radiation equals its coarse-grained thermal entropy, beta*S_BH (beta = 4/3 for ideal blackbody emission, Zurek 1982; about 1.4847 for photon+graviton greybody emission, Page 1976/2013)",
+      "lhs": "S_rad",
+      "rhs": "beta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "beta*4*pi*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "beta*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Unitary evolution (hypothesis false) leaves a pure final state, so the radiation's fine-grained entropy goes back to exactly 0 after complete evaporation (the end of the Page curve): D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; D. N. Page, 'Time dependence of Hawking radiation entropy', JCAP 09 (2013) 028, arXiv:1301.4995 (beta of about 1.4847). Beta lower bound: W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982). M range: initial mass of primordial black holes finishing evaporation today, about 5e11 kg (B. Carr et al., Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778). Caveat: this quantity comes from the English hypothesis (pure to mixed), not from the Lean Result, which is purely algebraic (n >= 2, evap not multiplicative) and has no measurable number. The fine-grained entropy of the radiation is not measurable in practice, so the hypothesis remains untestable."
+  }
+}

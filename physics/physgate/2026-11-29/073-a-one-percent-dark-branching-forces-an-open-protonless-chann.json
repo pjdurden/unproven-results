@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.2, 878.3]},
+    "Br":         {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.1385e-3, 1.1400e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.71e-5]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.1214e-3, 1.1343e-3]},
+    "tau_beam":   {"unit": "second", "range": [881.6, 891.7]},
+    "Delta":      {"unit": "second", "range": [4.4, 13.4]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons: lifetime is the inverse of the total decay rate", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "hypothesis: a fraction Br of all decays goes to dark final states with no proton", "lhs": "Gamma_dark", "rhs": "Br*Gamma_tot"},
+    {"name": "decays that produce a proton are all the decays that are not dark", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam method counts emitted protons: lifetime is the inverse of the proton-producing rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "beam minus bottle lifetime gap", "lhs": "Delta", "rhs": "tau_beam - tau_bottle"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - Br)*Gamma_tot"], "eliminate": ["Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_p", "Gamma_dark", "Gamma_tot"]},
+    {"claim": ["Delta", "tau_bottle*Br/(1 - Br)"], "eliminate": ["tau_beam", "Gamma_p", "Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*Br/(1 - Br)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "With no dark decays (hypothesis false), every free-neutron decay in the Standard Model produces a proton. The one exception is bound-state beta decay n -> H + antineutrino, with branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009); Bahcall, Phys. Rev. 124, 495 (1961)). So tau_beam - tau_bottle = tau_n * 4e-6 / (1 - 4e-6), about 0.0035 s. The range [0, 0.01] s covers this with margin. The tau_bottle range is the UCNtau value 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)), widened to about 2 sigma. The Br range [0.005, 0.015) is the Lean Hypothesis: dark branching rounds to 1%."
+  }
+}

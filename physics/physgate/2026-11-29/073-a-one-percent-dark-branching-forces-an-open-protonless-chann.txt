@@ -1,0 +1,4 @@
+prediction interval: [4.40804, 13.3751] second
+FAIL units: decays that produce a proton are all the decays that are not dark: Dimension(1/time) vs Dimension(1)
+FAIL units: beam minus bottle lifetime gap: Dimension(time, T) vs Dimension(1)
+PHYS GATE FAILED

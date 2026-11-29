@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "Omega": {"unit": "1/second", "range": [6.0e7, 6.6e7]},
+    "tau":   {"unit": "second", "range": [1.5e-8, 1.8e-8]},
+    "C12":   {"unit": "dimensionless", "range": [-1, 1]},
+    "C23":   {"unit": "dimensionless", "range": [-1, 1]},
+    "C13":   {"unit": "dimensionless", "range": [-1, 1]},
+    "K3":    {"unit": "dimensionless", "range": [-3, 3]},
+    "K3_QM": {"unit": "dimensionless", "range": [-3, 1.5]},
+    "Abar":  {"unit": "dimensionless", "range": [-1, 1]},
+    "A2":    {"unit": "dimensionless", "range": [0, 1]},
+    "Var":   {"unit": "dimensionless", "range": [0, 1]}
+  },
+  "equations": [
+    {"name": "Leggett-Garg K3 definition: three measurement times t1<t2<t3 with spacing tau, pointer Q=±1, Cij=<Q(ti)Q(tj)>", "lhs": "K3", "rhs": "C12 + C23 - C13"},
+    {"name": "hypothesis: two-time correlators factorize into definite ±1 values q_i, so C13=q1*q3=(q1*q2)*(q2*q3)=C12*C23", "lhs": "C13", "rhs": "C12*C23"},
+    {"name": "pointer variance definition", "lhs": "Var", "rhs": "A2 - Abar**2"},
+    {"name": "hypothesis: <A(t)A(t)> = <A(t)><A(t)> (Result with j=k, s=t)", "lhs": "A2", "rhs": "Abar**2"},
+    {"name": "standard QM: coherently precessing qubit (Rabi frequency Omega), dichotomic pointer sigma_z, equal spacing tau", "lhs": "K3_QM", "rhs": "2*cos(Omega*tau) - cos(2*Omega*tau)"}
+  ],
+  "derivations": [
+    {"claim": ["K3", "1 - (1 - C12)*(1 - C23)"], "eliminate": ["C13"]},
+    {"claim": ["Var", "0"], "eliminate": ["A2"]}
+  ],
+  "prediction": {
+    "expr": "1 - (1 - C12)*(1 - C23)",
+    "unit": "dimensionless",
+    "standard_range": [1.46, 1.5],
+    "source": "Standard QM for a unitarily precessing qubit gives K3 = 2cos(Omega*tau) - cos(2*Omega*tau), whose maximum is the Lüders bound 3/2 at Omega*tau = pi/3. Over Omega*tau in [0.9, 1.188] (the ranges above) it gives K3 in [1.468, 1.5]. Refs: A. J. Leggett and A. Garg, Phys. Rev. Lett. 54, 857 (1985); C. Emary, N. Lambert, F. Nori, 'Leggett-Garg inequalities', Rep. Prog. Phys. 77, 016001 (2014), arXiv:1304.5133, Sec. 3. Measured violations: A. Palacios-Laloy et al., Nature Phys. 6, 442 (2010); G. C. Knee et al., Nature Commun. 3, 606 (2012). Caveat: this range is for ideal, decoherence-free evolution. Dephasing or imperfect measurement lowers QM's K3 toward or below 1, which would overlap the hypothesis interval [-3, 1]."
+  }
+}

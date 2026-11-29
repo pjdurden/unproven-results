@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: L_Edd = f*L
+FAIL algebra: derivation 2 does not follow: m_min = f*kappa*L/(4*pi*G*c)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

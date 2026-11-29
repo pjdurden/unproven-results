@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "theta": {"unit": "radian", "range": [0.0, 0.0]},
+    "C":     {"unit": "joule**2*second**2", "range": [0.0, 5.5606e-69]}
+  },
+  "equations": [
+    {
+      "name": "Norm of the commutator of two spin-1/2 pointer observables S_a=(hbar/2)sigma.a and S_b=(hbar/2)sigma.b whose axes are theta apart: [sigma.a, sigma.b] = 2i sigma.(a x b), so ||[S_a,S_b]|| = (hbar^2/4)*2*sin(theta)",
+      "lhs": "C",
+      "rhs": "hbar**2*sin(theta)/2"
+    },
+    {
+      "name": "Result (cellular-automaton hypothesis): all pointer observables A_k(s), A_l(t) are diagonal in the one ontological basis, so their eigenbases coincide (theta = 0)",
+      "lhs": "theta",
+      "rhs": "0"
+    }
+  ],
+  "derivations": [
+    {"claim": ["C", "0"], "eliminate": ["theta"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2*sin(theta)/2",
+    "unit": "joule**2*second**2",
+    "standard_range": [0.0, 5.5606e-69],
+    "source": "Standard QM allows any angle between the eigenbases of Hermitian observables, so ||[S_a,S_b]|| can take any value in [0, hbar^2/2] with hbar = 1.054571817e-34 J s (CODATA 2018, exact in SI 2019); see Sakurai & Napolitano, Modern Quantum Mechanics, 3rd ed., Sec. 1.4 and 3.2. For real macroscopic pointer records, standard decoherence theory already predicts commuting, einselected pointer observables (Zurek, Rev. Mod. Phys. 75, 715 (2003), arXiv:quant-ph/0105127). HONEST NOTE: the hypothesis predicts C = 0, which lies inside standard_range. 't Hooft's model is built to reproduce Born-rule statistics (arXiv:1405.1548), so the Result gives no number that differs from standard physics, and this gate is EXPECTED TO FAIL the disjointness check. That matches the hypothesis's status: currently untestable."
+  }
+}

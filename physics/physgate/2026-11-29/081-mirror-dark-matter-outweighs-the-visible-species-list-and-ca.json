@@ -1,0 +1,61 @@
+{
+  "symbols": {
+    "T_g": {
+      "unit": "kelvin",
+      "range": [2.72491, 2.72605]
+    },
+    "T_m": {
+      "unit": "kelvin",
+      "range": [0.273, 1.36]
+    },
+    "x": {
+      "unit": "dimensionless",
+      "range": [0.1, 0.5]
+    },
+    "N_SM": {
+      "unit": "dimensionless",
+      "range": [3.0438, 3.0442]
+    },
+    "dN": {
+      "unit": "dimensionless",
+      "range": [0.0, 0.47]
+    },
+    "N_eff": {
+      "unit": "dimensionless",
+      "range": [3.0438, 3.52]
+    }
+  },
+  "equations": [
+    {
+      "name": "mirror-to-ordinary photon temperature ratio today (T_m = temperature of the mirror CMB, T_g = our CMB, Fixsen 2009: 2.72548 +/- 0.00057 K)",
+      "lhs": "x",
+      "rhs": "T_m / T_g"
+    },
+    {
+      "name": "extra radiation from the mirror sector after e+e- annihilation in both sectors: mirror photons give (8/7)(11/4)**(4/3) x**4, three mirror neutrinos give 3 x**4 (Berezhiani, Comelli, Villante 2001; Berezhiani 2004)",
+      "lhs": "dN",
+      "rhs": "(8/7*(11/4)**(4/3) + 3) * x**4"
+    },
+    {
+      "name": "effective number of relativistic species: Standard Model value plus the mirror contribution",
+      "lhs": "N_eff",
+      "rhs": "N_SM + dN"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["dN", "(8/7*(11/4)**(4/3) + 3) * (T_m / T_g)**4"],
+      "eliminate": ["x"]
+    },
+    {
+      "claim": ["N_eff", "N_SM + (8/7*(11/4)**(4/3) + 3) * (T_m / T_g)**4"],
+      "eliminate": ["x", "dN"]
+    }
+  ],
+  "prediction": {
+    "expr": "N_SM + (8/7*(11/4)**(4/3) + 3) * (T_m / T_g)**4",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard Model N_eff = 3.0440 +/- 0.0002: Bennett, Buldgen, de Salas, Drewes, Gariazzo, Pastor, Wong, JCAP 04 (2021) 073, arXiv:2012.02726 (also Froustey, Pitrou, Volpe, JCAP 12 (2020) 015, arXiv:2008.01074). T_g = 2.72548 +/- 0.00057 K: Fixsen, ApJ 707 (2009) 916, arXiv:0911.1955. Mirror-sector Delta N_eff = 7.40 x**4: Berezhiani, Comelli, Villante, PLB 503 (2001) 362, arXiv:hep-ph/0008105; Berezhiani, Int.J.Mod.Phys. A19 (2004) 3775, arXiv:hep-ph/0312335; Foot, arXiv:1401.3965. The upper limit x <= 0.5 comes from BBN. The lower limit x >= 0.1 is an ASSUMPTION: the hypothesis does not fix T'/T, and if x is below about 0.08 the prediction overlaps standard_range. Even at x = 0.1 the separation (about 7e-4) is far below current CMB sensitivity (Planck 2018: N_eff = 2.99 +/- 0.17, arXiv:1807.06209) and below the expected CMB-S4 sensitivity (sigma about 0.03). For x up to about 0.3 the prediction is also consistent with Planck, so this tells the two apart in principle but not with today's data."
+  }
+}

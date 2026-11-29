@@ -1,0 +1,5 @@
+prediction interval: [1.0e-8, 7.08881e-5] second
+FAIL units: Lorentz boost of the hidden-state -> measurement-A time interval (boostT difference, SI form): Dimension(time, T) vs Dimension(1)
+FAIL units: prediction is not in second
+FAIL prediction [1.0e-8, 7.08881e-5] overlaps standard physics [7.09e-08, 7.09e-05]: not testable against it
+PHYS GATE FAILED

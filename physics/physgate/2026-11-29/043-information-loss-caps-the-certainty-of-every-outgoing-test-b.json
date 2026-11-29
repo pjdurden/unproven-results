@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e11, 1e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "r":     {"unit": "dimensionless", "range": [1.0, 1.7]},
+    "q":     {"unit": "dimensionless", "range": [0.4, 0.55]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1e10, 1e18]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1e10, 1e18]},
+    "S_2":   {"unit": "joule/kelvin", "range": [1e9, 1e18]},
+    "P":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "F":     {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Bekenstein-Hawking entropy of the black hole at formation",
+     "lhs": "S_BH", "rhs": "4*pi*G*M**2*k_B/(hbar*c)"},
+    {"name": "Hawking (hypothesis true): fine-grained entropy of the final radiation is r times S_BH (r>=1 by the generalised second law; Page 1976/Zurek 1982 give about 4/3 to 1.6)",
+     "lhs": "S_rad", "rhs": "r*S_BH"},
+    {"name": "Renyi-2 entropy of the near-thermal radiation (3+1 blackbody gives q = 15/32; range covers greybody factors and species)",
+     "lhs": "S_2", "rhs": "q*S_rad"},
+    {"name": "Purity Tr(sigma^2) = exp(-S_2/k_B)",
+     "lhs": "P", "rhs": "exp(-S_2/k_B)"},
+    {"name": "Lean Result: every outgoing pure-state test probability is at most c = sqrt(Tr sigma^2)",
+     "lhs": "F", "rhs": "sqrt(P)"}
+  ],
+  "derivations": [
+    {"claim": ["S_rad", "4*pi*r*G*M**2*k_B/(hbar*c)"], "eliminate": ["S_BH"]},
+    {"claim": ["P", "exp(-4*pi*q*r*G*M**2/(hbar*c))"], "eliminate": ["S_BH", "S_rad", "S_2"]},
+    {"claim": ["F", "exp(-2*pi*q*r*G*M**2/(hbar*c))"], "eliminate": ["S_BH", "S_rad", "S_2", "P"]}
+  ],
+  "prediction": {
+    "expr": "exp(-2*pi*q*r*G*M**2/(hbar*c))",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1.0],
+    "source": "Unitary evaporation (hypothesis false) sends a pure infalling state to a pure final radiation state, so the best pure-state test phi = the output state passes with probability exactly 1 (sup over phi of <phi|sigma|phi> = 1). D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; contrast S. W. Hawking, Phys. Rev. D 14, 2460 (1976) and Unruh & Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140."
+  }
+}

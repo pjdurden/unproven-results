@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":   {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "k":     {"unit": "dimensionless", "range": [0.5, 2.0]},
+    "sigma": {"unit": "meter**2", "range": [1.3061e-70, 5.2246e-70]},
+    "d_S":   {"unit": "dimensionless", "range": [2.0, 4.0]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P**2", "rhs": "hbar*G/c**3"},
+    {"name": "probe_scale: diffusion time (length^2, c=1) set at k Planck areas", "lhs": "sigma", "rhs": "k*l_P**2"},
+    {"name": "spectral_profile: Lean world w1 (d_S = 4 - 2/(1+sigma)) with sigma measured in units of l_P**2; d_S -> 2 as sigma -> 0+ (hypothesis), d_S -> 4 as sigma -> inf (ir_four)", "lhs": "d_S", "rhs": "4 - 2/(1 + sigma/l_P**2)"}
+  ],
+  "derivations": [
+    {"claim": ["sigma", "k*hbar*G/c**3"], "eliminate": ["l_P"]},
+    {"claim": ["d_S", "4 - 2/(1 + k)"], "eliminate": ["sigma"]}
+  ],
+  "prediction": {
+    "expr": "4 - 2/(1 + k)",
+    "unit": "dimensionless",
+    "standard_range": [3.999, 4.001],
+    "source": "Standard physics here means smooth 4D (GR) spacetime. The heat-kernel (Seeley-DeWitt) expansion gives P(sigma) = (4*pi*sigma)**-2 * (1 + sigma*R/6 + O(sigma**2)), so d_S(sigma) = 4 - sigma*R/3 + O(sigma**2*R**2). At sigma ~ l_P**2 the correction is of order l_P**2 * R, which is below 1e-60 for any astrophysical curvature, so d_S = 4 well inside +/-1e-3. Refs: D.V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138; S. Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417 (Sec. 2: classical spacetime has d_S = 4). CAVEATS: (1) the crossover profile 4 - 2/(1+sigma/l_P**2) and placing it at l_P**2 are model choices taken from the Lean toy world w1. The hypothesis fixes only the limits 2 and 4, not the shape or the scale. So the band [2.67, 3.33] for k in [0.5, 2] depends on the model, and only the existence of a scale where d_S = 3 follows from the Result. (2) The spectral dimension at sigma ~ l_P**2 is not observable with any current or planned experiment, so the two ranges are disjoint but cannot be tested now."
+  }
+}

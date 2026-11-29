@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "E0":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E1":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ppp0": {"unit": "dimensionless", "range": [0.0, 0.5]},
+    "ppm0": {"unit": "dimensionless", "range": [0.0, 0.5]},
+    "ppp1": {"unit": "dimensionless", "range": [0.0, 0.5]},
+    "ppm1": {"unit": "dimensionless", "range": [0.0, 0.5]},
+    "mA0":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "mA1":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "dA":   {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "Born joint P(A=+,B=+|i,j) for maximally entangled state, unbiased +-1 observables (quantum statistics clause)", "lhs": "ppp0", "rhs": "(1 + E0)/4"},
+    {"name": "Born joint P(A=+,B=-|i,j)", "lhs": "ppm0", "rhs": "(1 - E0)/4"},
+    {"name": "Born joint P(A=+,B=+|i,j')", "lhs": "ppp1", "rhs": "(1 + E1)/4"},
+    {"name": "Born joint P(A=+,B=-|i,j')", "lhs": "ppm1", "rhs": "(1 - E1)/4"},
+    {"name": "Alice marginal at (i,j): sum over Bob's outcome = P(F(i,lam)=+ | i,j) by local determinism (obs_margA, maskA)", "lhs": "mA0", "rhs": "ppp0 + ppm0"},
+    {"name": "Alice marginal at (i,j')", "lhs": "mA1", "rhs": "ppp1 + ppm1"},
+    {"name": "Dependence of Alice's hidden-variable response event on Bob's setting", "lhs": "dA", "rhs": "mA0 - mA1"}
+  ],
+  "derivations": [
+    {"claim": ["mA0", "1/2"], "eliminate": ["ppp0", "ppm0"]},
+    {"claim": ["mA1", "1/2"], "eliminate": ["ppp1", "ppm1"]},
+    {"claim": ["dA", "0"], "eliminate": ["mA0", "mA1", "ppp0", "ppm0", "ppp1", "ppm1"]}
+  ],
+  "prediction": {
+    "expr": "mA0 - mA1",
+    "unit": "dimensionless",
+    "standard_range": [-0.005, 0.005],
+    "source": "No-signalling theorem: standard quantum mechanics gives exactly 0 for the dependence of one wing's marginal on the far setting (Ghirardi, Rimini & Weber, Lett. Nuovo Cimento 27, 293 (1980); Eberhard, Nuovo Cimento B 46, 392 (1978)). The +-0.005 band allows for finite statistics, consistent with loophole-free Bell tests (Hensen et al., Nature 526, 682 (2015)). This result says the superdeterministic model gives the same 0, so the intervals overlap and the gate should FAIL: the result does not predict anything different from standard physics."
+  }
+}

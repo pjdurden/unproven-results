@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "S": {"unit": "dimensionless", "range": [2.06482, 2.08455]},
+    "V": {"unit": "dimensionless", "range": [0.73003, 0.73700]},
+    "Dmin": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "quantum_chsh_with_contrast: measured CHSH value of a maximally entangled pair with effective two-qubit correlation contrast V (Werner-type noise); V is fixed by the measured S = 2.0747 +/- 0.0033 (3 sigma) of Storz et al. 2023", "lhs": "S", "rhs": "2*sqrt(2)*V"},
+    {"name": "superdeterministic_bound_saturated: hypothesis (local deterministic outcomes plus setting-dependent hidden variable) implies |CHSH| - 2 <= 6*|P(lambda in S|p) - P(lambda in S|q)|; Dmin is the smallest conditional-probability gap allowed", "lhs": "Dmin", "rhs": "(S - 2)/6"}
+  ],
+  "derivations": [
+    {"claim": ["Dmin", "(2*sqrt(2)*V - 2)/6"], "eliminate": ["S"]}
+  ],
+  "prediction": {
+    "expr": "(2*sqrt(2)*V - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard Bell analysis assumes measurement (setting) independence: rho(lambda | a,b) = rho(lambda), so P(lambda in S | p) - P(lambda in S | q) = 0 exactly for every event S and every pair of settings (J. S. Bell, Physics 1, 195 (1964); M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010), which quantifies the measurement dependence a local deterministic model needs to reach a given CHSH value). The measured CHSH value comes from the loophole-free superconducting-qubit Bell test, S = 2.0747 +/- 0.0033 (Storz et al., Nature 617, 265 (2023)). The cosmic Bell test (Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966) limits only when any such setting dependence could have been set up, not how large it is."
+  }
+}

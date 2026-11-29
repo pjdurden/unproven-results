@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "theta":  {"unit": "radian",        "range": [0.78365, 0.78714]},
+    "V":      {"unit": "dimensionless", "range": [0.95, 1.0]},
+    "E_ab":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":      {"unit": "dimensionless", "range": [0.0, 2.8285]}
+  },
+  "equations": [
+    {"name": "retrocausal model reproduces singlet correlation, settings a=0, b=theta (Born rule, field 'agrees')", "lhs": "E_ab",   "rhs": "-V*cos(theta)"},
+    {"name": "retrocausal model reproduces singlet correlation, settings a=0, b'=3*theta",                         "lhs": "E_abp",  "rhs": "-V*cos(3*theta)"},
+    {"name": "retrocausal model reproduces singlet correlation, settings a'=2*theta, b=theta",                     "lhs": "E_apb",  "rhs": "-V*cos(theta)"},
+    {"name": "retrocausal model reproduces singlet correlation, settings a'=2*theta, b'=3*theta",                  "lhs": "E_apbp", "rhs": "-V*cos(theta)"},
+    {"name": "CHSH combination (sign chosen so S >= 0 for these settings)",                                        "lhs": "S",      "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "V*(3*cos(theta) - cos(3*theta))"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "V*(3*cos(theta) - cos(3*theta))",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Standard quantum mechanics bounds the CHSH value at |S| <= 2*sqrt(2) ~= 2.8284: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). Measured loophole-free values lie inside it, e.g. S = 2.42 +/- 0.20, B. Hensen et al., Nature 526, 682-686 (2015). Honesty note: Price-style retrocausal models (arXiv:1002.0906) are built so the 'agrees' field holds, so they reproduce exactly the Born-rule statistics. The predicted interval, about [2.68, 2.8284] over these ranges for V (visibility) and theta (setting angle pi/4 +/- 0.1 deg), lies INSIDE the standard range. The gate should therefore FAIL. The Lean Result (RobustBias) is about the law of the hidden state lambda, which cannot be observed, and it implies no observable that differs from quantum mechanics."
+  }
+}

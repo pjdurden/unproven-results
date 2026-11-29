@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [876.9, 878.6]},
+    "tau_beam":   {"unit": "second", "range": [881.0, 892.5]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.138e-3, 1.141e-3]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.120e-3, 1.136e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.6e-6, 1.72e-5]},
+    "Br":         {"unit": "dimensionless", "range": [0.005, 0.015]}
+  },
+  "equations": [
+    {"name": "sum rule: every open decay is proton-emitting or dark (total_eq)", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "dark branching fraction (hypothesis: 1/200 <= Br < 3/200)", "lhs": "Br", "rhs": "Gamma_dark/Gamma_tot"},
+    {"name": "bottle method counts surviving neutrons", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p/Gamma_dark", "(1 - Br)/Br"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*Br/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*Br/(1 - Br)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "In the Standard Model the only proton-free neutron decay mode is two-body bound beta decay n -> H + antineutrino, branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009); Nemirovsky & Sokolov 1966). That gives tau_beam - tau_bottle ~ 4e-6 * 878 s ~ 0.004 s, so the range is [0, 0.01] s. The tau_bottle range uses UCNtau: 877.75 +/- 0.28 (stat) +0.22/-0.16 (syst) s (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)), widened to about 3 sigma."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "mP":     {"unit": "kilogram", "range": [2.17640e-8, 2.17648e-8]},
+    "tP":     {"unit": "second", "range": [5.39121e-44, 5.39129e-44]},
+    "lP":     {"unit": "meter", "range": [1.616243e-35, 1.616267e-35]},
+    "tUniv":  {"unit": "second", "range": [4.347e17, 4.361e17]},
+    "rhoDM":  {"unit": "kilogram/meter**3", "range": [2.2e-27, 2.3e-27]},
+    "rhoRem": {"unit": "kilogram/meter**3", "range": [2.2e-29, 2.3e-27]},
+    "nEvap":  {"unit": "1/meter**3", "range": [1.0e-22, 1.1e-21]},
+    "tMin":   {"unit": "second", "range": [8.67e-22, 8.68e-22]}
+  },
+  "equations": [
+    {"name": "Planck mass", "lhs": "mP", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "Planck time", "lhs": "tP", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "Planck length", "lhs": "lP", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "Hawking lifetime of the lightest allowed hole, m0 = 1e6 mP (age-bound floor)", "lhs": "tMin", "rhs": "5120*pi*10**18*tP"},
+    {"name": "Hypothesis at its minimum: remnants are 1% of dark matter", "lhs": "rhoDM", "rhs": "100*rhoRem"},
+    {"name": "Remnant density at its maximum: each remnant has mass 10 mP", "lhs": "rhoRem", "rhs": "10*mP*nEvap"}
+  ],
+  "derivations": [
+    {"claim": ["nEvap", "rhoDM/(1000*mP)"], "eliminate": ["rhoRem"]},
+    {"claim": ["tMin", "5120*pi*10**18*sqrt(hbar*G/c**5)"], "eliminate": ["tP"]}
+  ],
+  "prediction": {
+    "expr": "rhoDM/(1000*mP)",
+    "unit": "1/meter**3",
+    "standard_range": [0, 2.5e-5],
+    "source": "Quantity: the minimum present-day number density of primordial black holes that have already evaporated, n_evap >= rho_DM/(1000 m_P), which comes to about 1.0e-22 to 1.06e-22 per m^3. Inputs: rho_DM = Omega_c h^2 * rho_crit/h^2, with Omega_c h^2 = 0.1200 +/- 0.0012 (Planck 2018 VI, arXiv:1807.06209) and rho_crit/h^2 = 1.87834e-26 kg/m^3. Planck units and G are CODATA 2018 values. The age of the universe, 13.797 +/- 0.023 Gyr, is also from Planck 2018. Standard range, assuming the hypothesis is false (evaporation leaves no remnant): holes with m0 >= 1e6 m_P (about 2e4 g), and up to about 1e9 g, finish evaporating before BBN. Without remnants they leave no observable trace, so their abundance is bounded only by the formation-fraction limit beta <= 1 (Carr, Kohri, Sendouda, Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297; Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Fig. 1: no non-remnant constraints below about 1e9 g). Applying beta <= 1 at formation time t_f ~ G m0/c^3 gives n/s <= (3/4) T_f/(m0 c^2), about 9e-15. With s_0 = 2.89e9 per m^3, that is n_evap <= about 2.5e-5 per m^3. The lower bound is 0 because standard physics does not require any primordial holes. HONEST NOTE: the predicted interval (about 1e-22 per m^3) lies inside the standard range, so this gate should FAIL. The age bound (tMin, about 8.7e-22 s, far below tUniv, about 4.35e17 s) also fails to discriminate. This matches the hypothesis's own status of 'currently untestable': both derived consequences hold equally well in standard physics."
+  }
+}

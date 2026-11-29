@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "eps0":    {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878115e-12, 8.8541878141e-12]},
+    "hbar":    {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m_e":     {"unit": "kilogram", "range": [9.1093836987e-31, 9.1093837043e-31]},
+    "e":       {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_e_mir": {"unit": "kilogram", "range": [9.1093836987e-31, 9.1093837043e-31]},
+    "e_mir":   {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176634e-19]},
+    "a0_mir":  {"unit": "meter", "range": [5.29177210e-11, 5.29177211e-11]},
+    "k":       {"unit": "dimensionless", "range": [0.1, 100.0]},
+    "sigma":   {"unit": "meter**2", "range": [8.7e-22, 8.9e-19]},
+    "m_A":     {"unit": "kilogram", "range": [1.6735e-27, 6.6465e-27]}
+  },
+  "equations": [
+    {"name": "Result: populated dark species (mirror electron) has the same mass as its visible partner", "lhs": "m_e_mir", "rhs": "m_e"},
+    {"name": "Hypothesis: mirror particles carry the same charge under mirror EM as their partners do under ordinary EM", "lhs": "e_mir", "rhs": "e"},
+    {"name": "Bohr radius of a mirror atom, bound by mirror electromagnetism", "lhs": "a0_mir", "rhs": "4*pi*eps0*hbar**2/(m_e_mir*e_mir**2)"},
+    {"name": "Low-energy elastic cross section for mirror-atom/mirror-atom scattering (geometric, k covers H-H to He-He)", "lhs": "sigma", "rhs": "k*pi*a0_mir**2"}
+  ],
+  "derivations": [
+    {"claim": ["a0_mir", "4*pi*eps0*hbar**2/(m_e*e**2)"], "eliminate": ["m_e_mir", "e_mir"]},
+    {"claim": ["sigma/m_A", "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_A"], "eliminate": ["sigma", "a0_mir", "m_e_mir", "e_mir"]}
+  ],
+  "prediction": {
+    "expr": "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_A",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0.0, 0.125],
+    "source": "Collisionless cold dark matter (LambdaCDM, the hypothesis false) has sigma/m ~ 0. The observational upper bound sigma/m < 1.25 cm^2/g = 0.125 m^2/kg comes from the Bullet Cluster: Randall, Markevitch, Clowe, Gonzalez & Bradac, ApJ 679, 1173 (2008), arXiv:0704.0261. Mirror atoms (H' to He', m_A from m_H to m_He) give sigma/m of about 1e5 to 5e7 m^2/kg. The mirror-matter literature (Foot, arXiv:1401.3965) says halos behave as a dissipative mirror plasma, not as collisionless particles, so whether the Bullet Cluster bound applies directly is disputed."
+  }
+}

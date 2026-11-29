@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mi":  {"unit": "kilogram", "range": [1.989e36, 1.989e42]},
+    "Mj":  {"unit": "kilogram", "range": [1.989e36, 1.989e42]},
+    "fi":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "fj":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "Mdi": {"unit": "kilogram", "range": [0.0, 1.989e41]},
+    "Mdj": {"unit": "kilogram", "range": [0.0, 1.989e41]},
+    "ri":  {"unit": "meter", "range": [3.086e19, 9.258e21]},
+    "rj":  {"unit": "meter", "range": [3.086e19, 9.258e21]},
+    "Vi":  {"unit": "meter/second", "range": [1.0e4, 4.0e5]},
+    "Vj":  {"unit": "meter/second", "range": [1.0e4, 4.0e5]}
+  },
+  "equations": [
+    {"name": "dark_cap_i (hypothesis: Md = f*Mb, 0<=f<=0.1)", "lhs": "Mdi", "rhs": "fi*Mi"},
+    {"name": "dark_cap_j (hypothesis: Md = f*Mb, 0<=f<=0.1)", "lhs": "Mdj", "rhs": "fj*Mj"},
+    {"name": "deep_mond_orbit_i (v^2/r = sqrt(a0*G*M_enc/r^2), flat-curve limit)", "lhs": "Vi**2/ri", "rhs": "sqrt(a0*G*(Mi + Mdi)/ri**2)"},
+    {"name": "deep_mond_orbit_j (v^2/r = sqrt(a0*G*M_enc/r^2), flat-curve limit)", "lhs": "Vj**2/rj", "rhs": "sqrt(a0*G*(Mj + Mdj)/rj**2)"}
+  ],
+  "derivations": [
+    {"claim": ["Vi**4", "a0*G*(Mi + Mdi)"], "eliminate": ["Vi"]},
+    {"claim": ["Vj**4", "a0*G*(Mj + Mdj)"], "eliminate": ["Vj"]},
+    {"claim": ["Vi**4*Mj/(Vj**4*Mi)", "(Mi + Mdi)*Mj/((Mj + Mdj)*Mi)"], "eliminate": ["Vi", "Vj"]},
+    {"claim": ["Vi**4*Mj/(Vj**4*Mi)", "(1 + fi)/(1 + fj)"], "eliminate": ["Vi", "Vj", "Mdi", "Mdj"]}
+  ],
+  "prediction": {
+    "expr": "(1 + fi)/(1 + fj)",
+    "unit": "dimensionless",
+    "standard_range": [0.25, 4.0],
+    "source": "Ratio of V_flat^4/M_b between two galaxies. Under standard physics (Newtonian gravity + LCDM halos), the halo response sets the BTFR. Semi-analytic/abundance-matched LCDM models give a per-galaxy intrinsic scatter of about 0.1-0.2 dex in log(V^4/M_b). Desmond 2017, MNRAS 464, 4160 (arXiv:1607.01800); Di Cintio & Lelli 2016, MNRAS 456, L127 (arXiv:1511.06616); observed BTFR: Lelli, McGaugh & Schombert 2016, ApJL 816, L14 (arXiv:1512.04543). For a pair of galaxies the scatter is about 0.21-0.28 dex, so a +/-2.5-3 sigma band in the pair ratio is about [0.25, 4.0]. NOTE: this honest standard range contains the predicted band [1/1.1, 1.1], so the gate's disjointness test should FAIL. The tight universality is a falsification test of the hypothesis (any pair with ratio outside [0.909, 1.1] refutes it). It is not a value that standard physics forbids."
+  }
+}

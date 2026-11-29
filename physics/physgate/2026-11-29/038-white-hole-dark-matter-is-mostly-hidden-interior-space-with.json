@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "mP":      {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "lP":      {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "tP":      {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "tUniv":   {"unit": "second", "range": [4.345e17, 4.357e17]},
+    "rhoDM":   {"unit": "kilogram/meter**3", "range": [2.198e-27, 2.311e-27]},
+    "f":       {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "m0":      {"unit": "kilogram", "range": [2.1765e-2, 1.730e11]},
+    "x":       {"unit": "dimensionless", "range": [1.0e6, 7.95e18]},
+    "tEvap":   {"unit": "second", "range": [8.6e-22, 4.357e17]},
+    "remMass": {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "remVol":  {"unit": "meter**3", "range": [4.2e-81, 1.7e-29]},
+    "rhoRem":  {"unit": "kilogram/meter**3", "range": [2.198e-29, 2.311e-27]},
+    "numDens": {"unit": "1/meter**3", "range": [1.0e-22, 1.1e-19]},
+    "Vhid":    {"unit": "dimensionless", "range": [4.0e-103, 2.0e-48]}
+  },
+  "equations": [
+    {"name": "mass ratio to Planck mass", "lhs": "x", "rhs": "m0/mP"},
+    {"name": "Hawking evaporation time (standard law)", "lhs": "tEvap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "Rovelli-Vidotto white-hole interior volume (hypothesis, saturated bound)", "lhs": "remVol", "rhs": "x**4*lP**3"},
+    {"name": "remnants are a fraction f of dark matter (hypothesis, f >= 0.01)", "lhs": "rhoRem", "rhs": "f*rhoDM"},
+    {"name": "remnant number density from mass density", "lhs": "numDens", "rhs": "rhoRem/remMass"},
+    {"name": "hidden interior volume per unit cosmic volume", "lhs": "Vhid", "rhs": "numDens*remVol"}
+  ],
+  "derivations": [
+    {"claim": ["Vhid", "f*rhoDM*(m0/mP)**4*lP**3/remMass"], "eliminate": ["numDens", "remVol", "rhoRem", "x"]},
+    {"claim": ["rhoRem/Vhid", "remMass/((m0/mP)**4*lP**3)"], "eliminate": ["numDens", "remVol", "x"]}
+  ],
+  "prediction": {
+    "expr": "f*rhoDM*(m0/mP)**4*lP**3/remMass",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard semiclassical evaporation leaves no remnant (S. W. Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975)), so evaporated primordial holes hide no interior volume: V_hid = 0. Constants: CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)) for m_P, l_P, t_P; Planck 2018 VI (Aghanim et al., A&A 641, A6 (2020)) for Omega_c h^2 = 0.120 +/- 0.001 (3 sigma used) with rho_crit/h^2 = 1.87834e-26 kg/m^3, and t0 = 13.787 +/- 0.020 Gyr. The m0 upper bound is the mass that has just finished evaporating within t0 under the Lean model's law, 5120*pi*t_P*(m0/m_P)^3 < t0; the lower bound is the model's 1e6 m_P."
+  }
+}

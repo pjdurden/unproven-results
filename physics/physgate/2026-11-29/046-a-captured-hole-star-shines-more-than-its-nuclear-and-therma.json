@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.020, 0.035]},
+    "L":      {"unit": "watt", "range": [1.5e26, 7.7e26]},
+    "Lnuc":   {"unit": "watt", "range": [0.0, 7.7e26]},
+    "Lgrav":  {"unit": "watt", "range": [-1.0e26, 1.0e26]},
+    "Lacc":   {"unit": "watt", "range": [3.828e23, 1.914e26]},
+    "eff":    {"unit": "dimensionless", "range": [1.0e-3, 0.42]},
+    "acc":    {"unit": "kilogram/second", "range": [1.0e7, 2.2e12]},
+    "m_edd":  {"unit": "kilogram", "range": [3.0e22, 2.7e25]},
+    "slack":  {"unit": "kilogram", "range": [0.0, 2.3899e30]},
+    "m_stop": {"unit": "kilogram", "range": [3.0e22, 2.39e30]}
+  },
+  "equations": [
+    {"name": "accretion_power", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "energy_balance_single_hole", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "eddington_mass_of_accretion_power", "lhs": "m_edd", "rhs": "kappa*Lacc/(4*pi*G*c)"},
+    {"name": "remnant_hole_mass_above_eddington_floor", "lhs": "m_stop", "rhs": "m_edd + slack"}
+  ],
+  "derivations": [
+    {"claim": ["L - Lnuc - Lgrav", "eff*acc*c**2"], "eliminate": ["L", "Lacc"]},
+    {"claim": ["kappa*Lacc", "4*pi*G*c*m_edd"], "eliminate": ["m_edd"]},
+    {"claim": ["m_stop", "kappa*eff*acc*c/(4*pi*G) + slack"], "eliminate": ["m_stop", "m_edd", "Lacc"]}
+  ],
+  "prediction": {
+    "expr": "kappa*Lacc/(4*pi*G*c) + slack",
+    "unit": "kilogram",
+    "standard_range": [3.98e30, 5.97e32],
+    "source": "Standard physics, with the hypothesis false: a sunlike star leaves a white dwarf, not a black hole, and any black hole made by stellar collapse must be heavier than the maximum neutron-star mass M_TOV. M_TOV is at least about 2.0 M_sun: PSR J0740+6620 has 2.08 ± 0.07 M_sun (Fonseca et al. 2021, ApJL 915, L12), and M_TOV ≈ 2.16 (+0.17/-0.15) M_sun (Rezzolla, Most & Weih 2018, ApJL 852, L25). The upper end, about 300 M_sun, covers the heaviest observed stellar black holes (LIGO-Virgo-KAGRA GWTC-3, Abbott et al. 2023, PRX 13, 041039; GW231123). Under the hypothesis, the remnant hole of a sunlike star (0.8 to 1.2 M_sun) is at least its Eddington mass kappa*Lacc/(4*pi*G*c), here 1e-3 to 0.5 L_sun of accretion power with Thomson opacity 0.2(1+X) cm^2/g. It is also below the star's mass (the m_lt assumption), so it is sub-solar (Caplan, Bellinger et al., arXiv:2312.07647)."
+  }
+}

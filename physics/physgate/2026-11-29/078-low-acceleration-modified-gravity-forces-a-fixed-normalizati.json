@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":  {"unit": "kilogram", "range": [2e37, 1e42]},
+    "S":  {"unit": "kilogram", "range": [2e37, 1.1e42]},
+    "f":  {"unit": "dimensionless", "range": [1.0, 1.1]},
+    "V":  {"unit": "meter/second", "range": [2e4, 4e5]},
+    "r":  {"unit": "meter", "range": [3e19, 3e21]}
+  },
+  "equations": [
+    {"name": "deep-MOND circular orbit at large r (law(x) -> sqrt(a0*x), x = G*S/r**2)", "lhs": "V**2/r", "rhs": "sqrt(a0*G*S/r**2)"},
+    {"name": "little dark matter: enclosed total mass S = M_b + M_d with M_d <= M_b/10, so S = f*M with f in [1, 1.1]", "lhs": "S", "rhs": "f*M"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "a0*G*f*M"], "eliminate": ["V", "S"]},
+    {"claim": ["V**4/(G*M)", "a0*f"], "eliminate": ["V", "S"]}
+  ],
+  "prediction": {
+    "expr": "a0*f",
+    "unit": "meter/second**2",
+    "standard_range": [5e-11, 5e-10],
+    "source": "This is the baryonic Tully-Fisher normalization V_flat^4/(G*M_b). Observed value: Lelli, McGaugh & Schombert 2016, ApJL 816, L14 (arXiv:1512.04543), M_b = 47 Msun (km/s)^-4 V^4, which gives about 1.6e-10 m/s^2. Under standard Newtonian gravity with LambdaCDM dark halos, hydrodynamic simulations reproduce the BTFR and the radial acceleration relation. They give an emergent acceleration scale of about 1e-10 to 3e-10 m/s^2: Navarro et al. 2017, MNRAS 471, 1841 (arXiv:1612.06329); Ludlow et al. 2017, PRL 118, 161103 (arXiv:1610.07663); Santos-Santos et al. 2016, MNRAS 455, 476 (arXiv:1508.02417). The range [5e-11, 5e-10] m/s^2 covers those simulations, with room for galaxy-formation and feedback uncertainty. This range overlaps the MOND interval [1.0e-10, 1.65e-10], so the gate is expected to fail. Dark-matter models plus realistic galaxy formation do not exclude this normalization."
+  }
+}

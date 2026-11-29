@@ -1,0 +1,5 @@
+prediction interval: [8.948e+40, 1.96856e+41] kilogram
+FAIL algebra: derivation 1 does not follow: Mtot = Mb*(1 + f)
+FAIL algebra: derivation 2 does not follow: V**4 = a0*G*Mb*(1 + f)
+FAIL algebra: derivation 3 does not follow: Md = V**4/(a0*G) - Mb
+PHYS GATE FAILED

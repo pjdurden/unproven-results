@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "S": {"unit": "dimensionless", "range": [2.0e122, 3.2e122]},
+    "lnn": {"unit": "dimensionless", "range": [2.0e122, 3.2e122]},
+    "lnp_max": {"unit": "dimensionless", "range": [2.0e122, 3.2e122]}
+  },
+  "equations": [
+    {"name": "Hilbert-space dimension of the observable universe from the entropy of the cosmic event horizon (Bekenstein-Hawking, in units of k_B): n = exp(S)", "lhs": "lnn", "rhs": "S"},
+    {"name": "Result under 't Hooft's hypothesis: an exact recurrence period p (in Planck ticks) exists with 1 <= p <= n, so ln(p_max) = ln(n)", "lhs": "lnp_max", "rhs": "lnn"}
+  ],
+  "derivations": [
+    {"claim": ["lnp_max", "S"], "eliminate": ["lnn"]}
+  ],
+  "prediction": {
+    "expr": "S",
+    "unit": "dimensionless",
+    "standard_range": [0, 1e308],
+    "source": "Standard QM sets no upper bound on the exact recurrence period of a finite-dimensional unitary evolution. With incommensurate eigenphases the state never recurs exactly, and when it does recur the period can be longer than n. Approximate recurrence times are ln(t_rec/t_P) ~ S for de Sitter space (Dyson, Kleban & Susskind, JHEP 0210:011 (2002), arXiv:hep-th/0208013) and up to ~exp(S) for full-state Poincare recurrence (Page, arXiv:hep-th/9411193). These approximate times overlap ln(n) = S, so the allowed range is [0, effectively unbounded). S value: Egan & Lineweaver, ApJ 710:1825 (2010), arXiv:0909.3983, cosmic event horizon entropy S = (2.6 +/- 0.3)e122 k_B, range taken at 2 sigma."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb":   {"unit": "kilogram", "range": [8.948e40, 1.7896e41]},
+    "f":    {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "Md":   {"unit": "kilogram", "range": [0.0, 1.7896e40]},
+    "Mtot": {"unit": "kilogram", "range": [8.948e40, 1.9686e41]},
+    "V":    {"unit": "meter/second", "range": [1.5e5, 2.4e5]}
+  },
+  "equations": [
+    {"name": "deep-MOND flat-curve limit (Result steps 4-6: S(r) -> V^2, M_enc -> V^4/(a0 G))", "lhs": "V**4", "rhs": "a0*G*Mtot"},
+    {"name": "total enclosed mass at r -> infinity", "lhs": "Mtot", "rhs": "Mb + Md"},
+    {"name": "hypothesis dark-matter cap, Md = f*Mb with 0 <= f <= 1/10", "lhs": "Md", "rhs": "f*Mb"}
+  ],
+  "derivations": [
+    {"claim": ["Mtot", "Mb*(1 + f)"], "eliminate": ["Md"]},
+    {"claim": ["V**4", "a0*G*Mb*(1 + f)"], "eliminate": ["Mtot", "Md"]},
+    {"claim": ["Md", "V**4/(a0*G) - Mb"], "eliminate": ["Mtot"]}
+  ],
+  "prediction": {
+    "expr": "Mb*(1 + f)",
+    "unit": "kilogram",
+    "standard_range": [3.778e41, 5.965e42],
+    "source": "Total gravitating mass of the Milky Way (baryons + dark halo, virial mass as a lower bound on the r->infinity total), 1.9e11 to 3e12 M_sun with M_sun = 1.98847e30 kg. Low end: Jiao et al. 2023, A&A 678, A208 (Gaia DR3 declining rotation curve, M_vir = 2.06 (+0.24/-0.13) e11 M_sun). Main body and high end: Wang, Han, Cautun et al. 2020, Sci. China Phys. Mech. Astron. 63, 109801 ('The mass of our Milky Way', compilation spanning about 0.5 to 2 e12 M_sun, outliers up to about 3e12); Bland-Hawthorn & Gerhard 2016, ARA&A 54, 529 (M_vir = 1.3 +/- 0.3 e12 M_sun). The baryonic mass range Mb = 4.5e10 to 9e10 M_sun comes from Bland-Hawthorn & Gerhard 2016 (stellar mass 5 +/- 1 e10 M_sun, plus gas) and McMillan 2017, MNRAS 465, 76 (stellar mass 5.43 +/- 0.57 e10 M_sun, plus about 1e10 M_sun of gas). G is the CODATA 2018 value, 6.67430(15)e-11. The a0 window and the cap f <= 0.1 are taken from the hypothesis."
+  }
+}

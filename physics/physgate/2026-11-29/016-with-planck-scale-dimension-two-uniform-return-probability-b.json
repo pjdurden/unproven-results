@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":  {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "s":    {"unit": "dimensionless", "range": [1e-3, 1e-2]},
+    "sigma":{"unit": "meter**2", "range": [2.6e-73, 2.62e-72]},
+    "d_S":  {"unit": "dimensionless", "range": [2.0019, 2.0199]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "planck_scale_diffusion_time", "lhs": "sigma", "rhs": "s*l_P**2"},
+    {"name": "spectral_dimension_profile_w1_P1_eq", "lhs": "d_S", "rhs": "4 - 2/(1 + sigma/l_P**2)"}
+  ],
+  "derivations": [
+    {"claim": ["d_S", "4 - 2/(1 + s)"], "eliminate": ["d_S", "sigma"]},
+    {"claim": ["sigma/l_P**2", "s"], "eliminate": ["sigma"]}
+  ],
+  "prediction": {
+    "expr": "4 - 2/(1 + s)",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "Standard physics (hypothesis false): spacetime is a smooth 4-dimensional (pseudo-)Riemannian manifold, so the heat-kernel trace has leading small-sigma behaviour P(sigma) ~ (4*pi*sigma)^(-2) and the spectral dimension is exactly 4 at all scales, including sigma ~ l_P^2. D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279-360, arXiv:hep-th/0306138, Eq. (1.7)/(4.26) leading coefficient (4*pi*t)^(-n/2) with n = 4; see also S. Carlip, 'Dimension and dimensional reduction in quantum gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417, Sec. 2."
+  }
+}

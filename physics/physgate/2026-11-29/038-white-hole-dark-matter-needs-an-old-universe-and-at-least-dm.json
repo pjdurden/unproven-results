@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "rhoDM": {"unit": "kilogram/meter**3", "range": [2.20e-27, 2.31e-27]},
+    "mP":    {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "rhoRem": {"unit": "kilogram/meter**3", "range": [2.20e-29, 2.31e-27]},
+    "Nevap": {"unit": "1/meter**3", "range": [1.0e-22, 1.1e-22]}
+  },
+  "equations": [
+    {"name": "remnant_mass_cap_saturated (each remnant <= 10 m_P, so rho_rem <= 10 m_P N_evap)", "lhs": "rhoRem", "rhs": "10*mP*Nevap"},
+    {"name": "remnant_dm_fraction_saturated (rho_rem >= rho_DM/100)", "lhs": "rhoRem", "rhs": "rhoDM/100"}
+  ],
+  "derivations": [
+    {"claim": ["Nevap", "rhoDM/(1000*mP)"], "eliminate": ["rhoRem", "Nevap"]}
+  ],
+  "prediction": {
+    "expr": "rhoDM/(1000*mP)",
+    "unit": "1/meter**3",
+    "standard_range": [0, 3],
+    "source": "Hypothesis false: no remnants, so nothing ties N_evap (today's number density of already-evaporated primordial black holes) to dark matter, and N_evap = 0 is allowed. Holes lighter than about 1e9 g evaporate before BBN and are essentially unconstrained: Carr, Kohri, Sendouda & Yokoyama, 'New cosmological constraints on primordial black holes', Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297, Fig. 9. Upper end: even if holes with m0 >= 1e6 m_P dominated the universe when they formed (beta ~ 1), the number per entropy n/s is at most about (m_P/m0)^(3/2) <= 1e-9. Today's entropy density is s0/k_B ≈ 2.89e9 m^-3 (Planck 2018 VI, arXiv:1807.06209). That gives N_evap <~ 3 m^-3. rho_DM comes from Omega_c h^2 = 0.120 ± 0.003 (3 sigma) times rho_crit/h^2 = 1.878e-26 kg/m^3, with m_P from CODATA 2018. The predicted lower bound, about 1.0e-22 to 1.06e-22 m^-3, falls INSIDE the standard range, so this gate is expected to FAIL. This matches the hypothesis being currently untestable. The other result, t_univ > 5120*pi*1e18 t_P ≈ 8.7e-22 s, is also met by the standard age of about 4.35e17 s."
+  }
+}

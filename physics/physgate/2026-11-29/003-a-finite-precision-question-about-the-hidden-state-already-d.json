@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "a":      {"unit": "radian", "range": [-0.01, 0.01]},
+    "ap":     {"unit": "radian", "range": [1.5608, 1.5808]},
+    "b":      {"unit": "radian", "range": [0.7754, 0.7954]},
+    "bp":     {"unit": "radian", "range": [2.3462, 2.3662]},
+    "E_ab":   {"unit": "dimensionless", "range": [-1, 1]},
+    "E_abp":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E_apb":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E_apbp": {"unit": "dimensionless", "range": [-1, 1]},
+    "S":      {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "retrocausal model reproduces singlet correlation (a,b), by the World.agrees axiom", "lhs": "E_ab", "rhs": "-cos(a - b)"},
+    {"name": "retrocausal model reproduces singlet correlation (a,b')", "lhs": "E_abp", "rhs": "-cos(a - bp)"},
+    {"name": "retrocausal model reproduces singlet correlation (a',b)", "lhs": "E_apb", "rhs": "-cos(ap - b)"},
+    {"name": "retrocausal model reproduces singlet correlation (a',b')", "lhs": "E_apbp", "rhs": "-cos(ap - bp)"},
+    {"name": "CHSH combination, sign chosen so S > 0 at these settings", "lhs": "S", "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp)"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Ideal-singlet QM value at these settings is about 2.828. Loophole-free measured values: Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20; Storz et al., Nature 617, 265 (2023), S = 2.0747 +/- 0.0033. HONESTY NOTE: Price's retrocausal model (arXiv:1002.0906) is built to reproduce the Born statistics (World.agrees), so its predicted S matches the quantum value exactly. The prediction interval (about [2.82, 2.8285]) falls INSIDE standard_range, so this gate is expected to FAIL. That failure is correct: the Lean Result is about the unobservable hidden-variable law, not about any measured quantity, so with real constants no prediction differs from standard physics."
+  }
+}

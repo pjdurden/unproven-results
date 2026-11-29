@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "d_N":   {"unit": "meter", "range": [4.459e12, 4.538e12]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "m_max": {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "R_s":   {"unit": "meter", "range": [4.43e-3, 1.775e-1]},
+    "R":     {"unit": "meter", "range": [1e-30, 1.775e-1]},
+    "d":     {"unit": "meter", "range": [4.459e12, 3.0e15]},
+    "f":     {"unit": "dimensionless", "range": [0, 4.0e-28]},
+    "f_max": {"unit": "dimensionless", "range": [3.8e-28, 4.0e-28]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius (hypothesis: body radius R <= R_s)", "lhs": "R_s", "rhs": "2*G*m/c**2"},
+    {"name": "mass_window_upper (hypothesis: m <= 20 M_E)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "intercepted_fraction (disk of radius R at distance d: pi R^2 / (4 pi d^2))", "lhs": "f", "rhs": "(R/(2*d))**2"},
+    {"name": "worst_case_fraction (R = Schwarzschild radius at m_max, d = Neptune distance)", "lhs": "f_max", "rhs": "((2*G*m_max/c**2)/(2*d_N))**2"}
+  ],
+  "derivations": [
+    {"claim": ["R_s/(2*d_N)", "G*m/(c**2*d_N)"], "eliminate": ["R_s"]},
+    {"claim": ["f_max", "(20*G*M_E/(c**2*d_N))**2"], "eliminate": ["m_max"]}
+  ],
+  "prediction": {
+    "expr": "(20*G*M_E/(c**2*d_N))**2",
+    "unit": "dimensionless",
+    "standard_range": [1e-16, 3e-13],
+    "source": "Standard (non-black-hole) Planet Nine: mass ~5-10 M_E, a ~400-800 AU, e ~0.2-0.5, so heliocentric distance ~200-1200 AU (Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1-53, arXiv:1902.10103). Radius ~1.5-4 R_E for a rocky super-Earth to an ice-rich sub-Neptune of that mass (Linder & Mordasini 2016, A&A 589, A134, arXiv:1602.07465: 2.92-3.66 R_E at 10 M_E). Intercepted fraction (R/(2d))^2 then spans ~7e-16 (1.5 R_E at 1200 AU) to ~2e-13 (4 R_E at 200 AU). The range is widened to [1e-16, 3e-13] to cover the 0.5-20 M_E window. Constants: CODATA 2018 G = 6.67430(15)e-11, exact c; IAU/JPL M_E = 5.9722(6)e24 kg; Neptune perihelion and aphelion 29.81-30.33 AU (NASA Neptune fact sheet)."
+  }
+}

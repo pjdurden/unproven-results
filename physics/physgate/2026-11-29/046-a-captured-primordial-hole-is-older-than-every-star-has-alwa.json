@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.020, 0.040]},
+    "L":      {"unit": "watt", "range": [1.914e26, 7.656e26]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 0.99]},
+    "Lacc":   {"unit": "watt", "range": [1.914e24, 7.580e26]},
+    "L_Edd":  {"unit": "watt", "range": [1.914e24, 7.580e26]},
+    "m_min":  {"unit": "kilogram", "range": [1.0e23, 2.0e26]}
+  },
+  "equations": [
+    {"name": "hypothesis: accretion onto the captured primordial hole supplies a fraction f (0<f<1) of the luminosity of an ordinary-looking sun-like star (0 < Lacc < L)", "lhs": "Lacc", "rhs": "f*L"},
+    {"name": "lightest hole able to do this accretes at its own Eddington limit (World.eddington)", "lhs": "Lacc", "rhs": "L_Edd"},
+    {"name": "Eddington luminosity of the hole, electron-scattering opacity kappa = 0.02*(1+X) m^2/kg", "lhs": "L_Edd", "rhs": "4*pi*G*c*m_min/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["L_Edd", "f*L"], "eliminate": ["Lacc"]},
+    {"claim": ["m_min", "f*kappa*L/(4*pi*G*c)"], "eliminate": ["Lacc", "L_Edd"]}
+  ],
+  "prediction": {
+    "expr": "f*kappa*L/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [3.9e30, 1.0e41],
+    "source": "If the hypothesis is false there are no primordial holes, so black holes form only by collapse of stellar matter (core collapse or neutron-star merger). They must then be heavier than the maximum neutron-star mass M_TOV. The heaviest known pulsar, PSR J0740+6620, has 2.08 +/- 0.07 M_sun (Fonseca et al. 2021, ApJL 915, L12; arXiv:2104.00880). Rezzolla, Most & Weih 2018 (ApJL 852, L25; arXiv:1711.00314) put M_TOV at about 2.16 M_sun. So the lower bound is at least about 2.0 M_sun = 3.9e30 kg. The upper bound is set by the most massive known black holes, about 4e10 M_sun (e.g. TON 618; Shemmer et al. 2004, ApJ 614, 547), which is about 8e40 kg; it is rounded up to 1e41 kg. Sun-like L is taken as 0.5 to 2 L_sun with L_sun = 3.828e26 W (IAU 2015 B3). For kappa, electron-scattering opacity with hydrogen mass fraction X from 0 to 0.75 gives 0.020 to 0.035 m^2/kg, widened here to 0.040. These are hole masses of about 1e23 to 1.2e26 kg (about 1e-7 to 6e-5 M_sun), the range Bellinger et al. 2023 (arXiv:2312.07647) consider for Hawking stars."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67430e-11, 6.67430e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "L":      {"unit": "watt", "range": [1.0e26, 2.0e27]},
+    "Lnuc":   {"unit": "watt", "range": [0, 2.0e27]},
+    "Lgrav":  {"unit": "watt", "range": [-2.0e24, 2.0e24]},
+    "Lacc":   {"unit": "watt", "range": [0, 2.0e27]},
+    "f_acc":  {"unit": "dimensionless", "range": [1e-9, 0.999]},
+    "eff":    {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "mdot":   {"unit": "kilogram/second", "range": [0, 2.3e12]},
+    "m":      {"unit": "kilogram", "range": [1e17, 2e26]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]}
+  },
+  "equations": [
+    {"name": "energy balance (L = Lnuc + Lgrav + sum of in-core accretion power)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion power (Lacc = eff * acc * c^2)", "lhs": "Lacc", "rhs": "eff*mdot*c**2"},
+    {"name": "hypothesis: accretion supplies a share f_acc of the light, 0 < Lacc < L", "lhs": "Lacc", "rhs": "f_acc*L"}
+  ],
+  "derivations": [
+    {"claim": ["Lnuc/L", "1 - Lgrav/L - f_acc"], "eliminate": ["Lnuc", "Lacc", "mdot"]},
+    {"claim": ["mdot", "f_acc*L/(eff*c**2)"], "eliminate": ["Lnuc", "Lacc", "mdot"]}
+  ],
+  "prediction": {
+    "expr": "1 - Lgrav/L - f_acc",
+    "unit": "dimensionless",
+    "standard_range": [0.80, 1.25],
+    "source": "Ratio of neutrino-inferred (nuclear) luminosity to photon luminosity, Lnuc/L, for an ordinary-looking main-sequence star. Standard physics: thermal equilibrium on the main sequence gives |Lgrav|/L <~ 1e-3, so Lnuc/L ~= 1. Measured for the Sun: L(nu-inferred)/L_sun = 1.04 (+0.07, -0.08) at 1 sigma, from Bergstrom, Gonzalez-Garcia, Maltoni, Pena-Garay, Serenelli & Song, 'Updated determination of the solar neutrino fluxes from solar neutrino data', JHEP 03 (2016) 132, arXiv:1601.00972. The range here is about 3 sigma. See also Borexino Collaboration, Nature 562 (2018) 505, for the pp-chain neutrino luminosity. Honest caveat: the hypothesis (arXiv:2312.07647; Bellinger et al. 2023, ApJ 959, 113) only requires 0 < Lacc < L, so f_acc can be arbitrarily small. The predicted interval therefore overlaps standard_range and the gate should FAIL unless an independent bound on f_acc is supplied."
+  }
+}
