@@ -2,7 +2,7 @@
 
 - Hypothesis: #46 Inscribed square conjecture ([file](../../hypotheses/046-inscribed-square-conjecture.md), [Lean](../../formal/H046.lean))
 - Date: 2026-11-30
-- Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human
+- Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human; Lean rebuild passed at 9pm but the referee DISPUTES its meaning, origin or novelty
 - Lean: [046-every-jordan-curve-contains-uncountably-many-harmonic-quadru.lean](046-every-jordan-curve-contains-uncountably-many-harmonic-quadru.lean)
 
 ## Result
@@ -67,3 +67,94 @@ Sources:
 - [Harmonic quadrangle (Pamfilos)](https://users.math.uoc.gr/~pamfilos/eGallery/problems/HarmonicQuad.html)
 - [Variants of the square peg problem (UB thesis)](https://diposit.ub.edu/dspace/bitstream/2445/202745/1/tfg_berlinches_planas_oriol.pdf)
 - [Inscribed square problem (Wikipedia)](https://en.wikipedia.org/wiki/Inscribed_square_problem)
+
+## 9pm verification (clean Lean rebuild + separate agent)
+Clean rebuild, axiom gate and kernel replay passed.
+
+Blind reading:
+The file states two separate propositions, `Hypothesis` and `Result`, and proves neither. Here is what each definition says.
+
+## `IsJordanCurve J`
+A set `J ⊆ ℂ` is a Jordan curve if there is a map `γ` from Mathlib's `Circle` (the unit complex numbers {z : |z| = 1}, with the subspace topology) into ℂ such that:
+- `γ` is continuous,
+- `γ` is injective, and
+- the image of `γ` is exactly `J`.
+
+**Edge cases:**
+- `Circle` is nonempty and compact, so `J` is a nonempty compact set homeomorphic to S¹. It is uncountable.
+- The empty set, single points and arcs are excluded.
+- There is no smoothness or rectifiability condition. Wild curves count, including curves of positive area (Osgood curves).
+- Only the set `J` is constrained. The parametrization's orientation and starting point don't matter.
+
+## `IsSquare4 a b c d`
+This holds when `a ≠ b`, `d = a + i(b − a)` and `c = b + i(b − a)`.
+
+With `v = b − a ≠ 0`, the points `a → b → c → d` go around a square of side `|v| > 0`, turning left at each corner (counterclockwise). The side vectors are `v, iv, −v, −iv`.
+- The four points are automatically pairwise distinct.
+- "Degenerate squares" are ruled out only by `a ≠ b`, and that is enough.
+- The docstring's claim is correct: any non-degenerate square, with its vertices labelled counterclockwise from any starting vertex, satisfies this.
+
+## `Hypothesis`
+For every Jordan curve `J` there exist points `a, b, c, d`, all in `J`, that are the vertices of a square of positive size (in the order above).
+- Only the four vertices must lie on `J`. Nothing is required of the sides or the interior.
+- The labels are chosen existentially, so the counterclockwise requirement costs nothing.
+
+This is exactly Toeplitz's inscribed square problem for arbitrary continuous Jordan curves. As far as I know it is still open in this generality; it is known for smooth and various regular curves. Here it is only defined as a `Prop`, not asserted.
+
+## `IsHarmonic a b c d`
+This holds when all six pairs among `a, b, c, d` are distinct and `(a−b)(c−d) + (a−d)(c−b) = 0`.
+- The condition is written without division, so there are no division-by-zero junk values. Distinctness makes all the factors nonzero.
+- Equivalently, `(a−b)(c−d) / ((a−d)(c−b)) = −1`. In the convention `(z₁,z₂;z₃,z₄) = (z₁−z₃)(z₂−z₄)/((z₁−z₄)(z₂−z₃))`, this is the cross-ratio `(a, c; b, d) = −1`.
+- So the code fixes a pairing: `{a, c}` and `{b, d}` are the harmonic conjugate pairs. The docstring just says "cross-ratio −1" and doesn't say which pairing. The code does.
+
+**Geometric meaning:**
+- A real cross-ratio means the four points lie on one circle **or one line**.
+- On a circle: `a, c` alternate with `b, d`, and `|a−b|·|c−d| = |a−d|·|b−c|` (a harmonic quadrilateral).
+- On a line: one of `b, d` lies strictly between `a` and `c`, and the other lies outside. For example, `−1, ½, 1, 2`. Collinear quadruples are allowed.
+- Square vertices in cyclic order are harmonic. Check with `1, i, −1, −i`: `2i + (−2i) = 0`. Most harmonic quadruples are not squares.
+
+## `harmonicQuads J`
+This is the set of **ordered** 4-tuples `(a, b, c, d) ∈ ℂ⁴` with all four entries in `J` and `IsHarmonic a b c d`.
+- Each harmonic quadruple is counted with the 8 orderings that keep the pairing `{{a,c},{b,d}}`.
+- That is a finite multiplicity, so it doesn't change whether the set is countable.
+
+## `Result`
+For every Jordan curve `J`, `harmonicQuads J` is not countable. In Mathlib, `Set.Countable` means "finite or countably infinite", so this says **uncountably many** ordered harmonic quadruples lie on `J`.
+
+## Logical relationship
+The names suggest `Result` is progress toward `Hypothesis`. Taken literally, it isn't.
+- **`Result` does not imply `Hypothesis`.** It says nothing about squares. The quadruples can be any harmonic quadrilaterals on circles, or harmonic collinear quadruples.
+- **`Hypothesis` does not imply `Result`.** An inscribed square gives one harmonic quadruple (8 ordered ones), not uncountably many.
+- Both are just `def … : Prop`. The code proves neither. I haven't checked whether `Result` is true, and nothing here decides it.
+
+Referee:
+MATCH: YES
+FROM_WILD: NO
+NOVELTY: NOT FOUND
+NOTES:
+
+**1. Match.** The English matches `Result`. It says the set of ordered harmonic quadruples on J is uncountable. Each 4-point set has at most 24 orderings, so uncountably many distinct 4-point subsets follows correctly. The identity (a−b)(c−d)+(a−d)(c−b) = 2(ac+bd) − (a+c)(b+d) is correct, so the stated "equivalently" form holds. One small point: "cross-ratio −1" in the English doesn't say which points are paired. The Lean fixes {a,c} and {b,d} as the conjugate pairs. That changes no meaning, because the English also gives the exact equation. The English also says "the result is strictly weaker than the hypothesis". The proof shows the hypothesis implies the result, and that the result doesn't imply the hypothesis. Nothing more is proved.
+
+**2. From the wild part: answering NO because I'm unsure.** The proof really does use the hypothesis: it inverts at uncountably many centres p, applies the square-peg statement after each inversion, and bounds the bad centres with a finite-root argument. That is a clever proof, not a decorative one. But the question is whether the result's truth depends on the conjecture, and I doubt it does:
+
+- **It is much less rigid than the square peg.** A harmonic quadruple is a single Möbius-invariant condition. Choose a, c on J and let σ be the Möbius involution that fixes a and c. You then need one b ∈ J with σ(b) ∈ J. That is 3 parameters and 1 condition, so you'd expect a 2-dimensional family of solutions. Squares are 0-dimensional (finitely many expected).
+- **Collinear quadruples also count,** which weakens the requirement further.
+- **The conclusion is mild.** "Uncountable" is far less than a 2-dimensional family. A topological or intersection argument for J ∩ σ_{a,c}(J), varying over (a,c), very plausibly proves it without square peg.
+
+So the result likely holds unconditionally, and the hypothesis is probably a large hammer for a soft fact. I didn't find or finish an unconditional proof in the time available. That doubt is why I answered NO.
+
+**3. Novelty.** I found no statement of "every Jordan curve inscribes (uncountably many) harmonic quadruples". Related work:
+
+- Makeev's conjecture says every cyclic quadrilateral inscribes in every Jordan curve. A harmonic quadrilateral is cyclic, so this would cover it.
+- Greene–Lobb proved that conjecture for smooth Jordan curves, and Akopyan–Avvakumov proved it for convex C¹ curves. Either gives the result for those curves: there are uncountably many harmonic shapes up to similarity, and each one inscribes.
+- For rough curves it is open as stated (Pak's question about trapezoids is still open there). That partly helps the result's case for novelty, but the collinear case and the low rigidity still make an elementary proof likely.
+
+Searches run: "every Jordan curve inscribes harmonic quadrilateral cross-ratio -1"; "Makeev conjecture cyclic quadrilateral inscribed every Jordan curve Möbius …".
+
+Sources:
+- [Akopyan–Avvakumov, Any cyclic quadrilateral can be inscribed in any closed convex smooth curve](https://arxiv.org/pdf/1712.10205)
+- [Greene–Lobb, Cyclic quadrilaterals and smooth Jordan curves](https://arxiv.org/pdf/2011.05216)
+- [Polygons inscribed in Jordan curves with prescribed edge ratios](https://arxiv.org/pdf/2211.05515)
+- [Harmonic quadrilateral (Wikipedia)](https://en.wikipedia.org/wiki/Harmonic_quadrilateral)
+- [Inscribed square problem (Wikipedia)](https://www.wikipedia.org/wiki/Toeplitz%27_conjecture)
+- [Quadrilaterals inscribed in convex curves](https://ar5iv.arxiv.org/html/1801.01945)
