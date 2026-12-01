@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "x_N": {"unit": "dimensionless", "range": [4.75e8, 4.85e8]},
+    "GeV": {"unit": "joule", "range": [1.602176634e-10, 1.602176634e-10]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_N": {"unit": "kilogram", "range": [8.46e-19, 8.65e-19]}
+  },
+  "equations": [
+    {"name": "BFT dark-matter mass: the stable right-handed neutrino has rest energy x_N GeV (arXiv:1803.08928, 4.8e8 GeV, range = quoted 2-sig-fig rounding only)", "lhs": "m_N*c**2", "rhs": "x_N*GeV"}
+  ],
+  "derivations": [
+    {"claim": ["m_N", "x_N*GeV/c**2"], "eliminate": ["m_N"]}
+  ],
+  "prediction": {
+    "expr": "x_N*GeV/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.783e-34, 2.176e-8],
+    "source": "Mass of a fermionic dark-matter particle allowed by standard physics (CPT-mirror hypothesis false). Lower bound ~0.1 keV (1.783e-34 kg) from Pauli blocking/phase-space limits: Tremaine & Gunn, PRL 42, 407 (1979); Alvey et al., MNRAS 501, 1188 (2021), arXiv:2010.03572. Upper end: non-thermal, gravitationally produced superheavy dark matter ('WIMPzillas') is viable up to ~1e16 GeV and beyond: Chung, Kolb & Riotto, PRD 59, 023501 (1998), arXiv:hep-ph/9802238; Kolb & Long, Rev. Mod. Phys. (2024), arXiv:2312.09042. Here it is capped at the Planck mass, 2.176434e-8 kg (CODATA 2018). HONEST NOTE: the predicted 8.5e-19 kg (4.8e8 GeV) sits inside this range, so the gate SHOULD FAIL. The mass alone does not tell this hypothesis apart from standard physics. The Lean Result (entropy minimum at the Bang, a(tau)<0 before it, B(-tau)=-B(tau)) is about the unobservable pre-Bang branch and gives no measurable number. The BFT prediction of a massless lightest active neutrino also overlaps the standard range m_lightest in [0, 0.45 eV] (KATRIN, Science 388, 180 (2025))."
+  }
+}

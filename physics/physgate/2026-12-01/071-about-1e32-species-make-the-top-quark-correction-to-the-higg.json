@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "M_P":    {"unit": "joule", "range": [1.95605e9, 1.95612e9]},
+    "m_h":    {"unit": "joule", "range": [2.00272e-8, 2.00913e-8]},
+    "y_t":    {"unit": "dimensionless", "range": [0.93, 1.0]},
+    "Lambda": {"unit": "joule", "range": [5.0e-8, 7.0e-6]},
+    "E_BH":   {"unit": "joule", "range": [5.0e-8, 7.0e-6]},
+    "dm2":    {"unit": "joule**2", "range": [1.0e-16, 2.0e-14]},
+    "R":      {"unit": "dimensionless", "range": [0.3, 40.0]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): Lambda^2 N = M_P^2, energies as E = M c^2", "lhs": "Lambda**2 * N", "rhs": "M_P**2"},
+    {"name": "microscopic black holes form at the gravity cutoff", "lhs": "E_BH", "rhs": "Lambda"},
+    {"name": "one-loop top-quark correction to the Higgs mass squared, cut off at Lambda", "lhs": "dm2", "rhs": "3 * y_t**2 * Lambda**2 / (8 * pi**2)"},
+    {"name": "ratio of the top-loop correction to the Higgs mass squared", "lhs": "R", "rhs": "dm2 / m_h**2"}
+  ],
+  "derivations": [
+    {"claim": ["dm2", "3 * y_t**2 * M_P**2 / (8 * pi**2 * N)"], "eliminate": ["Lambda", "E_BH"]},
+    {"claim": ["R", "3 * y_t**2 * M_P**2 / (8 * pi**2 * N * m_h**2)"], "eliminate": ["Lambda", "E_BH", "dm2"]}
+  ],
+  "prediction": {
+    "expr": "3 * y_t**2 * M_P**2 / (8 * pi**2 * N * m_h**2)",
+    "unit": "dimensionless",
+    "standard_range": [1e30, 1e33],
+    "source": "Standard physics (no hidden species): only the Standard Model's ~1e2 degrees of freedom couple to gravity, so the cutoff is Lambda ~ M_P/sqrt(N_SM) ≈ 1.2e18 to 1.22e19 GeV (Dvali, 'Black Holes and Large N Species Solution to the Hierarchy Problem', arXiv:0706.2050, species bound with N_SM ~ 100). The quadratically divergent one-loop top correction 3 y_t^2 Lambda^2/(8 pi^2) is from Veltman, Acta Phys. Polon. B12 (1981) 437. Inputs: m_h = 125.20 ± 0.11 GeV and M_P = 1.220890(14)e19 GeV (Particle Data Group, R.L. Workman et al./S. Navas et al., Phys. Rev. D 110, 030001 (2024)); 1 GeV = 1.602176634e-10 J (exact SI, CODATA 2018). This gives a ratio of about 3.6e30 to 3.6e32, which sits inside [1e30, 1e33]."
+  }
+}

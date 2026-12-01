@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: dm2 = 3 * y_t**2 * M_P**2 / (8 * pi**2 * N)
+FAIL algebra: derivation 2 does not follow: R = 3 * y_t**2 * M_P**2 / (8 * pi**2 * N * m_h**2)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

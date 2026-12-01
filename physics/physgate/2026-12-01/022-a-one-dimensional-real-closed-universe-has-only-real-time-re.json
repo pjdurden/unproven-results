@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "k_B":    {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "S_obs":  {"unit": "joule/kelvin", "range": [1.380649e-21, 3.0e5]},
+    "N_obs":  {"unit": "dimensionless", "range": [1.0e2, 2.2e28]},
+    "eps":    {"unit": "dimensionless", "range": [0.0, 3.8e-44]},
+    "Gaa":    {"unit": "dimensionless", "range": [1.0e-6, 1.0]},
+    "Gbb":    {"unit": "dimensionless", "range": [1.0e-6, 1.0]},
+    "Gab_re": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Gab_im": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Gba_re": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Gba_im": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D":      {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "hermiticity_re (PSD Gram matrix is Hermitian)", "lhs": "Gba_re", "rhs": "Gab_re"},
+    {"name": "hermiticity_im (PSD Gram matrix is Hermitian)", "lhs": "Gba_im", "rhs": "-Gab_im"},
+    {"name": "complex 2x2 Gram determinant (D >= 0 by positivity, encoded in D's range)", "lhs": "D", "rhs": "Gaa*Gbb - Gab_re**2 - Gab_im**2"},
+    {"name": "hypothesis clause (iii): real Gram rank <= 1, so det Re G = 0", "lhs": "Gaa*Gbb", "rhs": "Gab_re*Gba_re"},
+    {"name": "observer degrees of freedom from observer entropy", "lhs": "N_obs", "rhs": "S_obs/k_B"},
+    {"name": "HUZ observer-relative error, exponentially small in observer dof", "lhs": "eps", "rhs": "exp(-N_obs)"}
+  ],
+  "derivations": [
+    {"claim": ["Gba_re**2 + Gba_im**2", "Gab_re**2 + Gab_im**2"], "eliminate": ["Gba_re", "Gba_im"]},
+    {"claim": ["D", "-Gab_im**2"], "eliminate": ["D", "Gaa", "Gba_re"]}
+  ],
+  "prediction": {
+    "expr": "exp(-S_obs/k_B)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard quantum mechanics (hypothesis false) has exact Born-rule probabilities with no observer-relative error, e.g. the Sorkin third-order interference parameter is exactly 0: R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003. The best experimental bounds are only |kappa| <~ 1e-2 to 1e-3 (U. Sinha et al., Science 329, 418 (2010); T. Kauten et al., New J. Phys. 19, 033017 (2017)). k_B is the exact 2019 SI value (CODATA 2018). The hypothesis side is Harlow, Usatyuk, Zhao, arXiv:2501.02359: errors are e^{-O(S_obs)}. S_obs runs from a minimal observer with about 100 k_B up to the entropy of a human body, about 3e5 J/K (70 kg of water at about 70 J/(mol K)). The O(1) coefficient in the exponent is set to 1. Note on the result: the Lean result (Im G = 0, G(a,b)^2 = G(a,a)G(b,b)) concerns overlaps seen from outside the closed universe, which no internal observer can measure. Its only physical trace is eps in [0, 3.7e-44], and that interval contains the standard value 0. So the prediction is NOT disjoint from standard_range, and the gate should honestly fail. Note on the squeeze: derivation 2 gives D = -Gab_im^2, and Im G = 0 then follows from D >= 0. That last step is an inequality, which this checker cannot verify."
+  }
+}

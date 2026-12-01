@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":    {"unit": "kilogram", "range": [1.6e30, 2.4e30]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [5e-24, 2e-19]},
+    "v":    {"unit": "meter/second", "range": [1e4, 1e5]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [5e2, 1e11]},
+    "L":    {"unit": "watt", "range": [1e19, 1e28]}
+  },
+  "equations": [
+    {
+      "name": "hypothesis: ordinary matter accreted onto an antistar annihilates with an equal mass of antimatter, a fraction f of 2*Mdot*c^2 comes out as gamma rays (Lean field `annihilation`)",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    },
+    {
+      "name": "known physics: Bondi-Hoyle-Lyttleton accretion of interstellar gas (density rho, effective relative speed v) onto a star of mass M",
+      "lhs": "Mdot",
+      "rhs": "4*pi*G**2*M**2*rho/v**3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1e15],
+    "source": "Standard physics (no antistars): a solar-type star makes no annihilation gamma rays. Its only gamma-ray output comes from cosmic-ray interactions and flares. Quiet-Sun disk emission above 100 MeV is (4.6±0.2)e-7 ph cm^-2 s^-1, which is about 6e10 W at 1 AU (Abdo et al. 2011, ApJ 734, 116, 'Fermi-LAT Observations of Two Gamma-Ray Emission Components from the Quiet Sun', arXiv:1104.2093). The brightest Fermi-LAT solar flares above 100 MeV reach about 1e-3 ph cm^-2 s^-1, which is about 1e14 W (Ajello et al. 2021, ApJS 252, 13, arXiv:2101.10010). The upper bound of 1e15 W leaves room above both. Antistar constraint context: Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073."
+  }
+}

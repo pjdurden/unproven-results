@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":    {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV":  {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":   {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":     {"unit": "meter/second", "range": [100, 1998616.3866666667]}
+  },
+  "equations": [
+    {
+      "name": "non-relativistic de Broglie wavelength of the dark-matter boson, mass m = m_eV*eV/c**2",
+      "lhs": "lam",
+      "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"],
+      "eliminate": ["v"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [1.0e3, 1.5e6],
+    "source": "Observed dark-matter halo velocity dispersions span about 1 km/s to 1500 km/s. Low end: ultra-faint dwarf spheroidals, e.g. Segue 1 sigma = 3.7 km/s (Simon et al. 2011, ApJ 733, 46) and Segue 2 sigma < 2.2 km/s (Kirby et al. 2013, ApJ 770, 16). High end: rich galaxy clusters, sigma about 1000 to 1500 km/s (Girardi et al. 1993, ApJ 404, 38; Coma about 1000 km/s). In standard CDM, halo speed is set by gravity (sigma^2 ~ GM/R), not by a de Broglie condition. Note: the predicted interval of about [120, 1.2e6] m/s overlaps this range, so the gate should fail. This result does not separate fuzzy dark matter from standard physics."
+  }
+}

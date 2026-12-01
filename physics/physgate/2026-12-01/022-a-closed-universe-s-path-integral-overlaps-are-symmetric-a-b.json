@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "Gaa": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "x":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "y":   {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "hypothesis (ii): complex 2x2 Gram matrix of preparations a,b has rank <= 1, so det = 0; with Hermiticity G_ba = conj(G_ab) = x - i*y and G_aa, G_bb real and normalized to 1",
+      "lhs": "Gaa*Gbb",
+      "rhs": "x**2 + y**2"
+    },
+    {
+      "name": "hypothesis (iii): real Gram matrix Re G of preparations a,b has rank <= 1, so det = 0; Re G_ab = Re G_ba = x",
+      "lhs": "Gaa*Gbb",
+      "rhs": "x**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["y**2", "0"],
+      "eliminate": ["Gbb"]
+    }
+  ],
+  "prediction": {
+    "expr": "y",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "If the hypothesis is false, overlaps are ordinary inner products on a complex Hilbert space. For normalized states, Cauchy-Schwarz gives |Im<a|b>| <= 1, and Hermiticity does not force a value inside that interval (S. Weinberg, The Quantum Theory of Fields Vol. 1, CUP 1995, Sec. 2.1). Perturbatively the closed-universe Hilbert space is large and complex, so any phase is allowed: D. Harlow, M. Usatyuk, Y. Zhao, arXiv:2501.02359 (2025), Sec. 1. Note: the hypothesis predicts Im G_ab = 0, which lies inside this standard interval, so this spec is expected to FAIL the disjointness check. The result has no physical constants and no prediction that differs from standard physics."
+  }
+}

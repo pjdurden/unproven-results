@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m":    {"unit": "kilogram", "range": [1.78266e-58, 1.78267e-56]},
+    "f":    {"unit": "dimensionless", "range": [1, 1]},
+    "rho":  {"unit": "joule/meter**3", "range": [3.2043e-5, 9.6131e-5]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 3.0e5]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "n":    {"unit": "1/meter**3", "range": [2.0e34, 6.1e36]},
+    "N":    {"unit": "dimensionless", "range": [5.0e89, 2.0e98]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength (non-relativistic), hypothesis requires 0.1-10 kpc", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"},
+    {"name": "number density of the species from local DM energy density", "lhs": "n", "rhs": "f*rho/(m*c**2)"},
+    {"name": "occupation number per de Broglie cell", "lhs": "N", "rhs": "n*lam**3"}
+  ],
+  "derivations": [
+    {"claim": ["N", "f*rho*lam**3/(m*c**2)"], "eliminate": ["n"]},
+    {"claim": ["N", "f*rho*(2*pi*hbar)**3/(m**4*c**2*v**3)"], "eliminate": ["n", "lam"]}
+  ],
+  "prediction": {
+    "expr": "f*rho*lam**3/(m*c**2)",
+    "unit": "dimensionless",
+    "standard_range": [0, 1.0e32],
+    "source": "The standard range is for conventional dark matter: WIMP-like CDM gives N << 1, and the QCD axion with m >= ~1e-6 eV, local density 0.2-0.6 GeV/cm^3 (Read 2014, J. Phys. G 41, 063101, arXiv:1404.1938) and v ~ 1e5-3e5 m/s gives N up to ~3e31. Axion mass window: PDG Review of Particle Physics 2024, 'Axions and other similar particles'. Occupation-number argument: Hui, Ostriker, Tremaine, Witten 2017, PRD 95, 043541 (arXiv:1610.08297). Caveat: N scales as m^-4, so 'hypothesis false' is not the same as 'small N'. A boson just above 1e-20 eV, or one with a wavelength just under 0.1 kpc, gives N ~ 1e89 too. This comparison is only disjoint against conventional CDM and QCD-axion dark matter, not against every alternative that fails the hypothesis."
+  }
+}

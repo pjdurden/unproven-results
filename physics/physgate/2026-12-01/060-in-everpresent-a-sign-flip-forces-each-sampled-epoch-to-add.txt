@@ -1,0 +1,6 @@
+prediction interval: [5.85847e-55, 5.89629e-52] 1/meter**2
+FAIL algebra: derivation 1 does not follow: N = kappa*c**10*t0**4/(hbar**2*G**2)
+FAIL algebra: derivation 2 does not follow: Lam**2 = alpha**2/V
+FAIL algebra: derivation 3 does not follow: Lam**2 = alpha**2/(kappa*c**4*t0**4)
+FAIL prediction [5.85847e-55, 5.89629e-52] overlaps standard physics [1e-52, 1.18e-52]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "t0":     {"unit": "second", "range": [4.344e17, 4.358e17]},
+    "trec":   {"unit": "second", "range": [1.16e13, 1.22e13]},
+    "kV0":    {"unit": "dimensionless", "range": [0.10, 0.25]},
+    "kVrec":  {"unit": "dimensionless", "range": [0.171, 0.240]},
+    "V0":     {"unit": "meter**4", "range": [2.8e103, 7.3e103]},
+    "Vrec":   {"unit": "meter**4", "range": [2.5e85, 4.3e85]},
+    "alpha":  {"unit": "joule/meter", "range": [1e42, 1e43]},
+    "rho0":   {"unit": "joule/meter**3", "range": [1e-10, 2e-9]},
+    "rhorec": {"unit": "joule/meter**3", "range": [0.15, 2.0]}
+  },
+  "equations": [
+    {"name": "causal-past 4-volume today (FRW, V ~ t^4; kV = 108*pi/1980 ~ 0.171 for matter era, lowered by late Lambda era)", "lhs": "V0", "rhs": "kV0 * c**4 * t0**4"},
+    {"name": "causal-past 4-volume at recombination (kV between matter 0.171 and radiation 64*pi/840 ~ 0.239)", "lhs": "Vrec", "rhs": "kVrec * c**4 * trec**4"},
+    {"name": "hypothesis: rms dark-energy density = |alpha| / sqrt(V) (Poisson fluctuation of atom count), today", "lhs": "rho0", "rhs": "alpha / sqrt(V0)"},
+    {"name": "hypothesis: rms dark-energy density = |alpha| / sqrt(V), at recombination (same fixed coupling)", "lhs": "rhorec", "rhs": "alpha / sqrt(Vrec)"}
+  ],
+  "derivations": [
+    {"claim": ["rhorec / rho0", "sqrt(kV0 / kVrec) * (t0 / trec)**2"], "eliminate": ["V0", "Vrec", "rho0", "rhorec"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(kV0 / kVrec) * (t0 / trec)**2",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "Ratio of the rms dark-energy density at recombination (z ~ 1090) to today's. In standard GR + LambdaCDM the contracted Bianchi identity with a conserved T_{mu nu} forces Lambda to be constant, so rho_Lambda(z_rec)/rho_Lambda(0) = 1 exactly: S. M. Carroll, 'The Cosmological Constant', Living Rev. Relativ. 4, 1 (2001), arXiv:astro-ph/0004075; Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209 (base LambdaCDM, w = -1). Inputs: t0 = 13.787 +/- 0.020 Gyr and the age at recombination ~ 3.7-3.85e5 yr (Planck 2018 VI). Hypothesis: Sorkin; Ahmed, Dodelson, Greene, Sorkin, Phys. Rev. D 69, 103523 (2004), arXiv:astro-ph/0209274, where rho_Lambda,rms ~ V^(-1/2) ~ H^2 tracks the ambient density, giving a ratio ~ 1e9. Caveat: ranges for kV0 and kVrec are bounds I estimated from closed-form matter-era and radiation-era past-cone volumes, not taken from a published table."
+  }
+}

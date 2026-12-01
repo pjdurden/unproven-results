@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.0545718176e-34, 1.0545718177e-34]},
+    "eps0":    {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "A":       {"unit": "dimensionless", "range": [3.7e-6, 1.63e-5]},
+    "cos_th":  {"unit": "dimensionless", "range": [1, 1]},
+    "K":       {"unit": "coulomb**2", "range": [3.5176e-36, 3.5178e-36]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2972e-3, 7.2977e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2970e-3, 7.2975e-3]},
+    "e_p":     {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]},
+    "e_m":     {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]}
+  },
+  "equations": [
+    {"name": "coupling prefactor K = 4 pi eps0 hbar c (so alpha = e^2/K)", "lhs": "K", "rhs": "4*pi*eps0*hbar*c"},
+    {"name": "hypothesis: alpha along the dipole axis n = d", "lhs": "alpha_p", "rhs": "alpha0*(1 + A*cos_th)"},
+    {"name": "hypothesis: alpha along the antipode n = -d (dot product flips sign)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A*cos_th)"},
+    {"name": "inferred charge squared toward d", "lhs": "e_p**2", "rhs": "K*alpha_p"},
+    {"name": "inferred charge squared toward -d", "lhs": "e_m**2", "rhs": "K*alpha_m"}
+  ],
+  "derivations": [
+    {"claim": ["e_p**2 + e_m**2", "2*K*alpha0"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e_p**2 - e_m**2", "2*K*alpha0*A*cos_th"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["(e_p**2 - e_m**2)/(e_p**2 + e_m**2)", "A*cos_th"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m", "K"]}
+  ],
+  "prediction": {
+    "expr": "A*cos_th",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics (GR + Standard Model, Einstein equivalence principle): alpha is a spacetime-independent constant, so the antipodal asymmetry (e(d)^2 - e(-d)^2)/(e(d)^2 + e(-d)^2) is identically 0. See J.-P. Uzan, 'The fundamental constants and their variation', Rev. Mod. Phys. 75, 403 (2003), and Living Rev. Relativ. 14, 2 (2011). CODATA 2022 values were used for eps0, hbar, c and alpha0. The hypothesis range for A is the Webb et al. dipole amplitude A = 0.97 (+0.22/-0.20) x 10^-5 widened to about 3 sigma (King et al. 2012, MNRAS 422, 3370, report 1.02 +/- 0.21 x 10^-5; arXiv:1008.3907, PRL 107, 191101). That signal is contested: the authors warn of undetected systematics, and later ESPRESSO/UVES work (e.g. Murphy et al. 2022, A&A 658, A123) finds no variation. The intervals are disjoint only because the 3-sigma A range excludes 0, so disjointness here does not mean the hypothesis is established."
+  }
+}

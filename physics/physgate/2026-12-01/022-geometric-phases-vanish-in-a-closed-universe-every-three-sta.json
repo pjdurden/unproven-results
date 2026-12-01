@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "P": {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "Q": {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "N": {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "B": {"unit": "dimensionless", "range": [1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "three-state Gram determinant vanishes (rank <= 1, k = 3), after substituting the pairwise Cauchy-Schwarz saturations; P = G(a,b)G(b,c)G(c,a), Q = G(b,a)G(c,b)G(a,c), N = G(a,a)G(b,b)G(c,c), restricted to the real sector", "lhs": "P + Q", "rhs": "2*N"},
+    {"name": "product of the three pairwise 2x2 Gram determinants vanishing (rank <= 1, k = 2): G(u,u)G(v,v) = G(u,v)G(v,u) for (a,b), (b,c), (c,a)", "lhs": "P*Q", "rhs": "N**2"},
+    {"name": "normalized three-state Bargmann invariant", "lhs": "B", "rhs": "P/N"}
+  ],
+  "derivations": [
+    {"claim": ["B", "1"], "eliminate": ["Q", "N", "B"]}
+  ],
+  "prediction": {
+    "expr": "B",
+    "unit": "dimensionless",
+    "standard_range": [-0.125, 1.0],
+    "source": "Bargmann, J. Math. Phys. 5, 862 (1964); Mukunda & Simon, Ann. Phys. 228, 205 (1993). In ordinary quantum mechanics (Hilbert-space dimension >= 2), the real part of the normalized three-state Bargmann invariant <a|b><b|c><c|a> runs over [-1/8, 1]. The minimum -1/8 comes from three qubit states 120 degrees apart on a Bloch great circle (|overlap| = 1/2 each, geometric phase pi). The value 1 is reached by any three collinear states, so the prediction B = 1 is NOT disjoint from standard physics. The result is a universal statement (every triangle has zero phase), not a single number outside the standard range. This spec is expected to fail the gate, and that failure is the honest outcome. No dimensionful physical constants enter the derivation, so no SI constants are listed."
+  }
+}

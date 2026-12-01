@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "M_P": {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "N": {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "kilogram", "range": [6.88e-25, 6.89e-23]},
+    "delta_max": {"unit": "kilogram", "range": [6.88e-58, 6.89e-55]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): cutoff^2 * N = Planck mass^2", "lhs": "Lambda**2 * N", "rhs": "M_P**2"},
+    {"name": "pigeonhole: N masses in [0, Lambda] force some pair within Lambda/(N-1)", "lhs": "delta_max * (N - 1)", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda", "M_P / sqrt(N)"], "eliminate": ["delta_max"]},
+    {"claim": ["delta_max", "M_P / (sqrt(N) * (N - 1))"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "M_P / (sqrt(N) * (N - 1))",
+    "unit": "kilogram",
+    "standard_range": [6.8e-13, 7.7e-10],
+    "source": "Hypothesis false: gravitationally coupled species are only the Standard Model field content, N of order 1e2 (taken as 10 to 1000). Counting from the PDG Review of Particle Physics, Navas et al., Phys. Rev. D 110, 030001 (2024), 'Standard Model and Related Topics'; the SM has g* = 106.75 relativistic degrees of freedom. The species bound Lambda = M_P/sqrt(N) is from Dvali, arXiv:0706.2050, and Dvali & Redi, arXiv:0710.4344. M_P = sqrt(hbar*c/G) = 2.176434(24)e-8 kg (CODATA 2018). With N between 10 and 1000, the pigeonhole spacing M_P/(sqrt(N)(N-1)) lies between 6.9e-13 and 7.7e-10 kg. Under the hypothesis it lies between 6.9e-58 and 6.9e-55 kg, which is about 3.9e-22 to 3.9e-19 eV. Caveats: (1) This is a guaranteed upper bound on the smallest mass gap. It is not a measured observable. Massless SM species (photon, gluons) are already exactly degenerate, so 'some pair is nearly degenerate' does not by itself separate the hypothesis from standard physics. (2) N >= 1e31 gives Lambda < 3.9 TeV, which conflicts with CMS limits that require minimum black-hole masses above about 9 TeV (CMS, JHEP 11 (2018) 042, arXiv:1805.06013)."
+  }
+}

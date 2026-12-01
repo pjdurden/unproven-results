@@ -1,0 +1,52 @@
+{
+  "symbols": {
+    "E_P": {
+      "unit": "joule",
+      "range": [1.95606e9, 1.95610e9],
+      "note": "Planck energy M_P c^2 = 2.176434(24)e-8 kg * c^2 = 1.956082e9 J (= 1.22089e19 GeV), CODATA 2018"
+    },
+    "N": {
+      "unit": "dimensionless",
+      "range": [1e31, 1e33],
+      "note": "number of gravitationally coupled species; hypothesis: within one order of magnitude of 1e32"
+    },
+    "Lambda": {
+      "unit": "joule",
+      "range": [6.18e-8, 6.19e-7],
+      "note": "true cutoff of quantum gravity (energy); 6.18e-8 J ~ 386 GeV, 6.19e-7 J ~ 3.86 TeV"
+    },
+    "E_bh": {
+      "unit": "joule",
+      "range": [6.18e-8, 6.19e-7],
+      "note": "smallest energy at which microscopic black holes form"
+    }
+  },
+  "equations": [
+    {
+      "name": "Dvali species bound: N species share gravity's strength",
+      "lhs": "Lambda**2 * N",
+      "rhs": "E_P**2"
+    },
+    {
+      "name": "microscopic black holes form at the quantum-gravity cutoff",
+      "lhs": "E_bh",
+      "rhs": "Lambda"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["E_bh", "Lambda"],
+      "eliminate": ["E_bh"]
+    },
+    {
+      "claim": ["E_bh**2 * N", "E_P**2"],
+      "eliminate": ["E_bh", "E_P"]
+    }
+  ],
+  "prediction": {
+    "expr": "E_P / sqrt(N)",
+    "unit": "joule",
+    "standard_range": [1.9e7, 1.96e9],
+    "source": "Standard physics (no hidden species): N counts only the Standard Model and plausible minimal extensions, N between 1 and about 1e4 (SM has about 1e2 degrees of freedom), so Lambda = M_P c^2/sqrt(N) lies between about 1.2e17 GeV and 1.22e19 GeV, i.e. 1.9e7 J to 1.96e9 J. Species bound: G. Dvali, 'Black Holes and Large N Species Solution to the Hierarchy Problem', arXiv:0706.2050; G. Dvali and M. Redi, Phys. Rev. D 77, 045027 (2008), arXiv:0710.4344. Planck mass: CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)); PDG Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Physical Constants table."
+  }
+}

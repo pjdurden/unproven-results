@@ -1,0 +1,4 @@
+prediction interval: [6.88241e-58, 6.88257e-55] kilogram
+FAIL algebra: derivation 1 does not follow: Lambda = M_P / sqrt(N)
+FAIL algebra: derivation 2 does not follow: delta_max = M_P / (sqrt(N) * (N - 1))
+PHYS GATE FAILED

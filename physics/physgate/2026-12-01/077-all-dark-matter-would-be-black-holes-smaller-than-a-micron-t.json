@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "r_s":  {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "tau":  {"unit": "second", "range": [8.4e25, 8.5e43]}
+  },
+  "equations": [
+    {"name": "Schwarzschild radius of one dark-matter constituent (hypothesis: M in 1e17-1e23 g = 1e14-1e20 kg)", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "Hawking evaporation lifetime (photon-only Page/Hawking estimate, as in the Lean model)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "640*pi*r_s**3*c**2/(G*hbar)"], "eliminate": ["M"]}
+  ],
+  "prediction": {
+    "expr": "2*G*M/c**2",
+    "unit": "meter",
+    "standard_range": [2.7e-85, 3.3e-35],
+    "source": "If the hypothesis is false and dark matter is an elementary particle, the constituent mass runs from about 1e-22 eV (fuzzy/ultralight DM, Hu, Barkana & Gruzinov, PRL 85, 1158 (2000), arXiv:astro-ph/0003365) up to the Planck mass, about 2.18e-8 kg (CODATA 2018). For the full mass span of candidates see the Particle Data Group review 'Dark Matter' (Baudis & Profumo, PDG RPP 2024, Phys. Rev. D 110, 030001). With r_s = 2Gm/c^2 that gives about 2.7e-85 m to 3.2e-35 m (2 Planck lengths). Caveat: 'hypothesis false' also allows PBHs or macroscopic composite dark matter (Jacobs, Starkman & Lynn, MNRAS 450, 3418 (2015)) at other masses, including some overlapping this window as a subdominant fraction. So this range is the standard elementary-particle dark-matter range, not every alternative to the hypothesis."
+  }
+}

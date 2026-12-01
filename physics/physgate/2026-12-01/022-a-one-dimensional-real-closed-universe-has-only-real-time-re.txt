@@ -1,0 +1,3 @@
+prediction interval: [4.87424e-9436746383112256598105166284, 3.72008e-44] dimensionless
+FAIL algebra: derivation 1 does not follow: Gba_re**2 + Gba_im**2 = Gab_re**2 + Gab_im**2
+PHYS GATE FAILED
