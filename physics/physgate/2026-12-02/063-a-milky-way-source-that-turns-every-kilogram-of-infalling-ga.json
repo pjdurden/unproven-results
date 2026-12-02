@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e3, 1e12]},
+    "L":    {"unit": "watt", "range": [1.6e19, 9.0e28]},
+    "eps":  {"unit": "joule/kilogram", "range": [5.3e16, 9.0e16]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity of accreted ordinary matter on an antistar (matter + equal mass of antimatter, fraction f to gamma rays)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "gamma-ray energy yield per kilogram of accreted gas", "lhs": "eps", "rhs": "L/Mdot"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "2*f*c**2"], "eliminate": ["L"]}
+  ],
+  "prediction": {
+    "expr": "2*f*c**2",
+    "unit": "joule/kilogram",
+    "standard_range": [0, 3.8e16],
+    "source": "With no antistars, the most energy any accreting object can radiate per kilogram, in all bands, is the accretion efficiency of a maximally spinning Kerr black hole: 1 - 1/sqrt(3) ≈ 0.423 c^2 ≈ 3.8e16 J/kg (Bardeen, Press & Teukolsky 1972, ApJ 178, 347; Novikov & Thorne 1973, in Black Holes, Les Houches). Neutron stars (~0.2 c^2) and stellar surfaces (GM/R ~ 1e11–1e12 J/kg) give less. The gamma-ray part is at most this total. The fraction f ≈ 0.3–0.5 of proton-antiproton annihilation energy that ends up in gamma rays (mostly from pi0 decays) follows from Backenstoss et al. 1983, Nucl. Phys. B 228, 424, and the antistar gamma-ray modelling in Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073)."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "Lambda4": {"unit": "joule/meter**3", "range": [1e-11, 1e-8]},
+    "c": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "theta": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "V_th": {"unit": "joule/meter**3", "range": [-2e-8, 0.0]},
+    "rho_L": {"unit": "joule/meter**3", "range": [5.1e-10, 5.4e-10]},
+    "H0": {"unit": "1/second", "range": [2.1655e-18, 2.2005e-18]},
+    "Omega_L": {"unit": "dimensionless", "range": [0.6774, 0.6920]},
+    "c_light": {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]}
+  },
+  "equations": [
+    {"name": "axion potential (periodic in theta; offset c bounded by c <= 1, from the Lean Result + hypothesis)", "lhs": "V_th", "rhs": "Lambda4*(c - cos(theta))"},
+    {"name": "global minimum of the periodic potential", "lhs": "theta", "rhs": "0"},
+    {"name": "standard LCDM vacuum energy density from Friedmann (Planck 2018)", "lhs": "rho_L", "rhs": "3*H0**2*Omega_L*c_light**2/(8*pi*G)"}
+  ],
+  "derivations": [
+    {"claim": ["V_th", "Lambda4*(c - 1)"], "eliminate": ["V_th", "theta"]}
+  ],
+  "prediction": {
+    "expr": "Lambda4*(c - 1)",
+    "unit": "joule/meter**3",
+    "standard_range": [5.1e-10, 5.4e-10],
+    "source": "Planck 2018 results VI, arXiv:1807.06209, Table 2 (TT,TE,EE+lowE+lensing): H0 = 67.36 +/- 0.54 km/s/Mpc, Omega_Lambda = 0.6847 +/- 0.0073, so rho_Lambda*c^2 = 3*H0^2*Omega_Lambda*c^2/(8*pi*G) = 5.1e-10 to 5.4e-10 J/m^3. In LCDM (hypothesis false), dark energy can be the positive vacuum energy of a purely axionic sector at its global minimum. The hypothesis forces that minimum to be <= 0, so a pure-axion vacuum cannot be the observed dark energy. This is a no-go result, not a measured deviation: it only excludes models where dark energy is a static axion vacuum."
+  }
+}

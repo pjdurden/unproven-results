@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "E_M":   {"unit": "joule", "range": [1.602176634e-7, 1.602176634e-6]},
+    "k":     {"unit": "dimensionless", "range": [1e-3, 0.3]},
+    "Gamma": {"unit": "joule", "range": [1.602176634e-10, 4.806529902e-7]},
+    "ImE":   {"unit": "joule", "range": [8.01088317e-11, 2.403264951e-7]},
+    "lam":   {"unit": "1/second", "range": [7.596e20, 2.279e27]},
+    "tau":   {"unit": "second", "range": [4.388e-28, 1.3165e-24]}
+  },
+  "equations": [
+    {"name": "Lee-Wick partner width as a fraction of its rest energy (E_M = M c^2, 1-10 TeV; Gamma/M ~ 1e-3..0.3, Grinstein-O'Connell-Wise 2008; LW gauge/Higgs partners above ~TeV per EW precision bounds)", "lhs": "Gamma", "rhs": "k*E_M"},
+    {"name": "Wrong-sign pole sits at E0 = M + i*Gamma/2 (hypothesis: Im E0 > 0, so |Im E0| = Gamma/2 with no sign flip)", "lhs": "ImE", "rhs": "Gamma/2"},
+    {"name": "|exp(-i E0 t/hbar)| = exp(Im(E0) t/hbar): exponential growth rate of the forward-time mode", "lhs": "lam", "rhs": "ImE/hbar"},
+    {"name": "Acausal time scale: if the mode is made to decay it is supported at t<0 over this interval (time advance of decay products)", "lhs": "tau", "rhs": "1/lam"}
+  ],
+  "derivations": [
+    {"claim": ["lam", "Gamma/(2*hbar)"], "eliminate": ["ImE"]},
+    {"claim": ["tau", "2*hbar/Gamma"], "eliminate": ["lam", "ImE"]},
+    {"claim": ["tau", "2*hbar/(k*E_M)"], "eliminate": ["lam", "ImE", "Gamma"]}
+  ],
+  "prediction": {
+    "expr": "2*hbar/(k*E_M)",
+    "unit": "second",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard (causal) QFT: microcausality forces retarded propagators to be analytic in Im E > 0, which gives an exactly zero time advance of effects over causes. R. F. Streater & A. S. Wightman, 'PCT, Spin and Statistics, and All That' (Benjamin, 1964), Ch. 3; J. S. Toll, Phys. Rev. 104, 1760 (1956), 'Causality and the Dispersion Relation'. Caveat: the predicted advance of ~1e-27 to 1e-24 s is far below LHC vertex timing/position resolution (~1e-13 s, i.e. ~10 um/c). So this separation is in principle only and cannot be tested directly today (cf. Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845)."
+  }
+}

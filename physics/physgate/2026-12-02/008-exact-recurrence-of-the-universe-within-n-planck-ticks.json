@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "S": {
+      "unit": "dimensionless",
+      "range": [2.3e122, 2.9e122],
+      "comment": "Entropy of the cosmic event horizon in units of k_B, which bounds ln(n) for the closed universe (n = Hilbert-space dimension, so n = exp(S)). Value 2.6 ± 0.3 × 10^122 k_B from Egan & Lineweaver, ApJ 710, 1825 (2010), arXiv:0909.3983"
+    },
+    "X": {
+      "unit": "dimensionless",
+      "range": [2.3e122, 2.9e122],
+      "comment": "Upper bound on ln ln(T_rec / t_P), where T_rec = n! · t_P is the exact-recurrence time from the Result"
+    },
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "t_P": {"unit": "second", "range": [5.39120e-44, 5.39128e-44]}
+  },
+  "equations": [
+    {
+      "name": "Planck time (the duration of one automaton tick)",
+      "lhs": "t_P",
+      "rhs": "sqrt(hbar*G/c**5)"
+    },
+    {
+      "name": "Result: exact recurrence after n! ticks. With n = exp(S) and ln(n!) < n ln n, this gives ln ln(n!) < ln n + ln ln n = S + ln S. X is this upper bound on ln ln(T_rec/t_P).",
+      "lhs": "X",
+      "rhs": "S + log(S)"
+    }
+  ],
+  "derivations": [
+    {"claim": ["X - log(S)", "S"], "eliminate": ["X"]},
+    {"claim": ["t_P**2 * c**5", "hbar*G"], "eliminate": ["t_P"]}
+  ],
+  "prediction": {
+    "expr": "S + log(S)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.7976931348623157e308],
+    "source": "Standard finite-dimensional unitary QM: Bocchieri & Loinger, 'Quantum Recurrence Theorem', Phys. Rev. 107, 337 (1957). It gives only quasi-recurrence for generic U. An exact recurrence never happens (T = infinity, shown here as float max) when the eigenphases are incommensurate. It happens with any period of at least 1 tick when they are commensurate (e.g. U = identity, or U a permutation, which is allowed without the hypothesis). So standard physics allows every value of ln ln(T_rec/t_P) from 0 up to infinity. The hypothesis's value, about 2.6e122, lies inside that range, so the gate SHOULD FAIL. The Result only gives an upper bound on the exact-recurrence time, and that bound is never ruled out by standard QM. It also cannot be measured: about exp(exp(10^122)) Planck times, compared with an age of the universe of about 8e60 t_P."
+  }
+}

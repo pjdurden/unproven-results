@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "rho": {"unit": "kilogram/meter**3", "range": [5.35e-22, 1.07e-21]},
+    "n": {"unit": "1/meter**3", "range": [1.7e3, 1.0e60]},
+    "m_bar": {"unit": "kilogram", "range": [0.0, 3.0815e-25]},
+    "m_eff": {"unit": "kilogram", "range": [0.0, 3.0815e-25]},
+    "m_min": {"unit": "kilogram", "range": [0.0, 0.0]},
+    "m_max": {"unit": "kilogram", "range": [3.0712e-25, 3.0815e-25]}
+  },
+  "equations": [
+    {"name": "mean_dark_particle_mass_definition", "lhs": "m_bar", "rhs": "rho/n"},
+    {"name": "mirror_bracket_as_weighted_average_of_ordinary_masses (m_min <= m_eff <= m_max, from Result part 3)", "lhs": "rho", "rhs": "n*m_eff"}
+  ],
+  "derivations": [
+    {"claim": ["m_bar", "m_eff"], "eliminate": ["rho"]}
+  ],
+  "prediction": {
+    "expr": "m_eff",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 1.0e31],
+    "source": "Particle Data Group, R.L. Workman et al. / S. Navas et al., Review of Particle Physics (Phys. Rev. D 110, 030001 (2024)), review 'Dark Matter' (L. Baudis, S. Profumo): viable dark-matter candidate masses span from ~1e-22 eV (fuzzy/ultralight DM, 1.78e-58 kg) up to macroscopic/primordial-black-hole masses (~1e31 kg, ~solar-mass scale). Mirror prediction bound: lightest ordinary species is massless (photon/gluon, so m_min = 0); heaviest elementary ordinary species is the top quark, 172.57 +/- 0.29 GeV (PDG 2024) = 3.0712e-25 to 3.0815e-25 kg. Local DM density 0.3-0.6 GeV/cm^3 (PDG 2024, same review). NOTE: the predicted interval [0, 3.08e-25] kg lies entirely inside the standard range, so this gate is expected to FAIL. The Lean result constrains mass but does not separate the hypothesis from standard physics."
+  }
+}

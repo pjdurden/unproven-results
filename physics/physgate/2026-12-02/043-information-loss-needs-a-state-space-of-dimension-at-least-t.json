@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "n":  {"unit": "dimensionless", "range": [2, 1e300]},
+    "t":  {"unit": "dimensionless", "range": [1, 1]},
+    "r":  {"unit": "dimensionless", "range": [1, 1]},
+    "P1": {"unit": "dimensionless", "range": [1, 1]}
+  },
+  "equations": [
+    {"name": "normalised pure input state in n = 1: Tr(|psi><psi|) = conj(psi0)*psi0 = 1", "lhs": "t", "rhs": "1"},
+    {"name": "trace preservation of evap: the single entry r of the 1x1 output equals the input trace", "lhs": "r", "rhs": "t"},
+    {"name": "purity of a 1x1 density matrix: Tr(rho^2) = r^2", "lhs": "P1", "rhs": "r**2"}
+  ],
+  "derivations": [
+    {"claim": ["P1", "t**2"], "eliminate": ["r"]},
+    {"claim": ["P1", "1"], "eliminate": ["r", "t"]}
+  ],
+  "prediction": {
+    "expr": "n",
+    "unit": "dimensionless",
+    "standard_range": [1, 1e300],
+    "source": "Standard unitary quantum mechanics allows an asymptotic Hilbert space of any dimension n >= 1. Unitary black-hole evaporation (Page, 'Information in black hole radiation', PRL 71, 3743 (1993), arXiv:hep-th/9306083) uses dimensions of order exp(S_BH/k_B). With S_BH = k_B c^3 A/(4 G hbar), that is about exp(1e77) for a solar-mass hole, which is far above 2. The upper bound 1e300 is only a cap so the interval arithmetic stays finite. The predicted interval n >= 2 lies inside the standard range, so this Result is NOT disjoint from standard physics and the gate should fail. The Result (dim >= 2) is a consistency condition on the model, not a testable prediction. Hypothesis source: Unruh & Wald, arXiv:1703.02140; Hawking, PRD 14, 2460 (1976)."
+  }
+}

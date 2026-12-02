@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "l_P":     {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "k":       {"unit": "dimensionless", "range": [0.01, 100.0]},
+    "sigma":   {"unit": "meter**2", "range": [2.6122e-70, 2.6124e-70]},
+    "sigma_c": {"unit": "meter**2", "range": [2.6e-72, 2.62e-68]},
+    "P":       {"unit": "1/meter**4", "range": [1.4e136, 1.5e139]},
+    "d_S":     {"unit": "dimensionless", "range": [2.01, 3.99]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "crossover_scale_near_planck (model assumption: hypothesis only says 'near the Planck length', so k is an unfixed O(1)-ish parameter, honestly bracketed over four decades)", "lhs": "sigma_c", "rhs": "k*l_P**2"},
+    {"name": "probe_diffusion_scale_at_planck_length", "lhs": "sigma", "rhs": "l_P**2"},
+    {"name": "return_probability_with_2D_UV_and_4D_IR (Lean world w1, restored units)", "lhs": "P", "rhs": "1/(sigma*(sigma + sigma_c))"},
+    {"name": "spectral_dimension = -2 dlogP/dlogsigma for this P", "lhs": "d_S", "rhs": "2 + 2*sigma/(sigma + sigma_c)"}
+  ],
+  "derivations": [
+    {"claim": ["l_P**2", "hbar*G/c**3"], "eliminate": []},
+    {"claim": ["d_S", "4 - 2*sigma_c/(sigma + sigma_c)"], "eliminate": []},
+    {"claim": ["d_S", "2 + 2/(1 + k)"], "eliminate": ["sigma", "sigma_c", "l_P"]}
+  ],
+  "prediction": {
+    "expr": "2 + 2/(1 + k)",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "Standard physics (smooth classical 4D Lorentzian/Riemannian manifold, no dimensional reduction): heat-kernel expansion K(sigma) = (4*pi*sigma)^(-n/2) * sum_k a_k sigma^k gives spectral dimension d_S -> n = 4 as sigma -> 0; curvature corrections at sigma = l_P^2 are O(l_P^2 R), far below 1e-50 for any observed curvature. D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138; spectral-dimension definition as in Ambjorn, Jurkiewicz & Loll, Phys. Rev. Lett. 95, 171301 (2005), arXiv:hep-th/0505113, and Carlip, arXiv:1705.05417. CAVEAT: the predicted quantity is the spectral dimension at diffusion scale sigma = l_P^2 (~1.6e-35 m); no experiment probes this scale (the best direct tests of 4D geometry reach only ~1e-19 m at the LHC), so the disjointness is only formal. The hypothesis itself is untestable here, and the k range is a modelling assumption, not a measurement."
+  }
+}

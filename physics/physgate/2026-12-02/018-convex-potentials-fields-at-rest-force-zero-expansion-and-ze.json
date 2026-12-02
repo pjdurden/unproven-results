@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "Mpl": {"unit": "kilogram", "range": [4.3412e-9, 4.3416e-9]},
+    "rho_V": {"unit": "joule/meter**3", "range": [0.0, 0.0]},
+    "H_rest": {"unit": "1/second", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "reduced_planck_mass",
+      "lhs": "Mpl**2",
+      "rhs": "hbar*c/(8*pi*G)"
+    },
+    {
+      "name": "friedmann_constraint_fields_at_rest",
+      "lhs": "3*Mpl**2*c*H_rest**2",
+      "rhs": "hbar*rho_V"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["H_rest**2", "8*pi*G*rho_V/(3*c**2)"],
+      "eliminate": ["Mpl"]
+    }
+  ],
+  "prediction": {
+    "expr": "sqrt(8*pi*G*rho_V/(3*c**2))",
+    "unit": "1/second",
+    "standard_range": [1.75e-18, 2.03e-18],
+    "source": "Quantity: Hubble rate of a cosmology in which every field is at rest (the late-time vacuum attractor). Under the hypothesis plus a convex potential, the rest point is a minimum, so rho_V <= 0; Friedmann then forces rho_V = 0, which is why rho_V has range [0,0]. That range is the hypothesis's output and is not measured. Standard LambdaCDM (hypothesis false, stable positive Lambda) gives the de Sitter attractor H_dS = H0*sqrt(Omega_Lambda). Values: Planck 2018 VI (arXiv:1807.06209) gives H0 = 67.4 +/- 0.5 km/s/Mpc and Omega_Lambda = 0.6847 +/- 0.0073. SH0ES (Riess et al. 2022, arXiv:2112.04510) gives H0 = 73.04 +/- 1.04 km/s/Mpc. DESI DR2 (arXiv:2503.14738) gives Omega_m ~ 0.29-0.31. The honest envelope H0 in [66, 74] km/s/Mpc and Omega_Lambda in [0.67, 0.71] gives H_dS in [1.75e-18, 2.03e-18] s^-1. Caveat: this compares future attractor states and is not a present-day observable. The Result does not apply to the current universe unless its fields are at rest, and a potential with no convexity escapes it. So passing this gate shows only that the two attractors differ, not that a measurement can tell them apart."
+  }
+}

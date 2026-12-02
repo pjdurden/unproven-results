@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "N":   {"unit": "dimensionless", "range": [2, 2]},
+    "P":   {"unit": "dimensionless", "range": [1, 1]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "D":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "E":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "intact repertoire: the self-copying bit, currently ON, puts probability 1 on ON for both cause and effect", "lhs": "P", "rhs": "1"},
+    {"name": "cut repertoire: the only admissible cut M={0} replaces the input with uniform noise over N=2 states", "lhs": "Q", "rhs": "1/N"},
+    {"name": "intrinsic difference at the ON state (cause and effect losses are equal, so their min is this value)", "lhs": "D", "rhs": "P*log(P/Q)"},
+    {"name": "system Phi: minimum over the single admissible cut", "lhs": "Phi", "rhs": "D"},
+    {"name": "HYPOTHESIS (IIT): quantity of experience equals Phi", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "1/2"], "eliminate": ["N"]},
+    {"claim": ["Phi", "log(N)"], "eliminate": ["D", "P", "Q"]},
+    {"claim": ["E", "log(N)"], "eliminate": ["Phi", "D", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "log(N)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e308, 1.0e308],
+    "source": "This range is meant to fail the gate. If the hypothesis is false, standard physics does not limit the 'quantity of experience' at all. No physical law connects a phenomenal quantity to a transition probability matrix (TPM). This is the explanatory gap described by D. J. Chalmers, 'Facing up to the problem of consciousness', J. Consciousness Studies 2(3):200-219 (1995). The Lean model reflects this: World.quantity is a free real field, and the witness world wNo sets it to 0 while Phi >= log 2. So the honest standard range is all of R. Also, Phi = log 2 nats is a fact about the TPM alone. It is true whether or not IIT holds, so Phi cannot tell the two cases apart either. No accepted instrument measures experience in nats. The empirical tests of IIT so far, in Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642:133-142 (2025), PMID 40307561, used neural correlates in humans. They did not measure the experience of one-bit circuits. The prediction is therefore not falsifiable by physical measurement, and the gate should not pass."
+  }
+}

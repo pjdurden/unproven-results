@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "P_ABC": {"unit": "dimensionless", "range": [0.9, 1.0]},
+    "P_AB": {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "P_BC": {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "P_AC": {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "P_A": {"unit": "dimensionless", "range": [0.08, 0.14]},
+    "P_B": {"unit": "dimensionless", "range": [0.08, 0.14]},
+    "P_C": {"unit": "dimensionless", "range": [0.08, 0.14]},
+    "I2_AB": {"unit": "dimensionless", "range": [0.02, 0.44]},
+    "I2_BC": {"unit": "dimensionless", "range": [0.02, 0.44]},
+    "I2_AC": {"unit": "dimensionless", "range": [0.02, 0.44]},
+    "I3": {"unit": "dimensionless", "range": [-0.02, 0.02]},
+    "delta": {"unit": "dimensionless", "range": [0.5, 1.3]},
+    "kappa": {"unit": "dimensionless", "range": [-0.04, 0.04]}
+  },
+  "equations": [
+    {"name": "sorkin_second_order_AB", "lhs": "I2_AB", "rhs": "P_AB - P_A - P_B"},
+    {"name": "sorkin_second_order_BC", "lhs": "I2_BC", "rhs": "P_BC - P_B - P_C"},
+    {"name": "sorkin_second_order_AC", "lhs": "I2_AC", "rhs": "P_AC - P_A - P_C"},
+    {"name": "sorkin_third_order_hypothesis", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "normalisation_sinha2010", "lhs": "delta", "rhs": "Abs(I2_AB) + Abs(I2_BC) + Abs(I2_AC)"},
+    {"name": "sorkin_parameter", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["kappa", "(P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C)/delta"], "eliminate": ["I3"]},
+    {"claim": ["delta", "Abs(P_AB - P_A - P_B) + Abs(P_BC - P_B - P_C) + Abs(P_AC - P_A - P_C)"], "eliminate": ["I2_AB", "I2_BC", "I2_AC"]}
+  ],
+  "prediction": {
+    "expr": "I3/delta",
+    "unit": "dimensionless",
+    "standard_range": [-0.01, 0.01],
+    "source": "Born rule (hypothesis false): I3 = 0 exactly for ideal path projectors (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Real slit geometries under standard QM/Maxwell optics still give small nonzero kappa through non-classical (looped) paths: De Raedt, Michielsen & Hess, Phys. Rev. A 85, 012101 (2012); Sawant et al., Phys. Rev. Lett. 113, 120406 (2014); Magaña-Loaiza et al., Nat. Commun. 7, 13987 (2016). Measured three-slit photon bound |kappa| <~ 1e-2: Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. The range is the order of magnitude allowed by standard physics plus experimental resolution. The hypothesis predicts only kappa != 0 and gives no magnitude, so its interval necessarily overlaps this one and the gate should FAIL: the hypothesis makes no quantitative prediction that standard physics can tell apart."
+  }
+}

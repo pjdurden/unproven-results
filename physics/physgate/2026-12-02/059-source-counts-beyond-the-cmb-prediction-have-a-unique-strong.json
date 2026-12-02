@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":    {"unit": "kelvin", "range": [2.72522, 2.72574]},
+    "dT":    {"unit": "kelvin", "range": [3.3611e-3, 3.3631e-3]},
+    "vCMB":  {"unit": "meter/second", "range": [369710, 369930]},
+    "x":     {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha": {"unit": "dimensionless", "range": [1.20, 1.30]},
+    "A":     {"unit": "dimensionless", "range": [5.63, 6.025]},
+    "vd":    {"unit": "meter/second", "range": [3.0e5, 6.0e5]},
+    "r0":    {"unit": "dimensionless", "range": [5.6e-3, 1.21e-2]}
+  },
+  "equations": [
+    {"name": "CMB kinematic temperature dipole (first order in v/c)", "lhs": "dT", "rhs": "T0*vCMB/c"},
+    {"name": "Ellis-Baldwin amplification factor", "lhs": "A", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "Peak residual: count dipole minus CMB-predicted kinematic dipole, |vMat - vCMB| = vd (hypothesis: vd > 0)", "lhs": "r0", "rhs": "A*vd/c"}
+  ],
+  "derivations": [
+    {"claim": ["r0", "(2 + x*(1 + alpha))*vd/c"], "eliminate": ["A"]},
+    {"claim": ["r0", "(2 + x*(1 + alpha))*vd*dT/(T0*vCMB)"], "eliminate": ["A", "c"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vd/c",
+    "unit": "dimensionless",
+    "standard_range": [0, 4.0e-3],
+    "source": "In standard cosmology vMat = vCMB, so the residual dipole is only the clustering dipole plus shot noise. Secrest et al. 2021, ApJL 908 L51 (arXiv:2009.14826): CatWISE2020 quasars (N about 1.36e6, x about 1.7, alpha about 1.26) give an expected kinematic dipole of 0.0073 and a measured one of 0.0155. Their isotropic-plus-kinematic mocks put the null residual below about 0.004, and the observed excess is at p about 5e-7 (4.9 sigma). The clustering dipole for z about 1 sources is about 1e-3 or less (Tiwari & Nusser 2016, JCAP 03 062, arXiv:1509.02532). CMB values: Planck 2018 I, A&A 641 A1 (vCMB = 369.82 +/- 0.11 km/s, dT = 3.3621 +/- 0.0010 mK). T0 = 2.72548 +/- 0.00057 K from Fixsen 2009, ApJ 707 916. The vd range [300, 600] km/s is the Secrest et al. excess dipole (about 0.0081 +/- 0.0016) divided by A, at roughly 1.5 sigma. Note that the DESI 2026 analysis (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess, which would put vd near 0 and inside standard_range."
+  }
+}

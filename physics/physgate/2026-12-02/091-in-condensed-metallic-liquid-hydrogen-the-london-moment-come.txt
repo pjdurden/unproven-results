@@ -1,0 +1,6 @@
+prediction interval: [-8.15404e-30, 9.10027e-31] kilogram
+FAIL units: stationarity of rotational mismatch energy E(x)=k_e(x-m_e)^2+k_p(x+m_p)^2: Dimension(length**(-3)) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: m_star*(k_e + k_p) = rho_e - rho_p
+FAIL algebra: derivation 2 does not follow: m_star = m_e - (m_e + m_p)/(1 + rho_e*m_p/(rho_p*m_e))
+FAIL units: prediction is not in kilogram
+PHYS GATE FAILED

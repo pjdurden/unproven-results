@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "Q":      {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "Phi":    {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "n":      {"unit": "dimensionless", "range": [1, 1]},
+    "p_on":   {"unit": "dimensionless", "range": [1, 1]},
+    "p_off":  {"unit": "dimensionless", "range": [0, 0]},
+    "P_int":  {"unit": "dimensionless", "range": [1, 1]},
+    "P_cut":  {"unit": "dimensionless", "range": [0.5, 0.5]}
+  },
+  "equations": [
+    {"name": "hypothesis: quantity of experience equals integrated information (nats)", "lhs": "Q", "rhs": "Phi"},
+    {"name": "sum_two: cut mechanism of self-loop averages actual and flipped source state", "lhs": "P_cut", "rhs": "(p_on + p_off)/2"},
+    {"name": "intrinsic difference of effect repertoire for the only admissible cut (n=1 self-loop)", "lhs": "Phi", "rhs": "n*P_int*log(P_int/P_cut)"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "n*P_int*log(2*P_int/(p_on + p_off))"], "eliminate": ["Phi", "P_cut"]},
+    {"claim": ["Q", "n*log(2)"], "eliminate": ["Phi", "P_cut", "P_int", "p_on", "p_off"]}
+  ],
+  "prediction": {
+    "expr": "n*log(2)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e308],
+    "source": "Honest assessment: this gate should FAIL. The predicted quantity is the 'quantity of experience' of a one-bit self-copying element, in nats. Standard physics has no observable or law that fixes a quantity of experience, so with the hypothesis false it is unconstrained (nonnegative by IIT's own convention, otherwise unbounded). That range contains log 2. The bound Phi <= n*log(2) and Phi(self-loop) = log 2 are mathematical facts about the TPM-defined Phi and hold whether or not IIT is true (Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465, 2023). Only the unmeasurable identification Q = Phi depends on the hypothesis. No empirical measurement of experience in nats exists (Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642:133-142, 2025, PMID 40307561, tested neural correlates, not Phi-valued experience). So the prediction is not disjoint from what standard physics allows."
+  }
+}

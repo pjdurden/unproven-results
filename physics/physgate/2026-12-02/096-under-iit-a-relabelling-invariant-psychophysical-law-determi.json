@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "P_c":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_c":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "P_e":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_e":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi_c": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "phi_e": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "Phi":   {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact cause repertoire of self-copying bit at state ON (Lean C1)", "lhs": "P_c", "rhs": "1"},
+    {"name": "cut cause repertoire: self-loop replaced by uniform noise (Lean C2)", "lhs": "Q_c", "rhs": "1/2"},
+    {"name": "intact effect repertoire (Lean E1)", "lhs": "P_e", "rhs": "1"},
+    {"name": "cut effect repertoire (Lean E2)", "lhs": "Q_e", "rhs": "1/2"},
+    {"name": "cause loss, intrinsic difference at actual state", "lhs": "phi_c", "rhs": "P_c*log(P_c/Q_c)"},
+    {"name": "effect loss, intrinsic difference at actual state", "lhs": "phi_e", "rhs": "P_e*log(P_e/Q_e)"},
+    {"name": "system integrated information, the only admissible cut", "lhs": "Phi", "rhs": "Min(phi_c, phi_e)"}
+  ],
+  "derivations": [
+    {"claim": ["phi_c", "log(2)"], "eliminate": ["P_c", "Q_c"]},
+    {"claim": ["phi_e", "log(2)"], "eliminate": ["P_e", "Q_e"]},
+    {"claim": ["Phi", "log(2)"], "eliminate": ["phi_c", "phi_e", "P_c", "Q_c", "P_e", "Q_e"]}
+  ],
+  "prediction": {
+    "expr": "Phi",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599453, 0.6931471805599453],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023): Phi is defined from the transition probability matrix alone, so standard physics, with the hypothesis false, gives the same Phi = ln 2 nats for the self-copying bit. Cogitate Consortium, Nature 642:133-142 (2025), PMID 40307561: tested IIT's neural predictions, not any physical quantity. The hypothesis (Phi = quantity of experience; quality supervenes on causal structure) only constrains phenomenal facts and predicts no SI-measurable number that differs from standard physics. The prediction interval is therefore identical to standard_range, and this gate must fail."
+  }
+}

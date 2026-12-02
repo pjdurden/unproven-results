@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.9561e9]},
+    "k":      {"unit": "1/meter", "range": [3.547e19, 6.188e34]},
+    "r":      {"unit": "meter", "range": [1.616e-35, 2.819e-20]}
+  },
+  "equations": [
+    {"name": "compositeness scale sets the inverse size of the bound state (Lambda = hbar*c/r, Lambda between the 7 TeV dilepton contact-interaction bound and the Planck energy)", "lhs": "Lambda", "rhs": "hbar*c*k"},
+    {"name": "spatial extent is the inverse wavenumber of the binding scale (radius > 0 exactly when composite, per pointlike_iff)", "lhs": "k", "rhs": "1/r"}
+  ],
+  "derivations": [
+    {"claim": ["r", "hbar*c/Lambda"], "eliminate": ["k"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model: quarks and leptons are pointlike elementary fields, so their intrinsic radius is exactly 0. See Particle Data Group, R.L. Workman et al. / S. Navas et al., Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), 'Searches for Quark and Lepton Compositeness' review. The Lambda range runs from >~7 TeV (CMS/ATLAS early LHC dimuon contact-interaction limits, PHENO 2012, https://indico.cern.ch/event/156307/contributions/211030/) up to the Planck energy 1.22e19 GeV. The predicted radius is 1.6e-35 to 2.8e-20 m, which is disjoint from 0 in principle but far below current resolution (~1e-19 m). Current LHC limits (Lambda > ~20-40 TeV, ATLAS JHEP 11 (2020) 005) already tighten the upper end."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [1e23, 1e28]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Mdot": {"unit": "kilogram/second", "range": [0, 6.3e20]}
+  },
+  "equations": [
+    {
+      "name": "antistar surface annihilation at the gamma-ray ceiling (antimatter branch of the model's annihilation law, L_gamma = 2 f Mdot c^2, saturated at L)",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Mdot", "L/(2*f*c**2)"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "L/(2*f*c**2)",
+    "unit": "kilogram/second",
+    "standard_range": [0, 6.3e20],
+    "source": "Predicted quantity: the upper bound on the accretion rate of the least-accreting Milky Way star. Symbol ranges: L = 4*pi*d^2*F_min with the Fermi-LAT point-source sensitivity F_min ~ 1e-15 W/m^2 (~1e-12 erg cm^-2 s^-1; Abdollahi et al. 2020, ApJS 247, 33, 4FGL, arXiv:1902.10045) for d = 0.1-10 kpc, the scale used for antistar candidates in Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073); f = 0.3-0.6 is the fraction of p-pbar rest-annihilation energy carried by pi0-decay photons (about 5 pions per annihilation, about 1/3 neutral; Klempt, Batty & Richard 2005, Phys. Rep. 413, 197); c is exact (SI 2019). Standard physics (no antistars): ordinary stars accrete ISM gas at the Bondi-Hoyle-Lyttleton rate 4*pi*G^2*M^2*rho/v^3, which goes down to ~1e7 kg/s for a solar-mass star in warm ISM (n ~ 1 cm^-3, v ~ 30 km/s), far less in the hot ionized phase, and effectively 0 when a stellar wind or astrosphere holds back the inflow, as the Sun's heliosphere does (Edgar 2004, New Astron. Rev. 48, 843, arXiv:astro-ph/0406166). The top end is protostellar accretion, ~1e-5 M_sun/yr ~ 6.3e20 kg/s (Shu 1977, ApJ 214, 488). Among ~1e11 Galactic stars, standard physics already allows some star with Mdot below any positive bound, so the standard range starts at 0. HONEST EXPECTATION: the predicted interval [~9.3e5, ~1.9e11] kg/s lies inside this standard range. The Result is an upper bound that ordinary stars already satisfy, so this gate should FAIL: the prediction does not tell the antistar hypothesis apart from standard physics."
+  }
+}

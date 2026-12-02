@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_p":  {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "M":    {"unit": "kilogram", "range": [1.0e30, 4.0e30]},
+    "n":    {"unit": "1/meter**3", "range": [1.0e5, 1.0e6]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]},
+    "f":    {"unit": "dimensionless", "range": [0.25, 0.5]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.6726e-22, 1.6727e-21]},
+    "Mdot": {"unit": "kilogram/second", "range": [9.0e3, 1.6e9]},
+    "L":    {"unit": "watt", "range": [4.0e20, 1.5e26]}
+  },
+  "equations": [
+    {"name": "ISM mass density from hydrogen number density (n = 0.1-1 cm^-3 warm/cold neutral ISM)", "lhs": "rho", "rhs": "n*m_p"},
+    {"name": "Bondi-Hoyle accretion of ordinary ISM onto a 0.5-2 solar-mass antistar moving at v = 10-100 km/s", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"},
+    {"name": "hypothesis (World.annihilation): accreted matter annihilates with an equal mass of antimatter, gamma fraction f", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*M**2*n*m_p*c**2/v**3"], "eliminate": ["Mdot", "rho"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*n*m_p*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1.0e18],
+    "source": "If the hypothesis is false, a solar-type star has no surface annihilation, and its gamma-ray output comes from cosmic-ray interactions and flares. The Fermi-LAT quiet-Sun disk flux above 100 MeV is (4.6+/-0.2)e-7 ph cm^-2 s^-1 (Abdo et al. 2011, ApJ 734, 116), which works out to about 1e11 W. The brightest >100 MeV solar flares are about 1e-3 ph cm^-2 s^-1, or about 1e15-1e16 W (Ackermann et al. 2014, ApJ 787, 15). The upper bound of 1e18 W is a generous allowance for active stars. The antistar accretion-annihilation luminosity model follows Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073). Caveats: (1) The Lean Result (η1·η2 ≤ 0 and nReg ≥ 2) is purely qualitative and has no number of its own. This prediction instead comes from the hypothesis' annihilation axiom plus standard Bondi-Hoyle accretion. (2) Bondi-Hoyle is an upper estimate. Annihilation radiation pressure and the ISM's local density and velocity can suppress accretion by orders of magnitude, so the lower bound is not robust."
+  }
+}

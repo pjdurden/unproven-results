@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "m_p":    {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_b":    {"unit": "kilogram", "range": [0, 1.6726219265e-27]},
+    "m_rest": {"unit": "kilogram", "range": [0, 1.6726219265e-27]},
+    "m_F":    {"unit": "kilogram", "range": [0, 1.6726219265e-27]},
+    "Q":      {"unit": "kilogram*meter**2/second**2", "range": [0, 1.5032776191e-10]}
+  },
+  "equations": [
+    {"name": "product mass split: total rest mass of decay products = positively charged product b + all other products", "lhs": "m_F", "rhs": "m_b + m_rest"},
+    {"name": "energy conservation in proton decay at rest (kinematic condition, Q = kinetic energy released >= 0)", "lhs": "m_p*c**2", "rhs": "m_F*c**2 + Q"}
+  ],
+  "derivations": [
+    {"claim": ["m_b", "m_p - m_rest - Q/c**2"], "eliminate": ["m_F", "m_b"]}
+  ],
+  "prediction": {
+    "expr": "m_p - m_rest - Q/c**2",
+    "unit": "kilogram",
+    "standard_range": [9.1093837e-31, 9.1093838e-31],
+    "source": "CODATA 2022 recommended values (Tiesinga et al., NIST, physics.nist.gov/constants): positron mass = electron mass 9.1093837139(28)e-31 kg; proton mass 1.67262192595(52)e-27 kg. Standard physics already has a positively charged species (the positron) far lighter than the proton, whether or not baryon number is conserved. The Result 'some positive species is lighter than the proton' is therefore also true when the hypothesis is false. The predicted interval contains the positron mass, so this spec is expected to FAIL the disjointness gate. That failure is correct: the Result does not tell proton decay apart from standard physics. The real test is the lifetime bound tau/B(p->e+ pi0) > 2.4e34 yr (Super-Kamiokande, Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098). The hypothesis does not fix a nonzero lower bound on the decay rate, so it gives no lifetime range that is disjoint from the standard value."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "N_vis":    {"unit": "dimensionless", "range": [3, 3]},
+    "N_mirror": {"unit": "dimensionless", "range": [3, 3]},
+    "N_extra":  {"unit": "dimensionless", "range": [0, 3]},
+    "N_tot":    {"unit": "dimensionless", "range": [6, 9]}
+  },
+  "equations": [
+    {"name": "total gauge-factor count = visible + mirror twins + any other non-visible factors", "lhs": "N_tot", "rhs": "N_vis + N_mirror + N_extra"},
+    {"name": "hypothesis: tau maps visible gauge factors one-to-one onto distinct non-visible mirror factors (exact mirror symmetry, Foot-Volkas)", "lhs": "N_mirror", "rhs": "N_vis"}
+  ],
+  "derivations": [
+    {"claim": ["N_tot", "2*N_vis + N_extra"], "eliminate": ["N_tot", "N_mirror"]}
+  ],
+  "prediction": {
+    "expr": "2*N_vis + N_extra",
+    "unit": "dimensionless",
+    "standard_range": [3, 3],
+    "source": "Standard Model gauge group SU(3)_c x SU(2)_L x U(1)_Y has exactly 3 simple/abelian gauge factors: R.L. Workman et al. (Particle Data Group), Prog. Theor. Exp. Phys. 2022, 083C01, Review 'Electroweak model and constraints on new physics' and 'Quantum chromodynamics'; 2024 update S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024). N_vis=3 counts these factors. The mirror model doubles them to SU(3)xSU(2)xU(1) x SU(3)'xSU(2)'xU(1)' (R. Foot, Int. J. Mod. Phys. A 22, 4951 (2007), arXiv:0706.2694), so N_tot >= 6. N_extra in [0,3] is an arbitrary cap on additional dark factors: the Lean Result only gives the lower bound 2*N_vis, and disjointness depends only on that bound. Caveat: standard_range [3,3] is the minimal Standard Model. Dark sectors that are not mirror sectors (e.g. a dark U(1)) would also give more than 3 factors, so this count alone cannot tell a mirror sector from other new physics. The Lean Result does not predict an observable number, such as N_eff, the mirror-neutron oscillation time, or the mirror-helium fraction."
+  }
+}

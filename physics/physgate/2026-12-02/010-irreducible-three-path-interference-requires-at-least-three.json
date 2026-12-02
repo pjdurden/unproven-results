@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "P_A":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I2_AB":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_BC":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_AC":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_ABC": {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I3":     {"unit": "dimensionless", "range": [-3.0, 4.0]},
+    "delta":  {"unit": "dimensionless", "range": [1e-6, 6.0]},
+    "kappa":  {"unit": "dimensionless", "range": [-1e-2, 1e-2]}
+  },
+  "equations": [
+    {"name": "I2 of slits A,B (Sorkin second-order term)", "lhs": "I2_AB", "rhs": "P_AB - P_A - P_B"},
+    {"name": "I2 of slits B,C", "lhs": "I2_BC", "rhs": "P_BC - P_B - P_C"},
+    {"name": "I2 of slits A,C", "lhs": "I2_AC", "rhs": "P_AC - P_A - P_C"},
+    {"name": "I2 of slit sets (A union B), C", "lhs": "I2_ABC", "rhs": "P_ABC - P_AB - P_C"},
+    {"name": "I3 Sorkin third-order term (hypothesis: nonzero)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "normalized Sorkin parameter (Sinha et al. 2010); delta = |I2_AB|+|I2_BC|+|I2_AC|", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "I2_ABC - I2_AC - I2_BC"], "eliminate": ["I3", "I2_ABC", "I2_AC", "I2_BC"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-1e-2, 1e-2],
+    "source": "Born rule gives kappa = 0 exactly for ideal slits (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). In real apertures, standard QM still gives a small nonzero measured kappa from looped (nonclassical) paths: Sawant et al., PRL 113, 120406 (2014); Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). The three-slit photon experiment of Sinha et al., Science 329, 418 (2010), arXiv:1007.4193, finds |kappa| consistent with 0 at the ~1e-2 level. HONESTY NOTE: the hypothesis requires kappa != 0 but sets no size for it, and experiment bounds it to the same ~1e-2 window. The derived Result (I2 != 0 for some pair) also holds in ordinary QM, because two-slit interference exists. So the prediction interval overlaps standard_range and this gate is expected to FAIL: the Result gives no number that differs from standard physics."
+  }
+}

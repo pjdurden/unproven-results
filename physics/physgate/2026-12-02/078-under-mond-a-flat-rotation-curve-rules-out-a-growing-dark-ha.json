@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "V":  {"unit": "meter/second", "range": [1.45e5, 1.55e5]},
+    "v":  {"unit": "meter/second", "range": [1.45e5, 1.55e5]},
+    "r":  {"unit": "meter", "range": [1.0e21, 2.0e21]},
+    "Mb": {"unit": "kilogram", "range": [4.0e40, 1.0e41]},
+    "Md": {"unit": "kilogram", "range": [0.0, 1.0e40]},
+    "x":  {"unit": "meter/second**2", "range": [6.0e-13, 8.0e-12]},
+    "g":  {"unit": "dimensionless", "range": [0.9, 1.1]}
+  },
+  "equations": [
+    {"name": "newtonian_acceleration_from_all_enclosed_mass", "lhs": "x", "rhs": "G*(Mb + Md)/r**2"},
+    {"name": "orbit_with_deep_MOND_response_law_eq_g_sqrt_a0_x", "lhs": "v**2/r", "rhs": "g*sqrt(a0*x)"}
+  ],
+  "derivations": [
+    {"claim": ["Mb + Md", "v**4/(a0*G*g**2)"], "eliminate": ["x", "Md"]}
+  ],
+  "prediction": {
+    "expr": "V**4/(a0*G)",
+    "unit": "kilogram",
+    "standard_range": [5.0e41, 2.5e42],
+    "source": "Quantity: the total dynamical (baryon + dark) mass of NGC 3198 at large radius. Under MOND it tends to V_flat^4/(a0 G) (the r -> infinity limit, g -> 1, v -> V). V_flat = 150 +/- ~3 km/s from SPARC (Lelli, McGaugh & Schombert 2016, AJ 152, 157), widened here to 145-155 km/s. Under standard LCDM (hypothesis false), the halo mass is at least M200 = V200^3/(10 G H0) (Navarro, Frenk & White 1997, ApJ 490, 493), with H0 about 67-73 km/s/Mpc (Planck 2018, A&A 641, A6; Riess et al. 2022, ApJL 934, L7). For spirals, V_flat/V200 is about 1.0-1.5 (Posti, Fraternali & Marasco 2019, A&A 626, A56; Dutton et al. 2010, MNRAS 407, 2). That puts V200 at about 100-150 km/s and M200 at about 0.6-2.2e42 kg, which is consistent with NFW halo fits to NGC 3198 in Li, Lelli, McGaugh & Schombert 2020, ApJS 247, 31. Because the NFW enclosed mass keeps growing past r200, this range is a lower bound on the standard asymptotic enclosed mass."
+  }
+}

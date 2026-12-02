@@ -1,0 +1,4 @@
+prediction interval: [0.693147, 0.693147] dimensionless
+FAIL algebra: derivation 1 does not follow: Q = 1/2
+FAIL prediction [0.693147, 0.693147] overlaps standard physics [-1e+308, 1e+308]: not testable against it
+PHYS GATE FAILED

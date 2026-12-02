@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q_u":   {"unit": "dimensionless", "range": [0.6666666666, 0.6666666667]},
+    "q_f":   {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "N":     {"unit": "dimensionless", "range": [2, 100]},
+    "q_sum": {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "q_avg": {"unit": "coulomb", "range": [1.0681e-21, 5.3406e-20]}
+  },
+  "equations": [
+    {"name": "observed up-quark charge (Q_u = 2/3, e exact SI value)", "lhs": "q_f", "rhs": "Q_u*e"},
+    {"name": "preon hypothesis: the up quark is a bound state of N >= 2 constituents with mean constituent charge q_avg", "lhs": "q_sum", "rhs": "N*q_avg"},
+    {"name": "charge is additive over constituents", "lhs": "q_sum", "rhs": "q_f"}
+  ],
+  "derivations": [
+    {"claim": ["q_avg/q_f", "1/N"], "eliminate": ["q_avg", "q_sum"]},
+    {"claim": ["q_avg", "Q_u*e/N"], "eliminate": ["q_sum", "q_f"]}
+  ],
+  "prediction": {
+    "expr": "q_avg/q_f",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1.0],
+    "source": "Standard Model: quarks and leptons are elementary, pointlike fields. Each one is its own single constituent and carries its whole charge, so the constituent-to-fermion charge ratio is exactly 1. See PDG, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, 'Searches for Quark and Lepton Compositeness' review (no compositeness seen; contact-interaction scales above about 10-20 TeV). Also ATLAS, Phys. Lett. B 712 (2012) 40 / CMS dimuon contact-interaction limits of about 7 TeV or more. Caveat: this ratio is a structural quantity of the model, not a directly measured observable. Compositeness is constrained experimentally only through the scale Lambda, which this spec does not predict. N is taken from 2 (the hypothesis minimum) to 100, an arbitrary generous cap; rishon models use N = 3. The Result's actual claim is that min_b(q_b/q_f) <= mean = 1/N <= 1/2."
+  }
+}

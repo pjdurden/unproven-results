@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "f":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "M":  {"unit": "kilogram", "range": [2.0e37, 2.0e42]},
+    "V":  {"unit": "meter/second", "range": [2.0e4, 4.0e5]},
+    "r":  {"unit": "meter", "range": [3.0e19, 3.0e22]},
+    "g":  {"unit": "meter/second**2", "range": [1.0e-13, 1.0e-9]},
+    "gN": {"unit": "meter/second**2", "range": [1.0e-15, 1.0e-9]}
+  },
+  "equations": [
+    {"name": "circular_orbit", "lhs": "V**2/r", "rhs": "g"},
+    {"name": "newtonian_field_baryons_plus_capped_dark_matter", "lhs": "gN", "rhs": "G*M*(1+f)/r**2"},
+    {"name": "deep_mond_limit", "lhs": "g**2", "rhs": "a0*gN"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "a0*G*M*(1+f)"], "eliminate": ["V", "g", "gN"]},
+    {"claim": ["V**4/(G*M)", "a0*(1+f)"], "eliminate": ["V", "g", "gN"]}
+  ],
+  "prediction": {
+    "expr": "a0*(1+f)",
+    "unit": "meter/second**2",
+    "standard_range": [5.0e-12, 4.0e-9],
+    "source": "LCDM (hypothesis false) does not fix the BTFR zero point V_f^4/(G M_b). It equals k^4 * 10 H0 V200 / (f_b f_d), where V200^3 = 10 G H0 M200 (Mo, Mao & White 1998, MNRAS 295, 319). Inputs: H0 = 2.2e-18 s^-1, cosmic baryon fraction f_b = 0.157 (Planck 2018, A&A 641, A6), V200 = 50-300 km/s, V_f/V200 = k = 0.9-1.5, and detected baryon fraction f_d = 0.05-1 (McGaugh 2012, AJ 143, 40; Santos-Santos et al. 2016, MNRAS 455, 476). Over these inputs the value spans about 5e-12 to 4e-9 m/s^2. The observed zero point is about 1.2e-10 to 1.6e-10 m/s^2 (Lelli et al. 2019, MNRAS 484, 3267), which lies inside this standard range. LCDM simulations with feedback reproduce it. This standard range overlaps the MOND prediction [1.0e-10, 1.65e-10], so the gate should fail on disjointness. The BTFR zero point alone does not tell MOND apart from LCDM."
+  }
+}

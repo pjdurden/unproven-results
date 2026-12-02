@@ -1,0 +1,4 @@
+prediction interval: [-0.04, 0.04] dimensionless
+FAIL algebra: derivation 2 does not follow: delta = Abs(P_AB - P_A - P_B) + Abs(P_BC - P_B - P_C) + Abs(P_AC - P_A - P_C)
+FAIL prediction [-0.04, 0.04] overlaps standard physics [-0.01, 0.01]: not testable against it
+PHYS GATE FAILED

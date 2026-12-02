@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "hbarc": {"unit": "joule*meter", "range": [3.1615267e-26, 3.1615268e-26]},
+    "B":     {"unit": "joule/meter**3", "range": [9.21e33, 1.46e34]},
+    "mu":    {"unit": "joule", "range": [4.4e-11, 5.0e-11]},
+    "n_B":   {"unit": "1/meter**3", "range": [2.7e44, 4.0e44]},
+    "E_g":   {"unit": "joule", "range": [1.32e-10, 1.495e-10]}
+  },
+  "equations": [
+    {
+      "name": "zero_pressure_bag: three massless flavours, each with colour x spin degeneracy 6 and common Fermi energy mu, have pressure 3*mu^4/(4 pi^2 (hbar c)^3). Bulk matter in a vacuum sits at zero pressure, so this quark pressure equals the bag constant B (MIT bag model, Farhi-Jaffe 1984)",
+      "lhs": "mu",
+      "rhs": "(4*pi**2*B*hbarc**3/3)**(1/4)"
+    },
+    {
+      "name": "baryon_density: each flavour has number density mu^3/(pi^2 (hbar c)^3), and three quarks make one baryon",
+      "lhs": "n_B",
+      "rhs": "mu**3/(pi**2*hbarc**3)"
+    },
+    {
+      "name": "energy_per_baryon: at zero pressure the energy density of the bag is eps = 3*P_quarks + B = 4B, so the ground-state energy per baryon of bulk strange quark matter is 4B/n_B",
+      "lhs": "E_g",
+      "rhs": "4*B/n_B"
+    }
+  ],
+  "derivations": [
+    {"claim": ["n_B", "4*pi**2*B/(3*mu)"], "eliminate": []},
+    {"claim": ["E_g**4", "108*pi**2*B*hbarc**3"], "eliminate": ["n_B", "mu"]}
+  ],
+  "prediction": {
+    "expr": "(108*pi**2*B*hbarc**3)**(1/4)",
+    "unit": "joule",
+    "standard_range": [1.490681e-10, 3.2e-10],
+    "source": "Prediction: energy per baryon of the strange ground state g used in the Result. Its composition is u=d=s, so ys=1 > 0. This is the endpoint that sits below every nucleus and forces the level crossing. Model: bulk massless-quark MIT bag, with B^(1/4) in the Bodmer-Witten window of 145-162.8 MeV. In that window two-flavour ud matter is unbound and three-flavour uds matter is bound (Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984); Witten, Phys. Rev. D 30, 272 (1984)). This gives E_g of about 828-930.1 MeV. The model leaves out m_s and alpha_c; including them moves E_g up and narrows the window. standard_range: if the hypothesis is false, bulk strange quark matter is not bound relative to iron, so E/A >= E(56Fe)/56. From the AME2020 atomic mass of 56Fe, 55.934936 u (Wang et al., Chinese Phys. C 45, 030003 (2021)), that is 930.41 MeV = 1.490681e-10 J. The upper end, 3.2e-10 J (about 2 GeV), is a loose cap and not a physical bound. Only the lower edge matters for disjointness. The margin is about 0.3 MeV at the top of the window."
+  }
+}

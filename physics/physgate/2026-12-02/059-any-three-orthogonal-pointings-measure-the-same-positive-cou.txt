@@ -1,0 +1,4 @@
+prediction interval: [0.00319193, 0.013639] dimensionless
+FAIL units: count_residual_vs_cmb_prediction: Dimension(1/steradian) vs Dimension(1)
+FAIL prediction [0.00319193, 0.013639] overlaps standard physics [0, 0.005]: not testable against it
+PHYS GATE FAILED

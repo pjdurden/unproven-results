@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "v":        {"unit": "joule", "range": [3.944719e-8, 3.945039e-8]},
+    "M_LW":     {"unit": "joule", "range": [8.01088e-8, 2.403265e-7]},
+    "Gamma_LW": {"unit": "joule", "range": [9.613e-9, 2.7237e-7]},
+    "tau_adv":  {"unit": "second", "range": [3.8e-28, 1.1e-26]},
+    "r":        {"unit": "dimensionless", "range": [-1, -1]}
+  },
+  "equations": [
+    {"name": "total-norm sum rule forced by UV finiteness (Result, light pole + one partner)", "lhs": "1 + r", "rhs": "0"},
+    {"name": "width of heavy Lee-Wick Higgs partner from decays to longitudinal W+W- and ZZ (heavy-Higgs equivalence-theorem width, valid for M_LW <~ 1.5 TeV)", "lhs": "Gamma_LW", "rhs": "3*M_LW**3/(32*pi*v**2)"},
+    {"name": "Partner pole at M + i*Gamma/2 (upper half-plane): the t<0 tail of the decay-product amplitude has |exp(-i E0 t/hbar)|^2 = exp(Gamma t/hbar), so its e-folding time advance is hbar/Gamma", "lhs": "tau_adv", "rhs": "hbar/Gamma_LW"}
+  ],
+  "derivations": [
+    {"claim": ["r", "-1"], "eliminate": ["r"]},
+    {"claim": ["tau_adv", "32*pi*hbar*v**2/(3*M_LW**3)"], "eliminate": ["tau_adv", "Gamma_LW"]}
+  ],
+  "prediction": {
+    "expr": "32*pi*hbar*v**2/(3*M_LW**3)",
+    "unit": "second",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard local QFT is microcausal: retarded response functions vanish identically for t<0, so the acausal pre-production tail time is exactly 0. See J. S. Toll, Phys. Rev. 104, 1760 (1956) 'Causality and the Dispersion Relation'; R. F. Streater & A. S. Wightman, 'PCT, Spin and Statistics, and All That' (Benjamin, 1964). Inputs: hbar = 1.054571817e-34 J s exact (CODATA 2018); v = 246.22 GeV from G_F (PDG 2024); width formula Gamma(H->WW+ZZ) = 3 M^3/(32 pi v^2), A. Djouadi, Phys. Rept. 457, 1 (2008), arXiv:hep-ph/0503172; M_LW lower end of about 0.5 TeV from electroweak-precision bounds on the Lee-Wick Higgs partner (C. D. Carone & R. F. Lebed, Phys. Lett. B 668, 221 (2008), arXiv:0806.4555) and LHC heavy-scalar searches. The upper end of 1.5 TeV is where the perturbative width formula breaks down (Gamma ~ M), not a physical bound. Caveat: the predicted advance is about 4e-28 to 1e-26 s, far below any detector time resolution (about 1e-12 s) or vertex resolution (c*tau ~ 1e-19 to 3e-18 m vs about 1e-5 m). It is disjoint from standard physics in principle but not measurable at present."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "Zl": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "r":  {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "m":  {"unit": "joule", "range": [2.004163e-8, 2.007688e-8]},
+    "M":  {"unit": "joule", "range": [1.602176634e-7, 1.602176634e-5]},
+    "p2": {"unit": "joule**2", "range": [2.566970e-8, 2.566970e18]},
+    "D":  {"unit": "1/joule**2", "range": [1e-52, 1.0]}
+  },
+  "equations": [
+    {"name": "euclidean_propagator_light_plus_partner", "lhs": "D", "rhs": "Zl/(p2 + m**2) + r/(p2 + M**2)"},
+    {"name": "lee_wick_uv_finiteness_leading_1_over_p2_cancels", "lhs": "Zl + r", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["p2*D", "Zl + r - Zl*m**2/(p2 + m**2) - r*M**2/(p2 + M**2)"], "eliminate": ["D"]},
+    {"claim": ["r", "-Zl"], "eliminate": ["r"]},
+    {"claim": ["D", "Zl*(M**2 - m**2)/((p2 + m**2)*(p2 + M**2))"], "eliminate": ["D", "r"]}
+  ],
+  "prediction": {
+    "expr": "-Zl",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Kallen-Lehmann spectral representation: in a positive-metric Hilbert space every single-particle pole residue Z satisfies 0 <= Z <= 1, so no pole can have negative residue. G. Kallen, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I (CUP 1995), Sec. 10.7. Higgs mass m = 125.20 +/- 0.11 GeV from PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001), converted with 1 GeV = 1.602176634e-10 J. Partner mass M from about 1 TeV (LHC lower bounds on Lee-Wick partners) to 100 TeV. p2 runs from (1e6 GeV)^2 up to the Planck-scale cutoff (1e19 GeV)^2."
+  }
+}

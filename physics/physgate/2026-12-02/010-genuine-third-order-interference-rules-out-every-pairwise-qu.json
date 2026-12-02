@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "I3":    {"unit": "dimensionless", "range": [1e-6, 1e-2]},
+    "delta": {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "kappa": {"unit": "dimensionless", "range": [1e-5, 1e-2]},
+    "eps":   {"unit": "dimensionless", "range": [1e-5, 1e-2]}
+  },
+  "equations": [
+    {"name": "sorkin_kappa_normalization (Sinha et al. 2010: kappa = I3 / (|I_AB|+|I_BC|+|I_AC|), with delta the normalized pairwise-interference sum at the detector point)", "lhs": "kappa", "rhs": "I3/delta"},
+    {"name": "hypothesis_genuine_third_order_interference (I3 nonzero, a fraction eps of the pairwise interference; eps > 0 chosen as the sign convention, upper end set by the Sinha 2010 experimental bound |kappa| < 1e-2, lower end 1e-5 is a modeling choice because the hypothesis sets no minimum size)", "lhs": "I3", "rhs": "eps*delta"}
+  ],
+  "derivations": [
+    {"claim": ["kappa", "eps"], "eliminate": ["kappa", "I3"]}
+  ],
+  "prediction": {
+    "expr": "eps",
+    "unit": "dimensionless",
+    "standard_range": [-1e-2, 1e-2],
+    "source": "In standard quantum mechanics (Born rule holds) the ideal kappa is 0. In real three-slit experiments, exact solutions of the wave equation include non-classical 'looped' paths, which give a nonzero kappa that depends on geometry. Its size runs from far below 1e-6 for typical optical slits up to about 1e-2 in tailored geometries. Sources: R. Sawant, J. Samuel, A. Sinha, S. Sinha, U. Sinha, Phys. Rev. Lett. 113, 120406 (2014), arXiv:1308.2022; O. S. Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016); experimental bound |kappa| < 1e-2: U. Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. HONESTY NOTE: Sorkin's hypothesis (gr-qc/9401003) only says I3 != 0 and predicts no particular size. Every value it still allows, |kappa| <= 1e-2, sits inside what standard physics with looped paths can produce. So the prediction interval overlaps standard_range, and this gate should FAIL. The hypothesis is not distinguishable from standard physics by size alone without a calculation of the looped-path term for the specific setup."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.0e11, 1.0e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "r":     {"unit": "dimensionless", "range": [1.0, 1.7]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [3.0e15, 4.0e17]},
+    "S_rad": {"unit": "joule/kelvin", "range": [3.0e15, 7.0e17]}
+  },
+  "equations": [
+    {"name": "Bekenstein-Hawking entropy of the initial black hole (standard physics)", "lhs": "S_BH", "rhs": "4*pi*G*M**2*k_B/(hbar*c)"},
+    {"name": "Hypothesis: a pure infalling state ends as exactly thermal radiation, so its fine-grained (von Neumann) entropy equals the coarse-grained radiation entropy, r*S_BH with r >= 1 by the generalized second law and r ~ 4/3 to 1.6 from greybody emission (Zurek 1982; Page 1976)", "lhs": "S_rad", "rhs": "r*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_rad", "r*4*pi*G*M**2*k_B/(hbar*c)"], "eliminate": ["S_BH"]}
+  ],
+  "prediction": {
+    "expr": "r*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Unitary evaporation (hypothesis false): a pure initial state gives a pure final radiation state, so the fine-grained entropy after complete evaporation is exactly 0 (Page curve). D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. Hypothesis side: W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982); D. N. Page, Phys. Rev. D 13, 198 (1976); Unruh & Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140. The mass range is chosen for primordial black holes that would be finishing evaporation now. Caveat: measuring the fine-grained entropy of all the radiation is not feasible in practice, so the numbers are disjoint in principle but cannot be tested today."
+  }
+}

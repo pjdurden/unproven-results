@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "m_e":    {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_p":    {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "omega":  {"unit": "1/second", "range": [1.0, 1.0e4]},
+    "rho_e":  {"unit": "1/meter**3", "range": [1.0e29, 1.0e30]},
+    "rho_p":  {"unit": "1/meter**3", "range": [1.0e27, 1.0e30]},
+    "k_e":    {"unit": "1/(meter**3*kilogram)", "range": [1.0e58, 1.1e60]},
+    "k_p":    {"unit": "1/(meter**3*kilogram)", "range": [5.9e53, 6.0e56]},
+    "m_star": {"unit": "kilogram", "range": [-1.67262192647e-27, 9.1093837167e-31]},
+    "B":      {"unit": "tesla", "range": [-0.21, 1.2e-7]}
+  },
+  "equations": [
+    {"name": "electron London phase stiffness k_e = rho_e/m_e", "lhs": "k_e", "rhs": "rho_e/m_e"},
+    {"name": "proton London phase stiffness k_p = rho_p/m_p", "lhs": "k_p", "rhs": "rho_p/m_p"},
+    {"name": "stationarity of rotational mismatch energy E(x)=k_e(x-m_e)^2+k_p(x+m_p)^2", "lhs": "m_star*(k_e + k_p)", "rhs": "k_e*m_e - k_p*m_p"},
+    {"name": "London moment of rotating body with effective mass m_star", "lhs": "B", "rhs": "2*m_star*omega/e"}
+  ],
+  "derivations": [
+    {"claim": ["m_star*(k_e + k_p)", "rho_e - rho_p"], "eliminate": ["k_e", "k_p"]},
+    {"claim": ["m_star", "m_e - (m_e + m_p)/(1 + rho_e*m_p/(rho_p*m_e))"], "eliminate": ["k_e", "k_p", "m_star"]},
+    {"claim": ["B", "2*omega*(m_e - (m_e + m_p)/(1 + rho_e*m_p/(rho_p*m_e)))/e"], "eliminate": ["k_e", "k_p", "m_star", "B"]}
+  ],
+  "prediction": {
+    "expr": "m_e - (m_e + m_p)/(1 + rho_e*m_p/(rho_p*m_e))",
+    "unit": "kilogram",
+    "standard_range": [9.10847e-31, 9.11120e-31],
+    "source": "Standard (single electron condensate) London moment B = 2 m* omega / e with m* = bare electron mass up to ~1e-4 corrections: Tate, Cabrera, Felch, Anderson, Phys. Rev. Lett. 62, 845 (1989), Nb rotor, measured m*/m_e = 1.000084(21) vs BCS theory 0.999992; range taken as [0.9999, 1.0002] m_e. Constants: CODATA 2022 (m_e, m_p, e exact). rho_e from liquid metallic H density ~0.3-1.5 g/cm^3 at 1-5 Mbar (Babaev, Sudbo, Ashcroft, Nature 431, 666 (2004); cond-mat/0410408); rho_p lower bound 1e27 m^-3 (>=0.1% of protons condensed) is an assumption about the hypothesized state, not a measured value: the shift 1 - m*/m_e ~ (m_e+m_p) rho_p/(m_p rho_e) disappears as rho_p -> 0."
+  }
+}

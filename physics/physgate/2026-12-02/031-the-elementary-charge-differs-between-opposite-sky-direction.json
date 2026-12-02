@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":    {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":       {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2973e-3, 7.2976e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2971e-3, 7.2974e-3]},
+    "e2p":     {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "e2m":     {"unit": "coulomb**2", "range": [2.5668e-38, 2.5670e-38]},
+    "K":       {"unit": "coulomb**2", "range": [5.1339e-38, 5.1340e-38]}
+  },
+  "equations": [
+    {"name": "dipole_alpha_along_axis (hypothesis, n = d)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "dipole_alpha_against_axis (hypothesis, n = -d)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "fine_structure_definition_plus", "lhs": "e2p", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "fine_structure_definition_minus", "lhs": "e2m", "rhs": "4*pi*eps0*hbar*c*alpha_m"},
+    {"name": "antipodal_sum", "lhs": "K", "rhs": "e2p + e2m"}
+  ],
+  "derivations": [
+    {"claim": ["K", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["e2p", "e2m", "alpha_p", "alpha_m"]},
+    {"claim": ["e2p - e2m", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["e2p", "e2m", "alpha_p", "alpha_m"]},
+    {"claim": ["(e2p - e2m)/K", "A"], "eliminate": ["e2p", "e2m", "alpha_p", "alpha_m", "K"]}
+  ],
+  "prediction": {
+    "expr": "A",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics: alpha is one universal constant with no direction dependence (CODATA 2022, Mohr et al., Rev. Mod. Phys. 97, 025002 (2025), alpha = 7.2973525643(11)e-3). That makes the antipodal squared-charge asymmetry (e(d)^2 - e(-d)^2)/(e(d)^2 + e(-d)^2) exactly 0. Observations agree with zero, for example ESPRESSO, Murphy et al., A&A 658, A123 (2022): Delta alpha/alpha = (1.3 +/- 1.3) ppm. The A range is the 2-sigma interval from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907: A = 0.97 (+0.22, -0.20) x 10^-5."
+  }
+}

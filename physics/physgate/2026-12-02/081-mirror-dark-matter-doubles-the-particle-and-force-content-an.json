@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "T":     {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "Tp":    {"unit": "kelvin", "range": [0.0, 1.23]},
+    "x":     {"unit": "dimensionless", "range": [0.0, 0.452]},
+    "dN":    {"unit": "dimensionless", "range": [0.0, 0.31]},
+    "N0":    {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "Neff":  {"unit": "dimensionless", "range": [3.0438, 3.36]}
+  },
+  "equations": [
+    {"name": "mirror-to-ordinary photon temperature ratio (mirror sector is a separate thermal bath; BBN/CMB need it colder, x < ~0.45)",
+     "lhs": "x", "rhs": "Tp/T"},
+    {"name": "extra radiation from mirror photons (8/7*(11/4)**(4/3) per unit x**4) plus three mirror neutrino species (3 per unit x**4), after e+e- annihilation in both sectors (Berezhiani, Comelli, Villante 2001: dN ~ 7.4 x**4)",
+     "lhs": "dN", "rhs": "(8/7*(11/4)**(4/3) + 3)*x**4"},
+    {"name": "effective number of relativistic species = Standard Model value plus mirror contribution",
+     "lhs": "Neff", "rhs": "N0 + dN"}
+  ],
+  "derivations": [
+    {"claim": ["Neff", "N0 + (8/7*(11/4)**(4/3) + 3)*(Tp/T)**4"], "eliminate": ["dN", "x"]}
+  ],
+  "prediction": {
+    "expr": "N0 + (8/7*(11/4)**(4/3) + 3)*(Tp/T)**4",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard-Model N_eff = 3.0440 +/- 0.0002: Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726; Akita & Yamaguchi, JCAP 08 (2020) 012, arXiv:2005.07047. CMB temperature T = 2.72548 +/- 0.00057 K: Fixsen, ApJ 707 (2009) 916, arXiv:0911.1955. Upper bound on Tp/T (~0.45, from Planck 2018 N_eff = 2.99 +0.34/-0.33 at 95% CL, arXiv:1807.06209) and the mirror dN ~ 7.4 x^4 formula: Berezhiani, Comelli, Villante, PLB 503 (2001) 362, arXiv:hep-ph/0008105. Honesty note: nothing sets a lower bound on Tp/T, so the honest range for Tp starts at 0. At Tp -> 0 the prediction becomes the standard value, so these intervals overlap and the gate is expected to FAIL on disjointness. Mirror matter predicts N_eff > 3.0442 only if Tp/T > ~0.086, and no current constraint requires that."
+  }
+}

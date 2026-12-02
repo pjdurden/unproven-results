@@ -1,0 +1,23 @@
+{
+  "note": "Only Part 2 of the Result (n = 0, no scalar fields) gives a number, so this spec tests only that part. Under the hypothesis with no scalar fields, the vacuum energy is a constant Lambda. That point is trivially a local minimum, so Lambda <= 0. The Friedmann constraint then forces Lambda = 0 and H = 0, which is why rho_vac, Lambda and H all have the range [0, 0]. The observed H0 is nonzero, which rules out the hypothesis together with no scalar fields. It does not rule out the swampland conjecture itself, which allows a rolling scalar such as quintessence. Part 1 (confining potentials reach V <= 0) gives no number and is not checked here.",
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "rho_vac": {"unit": "kilogram/meter**3", "range": [0, 0]},
+    "Lambda":  {"unit": "1/meter**2", "range": [0, 0]},
+    "H":       {"unit": "1/second", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "Friedmann constraint, flat FRW, no scalar fields (kinetic sum empty; vacuum mass density only)", "lhs": "H**2", "rhs": "8*pi*G*rho_vac/3"},
+    {"name": "Cosmological constant from vacuum mass density", "lhs": "Lambda", "rhs": "8*pi*G*rho_vac/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["H**2", "Lambda*c**2/3"], "eliminate": ["rho_vac"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(Lambda*c**2/3)",
+    "unit": "1/second",
+    "standard_range": [2.10e-18, 2.47e-18],
+    "source": "Present-day Hubble rate H0, taken as 65-76 km/s/Mpc (1 km/s/Mpc = 3.2408e-20 1/s) to cover both sides of the Hubble tension. Planck 2018 results VI: H0 = 67.4 +/- 0.5 km/s/Mpc (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209). SH0ES: H0 = 73.04 +/- 1.04 km/s/Mpc (Riess et al., ApJL 934, L7 (2022), arXiv:2112.04510)."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "l_P":    {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "k":      {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "sigma":  {"unit": "meter**2", "range": [2.6e-71, 2.7e-69]},
+    "P":      {"unit": "1/meter**2", "range": [2.9e67, 3.1e69]},
+    "dP":     {"unit": "1/meter**4", "range": [-1.6e140, -8.0e135]},
+    "d_S":    {"unit": "dimensionless", "range": [1.5, 2.1]},
+    "h":      {"unit": "1/meter**2", "range": [2.1e64, 2.6e68]},
+    "hprime": {"unit": "1/meter**4", "range": [-1.0e140, -1.0e133]},
+    "s":      {"unit": "dimensionless", "range": [-1.1, -0.5]}
+  },
+  "equations": [
+    {"name": "diffusion_time_at_planck_scale", "lhs": "sigma", "rhs": "k*l_P**2"},
+    {"name": "spectral_dimension_definition", "lhs": "d_S", "rhs": "-2*sigma*dP/P"},
+    {"name": "h_definition", "lhs": "h", "rhs": "sigma*P**2"},
+    {"name": "h_product_rule", "lhs": "hprime", "rhs": "P**2 + 2*sigma*P*dP"},
+    {"name": "log_slope_of_h", "lhs": "s", "rhs": "sigma*hprime/h"}
+  ],
+  "derivations": [
+    {"claim": ["hprime", "P**2*(1 - d_S)"], "eliminate": ["hprime", "dP"]},
+    {"claim": ["s", "1 - d_S"], "eliminate": ["s", "h", "hprime", "dP"]}
+  ],
+  "prediction": {
+    "expr": "1 - d_S",
+    "unit": "dimensionless",
+    "standard_range": [-3.0, -3.0],
+    "source": "On a smooth 4-manifold the heat-kernel trace is P(sigma) = (4*pi*sigma)**(-2) * (a_0 + a_2*sigma + ...) (Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138). At Planck-scale sigma the curvature corrections are negligible, so d_S = 4 and the log-slope of h = sigma*P^2 is 1 - 4 = -3. The hypothesis range d_S in [1.5, 2.1] covers the CDT measurement 1.80 +/- 0.25 (Ambjorn, Jurkiewicz, Loll, PRL 95 (2005) 171301), later CDT values near 1.5 (Coumbe & Jurkiewicz, JHEP 03 (2015) 151), and the value 2 from asymptotic safety and Horava-Lifshitz gravity (Carlip, arXiv:1705.05417). CAVEAT: the Lean Result (P diverges, sigma*P^2 > c) also holds in standard 4D physics, where P ~ sigma^-2. Only this exponent tells the two apart, and it is not currently measurable."
+  }
+}

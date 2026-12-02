@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":      {"unit": "kelvin", "range": [2.72491, 2.72605]},
+    "Delta_T": {"unit": "kelvin", "range": [0.00336010, 0.00336406]},
+    "x":       {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha":   {"unit": "dimensionless", "range": [1.20, 1.32]},
+    "D_obs":   {"unit": "dimensionless", "range": [0.0122, 0.0189]},
+    "v_cmb":   {"unit": "meter/second", "range": [369000, 371000]},
+    "v_mat":   {"unit": "meter/second", "range": [600000, 1000000]},
+    "D_res":   {"unit": "dimensionless", "range": [-0.05, 0.05]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic_dipole (first order in v/c): CMB temperature dipole amplitude from observer velocity relative to CMB frame",
+     "lhs": "Delta_T", "rhs": "T0*v_cmb/c"},
+    {"name": "ellis_baldwin: number-count dipole amplitude from observer velocity relative to matter frame",
+     "lhs": "D_obs", "rhs": "(2 + x*(1 + alpha))*v_mat/c"},
+    {"name": "residual dipole amplitude: observed counts minus counts predicted from the CMB map (velocities taken collinear; Secrest+2021 find the quasar and CMB dipole directions about 28 deg apart, so the vector residual is at least this large)",
+     "lhs": "D_res", "rhs": "(2 + x*(1 + alpha))*(v_mat - v_cmb)/c"}
+  ],
+  "derivations": [
+    {"claim": ["D_res", "D_obs - (2 + x*(1 + alpha))*Delta_T/T0"],
+     "eliminate": ["D_res", "v_mat", "v_cmb"]}
+  ],
+  "prediction": {
+    "expr": "D_obs - (2 + x*(1 + alpha))*Delta_T/T0",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.003],
+    "source": "With the cosmological principle holding, matter and the CMB share a rest frame (v_mat = v_cmb), so the kinematic part of the residual is exactly zero. What is left is the intrinsic clustering (structure) dipole of a z~1-2 quasar/radio sample in LCDM, which is of order 1e-3 or smaller: Tiwari & Nusser 2016, JCAP 03, 062 (arXiv:1509.02532); Rameez et al. 2018, MNRAS 477, 1772 (arXiv:1712.03444). Kinematic expectation for CatWISE2020 quasars (x=1.7, alpha=1.26): D_kin = 0.0072, observed D = 0.01554, Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826). CMB dipole: Delta_T = 3362.08 +/- 0.99 uK, Planck 2018 I, A&A 641, A1 (arXiv:1807.06205). T0 = 2.72548 +/- 0.00057 K, Fixsen 2009, ApJ 707, 916 (arXiv:0911.1955). D_obs range is about +/-2 sigma around the Secrest value. Contrary evidence: DESI 2026 finds no significant excess (A&A 2026, aa56955-25; arXiv:2510.23769)."
+  }
+}

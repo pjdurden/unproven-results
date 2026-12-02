@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "alpha_p": {"unit": "kilogram*meter**2/second**2", "range": [-1e-20, -1e-25]},
+    "beta_p":  {"unit": "kilogram*meter**5/second**2", "range": [1.25e-50, 1e-45]},
+    "n_ps":    {"unit": "1/meter**3", "range": [1e20, 8e29]},
+    "f_p":     {"unit": "kilogram/(meter*second**2)", "range": [-4e9, -5e-6]},
+    "Lam_p":   {"unit": "1/meter**2", "range": [1.9e3, 1.6e13]},
+    "mu0":     {"unit": "kilogram*meter/(second**2*ampere**2)", "range": [1.25663706e-6, 1.25663707e-6]},
+    "e":       {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_p":     {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]}
+  },
+  "equations": [
+    {"name": "GL minimiser of the proton condensate (Result step 2: rho = -alpha/beta, nonzero only if alpha < 0)", "lhs": "n_ps", "rhs": "-alpha_p/beta_p"},
+    {"name": "GL free-energy density of the proton condensate at its minimiser", "lhs": "f_p", "rhs": "alpha_p*n_ps + beta_p/2*n_ps**2"},
+    {"name": "London superfluid stiffness of the proton condensate, 1/lambda_p^2 = mu0 n_ps e^2 / m_p", "lhs": "Lam_p", "rhs": "mu0*n_ps*e**2/m_p"}
+  ],
+  "derivations": [
+    {"claim": ["f_p", "-alpha_p**2/(2*beta_p)"], "eliminate": ["n_ps"]},
+    {"claim": ["Lam_p", "mu0*(-alpha_p/beta_p)*e**2/m_p"], "eliminate": ["n_ps"]}
+  ],
+  "prediction": {
+    "expr": "mu0*(-alpha_p/beta_p)*e**2/m_p",
+    "unit": "1/meter**2",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, standard physics treats the protons in dense liquid hydrogen as a normal, non-condensed fluid. They have no proton Meissner response, so the inverse squared proton London penetration depth is 0 and only the electrons screen. See J. M. McMahon, M. A. Morales, C. Pierleoni, D. M. Ceperley, 'The properties of hydrogen and helium under extreme conditions', Rev. Mod. Phys. 84, 1607 (2012), and E. Babaev, A. Sudbo, N. W. Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408, for the two-component condensate alternative. CODATA 2018 values are used for mu0, e and m_p. Caveat: no measurement or calculation fixes alpha_p and beta_p. The upper bound on n_ps is the total proton density at 1-5 Mbar (about 0.7-1.3 g/cm^3, so n is at most about 8e29 m^-3). The lower bound of 1e20 m^-3 (alpha_p of at most -1e-25 J, about k_B times 10 mK) is an assumed detectability floor and is not derived. The Lean Result only guarantees n_ps > 0, so the gap from [0,0] depends on that assumption."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e12, 1e41]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c0":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "S":    {"unit": "dimensionless", "range": [1e40, 1e92]},
+    "P":    {"unit": "dimensionless", "range": [0, 1]},
+    "cmax": {"unit": "dimensionless", "range": [0.5, 1]}
+  },
+  "equations": [
+    {"name": "Bekenstein-Hawking entropy in units of k_B (log of the effective dimension of the final radiation state)", "lhs": "S", "rhs": "4*pi*G*M**2/(hbar*c0)"},
+    {"name": "Hypothesis (Hawking, non-unitary): radiation is maximally mixed over dimension exp(S), so purity Tr(sigma^2) = exp(-S)", "lhs": "P", "rhs": "exp(-S)"},
+    {"name": "Result (Lean `main`): ceiling on <chi|D(sigma)|chi> for every unital positive decoder D", "lhs": "cmax", "rhs": "(1 + P)/2"}
+  ],
+  "derivations": [
+    {"claim": ["P", "exp(-4*pi*G*M**2/(hbar*c0))"], "eliminate": ["S"]},
+    {"claim": ["cmax", "(1 + exp(-4*pi*G*M**2/(hbar*c0)))/2"], "eliminate": ["S", "P"]}
+  ],
+  "prediction": {
+    "expr": "(1 + exp(-4*pi*G*M**2/(hbar*c0)))/2",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "Page, D. N., 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. If evaporation is unitary, the final radiation is the pure state U|psi>, so the unital positive decoder D(X) = U^dagger X U passes the pure-state test chi = psi with probability exactly 1. Constants: CODATA 2022 (G = 6.67430(15)e-11; hbar and c are exact). M lower bound of 1e12 kg is roughly the smallest primordial black hole surviving to today, about 5e11 kg (Carr, Kohri, Sendouda, Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297). Caveat: the Lean result only gives purity < 1. The value P = exp(-S_BH) is the Hawking/Page maximal-mixing model (thermal radiation actually gives purity exp(-kappa*S) with kappa of order 1). Because S >= 1e40, any kappa of order 1 still leaves cmax = 0.5 to double precision."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "P":     {"unit": "dimensionless", "range": [0.9, 1.0]},
+    "Sy":    {"unit": "joule*second", "range": [4.745573e-35, 5.272860e-35]},
+    "C_std": {"unit": "joule**2*second**2", "range": [5.00454e-69, 5.56061e-69]},
+    "R_std": {"unit": "joule**2*second**2", "range": [2.50227e-69, 2.78031e-69]},
+    "C_hyp": {"unit": "joule**2*second**2", "range": [0, 0]},
+    "R_hyp": {"unit": "joule**2*second**2", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "spin-1/2 prepared along +y with polarization P: <S_y> = P*hbar/2", "lhs": "Sy", "rhs": "P*hbar/2"},
+    {"name": "standard QM: |<[S_x,S_z]>| = |<-i*hbar*S_y>| = hbar*<S_y>", "lhs": "C_std", "rhs": "hbar*Sy"},
+    {"name": "Robertson bound, standard QM: Delta S_x * Delta S_z >= |<[S_x,S_z]>|/2", "lhs": "R_std", "rhs": "C_std/2"},
+    {"name": "Lean Result under the hypothesis (S_x, S_z taken as pointer observables): [A_k(s),A_l(s')] psi(t) = 0, so <psi,[S_x,S_z] psi> = 0", "lhs": "C_hyp", "rhs": "0*hbar*Sy"},
+    {"name": "Robertson bound on the actual (ontological) state under the hypothesis", "lhs": "R_hyp", "rhs": "C_hyp/2"}
+  ],
+  "derivations": [
+    {"claim": ["R_std", "P*hbar**2/4"], "eliminate": ["C_std", "Sy"]},
+    {"claim": ["R_hyp", "0"], "eliminate": ["C_hyp", "Sy"]}
+  ],
+  "prediction": {
+    "expr": "0*P*hbar**2",
+    "unit": "joule**2*second**2",
+    "standard_range": [2.50227e-69, 2.78031e-69],
+    "source": "H. P. Robertson, 'The Uncertainty Principle', Phys. Rev. 34, 163 (1929); J. J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge, 2020), Sec. 1.4 (spin-1/2 commutator [S_x,S_z] = -i*hbar*S_y). For a spin-1/2 state polarized along +y with P in [0.9, 1], the standard Robertson bound is P*hbar^2/4. CAVEAT, so the gate result is not overread: the hypothesis value of 0 applies only to the unobservable ontological state psi(t), and only if S_x and S_z are both 'pointer' observables. In 't Hooft's framework (arXiv:1405.1548) spin components are not beables, and laboratory ensembles reproduce the Born-rule statistics, so the measured Delta S_x * Delta S_z is the same as in standard QM. 'Disjoint' here therefore means a formal contradiction with the Lean Result, not an experimentally distinguishable prediction. The hypothesis is still untestable, as its own status line says."
+  }
+}
