@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "E":   {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire: the deterministic swap oscillator gives probability 1 to the true past/future state", "lhs": "P", "rhs": "1"},
+    {"name": "cut repertoire: the target's only input is replaced by uniform noise, so the true state gets probability 1/2", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic difference at the true state; other states have P=0 and add nothing, so this is the maximum and, with both cuts equal, the minimum over cuts", "lhs": "Phi", "rhs": "P*log(P/Q)"},
+    {"name": "HYPOTHESIS (IIT): quantity of experience equals Phi", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P", "Q"]},
+    {"claim": ["E", "log(2)"], "eliminate": ["P", "Q", "Phi"]}
+  ],
+  "prediction": {
+    "expr": "Phi",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599453, 0.6931471805599453],
+    "source": "Phi is a deterministic function of the circuit's transition probability matrix, so standard physics with the hypothesis false gives the same value, ln 2 nats, for this oscillator. Definitions: Oizumi, Albantakis & Tononi, PLoS Comput Biol 10(5):e1003588 (2014), doi:10.1371/journal.pcbi.1003588; Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023), doi:10.1371/journal.pcbi.1011465. The hypothesis adds only unmeasured phenomenal facts: that E (quantity of experience) = Phi and that both ticks have the same quality. No physical observable separates the two cases. Tononi's IIT, as tested adversarially in Cogitate Consortium, Nature 642:133-142 (2025), PMID 40307561, makes predictions about neural correlates, not about this circuit. So the prediction interval equals standard_range. This gate SHOULD FAIL. The result is a metaphysical consequence, not a physics prediction."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "f":     {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R_s":   {"unit": "meter", "range": [2.2e-3, 0.178]},
+    "R_max": {"unit": "meter", "range": [0.1772, 0.1775]}
+  },
+  "equations": [
+    {"name": "few_earth_masses (hypothesis: m = f*M_E with 1/2 <= f <= 20)", "lhs": "m", "rhs": "f*M_E"},
+    {"name": "schwarzschild_radius (hypothesis: body lies inside 2Gm/c^2)", "lhs": "R_s", "rhs": "2*G*m/c**2"},
+    {"name": "size_bound (Result: radius <= 40 G M_E / c^2)", "lhs": "R_max", "rhs": "40*G*M_E/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["R_s", "2*G*f*M_E/c**2"], "eliminate": ["m"]},
+    {"claim": ["R_max", "20*R_s/f"], "eliminate": ["m", "R_s", "R_max"]}
+  ],
+  "prediction": {
+    "expr": "40*G*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 1.0e8],
+    "source": "If the hypothesis is false, the 0.5-20 Earth-mass body is an ordinary planet. Its radius is set by its composition. The lower bound is the densest case, a pure-iron planet: Seager, Kuchner, Hier-Majumder & Militzer 2007, ApJ 669, 1279, 'Mass-Radius Relationships for Solid Exoplanets' (arXiv:astro-ph/0707.2895), gives about 0.6 R_Earth (about 3.8e6 m) at 0.5 M_Earth, and rocky or icy bodies are larger. The upper bound is a gas-rich planet of up to 20 M_Earth, which stays below about 1e8 m (Lopez & Fortney 2014, ApJ 792, 1, arXiv:1311.0329). The Planet Nine mass of about 5-10 M_Earth is from Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103)."
+  }
+}

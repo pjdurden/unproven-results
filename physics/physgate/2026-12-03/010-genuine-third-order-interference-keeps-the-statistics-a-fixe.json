@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "kappa":   {"unit": "dimensionless", "range": [1e-12, 1e-2]},
+    "delta":   {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "I3":      {"unit": "dimensionless", "range": [1e-15, 1e-2]},
+    "epsilon": {"unit": "dimensionless", "range": [1e-16, 1.5e-3]}
+  },
+  "equations": [
+    {"name": "Sorkin normalised third-order parameter (kappa = I3 / sum of |pairwise interference terms| at the pixel)", "lhs": "kappa", "rhs": "I3/delta"},
+    {"name": "Uniform gap from every Born-rule model (Result, proof of main: eps = |I3|/7, sign of I3 taken positive w.l.o.g.)", "lhs": "epsilon", "rhs": "I3/7"}
+  ],
+  "derivations": [
+    {"claim": ["epsilon", "kappa*delta/7"], "eliminate": ["epsilon", "I3"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-0.03, 0.03],
+    "source": "Hypothesis false (Born rule exact): the ideal single-path value is kappa = 0, but standard QM with non-classical (looped) Feynman paths gives kappa != 0 in real slit geometries. Sawant, Samuel, Sinha, Sinha & Sinha, PRL 113, 120406 (2014), arXiv:1308.2022; observed at the ~1e-2 level with plasmon-enhanced looped paths, Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016), arXiv:1610.03520. The range of the hypothesis kappa is capped by the three-slit bound |kappa| <~ 1e-2, Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. The hypothesis sets no lower bound on |kappa|; 1e-12 is a placeholder > 0. Expected gate outcome: FAIL. Every value the hypothesis still allows lies inside the range that standard physics allows from looped-path corrections, so the prediction is not disjoint from standard physics."
+  }
+}

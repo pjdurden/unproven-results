@@ -1,0 +1,42 @@
+{
+  "symbols": {
+    "alpha0":   {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":        {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "e":        {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":     {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "hbar":     {"unit": "joule*second", "range": [1.0545718176e-34, 1.0545718177e-34]},
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "c1":       {"unit": "dimensionless", "range": [-1, 1]},
+    "c2":       {"unit": "dimensionless", "range": [-1, 1]},
+    "c3":       {"unit": "dimensionless", "range": [-1, 1]},
+    "alpha_p1": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m1": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_p2": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m2": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_p3": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m3": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]}
+  },
+  "equations": [
+    {"name": "fine-structure constant (mean value), alpha = e^2/(4 pi eps0 hbar c)", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole law, axis 1 forward",  "lhs": "alpha_p1", "rhs": "alpha0*(1 + A*c1)"},
+    {"name": "dipole law, axis 1 backward", "lhs": "alpha_m1", "rhs": "alpha0*(1 - A*c1)"},
+    {"name": "dipole law, axis 2 forward",  "lhs": "alpha_p2", "rhs": "alpha0*(1 + A*c2)"},
+    {"name": "dipole law, axis 2 backward", "lhs": "alpha_m2", "rhs": "alpha0*(1 - A*c2)"},
+    {"name": "dipole law, axis 3 forward",  "lhs": "alpha_p3", "rhs": "alpha0*(1 + A*c3)"},
+    {"name": "dipole law, axis 3 backward", "lhs": "alpha_m3", "rhs": "alpha0*(1 - A*c3)"},
+    {"name": "Parseval for an orthonormal triad with unit dipole axis d (c_i = u_i . d)", "lhs": "c1**2 + c2**2 + c3**2", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_p1 - alpha_m1", "2*alpha0*A*c1"], "eliminate": ["alpha_p1", "alpha_m1"]},
+    {"claim": ["alpha_p2 - alpha_m2", "2*alpha0*A*c2"], "eliminate": ["alpha_p2", "alpha_m2"]},
+    {"claim": ["alpha_p3 - alpha_m3", "2*alpha0*A*c3"], "eliminate": ["alpha_p3", "alpha_m3"]},
+    {"claim": ["(alpha_p1 - alpha_m1)**2 + (alpha_p2 - alpha_m2)**2 + (alpha_p3 - alpha_m3)**2", "4*alpha0**2*A**2"],
+     "eliminate": ["alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "alpha_p3", "alpha_m3", "c3"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics (local position invariance of the Einstein equivalence principle; alpha a universal constant, CODATA 2022 alpha = 7.2973525643(11)e-3, Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)) makes alpha the same in every direction, so every front-back difference and their sum P is exactly 0; see J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. The hypothesis range for A is the 1-sigma dipole amplitude (0.97 +0.22/-0.20)e-5 of Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. It is contested: Murphy et al., A&A 658, A123 (2022) (ESPRESSO) and Wilczynska et al., Sci. Adv. 6, eaay9672 (2020) found no significant variation. The predicted P is about 1.3e-14 to 3.0e-14, far below the resolution of any current single measurement."
+  }
+}

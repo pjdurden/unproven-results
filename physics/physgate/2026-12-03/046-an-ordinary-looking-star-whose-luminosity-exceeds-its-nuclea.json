@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "m": {"unit": "kilogram", "range": [1.989e23, 1.989e26]},
+    "lam": {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "eff": {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "acc": {"unit": "kilogram/second", "range": [0.0, 1.0e12]},
+    "L": {"unit": "watt", "range": [1.9e26, 7.7e26]},
+    "Lnuc": {"unit": "watt", "range": [0.0, 7.7e26]},
+    "Lgrav": {"unit": "watt", "range": [-1.0e25, 1.0e25]},
+    "Lacc": {"unit": "watt", "range": [0.0, 7.7e26]}
+  },
+  "equations": [
+    {"name": "energy balance (World.energy, single hole in core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion power (StellarData.Lacc)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "Eddington-limited accretion, lam = Lacc/L_Edd <= 1 (World.eddington)", "lhs": "Lacc", "rhs": "lam*4*pi*G*c*m/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["L - Lnuc - Lgrav", "lam*4*pi*G*c*m/kappa"], "eliminate": ["L", "Lacc"]},
+    {"claim": ["acc", "lam*4*pi*G*m/(kappa*eff*c)"], "eliminate": ["Lacc"]},
+    {"claim": ["(L - Lnuc - Lgrav)/L", "lam*4*pi*G*c*m/(kappa*(Lnuc + Lgrav + lam*4*pi*G*c*m/kappa))"], "eliminate": ["L", "Lacc"]}
+  ],
+  "prediction": {
+    "expr": "lam*4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [-0.25, 0.20],
+    "source": "Fractional energy-budget shortfall f = 1 - (Lnuc+Lgrav)/L. In standard physics energy conservation makes f = 0 exactly, and only measurement error widens it. The bound comes from the global solar-neutrino fit: L_sun(neutrino-inferred)/L_sun(photon) = 1.04 +0.07/-0.08 at 1 sigma (Bergstrom, Gonzalez-Garcia, Maltoni, Pena-Garay, Serenelli & Song, JHEP 03 (2016) 132, arXiv:1601.00972), widened to about 3 sigma. Consistent with the Borexino pp-neutrino measurement, Nature 512, 383 (2014). Lgrav for the present Sun is < 1e-3 L_sun (standard solar models). CODATA 2018 G; c exact. kappa runs from electron scattering, 0.02(1+X) m^2/kg, up to solar-core radiative opacity, about 0.2 m^2/kg. The hole-mass range 1e-7 to 1e-4 M_sun covers the central-hole masses discussed for ~1 M_sun Hawking stars (Bellinger, Caplan et al., arXiv:2312.07647). lam and eff are not fixed by the hypothesis; eff runs up to 0.42, the maximal-spin ISCO value. Caveat: the only direct neutrino test is the Sun, which the authors expect has no hole. With these honest ranges the predicted interval for f runs from about 1e-5 to above 1, so it overlaps standard_range, and the gate is expected to FAIL. The hypothesis forces only f > 0 and sets no lower bound on the accretion fraction."
+  }
+}

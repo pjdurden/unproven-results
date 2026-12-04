@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "n_b":    {"unit": "1/meter**3", "range": [1e-1, 1e120]},
+    "n_bbar": {"unit": "1/meter**3", "range": [1e-1, 1e120]},
+    "A":      {"unit": "dimensionless", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "CPT mirror of species densities at the Bang (Hypothesis clause 2 at tau=0: density(s,0) = density(conj s,0), s = baryon species)", "lhs": "n_b", "rhs": "n_bbar"},
+    {"name": "definition of the net baryon asymmetry at the Bang", "lhs": "A", "rhs": "(n_b - n_bbar)/(n_b + n_bbar)"}
+  ],
+  "derivations": [
+    {"claim": ["A", "0"], "eliminate": ["n_bbar"]}
+  ],
+  "prediction": {
+    "expr": "A",
+    "unit": "dimensionless",
+    "standard_range": [-1, 1],
+    "source": "Without the CPT-mirror hypothesis, standard cosmology does not fix the baryon asymmetry at the initial singularity. Any initial asymmetry in [-1,1] (the full range, by definition) is allowed, because inflation dilutes it and Sakharov-type baryogenesis later produces the observed eta = n_B/n_gamma = (6.12 +/- 0.04)e-10. See A. D. Sakharov, JETP Lett. 5, 24 (1967); E. W. Kolb & M. S. Turner, The Early Universe (Addison-Wesley, 1990), ch. 6; Planck 2018 VI, A&A 641, A6 (2020); PDG 2024 Review 'Big-Bang Nucleosynthesis'. NOTE: the predicted value A = 0 lies inside this range, so this gate should FAIL. The Lean result (entropy minimum at the Bang, B(0) = L(0) = 0) does not distinguish the hypothesis from standard physics. The BFT dark-matter mass of 4.8e8 GeV is not derived in this Result, and standard physics allows that mass too."
+  }
+}

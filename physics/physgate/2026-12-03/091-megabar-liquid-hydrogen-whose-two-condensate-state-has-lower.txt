@@ -1,0 +1,5 @@
+FAIL units: gain of two-condensate state over best single-condensate state F(rho_e, 0): Dimension(energy/length**3) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: f_e = -alpha_e**2/(2*beta_e)
+FAIL algebra: derivation 2 does not follow: f_p = -alpha_p**2/(2*beta_p)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

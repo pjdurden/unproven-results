@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "M_E":   {"unit": "kilogram", "range": [3.0e22, 5.4e25]},
+    "L_acc": {"unit": "watt", "range": [3.828e23, 3.828e26]},
+    "eff":   {"unit": "dimensionless", "range": [1.0e-3, 0.42]},
+    "mdot":  {"unit": "kilogram/second", "range": [1.0e7, 4.3e12]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.020, 0.035]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "accretion power radiated by the core hole (Lacc = eff*acc*c^2)", "lhs": "L_acc", "rhs": "eff*mdot*c**2"},
+    {"name": "Eddington mass of the accretion power (eddington axiom rearranged)", "lhs": "M_E", "rhs": "kappa*L_acc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["M_E", "kappa*eff*mdot*c/(4*pi*G)"], "eliminate": ["L_acc"]}
+  ],
+  "prediction": {
+    "expr": "kappa*L_acc/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [0, 0],
+    "source": "Standard stellar structure has no accreting compact object in the core. The energy equation is L = L_nuc + L_grav only (Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed., Springer 2012, ch. 4), so L_acc = 0 and the Eddington-mass floor kappa*L_acc/(4 pi G c) = 0 kg. Ranges used: L_acc from 1e-3 to 1 L_sun (IAU 2015 B3 nominal L_sun = 3.828e26 W), in the range of the Hawking-star models of Bellinger, Caplan et al. 2023, ApJ 959, 113 (arXiv:2312.07647). kappa is electron-scattering opacity 0.02(1+X) m^2/kg for X between 0 and 0.75. G is CODATA 2018 at plus or minus 1 sigma; c is exact. CAVEAT: this floor (at most about 5e25 kg, under 3e-5 M_sun) is far below the hydrogen-burning minimum stellar mass of about 0.075 M_sun. The 'disjoint' result only restates that L_acc > 0. It does not give a mass or luminosity that observation could tell apart from standard stars."
+  }
+}

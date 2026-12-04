@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P1":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q1":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "E":   {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire of self-copying ON bit puts probability 1 on actual state (lemmas C1, E1)", "lhs": "P1", "rhs": "1"},
+    {"name": "cut repertoire (self-loop replaced by uniform noise) puts probability 1/2 on actual state (lemmas C2, E2)", "lhs": "Q1", "rhs": "1/2"},
+    {"name": "intrinsic difference at the actual state, both cause and effect sides (phiCut_self, single admissible cut so Phi equals it)", "lhs": "Phi", "rhs": "P1*log(P1/Q1)"},
+    {"name": "HYPOTHESIS (IIT, Tononi 2004): quantity of experience equals integrated information", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["Phi", "P1", "Q1"]},
+    {"claim": ["E", "log(2)"], "eliminate": ["E", "Phi", "P1", "Q1"]}
+  ],
+  "prediction": {
+    "expr": "E",
+    "unit": "dimensionless",
+    "standard_range": [0.6931, 0.6932],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023), doi:10.1371/journal.pcbi.1011465; Tononi G., BMC Neuroscience 5:42 (2004). HONESTY NOTE: Phi is a function of the transition matrix alone, so it equals ln 2 (0.693147 nats) for this system whether or not IIT is true. Standard physics computes the same number. It has no operational, SI-measurable observable for 'quantity of experience' E, so it does not constrain E to differ from ln 2 and cannot rule that value out. The standard range is therefore Phi's hypothesis-independent value. It overlaps the prediction, and this gate is expected to FAIL: the Result is a metaphysical identification, not a physically testable departure from standard physics. Cogitate Consortium, Nature 642:133-142 (2025), PMID 40307561, tested IIT using neural correlates, not by measuring E."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":        {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6746e-11]},
+    "N":        {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "E_P":      {"unit": "joule", "range": [1.9559e9, 1.9563e9]},
+    "Lambda":   {"unit": "joule", "range": [6.1e-8, 6.3e-7]},
+    "y_t":      {"unit": "dimensionless", "range": [0.93, 1.0]},
+    "delta_mh2":{"unit": "joule**2", "range": [1.2e-16, 1.6e-14]}
+  },
+  "equations": [
+    {"name": "planck_energy", "lhs": "E_P**2", "rhs": "hbar*c**5/G"},
+    {"name": "species_bound (Dvali)", "lhs": "Lambda**2*N", "rhs": "E_P**2"},
+    {"name": "top_loop_higgs_shift", "lhs": "delta_mh2", "rhs": "3*y_t**2*Lambda**2/(8*pi**2)"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2", "hbar*c**5/(G*N)"], "eliminate": ["E_P"]},
+    {"claim": ["delta_mh2", "3*y_t**2*hbar*c**5/(8*pi**2*G*N)"], "eliminate": ["E_P", "Lambda"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c**5/(G*N))",
+    "unit": "joule",
+    "standard_range": [6.0e7, 2.0e9],
+    "source": "With the hypothesis false, the species count is roughly the Standard Model's (about 1e2 degrees of freedom, allowing up to about 1e3 with hidden sectors). The quantum-gravity cutoff is then E_P/sqrt(N), between about 3.9e17 GeV (6.2e7 J) and E_P = 1.22e19 GeV (1.956e9 J). Planck energy E_P = sqrt(hbar c^5/G) is from CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). The species bound Lambda = M_P/sqrt(N) is from Dvali, arXiv:0706.2050 and Dvali & Redi, arXiv:0710.4344."
+  },
+  "notes": "The predicted Lambda is 6.2e-8 to 6.2e-7 J, which is about 0.39 to 3.9 TeV. LHC searches have already excluded semiclassical black holes in this range: CMS, JHEP 11 (2018) 042, arXiv:1805.06013, puts the minimum black-hole mass above about 9 to 10 TeV, and ATLAS reports similar limits. So the 'mild Higgs tuning' result with N in [1e31, 1e33] is already ruled out by experiment. Passing this gate only shows that the prediction differs from standard physics. It does not show that the prediction is still viable."
+}

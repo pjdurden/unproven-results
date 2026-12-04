@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "pA":    {"unit": "dimensionless", "range": [0, 1]},
+    "pB":    {"unit": "dimensionless", "range": [0, 1]},
+    "pC":    {"unit": "dimensionless", "range": [0, 1]},
+    "pAB":   {"unit": "dimensionless", "range": [0, 1]},
+    "pBC":   {"unit": "dimensionless", "range": [0, 1]},
+    "pAC":   {"unit": "dimensionless", "range": [0, 1]},
+    "pABC":  {"unit": "dimensionless", "range": [0, 1]},
+    "kAA":   {"unit": "dimensionless", "range": [0, 1]},
+    "kBB":   {"unit": "dimensionless", "range": [0, 1]},
+    "kCC":   {"unit": "dimensionless", "range": [0, 1]},
+    "kAB":   {"unit": "dimensionless", "range": [-1, 1]},
+    "kBA":   {"unit": "dimensionless", "range": [-1, 1]},
+    "kBC":   {"unit": "dimensionless", "range": [-1, 1]},
+    "kCB":   {"unit": "dimensionless", "range": [-1, 1]},
+    "kAC":   {"unit": "dimensionless", "range": [-1, 1]},
+    "kCA":   {"unit": "dimensionless", "range": [-1, 1]},
+    "I3":    {"unit": "dimensionless", "range": [-1, 1]},
+    "delta": {"unit": "dimensionless", "range": [0.001, 3]},
+    "kappa": {"unit": "dimensionless", "range": [-0.01, 0.01]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term I3 (hypothesis: I3 != 0)", "lhs": "I3", "rhs": "pABC - pAB - pBC - pAC + pA + pB + pC"},
+    {"name": "Normalized Sorkin parameter kappa = I3 / (|I2_AB| + |I2_BC| + |I2_AC|)", "lhs": "kappa", "rhs": "I3/delta"},
+    {"name": "Quadratic (decoherence-functional / Born) model, single slit A", "lhs": "pA", "rhs": "kAA"},
+    {"name": "Quadratic model, single slit B", "lhs": "pB", "rhs": "kBB"},
+    {"name": "Quadratic model, single slit C", "lhs": "pC", "rhs": "kCC"},
+    {"name": "Quadratic model, slits A,B", "lhs": "pAB", "rhs": "kAA + kBB + kAB + kBA"},
+    {"name": "Quadratic model, slits B,C", "lhs": "pBC", "rhs": "kBB + kCC + kBC + kCB"},
+    {"name": "Quadratic model, slits A,C", "lhs": "pAC", "rhs": "kAA + kCC + kAC + kCA"},
+    {"name": "Quadratic model, slits A,B,C", "lhs": "pABC", "rhs": "kAA + kBB + kCC + kAB + kBA + kBC + kCB + kAC + kCA"}
+  ],
+  "derivations": [
+    {"claim": ["pABC - pAB - pBC - pAC + pA + pB + pC", "0"], "eliminate": ["pA", "pB", "pC", "pAB", "pBC", "pAC", "pABC"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-0.05, 0.05],
+    "source": "Standard quantum mechanics with the Born rule gives exactly I3 = 0 for ideal paths (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). In real three-slit setups, nonclassical (looped) Feynman paths give an apparent nonzero kappa whose size and sign depend on geometry (Sawant et al., PRL 113, 120403 (2014), arXiv:1308.2022). Plasmonic setups make it much larger (Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016)). Experimental bound on |kappa|: Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. HONESTY NOTE: the hypothesis says only that kappa != 0 and sets no lower bound on its size. The predicted interval [-0.01, 0.01], the experimental upper bound, therefore contains 0 and overlaps standard_range. This gate SHOULD FAIL: the hypothesis makes no prediction that standard physics rules out numerically. Its content is the structural result (I3 != 0 rules out any quadratic kernel), which the derivation step checks."
+  }
+}

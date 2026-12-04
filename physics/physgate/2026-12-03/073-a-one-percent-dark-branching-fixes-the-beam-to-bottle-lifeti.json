@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 878.6]},
+    "B": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1381e-3, 1.1403e-3]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1210e-3, 1.1346e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.690e-6, 1.7104e-5]},
+    "tau_beam": {"unit": "second", "range": [881.4, 892.0]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons: lifetime is the inverse total decay rate", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons: lifetime is the inverse proton-emitting rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "total rate splits into proton-emitting and dark channels (visible decays must emit a proton)", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction B (about 1 percent, between 1/200 and 3/200)", "lhs": "Gamma_dark", "rhs": "B*Gamma_tot"}
+  ],
+  "derivations": [
+    {"claim": ["tau_beam/tau_bottle", "1/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*B/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*B/(1 - B)",
+    "unit": "second",
+    "standard_range": [0.0, 0.005],
+    "source": "In the Standard Model, beam and bottle experiments measure the same neutron lifetime. The only beam-invisible channel is bound-state beta decay n -> H + antineutrino, with branching ratio about 4e-6, so the gap is at most about 878 s * 4.2e-6 ≈ 0.0037 s. Sources: Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959; Czarnecki, Marciano, Sirlin, Phys. Rev. Lett. 120, 202002 (2018), arXiv:1802.01804. The tau_bottle range covers UCNtau 877.75 ± 0.28(stat) +0.22/-0.16(sys) s (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)) and the PDG 2024 average of 878.4 ± 0.5 s."
+  }
+}

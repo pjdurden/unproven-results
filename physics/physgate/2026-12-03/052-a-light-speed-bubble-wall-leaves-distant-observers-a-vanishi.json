@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "c":        {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "k":        {"unit": "1/second",     "range": [3.16881e-148, 3.16881e-146]},
+    "tau":      {"unit": "second",       "range": [3.15576e145, 3.15576e147]},
+    "d":        {"unit": "meter",        "range": [9.4607e15, 4.4e26]},
+    "v_w":      {"unit": "meter/second", "range": [2.968e8, 299792458.0]},
+    "t_light":  {"unit": "second",       "range": [3.1557e7, 1.4677e18]},
+    "t_arrive": {"unit": "second",       "range": [3.1557e7, 1.4825e18]},
+    "t_warn":   {"unit": "second",       "range": [0.0, 1.49e16]}
+  },
+  "equations": [
+    {"name": "lifetime from rate per four-volume: Gamma*c^3*tau^4 = 1, written with k = (Gamma*c^3)^(1/4) so no value underflows a double (Gamma ~ 1e-616 m^-3 s^-1 would)", "lhs": "k*tau", "rhs": "1"},
+    {"name": "arrival of first light signal from the nucleation event at distance d", "lhs": "t_light", "rhs": "d/c"},
+    {"name": "arrival of the bubble wall moving at terminal speed v_w", "lhs": "t_arrive", "rhs": "d/v_w"},
+    {"name": "warning time = gap between light signal and wall", "lhs": "t_warn", "rhs": "t_arrive - t_light"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "1/k"], "eliminate": []},
+    {"claim": ["t_warn", "d*(c - v_w)/(c*v_w)"], "eliminate": ["t_arrive", "t_light"]},
+    {"claim": ["t_warn/t_light", "c/v_w - 1"], "eliminate": ["t_arrive", "t_light", "t_warn"]}
+  ],
+  "prediction": {
+    "expr": "1/k",
+    "unit": "second",
+    "standard_range": [4.351e17, 1.0e308],
+    "source": "Hypothesis range: tau = 10^138 to 10^140 yr (Julian yr = 3.15576e7 s), the value quoted from Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124, read to within one order of magnitude. If the hypothesis is false (the vacuum is stable, so tau is infinite, or new physics changes Gamma), the only empirical constraint is that our vacuum has survived so far: tau >= the age of the universe, 13.787 +/- 0.020 Gyr = 4.351e17 s (Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209). There is no upper bound; 1e308 (the largest double) stands in for infinity. Note: the predicted interval [3.16e145, 3.16e147] s lies inside this range, so the gate SHOULD FAIL. No feasible observation separates a 10^139-year lifetime from a stable vacuum, and the Result's warning fraction c/v_w - 1 -> 0 cannot be observed either, because a wall arriving at about c gives no measurable warning."
+  }
+}

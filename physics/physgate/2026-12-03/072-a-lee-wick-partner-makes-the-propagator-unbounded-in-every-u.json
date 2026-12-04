@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "E_M":     {"unit": "joule", "range": [3.204353268e-7, 3.204353268e-6]},
+    "r":       {"unit": "dimensionless", "range": [1e-3, 0.2]},
+    "Gamma":   {"unit": "joule", "range": [3.204353268e-10, 6.408706536e-7]},
+    "Im_pole": {"unit": "joule", "range": [1.602176634e-10, 3.204353268e-7]},
+    "tau":     {"unit": "second", "range": [3.29e-28, 6.59e-25]}
+  },
+  "equations": [
+    {"name": "partner width as a fraction of partner rest energy M c^2 (M in 2-20 TeV, above LHC reach; Gamma/M from 0.1% to 20%)", "lhs": "Gamma", "rhs": "r*E_M"},
+    {"name": "Lee-Wick pole height: Im(pos) = Gamma/2 in the upper half-plane (Lean step 2: |pos.im| = width/2 with pos.im > 0)", "lhs": "Im_pole", "rhs": "Gamma/2"},
+    {"name": "acausal precursor e-folding time: amplitude exp(-i E0 t/hbar) with Im E0 = Im_pole grows as exp(Im_pole t/hbar) for t<0", "lhs": "tau", "rhs": "hbar/Im_pole"}
+  ],
+  "derivations": [
+    {"claim": ["Im_pole", "r*E_M/2"], "eliminate": ["Gamma"]},
+    {"claim": ["tau", "2*hbar/(r*E_M)"], "eliminate": ["Gamma", "Im_pole"]}
+  ],
+  "prediction": {
+    "expr": "2*hbar/(r*E_M)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "Standard local QFT obeys microcausality: field (anti)commutators vanish at spacelike separation and retarded propagators vanish for t<0, so the acausal advance time of decay products is exactly zero. R. F. Streater and A. S. Wightman, 'PCT, Spin and Statistics, and All That' (Benjamin, 1964; Princeton Univ. Press, 2000), Ch. 3 (local commutativity axiom); see also Grinstein, O'Connell, Wise, Phys. Rev. D 79, 105019 (2009), arXiv:0805.2156, Sec. II, which contrasts Lee-Wick acausality with standard causal propagation."
+  }
+}

@@ -1,0 +1,6 @@
+prediction interval: [1.0246e-22, 1.043e-19] 1/meter**3
+FAIL algebra: derivation 1 does not follow: N_evap = f_rem*rho_DM/(mu*m_P)
+FAIL algebra: derivation 2 does not follow: rho_other = (1 - f_rem)*rho_DM
+FAIL algebra: derivation 3 does not follow: m_P*N_evap*mu = f_rem*rho_DM
+FAIL prediction [1.0246e-22, 1.043e-19] overlaps standard physics [0, 10]: not testable against it
+PHYS GATE FAILED

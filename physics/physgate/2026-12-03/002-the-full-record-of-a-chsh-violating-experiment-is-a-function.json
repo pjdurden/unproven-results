@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "S":   {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "E00": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "t":   {"unit": "radian", "range": [0.9272952, 0.9272953]}
+  },
+  "equations": [
+    {"name": "CHSH combination of the actual correlations (Lean: BellViolation, i=0,i'=1,j=0,j'=1)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"},
+    {"name": "Superdeterministic model reproduces Born statistics (QuantumStatistics): <Z (x) (cos t Z + sin t X)> on the Bell state, oB0 = 3/5 Z + 4/5 X", "lhs": "E00", "rhs": "cos(t)"},
+    {"name": "Born statistics: <Z (x) (cos t Z - sin t X)>, oB1 = 3/5 Z - 4/5 X", "lhs": "E01", "rhs": "cos(t)"},
+    {"name": "Born statistics: <X (x) (cos t Z + sin t X)>", "lhs": "E10", "rhs": "sin(t)"},
+    {"name": "Born statistics: <X (x) (cos t Z - sin t X)>", "lhs": "E11", "rhs": "-sin(t)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*cos(t) + 2*sin(t)"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "2*cos(t) + 2*sin(t)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284272, 2.8284272],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). Measured CHSH values agree with it, e.g. Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20. HONESTY NOTE: by construction superdeterminism (QuantumStatistics in the Lean hypothesis) reproduces the quantum predictions exactly, so the predicted S = 2.8 (atan(4/3) settings of the Lean model; the 2.4 in the English summary is a typo) lies INSIDE the standard range. The Result (record = Phi(initial data)) has no measurable signature that differs from quantum mechanics with the cosmic Bell test data (Handlery et al., arXiv:1808.05966). This gate is expected to FAIL on the disjointness check, and that is the correct outcome."
+  }
+}

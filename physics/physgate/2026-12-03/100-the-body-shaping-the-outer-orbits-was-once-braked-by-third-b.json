@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_sun":   {"unit": "kilogram", "range": [1.98840e30, 1.98850e30]},
+    "m":       {"unit": "kilogram", "range": [2.986e24, 1.1945e26]},
+    "mu":      {"unit": "meter**3/second**2", "range": [1.32712e20, 1.32722e20]},
+    "a":       {"unit": "meter", "range": [4.488e13, 1.496e14]},
+    "vinf":    {"unit": "meter/second", "range": [5.0e4, 8.0e5]},
+    "v":       {"unit": "meter/second", "range": [0.0, 8.5e5]},
+    "r":       {"unit": "meter", "range": [4.5e12, 3.0e16]},
+    "rdot":    {"unit": "meter/second", "range": [-8.5e5, 8.5e5]},
+    "vdota":   {"unit": "meter**2/second**3", "range": [-1.0e3, 1.0e3]},
+    "vdotP":   {"unit": "meter**2/second**3", "range": [-1.0e3, 1.0e3]},
+    "dEdt":    {"unit": "meter**2/second**3", "range": [-1.0e3, 1.0e3]},
+    "E":       {"unit": "meter**2/second**2", "range": [-1.5e6, 3.3e11]},
+    "E_before":{"unit": "meter**2/second**2", "range": [1.25e9, 3.2e11]},
+    "E_after": {"unit": "meter**2/second**2", "range": [-1.48e6, -4.4e5]},
+    "W":       {"unit": "meter**2/second**2", "range": [-3.3e11, -1.25e9]}
+  },
+  "equations": [
+    {"name": "reduced gravitational parameter of Sun + body", "lhs": "mu", "rhs": "G*(M_sun + m)"},
+    {"name": "two-body specific orbital energy (Lean: energy)", "lhs": "E", "rhs": "v**2/2 - mu/r"},
+    {"name": "time derivative of E: d(v^2/2)/dt = v.a, d(-mu/r)/dt = mu*rdot/r^2", "lhs": "dEdt", "rhs": "vdota + mu*rdot/r**2"},
+    {"name": "Newton for body j projected on v (Lean: BodiesObey, acc = -mu x/|x|^3 + P; v.x = r*rdot)", "lhs": "vdota", "rhs": "-mu*rdot/r**2 + vdotP"},
+    {"name": "energy before capture: unbound, arriving with speed vinf (Lean: Captured, E(s) > 0)", "lhs": "E_before", "rhs": "vinf**2/2"},
+    {"name": "energy after capture: bound on semi-major axis a beyond Neptune (Lean: Captured, E(t_c) < 0)", "lhs": "E_after", "rhs": "-mu/(2*a)"},
+    {"name": "integrated third-body work = time integral of v.P from s to t_c", "lhs": "W", "rhs": "E_after - E_before"}
+  ],
+  "derivations": [
+    {"claim": ["dEdt", "vdotP"], "eliminate": ["vdota"]},
+    {"claim": ["W", "-(vinf**2/2 + mu/(2*a))"], "eliminate": ["E_after", "E_before"]},
+    {"claim": ["-W", "vinf**2/2 + G*(M_sun + m)/(2*a)"], "eliminate": ["E_after", "E_before", "mu"]}
+  ],
+  "prediction": {
+    "expr": "vinf**2/2 + G*(M_sun + m)/(2*a)",
+    "unit": "meter**2/second**2",
+    "standard_range": [-9.0e7, 1.0e7],
+    "source": "Predicted quantity: specific orbital energy that third bodies must remove from Planet Nine, -W = -∫ v·P dt. Hypothesis side: a PBH is a dark-matter-halo object, so it meets the Sun at the halo relative speed. Standard Halo Model: v0 ≈ 220-238 km/s, v_sun ≈ 232-250 km/s, v_esc ≈ 544 km/s (Evans, O'Hare & McCabe 2019, PRD 99, 023012, arXiv:1810.11468). That puts the bulk of relative speeds in about 50-800 km/s. Orbit: a ≈ 400-800 au and m ≈ 5-10 Earth masses (Batygin et al. 2019, Phys. Rep. 805, 1, arXiv:1902.10103), widened here to 300-1000 au and the hypothesis's 0.5-20 Earth masses. Standard side (hypothesis false, Planet Nine is an ordinary planet): (i) it formed among the giant planets (a0 ≳ 5 au) and was scattered outward, so third bodies added energy and -W ≈ -mu/(2 a0) + mu/(2a) ≥ -8.9e7 m^2/s^2; or (ii) it was captured in the Sun's birth cluster at encounter speeds ≲ 1-3 km/s (Li & Adams 2016, ApJL 823, L3, arXiv:1602.08496; Mustill, Raymond & Davies 2016, MNRAS 460, L109, arXiv:1603.07247; Parker, Lichtenberg & Quanz 2017, MNRAS 472, L75), so -W ≤ (3 km/s)^2/2 + mu/(2·300 au) ≈ 6e6 m^2/s^2. Caveats: G = 6.67430(15)e-11 (CODATA 2018). The lower bound vinf ≥ 50 km/s leaves out the slow tail of the halo Maxwellian. That tail holds less than 1% of PBHs but is exactly where captures are most likely. Scholtz & Unwin (arXiv:1909.11090) do not fix the capture channel. If the PBH was captured slowly, as a free-floating planet would be, the intervals overlap and this test cannot tell the two cases apart."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "H0":      {"unit": "1/second", "range": [2.17e-18, 2.40e-18]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "Omega_m": {"unit": "dimensionless", "range": [0.30, 0.32]},
+    "Omega_r": {"unit": "dimensionless", "range": [8.0e-5, 9.5e-5]},
+    "z":       {"unit": "dimensionless", "range": [1089.0, 1091.0]},
+    "f":       {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "rho_c":   {"unit": "kilogram/(meter*second**2)", "range": [7.5e-10, 9.3e-10]},
+    "rho_amb": {"unit": "kilogram/(meter*second**2)", "range": [0.37, 0.52]},
+    "rho_rms": {"unit": "kilogram/(meter*second**2)", "range": [0.037, 5.2]}
+  },
+  "equations": [
+    {"name": "critical energy density today (Friedmann)", "lhs": "rho_c", "rhs": "3*H0**2*c**2/(8*3.141592653589793*G)"},
+    {"name": "ambient (matter + radiation) energy density at redshift z, standard FRW scaling", "lhs": "rho_amb", "rhs": "rho_c*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)"},
+    {"name": "Sorkin/ADGS hypothesis: r.m.s. dark-energy fluctuation |alpha|/sqrt(V) is within a factor 10 of the ambient density (f in [0.1,10])", "lhs": "rho_rms", "rhs": "f*rho_amb"}
+  ],
+  "derivations": [
+    {"claim": ["rho_amb", "3*H0**2*c**2/(8*3.141592653589793*G)*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)"], "eliminate": ["rho_c"]},
+    {"claim": ["rho_rms", "f*3*H0**2*c**2/(8*3.141592653589793*G)*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)"], "eliminate": ["rho_c", "rho_amb"]}
+  ],
+  "prediction": {
+    "expr": "f*3*H0**2*c**2/(8*3.141592653589793*G)*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [4.0e-10, 8.0e-10],
+    "source": "Standard LambdaCDM (w = -1) has a constant dark-energy density, the same at recombination (z~1090) as today: rho_Lambda c^2 = Omega_Lambda * 3 H0^2 c^2/(8 pi G). With Omega_Lambda = 0.6847 +/- 0.0073 and H0 = 67.4 +/- 0.5 km/s/Mpc this is about 5.3e-10 J/m^3 (Planck Collaboration 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209, Table 2). The range is widened to cover the H0 tension (SH0ES 73.0 km/s/Mpc, Riess et al. 2022, ApJL 934, L7) and Omega_Lambda uncertainty."
+  }
+}

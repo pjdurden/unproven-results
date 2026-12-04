@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "V":     {"unit": "dimensionless", "range": [0.95, 1.0]},
+    "theta": {"unit": "radian", "range": [0.78539, 0.78540]},
+    "E1":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E3":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":     {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "singlet correlation at relative angle theta (Born rule; retrocausal models reproduce it by construction, Price 2010 / Wharton & Argaman 2020)", "lhs": "E1", "rhs": "V*cos(theta)"},
+    {"name": "singlet correlation at relative angle 3*theta", "lhs": "E3", "rhs": "V*cos(3*theta)"},
+    {"name": "CHSH combination at the optimal coplanar settings (three pairs at theta, one at 3*theta)", "lhs": "S", "rhs": "3*E1 - E3"}
+  ],
+  "derivations": [
+    {"claim": ["S", "3*V*cos(theta) - V*cos(3*theta)"], "eliminate": ["E1", "E3"]}
+  ],
+  "prediction": {
+    "expr": "3*V*cos(theta) - V*cos(3*theta)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8285, 2.8285],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980), doi:10.1007/BF00417500; measured S = 2.42 +/- 0.20 in B. Hensen et al., Nature 526, 682 (2015), doi:10.1038/nature15759. HONESTY NOTE: Price's retrocausal hidden-state account (arXiv:1002.0906) is built to reproduce every quantum statistic (the Lean World's `agrees` field enforces the Born rule), and the proved Result (the hidden state is not a function of the complete past) is a statement about unobservable kernels with no numerical observable. The only prediction the hypothesis supports is the quantum one, S = 2*sqrt(2)*V in [2.687, 2.8285]. That interval lies inside standard_range, so this spec should FAIL the disjointness check. That is the correct outcome: the hypothesis has no test that tells it apart from standard physics."
+  }
+}

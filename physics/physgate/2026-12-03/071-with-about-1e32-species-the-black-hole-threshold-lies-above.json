@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "M_P": {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "N": {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.20e-7]},
+    "E_BH": {"unit": "joule", "range": [6.18e-8, 6.20e-7]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): cutoff^2 * N = (Planck energy)^2", "lhs": "Lambda**2 * N", "rhs": "(M_P * c**2)**2"},
+    {"name": "bh_at_cutoff: microscopic black holes form at the quantum-gravity cutoff", "lhs": "E_BH", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["E_BH**2 * N", "M_P**2 * c**4"], "eliminate": ["Lambda"]},
+    {"claim": ["E_BH", "M_P * c**2 / sqrt(N)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "M_P * c**2 / sqrt(N)",
+    "unit": "joule",
+    "standard_range": [1e7, 2e10],
+    "source": "If the hypothesis is false, the only gravitationally coupled species are the Standard Model's (about 1e2, at most about 1e3 with minimal extensions). The species bound Lambda = M_P c^2 / sqrt(N) (Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344) then puts the black-hole threshold between the reduced Planck energy divided by sqrt(1e3), about 7.7e16 GeV = 1.2e7 J, and a few Planck energies, about 1.2e19 GeV = 1.96e9 J (up to x10 for semiclassical margin). The Planck mass is 2.176434(24)e-8 kg (CODATA 2018, NIST). Note: the hypothesis predicts 0.39 to 3.9 TeV (6.2e-8 to 6.2e-7 J). That range is already disfavoured by CMS searches at 13 TeV, which found no semiclassical black holes below about 9 to 10 TeV (CMS, arXiv:1805.06013, JHEP 11 (2018) 042)."
+  }
+}

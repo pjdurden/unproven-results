@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q":     {"unit": "coulomb", "range": [-1.602176634e-19, -1.602176634e-19]},
+    "n_c":   {"unit": "dimensionless", "range": [2, 100]},
+    "q_avg": {"unit": "coulomb", "range": [-8.01088317e-20, -1.602176634e-21]}
+  },
+  "equations": [
+    {"name": "electron charge (SI 2019 exact value of e)", "lhs": "Q", "rhs": "-e"},
+    {"name": "charge additivity over n_c constituents (charge_add), written via the mean constituent charge", "lhs": "Q", "rhs": "n_c*q_avg"}
+  ],
+  "derivations": [
+    {"claim": ["q_avg", "-e/n_c"], "eliminate": ["Q", "q_avg"]},
+    {"claim": ["q_avg/Q", "1/n_c"], "eliminate": ["Q", "q_avg"]},
+    {"claim": ["q_avg*Q - Q**2/2", "e**2*(1/n_c - 1/2)"], "eliminate": ["Q", "q_avg"]}
+  ],
+  "prediction": {
+    "expr": "1/n_c",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "R. L. Workman et al. (Particle Data Group), Review of Particle Physics, Prog. Theor. Exp. Phys. 2022, 083C01 and 2024 update (S. Navas et al., Phys. Rev. D 110, 030001): in the Standard Model the electron is an elementary pointlike field, so its only 'constituent' is itself and the charge fraction q/Q = 1 exactly. The PDG 'Searches for Quark and Lepton Compositeness' review finds no compositeness, with contact-interaction scales Lambda above ~10-20 TeV (e.g. ATLAS, JHEP 11 (2020) 005; CMS, JHEP 07 (2021) 208)."
+  }
+}

@@ -1,0 +1,5 @@
+prediction interval: [3.15576e+145, 3.15576e+147] second
+FAIL units: warning time = gap between light signal and wall: Dimension(time, T) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: tau = 1/k
+FAIL prediction [3.15576e+145, 3.15576e+147] overlaps standard physics [4.351e+17, 1e+308]: not testable against it
+PHYS GATE FAILED

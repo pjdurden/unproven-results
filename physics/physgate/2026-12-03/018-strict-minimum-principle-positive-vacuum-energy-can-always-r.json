@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "lam":    {"unit": "dimensionless", "range": [0.0, 0.6]},
+    "Omega":  {"unit": "dimensionless", "range": [0.66, 0.71]},
+    "K":      {"unit": "kilogram/(meter*second**2)", "range": [0.0, 7.0e-11]},
+    "V":      {"unit": "kilogram/(meter*second**2)", "range": [4.0e-10, 6.8e-10]},
+    "rho_DE": {"unit": "kilogram/(meter*second**2)", "range": [4.5e-10, 6.8e-10]},
+    "wp1":    {"unit": "dimensionless", "range": [0.0, 0.25]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "H0":     {"unit": "1/second", "range": [2.17e-18, 2.40e-18]}
+  },
+  "equations": [
+    {"name": "dark_energy_density_is_scalar_kinetic_plus_potential", "lhs": "rho_DE", "rhs": "K + V"},
+    {"name": "friedmann_dark_energy_fraction_today", "lhs": "Omega", "rhs": "8*pi*G*rho_DE/(3*c**2*H0**2)"},
+    {"name": "slow_roll_attractor_kinetic_energy_with_matter (from 3H phidot = -V', 3 H^2 Mpl^2 = V/Omega, lam = Mpl|V'|/V; approximation)", "lhs": "K", "rhs": "lam**2*Omega*V/6"},
+    {"name": "equation_of_state_one_plus_w", "lhs": "wp1", "rhs": "2*K/(K + V)"}
+  ],
+  "derivations": [
+    {"claim": ["wp1", "2*lam**2*Omega/(6 + lam**2*Omega)"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "2*lam**2*Omega/(6 + lam**2*Omega)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard LambdaCDM (hypothesis false: a cosmological constant / metastable de Sitter vacuum) predicts w = -1 exactly, i.e. 1+w = 0; Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209 (measured w0 = -1.03 +/- 0.03). Gradient-slope range for lam: the Lean hypothesis is the qualitative no-dS-minimum form, which bounds lam only by lam > 0 and does not bound it away from zero, so the lower end is honestly 0. The upper end 0.6 is the observational bound on the refined conjecture's c from Agrawal, Obied, Steinhardt, Vafa, Phys. Lett. B 784, 271 (2018), arXiv:1806.09718; the conjecture is from Obied, Ooguri, Spodyneiko, Vafa, arXiv:1806.08362. EXPECTED GATE OUTCOME: FAIL. The predicted interval [0, ~0.08] contains 0, so it is not disjoint from LambdaCDM. The qualitative hypothesis lets dark energy roll arbitrarily slowly, so it makes no number-level prediction that is separated from standard physics. Separation would need the quantitative refined bound lam >= c with c of order 1, which is not in the Lean Hypothesis."
+  }
+}

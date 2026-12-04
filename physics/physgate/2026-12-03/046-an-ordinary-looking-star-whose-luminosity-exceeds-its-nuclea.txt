@@ -1,0 +1,6 @@
+prediction interval: [3.24744e-6, 13.1613] dimensionless
+FAIL algebra: derivation 1 does not follow: L - Lnuc - Lgrav = lam*4*pi*G*c*m/kappa
+FAIL algebra: derivation 2 does not follow: acc = lam*4*pi*G*m/(kappa*eff*c)
+FAIL algebra: derivation 3 does not follow: (L - Lnuc - Lgrav)/L = lam*4*pi*G*c*m/(kappa*(Lnuc + Lgrav + lam*4*pi*G*c*m/kappa))
+FAIL prediction [3.24744e-6, 13.1613] overlaps standard physics [-0.25, 0.2]: not testable against it
+PHYS GATE FAILED

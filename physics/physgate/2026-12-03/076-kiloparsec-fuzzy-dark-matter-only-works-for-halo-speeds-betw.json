@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":    {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "kpc":   {"unit": "meter", "range": [3.0856775814913673e19, 3.0856775814913673e19]},
+    "m_eV":  {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":   {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":     {"unit": "meter/second", "range": [100, 1.6e6]}
+  },
+  "equations": [
+    {"name": "non-relativistic de Broglie wavelength of the dark-matter boson, mass m_eV*eV/c**2", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"},
+    {"name": "kiloparsec scale: lam lies in [kpc/10, 10 kpc] (definition of the unit used for the bounds)", "lhs": "kpc", "rhs": "kpc"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"], "eliminate": ["v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [2.0e3, 1.5e6],
+    "source": "Observed dark-matter halo velocity dispersions under standard CDM, from the smallest to the largest bound systems: ultra-faint dwarf galaxies go down to about 2-4 km/s (J. D. Simon, 'The Faintest Dwarf Galaxies', Annu. Rev. Astron. Astrophys. 57, 375 (2019), arXiv:1901.05465). Rich galaxy clusters go up to about 1000-1500 km/s (e.g. Coma at about 1000 km/s; M. Girardi et al., ApJ 404, 38 (1993); Struble & Rood, ApJS 125, 35 (1999)). NOTE: the hypothesis implies v in [~120 m/s, ~1.2e6 m/s], which overlaps this range almost completely. This result is a consistency condition, not a prediction that tells the hypothesis apart from standard physics, so the disjointness check is expected to FAIL."
+  }
+}

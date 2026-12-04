@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kpc":  {"unit": "meter", "range": [3.0856775814913673e19, 3.0856775814913673e19]},
+    "Ec":   {"unit": "joule", "range": [1.602176634e-41, 1.602176634e-39]},
+    "rho":  {"unit": "joule/meter**3", "range": [4.806529902e-5, 9.613059804e-5]},
+    "f":    {"unit": "dimensionless", "range": [1, 1]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.2e6]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "n":    {"unit": "1/meter**3", "range": [3.0e34, 6.0e36]},
+    "Nocc": {"unit": "dimensionless", "range": [8.8e89, 1.8e98]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength (non-relativistic), m = Ec/c^2", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(Ec*v)"},
+    {"name": "number density of the species from local DM energy density", "lhs": "n", "rhs": "f*rho/Ec"},
+    {"name": "occupation number per de Broglie volume", "lhs": "Nocc", "rhs": "n*lam**3"}
+  ],
+  "derivations": [
+    {"claim": ["Nocc", "f*rho*lam**3/Ec"], "eliminate": ["n"]},
+    {"claim": ["Nocc", "f*rho*(2*pi*hbar*c**2)**3/(Ec**4*v**3)"], "eliminate": ["n", "lam"]}
+  ],
+  "prediction": {
+    "expr": "f*rho*lam**3/Ec",
+    "unit": "dimensionless",
+    "standard_range": [0, 1.0e101],
+    "source": "The occupation number is not an observable, and standard physics does not bound it away from the hypothesis's value, so this range is NOT disjoint and the gate should fail. Here 'hypothesis false' covers WIMP-like cold dark matter (m ~ 100 GeV gives about 1e-38 per de Broglie volume, so the lower end is effectively 0); the QCD axion (m ~ 1e-5 eV gives about 1e26; Preskill, Wise & Wilczek 1983; Hui et al. 2017, arXiv:1610.08297, Sec. 2, which estimates occupation of order 1e94 for 1e-22 eV); ultralight bosons just above 1e-20 eV (still allowed, they give about 1e90, so the bound is not sharp); and ultralight axions near 1e-24 eV that make up about 1% of dark matter, which CMB data still allow (Hlozek et al. 2015, arXiv:1410.2896; Hlozek et al. 2018, arXiv:1708.05681), giving up to about 1e100. Local density 0.3 to 0.6 GeV/cm^3 from Read 2014 (arXiv:1404.1938) and de Salas & Widmark 2021 (arXiv:2012.11477). Fermions are capped at an occupation of 2s+1 (Tremaine & Gunn 1979, PRL 42, 407), but that only rules out fermionic versions of this scenario, not other bosonic dark matter. The 1e90 result follows from the definitions of mass, wavelength and density. It does not set the hypothesis apart from standard physics in any measurable way."
+  }
+}

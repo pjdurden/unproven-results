@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "m":      {"unit": "kilogram", "range": [1e14, 2e25]},
+    "rs":     {"unit": "meter", "range": [1.4e-13, 3.0e-2]},
+    "Ledd":   {"unit": "watt", "range": [1.0e14, 3.0e26]},
+    "eff":    {"unit": "dimensionless", "range": [1e-6, 0.42]},
+    "acc":    {"unit": "kilogram/second", "range": [1e-4, 1e11]},
+    "Lacc":   {"unit": "watt", "range": [9.0e6, 4.0e27]},
+    "Lnuc":   {"unit": "watt", "range": [1e24, 1e28]},
+    "Lgrav":  {"unit": "watt", "range": [-1e23, 1e25]},
+    "L":      {"unit": "watt", "range": [9e23, 1.5e28]},
+    "X":      {"unit": "watt", "range": [9.0e6, 4.0e27]},
+    "f":      {"unit": "dimensionless", "range": [0, 1]}
+  },
+  "equations": [
+    {"name": "accretion power (Lacc = eff*acc*c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "energy balance, one accreting hole in the core", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "luminosity excess", "lhs": "X", "rhs": "L - Lnuc - Lgrav"},
+    {"name": "fractional excess (observable: 1 - Lnuc/L - Lgrav/L)", "lhs": "f", "rhs": "X/L"},
+    {"name": "Schwarzschild radius of the hole", "lhs": "rs", "rhs": "2*G*m/c**2"},
+    {"name": "Eddington luminosity of the hole", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["Ledd", "2*pi*c**3*rs/kappa"], "eliminate": ["m"]},
+    {"claim": ["X", "eff*acc*c**2"], "eliminate": ["L", "Lacc"]},
+    {"claim": ["f", "eff*acc*c**2/(Lnuc + Lgrav + eff*acc*c**2)"], "eliminate": ["X", "L", "Lacc"]}
+  ],
+  "prediction": {
+    "expr": "eff*acc*c**2/(Lnuc + Lgrav + eff*acc*c**2)",
+    "unit": "dimensionless",
+    "standard_range": [-0.11, 0.04],
+    "source": "If there is no hole, the energy balance gives L = Lnuc + Lgrav, so the true excess fraction is 0. The range shown is how far the measured value can sit from 0 for the Sun, at 1 sigma: the ratio of neutrino-inferred nuclear luminosity to photon luminosity is 1.04 +0.07/-0.08. Source: Bergström, Gonzalez-Garcia, Maltoni, Peña-Garay, Serenelli & Song, 'Updated determination of the solar neutrino fluxes from solar neutrino data', JHEP 03 (2016) 132, arXiv:1601.00972. Where the ranges come from: CODATA 2018 for G and c. kappa runs from electron scattering, 0.02(1+X) m^2/kg, up to the Sun's core opacity of about 1-2 cm^2/g. Hole masses run from 1e14 kg up to about 1e-5 solar masses, and accretion runs from Bondi accretion onto the smallest asteroid-mass holes up to Eddington-limited growth late in life, following Bellinger, Caplan et al. 2023, arXiv:2312.07647. Accretion efficiency runs up to 0.42, the maximum for a spinning (Kerr) hole. Lgrav for a main-sequence star is about 0. With honest ranges the predicted fraction runs from about 1e-21 to about 1, which overlaps the standard range. The hypothesis requires excess > 0 but sets no lower limit on its size, so the gate is expected to FAIL on disjointness. The cap that does not involve G, 2*pi*c^3*r_core/kappa (about 1e35 W), is far above any stellar luminosity and so gives no test."
+  }
+}

@@ -1,0 +1,3 @@
+prediction interval: [8.67169e-22, 8.6719e-22] second
+FAIL prediction [8.67169e-22, 8.6719e-22] overlaps standard physics [0, 4.357e+17]: not testable against it
+PHYS GATE FAILED

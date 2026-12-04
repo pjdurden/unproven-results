@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":     {"unit": "kilogram", "range": [2.985e24, 1.195e26]},
+    "r_N":   {"unit": "meter", "range": [4.45e12, 4.55e12]},
+    "d":     {"unit": "meter", "range": [4.45e12, 3.0e15]},
+    "R":     {"unit": "meter", "range": [4.4e-3, 0.18]},
+    "theta": {"unit": "dimensionless", "range": [1.0e-18, 4.0e-14]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius_bounds_body_size", "lhs": "R", "rhs": "2*G*m/c**2"},
+    {"name": "small_angle_angular_radius_seen_from_sun", "lhs": "theta", "rhs": "R/d"}
+  ],
+  "derivations": [
+    {"claim": ["theta", "2*G*m/(c**2*d)"], "eliminate": ["R"]},
+    {"claim": ["theta*c**2*d", "2*G*m"], "eliminate": ["R"]}
+  ],
+  "prediction": {
+    "expr": "2*G*m/(c**2*d)",
+    "unit": "dimensionless",
+    "standard_range": [1.0e-9, 1.0e-5],
+    "source": "If the hypothesis is false, the body is an ordinary planet of 0.5-20 Earth masses. Its radius is about 0.8-4.5 Earth radii (5e6-2.9e7 m) from the empirical mass-radius relation of Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614), consistent with the Planet Nine properties in Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103). At heliocentric distance 4.45e12-3e15 m (beyond Neptune, inside the bound-orbit range used here), its angular radius R/d is about 1.7e-9 to 6.5e-6 rad. The hypothesis caps the angular radius at 2*G*m/(c^2*d) <= 4.0e-14 rad, following Scholtz & Unwin 2020, PRL 125, 051103 (arXiv:1909.11090)."
+  }
+}

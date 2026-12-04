@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "S":  {"unit": "dimensionless", "range": [2.0648, 2.8285]},
+    "D":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d2": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d3": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d4": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "bell_bound_saturated: CHSH value under local determinism, each of the three non-(i,j) terms moved to the (i,j) conditioning at a cost of 2*d_k (extremal case |S| = 2 + 2(d2+d3+d4))",
+      "lhs": "S",
+      "rhs": "2 + 2*(d2 + d3 + d4)"
+    },
+    {
+      "name": "equal_shift_2: worst case for the largest shift, every conditional-probability difference equals the common value D",
+      "lhs": "d2",
+      "rhs": "D"
+    },
+    {
+      "name": "equal_shift_3",
+      "lhs": "d3",
+      "rhs": "D"
+    },
+    {
+      "name": "equal_shift_4",
+      "lhs": "d4",
+      "rhs": "D"
+    }
+  ],
+  "derivations": [
+    {"claim": ["d2 + d3 + d4", "(S - 2)/2"], "eliminate": ["D"]},
+    {"claim": ["D", "(S - 2)/6"], "eliminate": ["d2", "d3", "d4"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Prediction: the smallest shift between setting pairs in P(lambda in s | a=k, b=l) that a local deterministic model needs to reproduce the measured CHSH value S. S range: low end 2.0747 - 3*0.0033 is from Storz et al., Nature 617, 265 (2023), loophole-free superconducting Bell test. High end is the Tsirelson bound 2*sqrt(2) (Tsirelson, Lett. Math. Phys. 4, 93 (1980)), which covers e.g. Weihs et al., PRL 81, 5039 (1998), S = 2.73 +/- 0.02, and Rauch et al., PRL 121, 080403 (2018), cosmic Bell test. Standard range: if the hypothesis is false, measurement independence holds by assumption (Bell, Physics 1, 195 (1964); Clauser-Horne-Shimony-Holt, PRL 23, 880 (1969)), so this shift is exactly 0. On this point see Hall, PRL 105, 250404 (2010). Caveat: lambda is hidden, so no experiment measures this quantity directly. The gap between the intervals is a gap between models, not an observed difference. Experiments only push the possible conspiracy further into the past (Rauch 2018: about 7.8 Gyr)."
+  }
+}

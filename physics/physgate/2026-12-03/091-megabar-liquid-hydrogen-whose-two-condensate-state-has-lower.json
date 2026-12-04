@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "k_B":     {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "a_e":     {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "a_p":     {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "dT_e":    {"unit": "kelvin", "range": [1.0, 800.0]},
+    "dT_p":    {"unit": "kelvin", "range": [0.1, 100.0]},
+    "alpha_e": {"unit": "joule", "range": [-1.1045192e-20, -1.380649e-24]},
+    "alpha_p": {"unit": "joule", "range": [-1.380649e-21, -1.380649e-25]},
+    "beta_e":  {"unit": "joule*meter**3", "range": [2.3e-54, 1.2e-46]},
+    "beta_p":  {"unit": "joule*meter**3", "range": [2.3e-55, 1.4e-45]},
+    "rho_e":   {"unit": "1/meter**3", "range": [1.0e26, 6.0e29]},
+    "rho_p":   {"unit": "1/meter**3", "range": [1.0e24, 6.0e29]},
+    "f_e":     {"unit": "joule/meter**3", "range": [-3.4e9, -6.9e1]},
+    "f_p":     {"unit": "joule/meter**3", "range": [-4.2e8, -6.9e-2]},
+    "F_total": {"unit": "joule/meter**3", "range": [-3.9e9, -6.9e1]},
+    "DeltaF":  {"unit": "joule/meter**3", "range": [-4.2e8, -6.9e-2]}
+  },
+  "equations": [
+    {"name": "GL coefficient, electrons (alpha = -a k_B (Tc_e - T), T < Tc_e)", "lhs": "alpha_e", "rhs": "-a_e*k_B*dT_e"},
+    {"name": "GL coefficient, protons (alpha = -a k_B (Tc_p - T), T < Tc_p)", "lhs": "alpha_p", "rhs": "-a_p*k_B*dT_p"},
+    {"name": "GL free-energy density, electron condensate", "lhs": "f_e", "rhs": "alpha_e*rho_e + beta_e/2*rho_e**2"},
+    {"name": "GL free-energy density, proton condensate", "lhs": "f_p", "rhs": "alpha_p*rho_p + beta_p/2*rho_p**2"},
+    {"name": "equilibrium (stationarity), electrons: beta*rho = -alpha", "lhs": "beta_e*rho_e", "rhs": "-alpha_e"},
+    {"name": "equilibrium (stationarity), protons: beta*rho = -alpha", "lhs": "beta_p*rho_p", "rhs": "-alpha_p"},
+    {"name": "two-fluid total free energy (condensates coupled only via gauge field)", "lhs": "F_total", "rhs": "f_e + f_p"},
+    {"name": "gain of two-condensate state over best single-condensate state F(rho_e, 0)", "lhs": "DeltaF", "rhs": "F_total - f_e"}
+  ],
+  "derivations": [
+    {"claim": ["f_e", "-alpha_e**2/(2*beta_e)"], "eliminate": ["f_e", "rho_e"]},
+    {"claim": ["f_p", "-alpha_p**2/(2*beta_p)"], "eliminate": ["f_p", "rho_p"]},
+    {"claim": ["DeltaF", "alpha_p*rho_p/2"], "eliminate": ["DeltaF", "F_total", "f_e", "f_p", "beta_p"]},
+    {"claim": ["DeltaF", "-a_p*k_B*dT_p*rho_p/2"], "eliminate": ["DeltaF", "F_total", "f_e", "f_p", "beta_p", "alpha_p"]}
+  ],
+  "prediction": {
+    "expr": "-a_p*k_B*dT_p*rho_p/2",
+    "unit": "joule/meter**3",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard picture of dense hydrogen: protons are treated as non-condensed quantum nuclei (no proton Cooper-pair condensate), so the extra condensation energy from the protons is exactly zero. See J. M. McMahon, M. A. Morales, C. Pierleoni, D. M. Ceperley, 'The properties of hydrogen and helium under extreme conditions', Rev. Mod. Phys. 84, 1607 (2012), doi:10.1103/RevModPhys.84.1607. Compare the hypothesis in E. Babaev, A. Sudbo, N. W. Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408."
+  }
+}

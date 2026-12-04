@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "p":   {"unit": "dimensionless", "range": [0.74, 0.76]},
+    "Phi": {"unit": "dimensionless", "range": [0.0, 0.6931471805599453]},
+    "q":   {"unit": "dimensionless", "range": [0.0, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "IIT 4.0 system Phi of the noisy self-copying bit (state ON, only cut severs the self-loop): cause and effect intrinsic differences both peak at the actual state, giving p*log(p/(1/2)); the OFF-state term (1-p)*log(2*(1-p)) is negative for p>1/2, in nats", "lhs": "Phi", "rhs": "p*log(2*p)"},
+    {"name": "Hypothesis 96 (Tononi 2004): the quantity of experience equals Phi", "lhs": "q", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["q", "p*log(2*p)"], "eliminate": ["Phi"]}
+  ],
+  "prediction": {
+    "expr": "p*log(2*p)",
+    "unit": "dimensionless",
+    "standard_range": [0.2901, 0.3183],
+    "source": "Honest null: Phi is a function of the transition probability matrix alone, so standard information theory gives this same value whether or not IIT is true. For p in [0.74, 0.76] it is p*ln(2p), roughly 0.2901 to 0.3183 nats. Standard physics makes no prediction about a 'quantity of experience', and no instrument measures q separately from Phi. So the hypothesis does not change any physical observable, and the two ranges overlap on purpose. This gate SHOULD FAIL. p is an assumed channel fidelity, not a measured constant. Refs: Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465; Cover & Thomas, Elements of Information Theory, 2nd ed., Wiley (2006), ch. 2; Cogitate Consortium, Nature 642, 133-142 (2025), doi:10.1038/s41586-025-08888-1 (PMID 40307561)."
+  }
+}

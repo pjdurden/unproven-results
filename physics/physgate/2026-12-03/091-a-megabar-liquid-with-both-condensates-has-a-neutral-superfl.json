@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "me":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "mp":   {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "ne":   {"unit": "1/meter**3", "range": [3.9e26, 1.6e30]},
+    "np":   {"unit": "1/meter**3", "range": [3.9e26, 1.6e30]},
+    "c":    {"unit": "joule/meter", "range": [4.7e-12, 2.0e-8]},
+    "d":    {"unit": "joule/meter", "range": [2.5e-15, 1.1e-11]},
+    "K":    {"unit": "joule/meter", "range": [1.0e-15, 1.1e-11]},
+    "x":    {"unit": "1/meter", "range": [-1e10, 1e10]},
+    "y":    {"unit": "1/meter", "range": [-1e10, 1e10]}
+  },
+  "equations": [
+    {"name": "electron_phase_stiffness (London, SI: hbar^2 n_e / m_e; condensed electron density n_e in megabar metallic H, r_s ~ 1.0-1.6, condensed fraction 1e-3..1)", "lhs": "c", "rhs": "hbar**2*ne/me"},
+    {"name": "proton_phase_stiffness (hypothesis: protons condensed with density n_p > 0)", "lhs": "d", "rhs": "hbar**2*np/mp"},
+    {"name": "neutral_mode_stiffness (series combination, gauge-invariant ue+up mode)", "lhs": "K", "rhs": "c*d/(c + d)"}
+  ],
+  "derivations": [
+    {"claim": ["(c + d)*(c*x**2 + d*y**2) - c*d*(x + y)**2", "(c*x - d*y)**2"], "eliminate": []},
+    {"claim": ["K", "hbar**2*ne*np/(mp*ne + me*np)"], "eliminate": ["c", "d"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2*ne*np/(mp*ne + me*np)",
+    "unit": "joule/meter",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, protons in dense hydrogen are not a Bose/Cooper condensate (n_p = 0: they're a normal quantum liquid or a crystal). Then a = -ue gauges away the whole London energy, and the neutral (ue+up) stiffness is exactly 0. On the phase diagram with no proton condensate: McMahon, Morales, Pierleoni & Ceperley, Rev. Mod. Phys. 84, 1607 (2012), doi:10.1103/RevModPhys.84.1607. On the neutral mode existing only when both species are condensed: Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), doi:10.1038/nature02910. Constants are CODATA 2022 (NIST SP 961). Density n = 3/(4 pi (r_s a0)^3) with r_s in [1.0, 1.6], from McMahon et al. (2012)."
+  }
+}

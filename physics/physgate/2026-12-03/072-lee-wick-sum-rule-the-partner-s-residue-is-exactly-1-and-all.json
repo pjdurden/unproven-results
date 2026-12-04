@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M":     {"unit": "kilogram", "range": [5.348e-24, 3.5653e-23]},
+    "g":     {"unit": "dimensionless", "range": [1e-3, 0.5]},
+    "Gamma": {"unit": "joule", "range": [4.8065e-10, 1.6026e-6]},
+    "r":     {"unit": "dimensionless", "range": [-1, -1]},
+    "r_sum": {"unit": "dimensionless", "range": [-1, -1]},
+    "w_adv": {"unit": "dimensionless", "range": [1, 1]},
+    "tau":   {"unit": "second", "range": [6.5e-29, 2.2e-25]}
+  },
+  "equations": [
+    {"name": "Lean Result, part 1: the extra-pole residues sum to -1 (they cancel the light pole's +1)", "lhs": "r_sum", "rhs": "-1"},
+    {"name": "Lean Result, part 2: the upper-half-plane ghost has residue exactly -1", "lhs": "r", "rhs": "-1"},
+    {"name": "Partner width as a fraction g of its rest energy M c^2 (Gamma = g M c^2)", "lhs": "Gamma", "rhs": "g*M*c**2"},
+    {"name": "Pole at E0 = M c^2 + i Gamma/2 gives |A(t)|^2 ~ exp(Gamma t/hbar) for t<0: acausal lead time", "lhs": "tau", "rhs": "hbar/Gamma"},
+    {"name": "Weight of the acausal (t<0) component relative to the causal light pole: |r|^2 / 1^2", "lhs": "w_adv", "rhs": "r**2"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "hbar/(g*M*c**2)"], "eliminate": ["Gamma"]},
+    {"claim": ["w_adv", "1"], "eliminate": ["r"]},
+    {"claim": ["r_sum - r", "0"], "eliminate": ["r_sum", "r"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(g*M*c**2)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "Microcausality and retarded response: in standard local QFT the retarded propagator vanishes for t<0 and the field commutator vanishes at spacelike separation, so decay products cannot lead their source and the time advance is exactly zero. M.E. Peskin & D.V. Schroeder, An Introduction to Quantum Field Theory (1995), Sec. 2.4; J.S. Toll, Phys. Rev. 104, 1760 (1956), 'Causality and the Dispersion Relation: Logical Foundations'. Partner-mass range 3-20 TeV (5.348e-24 to 3.5653e-23 kg): the lower end is set by LHC dilepton/Z'-type limits and electroweak-precision bounds on Lee-Wick partners, e.g. Alvarez, Da Rold, Schat & Szynkman, Phys. Rev. D 77, 115003 (2008), arXiv:0802.1061; Carone & Lebed, Phys. Lett. B 668, 221 (2008), arXiv:0806.4555. The upper end is a naturalness cutoff for solving the hierarchy problem (Grinstein, O'Connell & Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845). Width fraction g = Gamma/(M c^2) in [1e-3, 0.5] is a deliberately wide band around the percent-level widths typical of Lee-Wick partners."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":    {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":       {"unit": "dimensionless", "range": [0.6e-5, 1.4e-5]},
+    "cth":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "e_p":     {"unit": "coulomb", "range": [1.60214e-19, 1.60221e-19]},
+    "e_m":     {"unit": "coulomb", "range": [1.60214e-19, 1.60221e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis: alpha dipole along line of sight n (cth = n.d)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A*cth)"},
+    {"name": "hypothesis: alpha dipole along opposite direction -n (n.d flips sign)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A*cth)"},
+    {"name": "known physics: alpha = e^2/(4 pi eps0 hbar c), direction n", "lhs": "e_p**2", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "known physics: alpha = e^2/(4 pi eps0 hbar c), direction -n", "lhs": "e_m**2", "rhs": "4*pi*eps0*hbar*c*alpha_m"}
+  ],
+  "derivations": [
+    {"claim": ["e_p**2 + e_m**2", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e_p**2 - e_m**2", "8*pi*eps0*hbar*c*alpha0*A*cth"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["(e_p**2 - e_m**2)/(e_p**2 + e_m**2)", "A*cth"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "A*cth",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics: alpha is a single direction-independent constant (CODATA 2022, alpha = 7.2973525643(11)e-3; Mohr et al., Rev. Mod. Phys. 97, 025002 (2025), arXiv:2409.03787), so e(n)^2 = e(-n)^2 and the antipodal asymmetry (e(d)^2 - e(-d)^2)/(e(d)^2 + e(-d)^2) is exactly 0. The predicted value along the dipole axis (cth = 1) is the dipole amplitude A ~ 1e-5 reported by Webb et al. 2011, PRL 107, 191101 (arXiv:1008.3907), with the range here widened to about 2 sigma. Caveat: independent ESPRESSO measurements (Murphy et al. 2022, A&A 658, A123) find Delta alpha/alpha = 1.3 +/- 1.3(stat) +/- 0.4(sys) x 1e-6 for one absorber, consistent with zero. With realistic per-absorber errors of about 1e-6, the separation from zero is a few sigma, not a clean gap."
+  }
+}

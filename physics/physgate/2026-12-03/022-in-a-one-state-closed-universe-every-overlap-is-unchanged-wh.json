@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "Gaa":   {"unit": "dimensionless", "range": [0.5, 2.0]},
+    "Gbb":   {"unit": "dimensionless", "range": [0.5, 2.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-2.0, 2.0]},
+    "ImGab": {"unit": "dimensionless", "range": [-2.0, 2.0]},
+    "dimH":  {"unit": "dimensionless", "range": [1, 1]}
+  },
+  "equations": [
+    {
+      "name": "complex Gram rank<=1 (clause ii), real part of det, Hermiticity G(b,a)=conj G(a,b) used",
+      "lhs": "Gaa*Gbb - (ReGab**2 + ImGab**2)",
+      "rhs": "0"
+    },
+    {
+      "name": "realified Gram rank<=1 (clause iii, reality), det of Re G, Re G(b,a)=Re G(a,b)",
+      "lhs": "Gaa*Gbb - ReGab**2",
+      "rhs": "0"
+    },
+    {
+      "name": "hypothesis: nonperturbative closed-universe Hilbert space is one-dimensional",
+      "lhs": "dimH",
+      "rhs": "1"
+    }
+  ],
+  "derivations": [
+    {"claim": ["ImGab**2", "0"], "eliminate": ["Gbb", "ImGab"]},
+    {"claim": ["ReGab**2 - ImGab**2", "Gaa*Gbb"], "eliminate": ["Gbb", "ImGab"]},
+    {"claim": ["2*ReGab*ImGab", "0"], "eliminate": ["Gbb", "ImGab"]}
+  ],
+  "prediction": {
+    "expr": "dimH",
+    "unit": "dimensionless",
+    "standard_range": [2, 1.7976931348623157e308],
+    "source": "Standard quantum mechanics and QFT on a closed FRW or de Sitter background: the state space has dimension >= 2, because spin-1/2 matter exists (Gerlach & Stern, Z. Phys. 9, 349 (1922)). In perturbative QFT it is infinite-dimensional. Even entropy-bounded de Sitter gives dim ~ exp(S_dS), with S_dS = 3*pi*c^3/(G*hbar*Lambda) ~ 2.9e122 (Gibbons & Hawking, Phys. Rev. D 15, 2738 (1977); Lambda = 1.1e-52 m^-2, Planck 2018 VI, A&A 641, A6 (2020)). That exceeds the double range, so the upper bound is DBL_MAX. Caveat: Harlow-Usatyuk-Zhao (arXiv:2501.02359) note that dim=1 is the outside, nonperturbative description and cannot be observed from inside: observers see an approximately standard world, with errors ~exp(-N_dof). So this disjointness is formal, not an experimental test. The Result itself (G real-symmetric, G_ab^2 = G_aa*G_bb) has no measurable counterpart under the stated status: 'currently untestable'."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.9561e9]},
+    "r": {"unit": "meter", "range": [1.6e-35, 2.9e-20]},
+    "C": {"unit": "joule*meter**3", "range": [3.2e-95, 1.1e-63]}
+  },
+  "equations": [
+    {"name": "compositeness_radius_of_fermion (hypothesis: size ~ inverse binding scale, nonzero iff composite)", "lhs": "r", "rhs": "hbar*c/Lambda"},
+    {"name": "four_fermion_contact_coefficient (Eichten-Lane-Peskin normalization g^2/4pi = 1, SI form with (hbar c)^3 like G_F)", "lhs": "C", "rhs": "4*pi*(hbar*c)**3/Lambda**2"}
+  ],
+  "derivations": [
+    {"claim": ["C", "4*pi*hbar*c*r**2"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model (hypothesis false): quarks and leptons are pointlike elementary fields, so radius = 0 (Lambda -> infinity, no contact term). PDG review 'Searches for Quark and Lepton Compositeness', S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024). Lambda range under the hypothesis: from the 7 TeV contact-scale bound in early LHC dimuon data (PHENO2012, https://indico.cern.ch/event/156307/contributions/211030/) up to the Planck energy 1.956e9 J. This is a conservative lower bound; current ATLAS/CMS bounds are tens of TeV. The Lean Result (preon numbers cannot keep all 12 flavours separately conserved) is combinatorial. The testable number here is the nonzero fermion size the hypothesis requires."
+  }
+}

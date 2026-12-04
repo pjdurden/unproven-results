@@ -1,0 +1,23 @@
+{
+  "note": "Honest spec: the gate should FAIL. Price's retrocausal model (arXiv:1002.0906) is built to reproduce every quantum prediction. So for any observable, including the CHSH value below, its predicted interval equals the standard quantum mechanics interval. The Lean Result is a measure-theoretic fact about a hidden variable that cannot be observed. It gives no measurable number that differs from standard physics, and I have not made one up to force a pass.",
+  "symbols": {
+    "theta": {"unit": "radian", "range": [0.78539, 0.78540]},
+    "E_QM": {"unit": "dimensionless", "range": [0.70710, 0.70711]},
+    "S_QM": {"unit": "dimensionless", "range": [2.82842, 2.82843]},
+    "S_retro": {"unit": "dimensionless", "range": [2.82842, 2.82843]}
+  },
+  "equations": [
+    {"name": "singlet correlation magnitude, settings separated by theta (standard QM)", "lhs": "E_QM", "rhs": "cos(theta)"},
+    {"name": "CHSH value for equally spaced settings a, b, a', b' with step theta (standard QM)", "lhs": "S_QM", "rhs": "3*cos(theta) - cos(3*theta)"},
+    {"name": "hypothesis: the retrocausal hidden-state model agrees with Born statistics (World.agrees)", "lhs": "S_retro", "rhs": "S_QM"}
+  ],
+  "derivations": [
+    {"claim": ["S_retro", "3*cos(theta) - cos(3*theta)"], "eliminate": ["S_QM"]}
+  ],
+  "prediction": {
+    "expr": "3*cos(theta) - cos(3*theta)",
+    "unit": "dimensionless",
+    "standard_range": [2.8284, 2.8285],
+    "source": "Tsirelson bound 2*sqrt(2) reached by the singlet at optimal settings: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Loophole-free measurement consistent with QM: B. Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20."
+  }
+}

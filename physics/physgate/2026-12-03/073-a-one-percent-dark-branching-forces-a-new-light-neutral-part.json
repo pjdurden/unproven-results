@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.4]},
+    "tau_beam":   {"unit": "second", "range": [870.0, 900.0]},
+    "Br":         {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.1371e-3, 1.1403e-3]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.1200e-3, 1.1346e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.6e-6, 1.72e-5]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons (total width)", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons (proton-channel width)", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "total width = proton channels + dark channels", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction ~1% (1/200 <= Br < 3/200)", "lhs": "Br", "rhs": "Gamma_dark/Gamma_tot"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - Br)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark", "tau_beam", "Gamma_p"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle/(1 - Br)",
+    "unit": "second",
+    "standard_range": [877.0, 879.4],
+    "source": "In standard physics (no dark channel) the beam lifetime equals the total neutron lifetime: Br(n -> p e nu-bar) = 1 to well beyond 1e-3, so tau_beam = tau_bottle = tau_n. Range: UCNtau, F. M. Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), tau_n = 877.75 +/- 0.28 (stat) +0.22/-0.16 (syst) s; Particle Data Group, R. L. Workman et al., PTEP 2022, 083C01 and 2024 update, tau_n = 878.4 +/- 0.5 s; the range spans about 2 sigma around both. Caveats: the measured beam value, A. T. Yue et al., Phys. Rev. Lett. 111, 222501 (2013), tau_beam = 887.7 +/- 1.2 (stat) +/- 1.9 (syst) s, falls INSIDE the predicted interval [~881.4, ~892.8] s, which is the ~4 sigma beam-bottle tension that motivated B. Fornal and B. Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124. Constraints on simple dark channels: arXiv:2306.11349 and UCNA n -> chi gamma / chi e+e- searches. This spec checks the beam/bottle consequence of the hypothesis. The Lean Result (a neutral sub-neutron-mass species is produced) has no numeric prediction of its own; Fornal-Grinstein place it at 937.993 < m_chi < 938.783 MeV."
+  }
+}

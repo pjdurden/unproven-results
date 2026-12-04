@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "pi":   {"unit": "dimensionless", "range": [3.14159265, 3.14159266]},
+    "t_U":  {"unit": "second", "range": [4.345e17, 4.357e17]},
+    "tau":  {"unit": "second", "range": [8.0e25, 9.0e43]},
+    "P":    {"unit": "watt", "range": [3.0e-8, 4.0e4]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation lifetime (photons only, Page-type normalisation as in the Lean model)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "Hawking power consistent with d(M c^2)/dt = -P and M^3 scaling of tau", "lhs": "P", "rhs": "M*c**2/(3*tau)"}
+  ],
+  "derivations": [
+    {"claim": ["P", "hbar*c**6/(15360*pi*G**2*M**2)"], "eliminate": ["tau"]},
+    {"claim": ["P/M", "hbar*c**6/(15360*pi*G**2*M**3)"], "eliminate": ["tau"]},
+    {"claim": ["P*t_U/(M*c**2)", "t_U/(3*tau)"], "eliminate": ["P"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c**6/(15360*pi*G**2*M**3)",
+    "unit": "watt/kilogram",
+    "standard_range": [0, 0.069],
+    "source": "Hypothesis false = dark matter is not (all) PBHs in 1e17-1e23 g. Lower end 0: non-PBH dark matter (e.g. particle DM) has no Hawking emission; Planck 2018 cosmological parameters (arXiv:1807.06209) are consistent with that. Upper end c^2/(3 t_U) ~ 0.069 W/kg: PBHs whose Hawking lifetime only just exceeds the age of the universe (Hawking 1975, Commun. Math. Phys. 43:199; Page 1976, Phys. Rev. D 13:198; t_U = 13.787 +/- 0.020 Gyr, Planck 2018). Mass-window PBH constraints: Carr, Kohri, Sendouda & Yokoyama 2021, Rep. Prog. Phys. 84:116902 (arXiv:2002.12778). NOTE: under the hypothesis the predicted interval is about [3.6e-28, 3.6e-10] W/kg, which lies INSIDE this standard range, so the disjointness check is expected to FAIL. The result is an upper bound that standard physics also allows (e.g. zero emission from particle DM). It is not a distinguishing prediction."
+  }
+}

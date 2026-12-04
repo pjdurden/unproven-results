@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.956e9]},
+    "r_c":    {"unit": "meter", "range": [1.6e-35, 2.9e-20]},
+    "r_e":    {"unit": "meter", "range": [1.6e-35, 2.9e-20]}
+  },
+  "equations": [
+    {"name": "compositeness_scale_sets_bound_state_size", "lhs": "r_c", "rhs": "hbar*c/Lambda"},
+    {"name": "electron_is_bound_state_of_shared_constituents_so_has_size_r_c", "lhs": "r_e", "rhs": "r_c"}
+  ],
+  "derivations": [
+    {"claim": ["r_e", "hbar*c/Lambda"], "eliminate": ["r_c"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are pointlike elementary fields with zero intrinsic radius. See S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), review 'Searches for Quark and Lepton Compositeness'. Lambda range: the lower end is 7 TeV (1.1215e-6 J), the early LHC dimuon contact-interaction bound (PHENO2012, https://indico.cern.ch/event/156307/contributions/211030/attachments/170747/240648/PHENO2012.pdf; later ATLAS/CMS bounds of about 20-35 TeV lie inside this range). The upper end is the Planck energy, 1.956e9 J (CODATA 2018). hbar and c are exact SI values."
+  }
+}

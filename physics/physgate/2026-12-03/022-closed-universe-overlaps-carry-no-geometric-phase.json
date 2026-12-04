@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "Gaa": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gab2": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "F": {"unit": "dimensionless", "range": [1.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "hypothesis_rank1_pair: Hypothesis (ii) gives a 2x2 Gram determinant of zero. With Hermiticity G(b,a)=conj G(a,b), this means |G(a,b)|^2 = G(a,a) G(b,b). States are normalized by convention (G(x,x)=1), so the Gram entries are pure numbers.",
+      "lhs": "Gab2",
+      "rhs": "Gaa*Gbb"
+    },
+    {
+      "name": "fidelity_definition: the normalized nonperturbative overlap (fidelity) of preparations a and b",
+      "lhs": "F",
+      "rhs": "Gab2/(Gaa*Gbb)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["F", "1"],
+      "eliminate": ["F", "Gab2"]
+    },
+    {
+      "claim": ["Gab2*Gab2", "Gaa*Gbb*Gaa*Gbb"],
+      "eliminate": ["Gab2"]
+    }
+  ],
+  "prediction": {
+    "expr": "Gab2/(Gaa*Gbb)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.01],
+    "source": "The prediction is the fidelity |<a|b>|^2/(<a|a><b|b>) between two closed-universe preparations a and b that differ in matter content and are perturbatively orthogonal (for example, Fock states with different particle number on the same background). The hypothesis (rank-1 nonperturbative Gram matrix) forces F = 1 for every such pair. Standard physics (the hypothesis false): QFT on a fixed background makes states of different particle number exactly orthogonal, so F = 0 (S. Weinberg, The Quantum Theory of Fields Vol. 1, CUP 1995, Ch. 4, Fock space). Gravitational wormhole contributions shift the off-diagonal overlaps only by terms suppressed as e^{-O(S)}, with S the action or entropy of the configuration (D. Marolf & H. Maxfield, 'Transcending the ensemble: baby universes, spacetime wormholes, and the order and disorder of black hole information', JHEP 08 (2020) 044, arXiv:2002.08950; Harlow, Usatyuk & Zhao, arXiv:2501.02359). For any configuration with S >~ 5, this bounds F well below 0.01. Caveat: this is a theoretical discriminator. No experiment can prepare two closed universes and measure their overlap, so the result is untestable in practice. The Lean Result (zero Bargmann phase, T = P) is the triple version of the same rank-1 statement and is dimensionless."
+  }
+}

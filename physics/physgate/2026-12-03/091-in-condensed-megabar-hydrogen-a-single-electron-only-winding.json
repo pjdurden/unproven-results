@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "h":     {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "q_e":   {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_e":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":   {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "n_e":   {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "n_p":   {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "Phi0":  {"unit": "weber", "range": [2.067833848e-15, 2.067833849e-15]},
+    "c_e":   {"unit": "1/(meter**3*kilogram)", "range": [1.09e57, 1.1e60]},
+    "c_p":   {"unit": "1/(meter**3*kilogram)", "range": [5.97e53, 5.98e56]},
+    "a_star": {"unit": "dimensionless", "range": [-1.0, 0.0]},
+    "Phi":   {"unit": "weber", "range": [1.3e-15, 2.067833848e-15]}
+  },
+  "equations": [
+    {"name": "flux quantum of a Cooper-pair condensate (charge 2e)", "lhs": "Phi0", "rhs": "h/(2*q_e)"},
+    {"name": "electron condensate phase stiffness (London superfluid weight)", "lhs": "c_e", "rhs": "n_e/m_e"},
+    {"name": "proton condensate phase stiffness (London superfluid weight)", "lhs": "c_p", "rhs": "n_p/m_p"},
+    {"name": "unique minimiser of E(a) = c_e(1+a)^2 + c_p a^2 for electron-only unit winding (hypothesis: both condensed, c_e>0 and c_p>0)", "lhs": "a_star", "rhs": "-c_e/(c_e + c_p)"},
+    {"name": "trapped flux of the electron-only vortex (Babaev-Sudbo-Ashcroft fractional flux)", "lhs": "Phi", "rhs": "-a_star*Phi0"}
+  ],
+  "derivations": [
+    {"claim": ["2*c_e*(1 + a_star) + 2*c_p*a_star", "0"], "eliminate": ["a_star"]},
+    {"claim": ["Phi", "h/(2*q_e)/(1 + (m_e*n_p)/(m_p*n_e))"], "eliminate": ["Phi", "a_star", "c_e", "c_p", "Phi0"]}
+  ],
+  "prediction": {
+    "expr": "h/(2*q_e)/(1 + (m_e*n_p)/(m_p*n_e))",
+    "unit": "weber",
+    "standard_range": [2.067833848e-15, 2.067833849e-15],
+    "source": "Standard physics (hypothesis false: at most one charged condensate, so the London stiffness of the other species is zero) gives a single-winding vortex carrying exactly one flux quantum Phi0 = h/(2e) = 2.067833848...e-15 Wb, which is exact in the 2019 SI (CODATA 2018, NIST: https://physics.nist.gov/cgi-bin/cuu/Value?flxquhs2e). Flux quantization in h/2e: Deaver & Fairbank, PRL 7, 43 (1961); Doll & Nabauer, PRL 7, 51 (1961). If no species is condensed, no flux is trapped (Phi = 0). That discrete alternative lies below this interval and also outside the predicted interval [~1.34e-15, ~2.0678327e-15] Wb. Fractional-flux prediction: Babaev, Sudbo, Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408. Condensate number-density ranges 1e27 to 1e30 m^-3 bracket the total density of dense metallic hydrogen, about 4-8e29 m^-3 at 0.6-1.3 g/cm^3 (McMahon et al., Rev. Mod. Phys. 84, 1607 (2012))."
+  }
+}

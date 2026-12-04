@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_P":    {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "kilogram", "range": [6.8e-24, 6.9e-23]},
+    "dm":     {"unit": "kilogram", "range": [6.8e-58, 7.0e-55]}
+  },
+  "equations": [
+    {"name": "Planck mass (non-reduced, as in the Lean model's 1.22e19 GeV)", "lhs": "M_P", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "Dvali species bound: true cutoff of gravity shared among N species", "lhs": "Lambda**2 * N", "rhs": "M_P**2"},
+    {"name": "Pigeonhole: N masses in [0, Lambda] force some pair within one bin of width Lambda/N", "lhs": "dm", "rhs": "Lambda / N"}
+  ],
+  "derivations": [
+    {"claim": ["dm", "M_P / N**(3/2)"], "eliminate": ["Lambda"]},
+    {"claim": ["dm", "sqrt(hbar*c/G) / N**(3/2)"], "eliminate": ["Lambda", "M_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c/G) / N**(3/2)",
+    "unit": "kilogram",
+    "standard_range": [0, 1.783e-54],
+    "source": "Quantity: the smallest mass splitting between two distinct gravitationally coupled species. In the Standard Model, distinct species are already exactly degenerate: the photon and the eight gluons are all massless by gauge invariance, and the three colour copies of each quark have identical masses. So the minimum splitting is 0. The experimental upper limit on the photon mass is m_gamma < 1e-18 eV = 1.783e-54 kg (Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, gauge and Higgs bosons: photon mass limit; see also S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)). Conversion uses 1 eV/c^2 = 1.78266192e-36 kg (CODATA 2018). Standard physics therefore allows a minimum splitting anywhere in [0, 1.783e-54] kg. The hypothesis's pigeonhole bound M_P/N^(3/2), about 7e-58 to 7e-55 kg, lies inside that range, so this result does not distinguish the hypothesis from standard physics."
+  }
+}

@@ -1,0 +1,4 @@
+prediction interval: [6.18553e-8, 6.18572e-7] joule
+FAIL algebra: derivation 1 does not follow: Lambda**2 = hbar*c**5/(G*N)
+FAIL algebra: derivation 2 does not follow: delta_mh2 = 3*y_t**2*hbar*c**5/(8*pi**2*G*N)
+PHYS GATE FAILED

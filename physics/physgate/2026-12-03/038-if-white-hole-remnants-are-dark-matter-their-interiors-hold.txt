@@ -1,0 +1,4 @@
+prediction interval: [4.45531e-103, 1.66097e-48] dimensionless
+FAIL algebra: derivation 1 does not follow: n_rem = f*rho_DM/(k*m_P)
+FAIL algebra: derivation 2 does not follow: V_int = f*rho_DM*(m0/m_P)**4*l_P**3/(k*m_P)
+PHYS GATE FAILED

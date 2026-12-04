@@ -1,0 +1,6 @@
+FAIL units: fields_at_rest (all phi_i'(t) = 0, so the kinetic energy density vanishes): Dimension(energy/length**3) vs Dimension(1)
+FAIL units: zero_vacuum_energy_at_rest_minimum (hypothesis: a local minimum has V <= 0, since V > 0 would be a metastable dS vacuum; Friedmann with K = 0: V = 3 Mpl^2 H^2 >= 0; so V = 0. The inequality steps are proved in Lean, and only the resulting equality is used here): Dimension(energy/length**3) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: H_rest**2 = 8*pi*G*rho_V/(3*c**2)
+FAIL algebra: derivation 2 does not follow: 8*pi*G*(K + rho_V)/(3*c**2) = 0
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "rho_M":   {"unit": "kilogram/(meter*second**2)", "range": [2.1e-10, 3.1e-10]},
+    "t0":      {"unit": "second", "range": [4.26e17, 4.42e17]},
+    "c_light": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":     {"unit": "meter", "range": [1.61623e-35, 1.61628e-35]},
+    "t_P":     {"unit": "second", "range": [5.39118e-44, 5.39131e-44]},
+    "kappa":   {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "beta":    {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "V4":      {"unit": "meter**3*second", "range": [8.8e93, 1.03e96]},
+    "Nbar":    {"unit": "dimensionless", "range": [3.8e241, 4.6e243]},
+    "c_cpl":   {"unit": "kilogram/(meter*second**2)", "range": [1.2e110, 2.2e113]},
+    "Delta":   {"unit": "kilogram/(meter*second**2)", "range": [3.0e-133, 5.0e-130]}
+  },
+  "equations": [
+    {"name": "4-volume of the present causal past (FRW, V ~ t^4 up to O(1) factor kappa)", "lhs": "V4", "rhs": "kappa*t0**4*c_light**3"},
+    {"name": "mean number of causal-set elements (unit-density Poisson sprinkling at Planck scale)", "lhs": "Nbar", "rhs": "V4/(l_P**3*t_P)"},
+    {"name": "hypothesis clause (2): |alpha|/sqrt(V) within factor 10 of rho_M", "lhs": "c_cpl", "rhs": "beta*rho_M*sqrt(Nbar)"},
+    {"name": "result: lattice spacing of dark-energy values c*(n-V)/V is |c|/V", "lhs": "Delta", "rhs": "c_cpl/Nbar"}
+  ],
+  "derivations": [
+    {"claim": ["Delta", "beta*rho_M/sqrt(Nbar)"], "eliminate": ["c_cpl"]},
+    {"claim": ["Delta", "beta*rho_M*sqrt(l_P**3*t_P/(kappa*t0**4*c_light**3))"], "eliminate": ["c_cpl", "Nbar", "V4"]}
+  ],
+  "prediction": {
+    "expr": "beta*rho_M*sqrt(l_P**3*t_P/(kappa*t0**4*c_light**3))",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [0, 0],
+    "source": "In standard LambdaCDM, Lambda is one continuous real parameter, so its allowed values have no discrete spacing (spacing 0): Planck Collaboration 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209; Weinberg, Rev. Mod. Phys. 61, 1 (1989). rho_M comes from Planck 2018 Omega_m h^2 = 0.1430 +/- 0.0011, which gives about 2.4e-10 J/m^3. t0 = 13.787 +/- 0.020 Gyr, widened to 13.5-14.0 Gyr. l_P and t_P are CODATA 2018 values. Caveat: the predicted spacing, about 1e-133 to 1e-130 J/m^3, is roughly 120 orders of magnitude below the precision of any measurement of rho_Lambda (about 1e-11 J/m^3). The two intervals are formally disjoint, but this cannot be tested in practice."
+  }
+}

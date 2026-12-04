@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "m_chi": {"unit": "kilogram", "range": [8.02e-19, 9.10e-19]},
+    "E_chi": {"unit": "joule", "range": [7.2098e-2, 8.1711e-2]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "rest energy of the right-handed-neutrino dark matter: BFT 2018 give m_chi c^2 = 4.8e8 GeV, taken here as 4.5e8 to 5.1e8 GeV (1 GeV = 1.602176634e-10 J exactly) to cover the uncertainty in Omega_c h^2 and their order-one production factors", "lhs": "m_chi", "rhs": "E_chi/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_chi", "E_chi/c**2"], "eliminate": ["m_chi"]}
+  ],
+  "prediction": {
+    "expr": "E_chi/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Standard physics does not fix the mass of a particle dark-matter candidate. The allowed range runs from the fuzzy/ultralight bound, about 1e-22 eV/c^2 (1.78e-58 kg), up to about the Planck mass (2.18e-8 kg). See the Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, Review 'Dark Matter' (Baudis & Profumo), and G. Bertone & T.M.P. Tait, Nature 562, 51 (2018), Fig. 2. Non-thermal superheavy dark matter ('WIMPzillas'; Chung, Kolb & Riotto, PRD 59, 023501 (1998)) is standard physics and fills the 1e8 to 1e9 GeV region. The predicted 4.8e8 GeV therefore falls inside this range, and this gate should FAIL. A narrower window would only exclude it under an extra assumption: the thermal-relic unitarity bound of about 340 TeV (Griest & Kamionkowski, PRL 64, 615 (1990)) would do so, but only by assuming the dark matter is a thermal relic. That assumption is not 'standard physics', so it is not used here. The hypothesis's sharper claims are that dark matter is a stable right-handed neutrino and that the lightest active neutrino is massless. Neither is yet a mass window that standard physics rules out."
+  }
+}

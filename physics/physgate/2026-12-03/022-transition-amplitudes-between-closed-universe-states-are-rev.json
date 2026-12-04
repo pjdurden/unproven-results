@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "P":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGab": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "complex_gram_rank_le_1 (clause ii, family (a,b), normalized states G(a,a)=G(b,b)=1, Hermiticity G(b,a)=conj G(a,b)): det = 0", "lhs": "P", "rhs": "ReGab**2 + ImGab**2"},
+    {"name": "real_gram_rank_le_1 (clause iii, family (a,b)): det of Re G = 0", "lhs": "P", "rhs": "ReGab**2"}
+  ],
+  "derivations": [
+    {"claim": ["ImGab", "0"], "eliminate": ["P", "ImGab"]},
+    {"claim": ["P", "ReGab**2"], "eliminate": ["P", "ImGab"]}
+  ],
+  "prediction": {
+    "expr": "ImGab",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Without the hypothesis, the inner product is only Hermitian, <b|a> = <a|b>*, and Cauchy-Schwarz gives |Im<a|b>| <= sqrt(<a|a><b|b>) = 1 for normalized states (J. J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed., Cambridge Univ. Press 2020, Sec. 1.2, Eq. 1.2.15 and the Schwarz inequality; D. Harlow, M. Usatyuk, Y. Zhao, arXiv:2501.02359, for the closed-universe Gram-matrix model). HONEST CAVEAT: the hypothesis predicts Im G(a,b) = 0 exactly, and 0 lies inside the standard range [-1, 1]. The intervals overlap, so this gate SHOULD FAIL. The Result is a mathematical constraint on nonperturbative closed-universe overlaps. No measurement can reach those overlaps, and the hypothesis's own source calls it currently untestable. No real SI constant enters, so there is no numerical prediction that differs from standard physics."
+  }
+}

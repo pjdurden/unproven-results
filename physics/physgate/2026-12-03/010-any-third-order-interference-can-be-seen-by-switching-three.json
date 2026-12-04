@@ -1,0 +1,58 @@
+{
+  "symbols": {
+    "P_D":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Di":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Dj":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Dk":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Dij":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Dik":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Djk":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Dijk": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_j":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_k":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_jk":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "delta":  {"unit": "dimensionless", "range": [1e-3, 3.0]},
+    "I3bg":   {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "I3a":    {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "I3b":    {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "kappa":  {"unit": "dimensionless", "range": [-4000.0, 4000.0]}
+  },
+  "equations": [
+    {
+      "name": "background single-slit third-order sum bgI3(D;i,j,k) at one detector pixel (Result)",
+      "lhs": "I3bg",
+      "rhs": "P_Dijk - P_Dij - P_Dik - P_Djk + P_Di + P_Dj + P_Dk - P_D"
+    },
+    {
+      "name": "Sorkin I3(A,B,C) with A = D+i, B = {j}, C = {k}",
+      "lhs": "I3a",
+      "rhs": "P_Dijk - P_Dij - P_jk - P_Dik + P_Di + P_j + P_k"
+    },
+    {
+      "name": "Sorkin I3(A,B,C) with A = D, B = {j}, C = {k}",
+      "lhs": "I3b",
+      "rhs": "P_Djk - P_Dj - P_jk - P_Dk + P_D + P_j + P_k"
+    },
+    {
+      "name": "Sinha et al. normalized Sorkin parameter kappa = I3 / delta, delta = |I2(i,j)|+|I2(j,k)|+|I2(i,k)| at the same pixel",
+      "lhs": "kappa",
+      "rhs": "I3bg / delta"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["I3bg", "I3a - I3b"],
+      "eliminate": ["I3bg", "I3a", "I3b"]
+    },
+    {
+      "claim": ["kappa", "(I3a - I3b) / delta"],
+      "eliminate": ["kappa", "I3bg", "I3a", "I3b"]
+    }
+  ],
+  "prediction": {
+    "expr": "(P_Dijk - P_Dij - P_Dik - P_Djk + P_Di + P_Dj + P_Dk - P_D) / delta",
+    "unit": "dimensionless",
+    "standard_range": [-1e-2, 1e-2],
+    "source": "Born rule (hypothesis false): kappa = 0 exactly for ideal paths (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). In real slit geometries, standard QM/Maxwell propagation gives small nonzero kappa from looped/non-classical paths, up to roughly 1e-3 to 1e-2 depending on geometry (De Raedt, Michielsen, Hess, PRA 85, 012101 (2012); Sawant et al., PRL 113, 120406 (2014)). Experimental three-slit bound |kappa| <~ 1e-2 (Sinha et al., Science 329, 418 (2010), arXiv:1007.4193); tighter later bounds: Kauten et al., NJP 19, 033017 (2017). HONESTY NOTE: neither the hypothesis nor the Result fixes how big kappa is. The Result is an exact algebraic identity, bgI3 = I3(D+i,j,k) - I3(D,j,k), checked by the derivations above. It is not a new numeric prediction. Over physical probability ranges the predicted interval is about [-4000, 4000], which contains standard_range, so this gate SHOULD FAIL. Making the ranges narrower to force disjointness would assume a kappa magnitude that experiments have already ruled out."
+  }
+}

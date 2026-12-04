@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "M":       {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "pi":      {"unit": "dimensionless", "range": [3.14159265, 3.14159266]},
+    "t_U":     {"unit": "second", "range": [4.34e17, 4.36e17]},
+    "r_s":     {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "tau":     {"unit": "second", "range": [8.40e25, 8.42e43]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [5.35e-22, 1.07e-21]},
+    "rho_PBH": {"unit": "kilogram/meter**3", "range": [5.35e-22, 1.07e-21]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "hawking_lifetime", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "hypothesis_all_DM_is_PBH_in_window", "lhs": "rho_PBH", "rhs": "rho_DM"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "640*pi*r_s**3*c**2/(G*hbar)"], "eliminate": ["M"]},
+    {"claim": ["tau/t_U", "5120*pi*G**2*M**3/(hbar*c**4*t_U)"], "eliminate": ["tau"]},
+    {"claim": ["rho_PBH - rho_DM", "0"], "eliminate": ["rho_PBH"]}
+  ],
+  "prediction": {
+    "expr": "rho_PBH",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0, 1.07e-21],
+    "source": "Carr, Kohri, Sendouda & Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Fig. 10: for PBH masses 1e17 to 1e23 g no constraint excludes f_PBH = 1, so standard physics without the hypothesis allows any PBH density from 0 up to the full local DM density. The local DM density is 0.3 to 0.6 GeV/cm^3 = 5.35e-22 to 1.07e-21 kg/m^3 (Read, J. Phys. G 41, 063101 (2014), arXiv:1404.1938). HONESTY NOTE: the predicted interval falls inside standard_range, so this gate should FAIL. The Result's radius and lifetime bounds are ordinary GR and Hawking quantities for any black hole of that mass, so they do not separate the hypothesis from standard physics. A quantity that does separate them would need a dedicated microlensing or femtolensing event rate, or a Hawking-radiation flux near 1e17 g, with its observational upper limit."
+  }
+}

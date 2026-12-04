@@ -1,0 +1,4 @@
+FAIL units: Newton for body j projected on v (Lean: BodiesObey, acc = -mu x/|x|^3 + P; v.x = r*rdot): Dimension(length**2/time**3) vs Dimension(1)
+FAIL units: integrated third-body work = time integral of v.P from s to t_c: Dimension(length**2/time**2) vs Dimension(1)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "c":  {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "m":  {"unit": "kilogram", "range": [2.2297e-25, 2.2359e-25]},
+    "M":  {"unit": "kilogram", "range": [1.7827e-24, 1.7827e-23]},
+    "Em": {"unit": "joule", "range": [2.0040e-8, 2.0095e-8]},
+    "EM": {"unit": "joule", "range": [1.6022e-7, 1.6022e-6]},
+    "P":  {"unit": "joule**2", "range": [2.567e-14, 2.567e-10]},
+    "D":  {"unit": "1/joule**2", "range": [0.0, 3.9e13]},
+    "r":  {"unit": "dimensionless", "range": [-1.0, -1.0]}
+  },
+  "equations": [
+    {"name": "light_pole_rest_energy", "lhs": "Em", "rhs": "m*c**2"},
+    {"name": "partner_pole_rest_energy", "lhs": "EM", "rhs": "M*c**2"},
+    {"name": "euclidean_pair_propagator", "lhs": "D", "rhs": "1/(P + Em**2) + r/(P + EM**2)"},
+    {"name": "hypothesis_partner_alone_cancels_uv: lim P*D = 1 + r must vanish", "lhs": "1 + r", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["r", "-1"], "eliminate": ["r"]},
+    {"claim": ["P**2*D", "(EM**2 - Em**2)*P**2/((P + Em**2)*(P + EM**2))"], "eliminate": ["D", "r"]},
+    {"claim": ["P**2*D", "c**4*(M**2 - m**2)*P**2/((P + m**2*c**4)*(P + M**2*c**4))"], "eliminate": ["D", "r", "Em", "EM"]}
+  ],
+  "prediction": {
+    "expr": "r",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Källén–Lehmann spectral representation: for a canonically normalized field in a positive-metric Hilbert space the spectral density is non-negative and the total weight is 1, so any extra pole's residue (spectral weight) lies in [0, 1] (0 <= Z <= 1). G. Källén, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I, Sec. 10.7 (Cambridge Univ. Press, 1995). Lee–Wick negative-residue partner: Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845. Mass inputs: Higgs m_H = 125.25 +/- 0.17 GeV (PDG 2024, R.L. Workman et al.); Lee–Wick partner M taken as 1–10 TeV (above LHC/electroweak-precision bounds, e.g. Alvarez, Da Rold, Schat, Szynkman, Phys. Rev. D 78, 015008 (2008); below roughly 10 TeV if it is to address the hierarchy problem)."
+  }
+}
