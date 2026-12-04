@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "mP":     {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "lP":     {"unit": "meter", "range": [1.61620e-35, 1.61630e-35]},
+    "tP":     {"unit": "second", "range": [5.39118e-44, 5.39130e-44]},
+    "tUniv":  {"unit": "second", "range": [4.345e17, 4.357e17]},
+    "rhoDM":  {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.1e-21]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "k":      {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "x":      {"unit": "dimensionless", "range": [1.0e6, 7.96e18]},
+    "m0":     {"unit": "kilogram", "range": [2.176e-2, 1.733e11]},
+    "mrem":   {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "rhoRem": {"unit": "kilogram/meter**3", "range": [5.3e-24, 1.1e-21]},
+    "Nrem":   {"unit": "1/meter**3", "range": [2.4e-17, 5.1e-14]},
+    "Vrem":   {"unit": "meter**3", "range": [4.2e-81, 1.7e-29]},
+    "tevap":  {"unit": "second", "range": [8.67e-22, 4.357e17]}
+  },
+  "equations": [
+    {"name": "initial_mass_in_planck_units", "lhs": "x", "rhs": "m0/mP"},
+    {"name": "hawking_evaporation_time", "lhs": "tevap", "rhs": "5120*pi*tP*x**3"},
+    {"name": "remnant_mass_planck_scale (hypothesis: mP <= mrem <= 10 mP)", "lhs": "mrem", "rhs": "k*mP"},
+    {"name": "remnant_mass_density", "lhs": "rhoRem", "rhs": "Nrem*mrem"},
+    {"name": "remnant_dark_matter_fraction (hypothesis: 0.01 <= f <= 1)", "lhs": "rhoRem", "rhs": "f*rhoDM"},
+    {"name": "remnant_interior_volume (hypothesis: Rovelli-Vidotto x^4 scaling)", "lhs": "Vrem", "rhs": "x**4*lP**3"}
+  ],
+  "derivations": [
+    {"claim": ["Nrem*mrem", "f*rhoDM"], "eliminate": ["rhoRem"]},
+    {"claim": ["Nrem", "f*rhoDM/(k*mP)"], "eliminate": ["rhoRem", "mrem"]},
+    {"claim": ["Vrem", "(m0/mP)**4*lP**3"], "eliminate": ["x"]},
+    {"claim": ["tevap", "5120*pi*tP*(m0/mP)**3"], "eliminate": ["x"]}
+  ],
+  "prediction": {
+    "expr": "f*rhoDM/(k*mP)",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard semiclassical physics: Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975). Evaporation runs to completion and leaves no remnant, so the present number density of Planck-mass relics of evaporated black holes is zero. Local rhoDM range 0.3-0.6 GeV/cm^3 from de Salas & Widmark, Rep. Prog. Phys. 84, 104901 (2021), arXiv:2012.11477. Planck units from CODATA 2018. Age of the universe 13.787 +/- 0.020 Gyr from Planck 2018 VI, A&A 641, A6 (2020)."
+  },
+  "notes": "The prediction interval is [~2.4e-17, ~5.1e-14] m^-3, which is about one remnant per 2e13 to 4e16 m^3. That is roughly ten orders of magnitude sparser than the 'one object per 10^4 to 10^5 m^3' in the English result. That figure is wrong: rhoDM/mP = 7.1e-22 / 2.18e-8 is about 3.3e-14 m^-3. The x upper bound 7.96e18 comes from tevap < tUniv under the Lean model's photon-only law 5120*pi*tP*x^3. The disjointness from standard physics is qualitative, a nonzero density against zero. Because remnants interact only gravitationally, no current experiment can measure this number density."
+}

@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.027, 0.2]},
+    "m":      {"unit": "kilogram", "range": [2.0e23, 2.0e25]},
+    "lam":    {"unit": "dimensionless", "range": [1.0e-3, 1.0]},
+    "eff":    {"unit": "dimensionless", "range": [0.01, 0.3]},
+    "acc":    {"unit": "kilogram/second", "range": [0.0, 2.1e12]},
+    "Lacc":   {"unit": "watt", "range": [0.0, 1.9e26]},
+    "L":      {"unit": "watt", "range": [3.0e26, 4.6e26]},
+    "Lnuc":   {"unit": "watt", "range": [0.0, 4.6e26]},
+    "Lgrav":  {"unit": "watt", "range": [-1.0e24, 1.0e24]},
+    "f":      {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "accretion_luminosity", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "eddington_fraction", "lhs": "Lacc", "rhs": "lam*4*pi*G*c*m/kappa"},
+    {"name": "energy_balance", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "deficit_fraction", "lhs": "f", "rhs": "(L - Lnuc - Lgrav)/L"}
+  ],
+  "derivations": [
+    {"claim": ["f", "lam*4*pi*G*c*m/(kappa*L)"], "eliminate": ["f", "Lnuc", "Lacc", "acc"]},
+    {"claim": ["kappa*f*L", "lam*4*pi*G*c*m"], "eliminate": ["f", "Lnuc", "Lacc", "acc"]}
+  ],
+  "prediction": {
+    "expr": "lam*4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [-0.18, 0.12],
+    "source": "Fractional luminosity deficit f = 1 - (L_nuc + L_grav)/L for a Sun-like main-sequence star. Standard physics gives f = 0. The measured limit is the solar neutrino luminosity constraint L_nu-inferred/L_sun = 1.04 (+0.07, -0.08) at 1 sigma (Bergström, Gonzalez-Garcia, Maltoni, Peña-Garay, Serenelli, Song, JHEP 03 (2016) 132, arXiv:1601.00972), widened to about 2 sigma, which gives f in [-0.18, 0.12]. Borexino Collaboration, Nature 562, 505 (2018) is consistent with this. Symbol notes: kappa runs from the electron-scattering value 0.02(1+X) m^2/kg for X = 0.35 to 0.7 up to a solar-core total opacity of about 1-2 cm^2/g. m is 1e-7 to 1e-5 M_sun, the range of core black hole masses considered in Bellinger, Caplan et al. 2023 (arXiv:2312.07647). lam is the Eddington ratio. The Lean model only requires 0 < lam <= 1, so the lower bound 1e-3 is a modelling choice. HONEST CAVEAT: the predicted interval [about 5e-7, about 0.62] overlaps the standard range, so this gate should FAIL. The Result only bounds the deficit from below by an amount greater than 0, and at small hole masses or low Eddington ratios that amount is far below current neutrino precision. Only a measurement, or a restriction to late Hawking-star phases with f > 0.12, could separate it."
+  }
+}

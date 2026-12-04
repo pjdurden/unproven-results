@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "L_gamma": {"unit": "watt", "range": [1e21, 1e26]},
+    "Mdot":    {"unit": "kilogram/second", "range": [5e4, 5e8]},
+    "f":       {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":       {"unit": "kilogram", "range": [9.94e29, 1.9885e30]},
+    "rho":     {"unit": "kilogram/meter**3", "range": [1.6e-22, 1.7e-21]},
+    "n":       {"unit": "1/meter**3", "range": [1e5, 1e6]},
+    "m_p":     {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "v":       {"unit": "meter/second", "range": [1e4, 5e4]},
+    "c_s":     {"unit": "meter/second", "range": [1e3, 1.2e4]}
+  },
+  "equations": [
+    {"name": "annihilation_law (Lean World.annihilation, antistar branch): L = 2 f Mdot c^2", "lhs": "L_gamma", "rhs": "2*f*Mdot*c**2"},
+    {"name": "Bondi-Hoyle-Lyttleton accretion of ordinary ISM onto a star of mass M", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/(v**2 + c_s**2)**(3/2)"},
+    {"name": "ISM mass density from hydrogen number density (warm/cold disk medium, n = 0.1-1 cm^-3)", "lhs": "rho", "rhs": "n*m_p"}
+  ],
+  "derivations": [
+    {"claim": ["L_gamma", "8*pi*f*c**2*G**2*M**2*n*m_p/(v**2 + c_s**2)**(3/2)"], "eliminate": ["Mdot", "rho"]},
+    {"claim": ["L_gamma/Mdot", "2*f*c**2"], "eliminate": ["rho"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*c**2*G**2*M**2*n*m_p/(v**2 + c_s**2)**(3/2)",
+    "unit": "watt",
+    "standard_range": [0, 1e14],
+    "source": "Steady gamma-ray luminosity of an ordinary (matter) 0.5-1 solar-mass star in the Galactic disk. Standard physics gives zero annihilation luminosity from accreted ISM. The only measured steady stellar gamma-ray emission is the quiet Sun: Fermi-LAT disk flux about 4.6e-7 ph cm^-2 s^-1 above 100 MeV, which gives about 1e11 W (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093). The upper bound allows about 3 orders of magnitude for more active stars. Antistar accretion model as in Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073."
+  }
+}

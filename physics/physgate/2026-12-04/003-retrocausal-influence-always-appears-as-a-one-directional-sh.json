@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "V":       {"unit": "dimensionless", "range": [0.95, 1.0]},
+    "a":       {"unit": "dimensionless", "range": [-0.01, 0.01]},
+    "ap":      {"unit": "dimensionless", "range": [1.5608, 1.5808]},
+    "b":       {"unit": "dimensionless", "range": [0.7754, 0.7954]},
+    "bp":      {"unit": "dimensionless", "range": [2.3462, 2.3662]},
+    "E_ab":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S_qm":    {"unit": "dimensionless", "range": [-2.8285, 2.8285]},
+    "S_retro": {"unit": "dimensionless", "range": [-2.8285, 2.8285]}
+  },
+  "equations": [
+    {"name": "quantum correlation, Werner/singlet state with visibility V, settings a,b", "lhs": "E_ab", "rhs": "-V*cos(a - b)"},
+    {"name": "quantum correlation, settings a,b'", "lhs": "E_abp", "rhs": "-V*cos(a - bp)"},
+    {"name": "quantum correlation, settings a',b", "lhs": "E_apb", "rhs": "-V*cos(ap - b)"},
+    {"name": "quantum correlation, settings a',b'", "lhs": "E_apbp", "rhs": "-V*cos(ap - bp)"},
+    {"name": "CHSH combination (sign chosen so S>0 for the singlet)", "lhs": "S_qm", "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"},
+    {"name": "retrocausal hypothesis: World.agrees forces observed statistics to equal Born statistics", "lhs": "S_retro", "rhs": "S_qm"}
+  ],
+  "derivations": [
+    {"claim": ["S_retro", "V*(cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp))"], "eliminate": ["S_qm", "E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "V*(cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp))",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Tsirelson bound S <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Measured values in this range: G. Weihs et al., PRL 81, 5039 (1998), S = 2.73 +/- 0.02; B. Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20."
+  },
+  "note": "Honest negative: the Lean World requires `agrees` (all observed statistics equal Born-rule statistics), and Price's retrocausal models are built to reproduce QM. The Result only restates the hypothesis as a shift in the hidden variable's law. That law cannot be observed, so it gives no observable number that differs from QM. The predicted CHSH interval (about [2.68, 2.83]) is inside standard_range. This gate SHOULD FAIL the disjointness check. Anyone who changes the ranges to make it pass is misrepresenting the physics."
+}

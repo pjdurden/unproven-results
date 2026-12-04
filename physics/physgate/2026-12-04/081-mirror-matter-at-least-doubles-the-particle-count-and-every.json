@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "m_p":  {"unit": "kilogram", "range": [1.672621925e-27, 1.672621927e-27]},
+    "m_e":  {"unit": "kilogram", "range": [9.10938371e-31, 9.10938372e-31]},
+    "E_b":  {"unit": "joule", "range": [2.17868e-18, 2.17869e-18]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_pm": {"unit": "kilogram", "range": [1.672621925e-27, 1.672621927e-27]},
+    "m_em": {"unit": "kilogram", "range": [9.10938371e-31, 9.10938372e-31]},
+    "E_bm": {"unit": "joule", "range": [2.17868e-18, 2.17869e-18]},
+    "m_Hm": {"unit": "kilogram", "range": [1.67353e-27, 1.67354e-27]}
+  },
+  "equations": [
+    {"name": "mirror proton is the twin of the proton (Hypothesis: mass(sigma p) = mass p)", "lhs": "m_pm", "rhs": "m_p"},
+    {"name": "mirror electron is the twin of the electron (Hypothesis: mass(sigma p) = mass p)", "lhs": "m_em", "rhs": "m_e"},
+    {"name": "mirror QED copies ordinary QED charges, so the mirror hydrogen binding energy equals 13.598 eV", "lhs": "E_bm", "rhs": "E_b"},
+    {"name": "mass of a bound mirror hydrogen atom (mass defect from the binding energy)", "lhs": "m_Hm", "rhs": "m_pm + m_em - E_bm/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_Hm", "m_p + m_e - E_b/c**2"], "eliminate": ["m_Hm", "m_pm", "m_em", "E_bm"]}
+  ],
+  "prediction": {
+    "expr": "m_p + m_e - E_b/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 1.78e-8],
+    "source": "Range of dark-matter particle masses allowed without the mirror hypothesis: from about 1e-22 eV (fuzzy/ultralight dark matter, 1.78e-58 kg) to about the Planck scale, 1e19 GeV (1.78e-8 kg). Sources: T. Lin, 'TASI lectures on dark matter models and direct detection', arXiv:1904.07915 (Fig. 1); L. Baudis & S. Profumo, 'Dark Matter', Review of Particle Physics, PDG, Phys. Rev. D 110, 030001 (2024). Constants: CODATA 2022 (m_p, m_e, eV-to-J conversion); NIST Atomic Spectra Database, hydrogen ionization energy of 13.598434 eV. Honest note: the prediction (about 1.67353e-27 kg) falls inside this standard range, so the gate SHOULD fail. The Lean Result only says dark matter copies the ordinary mass spectrum. That mass is not excluded or distinguished by standard physics. Distinctive mirror-sector signals (n to n' oscillation, mirror stars) depend on free parameters (mixing epsilon, the T'/T ratio) whose honest ranges include the standard-physics value of 0."
+  }
+}

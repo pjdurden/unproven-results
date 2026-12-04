@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.29733e-3, 7.29738e-3]},
+    "A":      {"unit": "dimensionless", "range": [5.7e-6, 1.41e-5]},
+    "c1":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c2":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c3":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ap1":    {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "am1":    {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "ap2":    {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "am2":    {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "ap3":    {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "am3":    {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "P":      {"unit": "dimensionless", "range": [6.9e-15, 4.3e-14]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":   {"unit": "coulomb**2/(joule*meter)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "fine_structure_definition", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole_plus_e1",  "lhs": "ap1", "rhs": "alpha0*(1 + A*c1)"},
+    {"name": "dipole_minus_e1", "lhs": "am1", "rhs": "alpha0*(1 - A*c1)"},
+    {"name": "dipole_plus_e2",  "lhs": "ap2", "rhs": "alpha0*(1 + A*c2)"},
+    {"name": "dipole_minus_e2", "lhs": "am2", "rhs": "alpha0*(1 - A*c2)"},
+    {"name": "dipole_plus_e3",  "lhs": "ap3", "rhs": "alpha0*(1 + A*c3)"},
+    {"name": "dipole_minus_e3", "lhs": "am3", "rhs": "alpha0*(1 - A*c3)"},
+    {"name": "triad_completeness", "lhs": "c1**2 + c2**2 + c3**2", "rhs": "1"},
+    {"name": "dipole_power", "lhs": "P", "rhs": "(ap1 - am1)**2 + (ap2 - am2)**2 + (ap3 - am3)**2"}
+  ],
+  "derivations": [
+    {"claim": ["ap1 - am1", "2*alpha0*A*c1"], "eliminate": ["ap1", "am1"]},
+    {"claim": ["ap1 + am1", "2*alpha0"], "eliminate": ["ap1", "am1"]},
+    {"claim": ["P", "4*alpha0**2*A**2"], "eliminate": ["P", "ap1", "am1", "ap2", "am2", "ap3", "am3", "c3"]},
+    {"claim": ["P/(ap1 + am1)**2", "A**2"], "eliminate": ["P", "ap1", "am1", "ap2", "am2", "ap3", "am3", "c3"]}
+  ],
+  "prediction": {
+    "expr": "A",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (Einstein equivalence principle / Standard Model with constant couplings) has alpha the same in every direction, so the antipodal fractional gap (alpha(d)-alpha(-d))/(alpha(d)+alpha(-d)) = A is exactly 0: J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. The hypothesis range for A, about 2 sigma around A = 0.97(+0.22/-0.20)e-5, is from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907, and King et al., MNRAS 422, 3370 (2012). alpha0 is CODATA 2022 alpha = 7.2973525643(11)e-3, widened to cover the quasar monopole offset. eps0 is CODATA 2022 8.8541878188(14)e-12 F/m. e, hbar and c are exact SI values. Caveat: the reported A sits at the level of known wavelength-calibration systematics (Whitmore & Murphy, MNRAS 447, 446 (2015)), and ESPRESSO found Delta alpha/alpha = (1.3 +/- 1.3)e-6 (Murphy et al., A&A 658, A123 (2022)). So the measured amplitude may not separate cleanly from zero."
+  }
+}

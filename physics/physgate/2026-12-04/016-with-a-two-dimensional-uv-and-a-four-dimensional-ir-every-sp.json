@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "d_UV": {"unit": "dimensionless", "range": [2, 2]},
+    "d_IR": {"unit": "dimensionless", "range": [4, 4]},
+    "c":    {"unit": "dimensionless", "range": [3, 3]}
+  },
+  "equations": [
+    {"name": "hypothesis: UV spectral dimension (sigma -> 0+) is 2 (Carlip, arXiv:1705.05417)", "lhs": "d_UV", "rhs": "2"},
+    {"name": "model assumption ir_four: IR spectral dimension (sigma -> infinity) is 4", "lhs": "d_IR", "rhs": "4"},
+    {"name": "Result (Darboux applied to sigma*g_c'(sigma) = (c - d_S(sigma))/2): the midpoint value of the UV-to-IR flow occurs exactly at some sigma > 0", "lhs": "c", "rhs": "(d_UV + d_IR)/2"}
+  ],
+  "derivations": [
+    {"claim": ["c", "3"], "eliminate": ["d_UV", "d_IR"]}
+  ],
+  "prediction": {
+    "expr": "c",
+    "unit": "dimensionless",
+    "standard_range": [3.999999, 4.000001],
+    "source": "Standard physics (the hypothesis false): spacetime is a smooth 4-manifold all the way down. The heat-kernel trace there is P(sigma) = (4*pi*sigma)^(-2) * (1 + sigma*R/6 + O(sigma^2)) (Seeley-DeWitt expansion; D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138, Eqs. 4.26-4.28). So d_S(sigma) = 4 - sigma*R/3 + O(sigma^2 R^2). At the Planck-scale diffusion times where the hypothesis acts (sigma <= l_P^2 = (1.616255e-35 m)^2 ~ 2.6e-70 m^2; CODATA 2018), the shift from 4 stays below 1e-69 even for a curvature as extreme as |R| <= 1 m^-2. The range [3.999999, 4.000001] is far wider than that and still excludes 3. Caveat: on cosmological scales (sigma comparable to the curvature radius squared, e.g. H0^-2 in de Sitter) the classical d_S can fall below 4. This comparison therefore holds only for the short-distance regime, sigma much smaller than the curvature radius squared, which is the regime the hypothesis is about."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":   {"unit": "meter", "range": [1.61623e-35, 1.61628e-35]},
+    "sigma": {"unit": "meter**2", "range": [1e-72, 2.6e-70]},
+    "x":     {"unit": "dimensionless", "range": [0.0038, 1.0]},
+    "lam":   {"unit": "dimensionless", "range": [2, 2]},
+    "d_UV":  {"unit": "dimensionless", "range": [1.55, 2.05]},
+    "A":     {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "P_sig": {"unit": "dimensionless", "range": [0.01, 400]},
+    "P_lam": {"unit": "dimensionless", "range": [0.0049, 240]},
+    "R":     {"unit": "dimensionless", "range": [0.49, 0.59]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P**2", "rhs": "hbar*G/c**3"},
+    {"name": "diffusion_time_in_planck_units", "lhs": "x", "rhs": "sigma/l_P**2"},
+    {"name": "uv_return_probability_at_sigma (leading UV behaviour, d_S -> d_UV)", "lhs": "P_sig", "rhs": "A*x**(-d_UV/2)"},
+    {"name": "uv_return_probability_at_lam_sigma", "lhs": "P_lam", "rhs": "A*lam**(-d_UV/2)*x**(-d_UV/2)"},
+    {"name": "rescaling_ratio", "lhs": "R", "rhs": "P_lam/P_sig"}
+  ],
+  "derivations": [
+    {"claim": ["x", "sigma*c**3/(hbar*G)"], "eliminate": ["l_P"]},
+    {"claim": ["R", "lam**(-d_UV/2)"], "eliminate": ["P_sig", "P_lam"]}
+  ],
+  "prediction": {
+    "expr": "lam**(-d_UV/2)",
+    "unit": "dimensionless",
+    "standard_range": [0.2499, 0.2501],
+    "source": "Standard physics (smooth 4D spacetime, hypothesis false): the flat-space heat-kernel trace is P(sigma) = (4*pi*sigma)**(-2), so P(2*sigma)/P(sigma) = 2**(-2) = 0.25. Curvature corrections enter only via the Seeley-DeWitt term a1 ~ R*sigma, which is negligible at sigma ~ l_P**2 for any observed curvature (Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rep. 388 (2003) 279, arXiv:hep-th/0306138). The hypothesis range d_UV in [1.55, 2.05] covers the CDT measurement d_S = 1.80 +/- 0.25 (Ambjorn, Jurkiewicz, Loll, PRL 95 (2005) 171301, arXiv:hep-th/0505113) and the exact value 2 from asymptotic safety and Horava-Lifshitz gravity (Carlip, arXiv:1705.05417). CAVEAT: no experiment can probe diffusion times near l_P**2 (~2.6e-70 m^2), so this difference exists only on paper and cannot be tested at present."
+  }
+}

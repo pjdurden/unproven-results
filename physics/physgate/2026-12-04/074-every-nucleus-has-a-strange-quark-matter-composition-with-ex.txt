@@ -1,0 +1,4 @@
+prediction interval: [1.32742e-10, 1.49035e-10] joule
+FAIL algebra: derivation 1 does not follow: E_A = 4*pi**2*B*hbar_c**3/mu**3
+FAIL algebra: derivation 2 does not follow: mu**4 = 4*pi**2*Lambda**4/3
+PHYS GATE FAILED

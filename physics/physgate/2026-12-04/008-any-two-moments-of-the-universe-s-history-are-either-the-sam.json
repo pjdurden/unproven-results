@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "O":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "a":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "b":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "S":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "delta": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "overlap modulus after pulling out the phases: |<psi(s),psi(t)>| = |conj(c)|*|d|*|sum_k conj(b_ik) b_jk|", "lhs": "O", "rhs": "a*b*S"},
+    {"name": "orthonormality of the ontological basis: sum_k conj(b_ik) b_jk = delta_ij", "lhs": "S", "rhs": "delta"},
+    {"name": "no-superposition clause, tick s: psi(s) = c*b_i with |c| = 1", "lhs": "a", "rhs": "1"},
+    {"name": "no-superposition clause, tick t: psi(t) = d*b_j with |d| = 1", "lhs": "b", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["O", "a*b*delta"], "eliminate": ["O", "S"]},
+    {"claim": ["O", "delta"], "eliminate": ["O", "S", "a", "b"]}
+  ],
+  "prediction": {
+    "expr": "a*b*delta",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Standard quantum mechanics: for normalized states the Cauchy-Schwarz inequality gives 0 <= |<psi(s),psi(t)>| <= 1, and generic unitary evolution reaches every value in that interval, e.g. |cos theta| for a rotation by theta (Nielsen & Chuang, Quantum Computation and Quantum Information, 10th anniv. ed., CUP 2010, Sec. 2.1-2.2; Sakurai & Napolitano, Modern Quantum Mechanics, 2nd ed., Sec. 1.2-1.4). HONESTY NOTE: the hypothesis predicts the discrete set {0, 1}. Both points lie inside the standard interval [0, 1], and the interval hull of the prediction is [0, 1] itself. So no disjointness test can separate this prediction from standard physics, and this gate is expected to FAIL. The result contains no dimensional constant (hbar, G, c, Planck time), so it gives no SI-valued observable that could be measured and compared. That matches the source's status: currently untestable (arXiv:1405.1548)."
+  }
+}

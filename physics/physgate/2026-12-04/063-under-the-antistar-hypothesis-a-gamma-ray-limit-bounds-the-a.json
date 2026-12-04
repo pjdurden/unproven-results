@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "Mdot":    {"unit": "kilogram/second", "range": [0, 1e15]},
+    "L_gamma": {"unit": "watt", "range": [0, 1e30]},
+    "Lmax":    {"unit": "watt", "range": [5.98e20, 1.2e26]},
+    "F_lim":   {"unit": "watt/meter**2", "range": [5e-16, 1e-14]},
+    "d":       {"unit": "meter", "range": [3.086e17, 3.086e19]},
+    "f":       {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "antistar annihilation luminosity (hypothesis: accreted matter meets equal mass of antimatter)", "lhs": "L_gamma", "rhs": "2*f*Mdot*c**2"},
+    {"name": "survey bound saturated at the gamma-ray upper limit", "lhs": "L_gamma", "rhs": "Lmax"},
+    {"name": "luminosity upper limit from Fermi-LAT flux threshold at distance d", "lhs": "Lmax", "rhs": "4*pi*d**2*F_lim"}
+  ],
+  "derivations": [
+    {"claim": ["Mdot", "Lmax/(2*f*c**2)"], "eliminate": ["L_gamma", "Mdot"]},
+    {"claim": ["Mdot", "4*pi*d**2*F_lim/(2*f*c**2)"], "eliminate": ["L_gamma", "Lmax", "Mdot"]}
+  ],
+  "prediction": {
+    "expr": "4*pi*d**2*F_lim/(2*f*c**2)",
+    "unit": "kilogram/second",
+    "standard_range": [0, 1e15],
+    "source": "With the hypothesis false, every star is matter, so gamma-ray limits say nothing about accretion. Interstellar accretion onto ordinary stars runs from ~0 (wind-blocked or in hot, low-density ISM) up to Bondi-Hoyle rates 4*pi*G^2*M^2*rho/v^3 of order 1e14-1e15 kg/s for a solar-mass star in dense molecular gas (n~1e4 cm^-3, v~2 km/s). Bondi, MNRAS 112, 195 (1952); Edgar, New Astron. Rev. 48, 843 (2004), arXiv:astro-ph/0406166. Flux threshold ~1e-12 erg cm^-2 s^-1 (4FGL, Abdollahi et al., ApJS 247, 33, 2020, arXiv:1902.10045); antistar analysis: Dupourque, Tibaldo & von Ballmoos, PRD 103, 083016 (2021), arXiv:2103.10073."
+  }
+}

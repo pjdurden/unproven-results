@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "L": {"unit": "kilogram*meter**2/second**3", "range": [3.828e24, 3.828e27]},
+    "Lnuc": {"unit": "kilogram*meter**2/second**3", "range": [0, 3.828e27]},
+    "Lgrav": {"unit": "kilogram*meter**2/second**3", "range": [-3.828e26, 3.828e26]},
+    "Lacc": {"unit": "kilogram*meter**2/second**3", "range": [3.828e23, 3.828e26]},
+    "DeltaL": {"unit": "kilogram*meter**2/second**3", "range": [3.828e23, 3.828e26]},
+    "m_min": {"unit": "kilogram", "range": [3.0e22, 3.1e26]}
+  },
+  "equations": [
+    {"name": "energy_balance (L = Lnuc + Lgrav + accretion power of holes in the core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "luminosity_excess (definition of the excess the stellar sources cannot cover)", "lhs": "DeltaL", "rhs": "L - Lnuc - Lgrav"},
+    {"name": "eddington_saturation (smallest core hole mass whose Eddington luminosity 4*pi*G*c*m/kappa equals Lacc)", "lhs": "m_min", "rhs": "kappa*Lacc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["Lacc", "DeltaL"], "eliminate": ["L"]},
+    {"claim": ["m_min", "kappa*DeltaL/(4*pi*G*c)"], "eliminate": ["L", "Lacc", "m_min"]}
+  ],
+  "prediction": {
+    "expr": "kappa*DeltaL/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [0, 0],
+    "source": "Under standard stellar evolution, a main-sequence star has no compact object in its core. Black holes form only after a massive star's core collapses at the end of its life (Woosley, Heger & Weaver 2002, Rev. Mod. Phys. 74, 1015; Kippenhahn, Weigert & Weiss 2012, Stellar Structure and Evolution, 2nd ed., Springer), so the black-hole mass in the core is exactly 0. Constants: G from CODATA 2018, 6.67430(15)e-11; c is exact. kappa runs from electron-scattering opacity 0.2(1+X) cm^2/g, about 0.02 m^2/kg for pure He, up to solar-core values of about 2 cm^2/g (Bahcall et al. 2005, ApJ 621, L85). DeltaL runs from 1e-3 to 1 L_sun (L_sun = 3.828e26 W, IAU 2015 B3) and is the assumed accretion share for a sunlike 'Hawking star' (Bellinger, Caplan et al. 2023, ApJ 959, 113, arXiv:2312.07647). Caveat: the [0,0] standard range is true by definition when the hypothesis is false. For a measurable test, compare DeltaL itself with neutrino-inferred nuclear luminosity, e.g. Borexino 2018 (Nature 562, 505) found L_nu-inferred = L_photon to about 10% for the Sun, but this applies only to the Sun, which the authors expect has no hole."
+  }
+}

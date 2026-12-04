@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "a1":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "a2":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "b1":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "b2":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S_run": {"unit": "dimensionless", "range": [-2.0, 2.0]}
+  },
+  "equations": [
+    {
+      "name": "CHSH combination evaluated on one ontological state. By the Result (comm_on), the four +/-1 pointer observables A1, A2 (Alice) and B1, B2 (Bob) all have definite eigenvalues a1, a2, b1, b2 on the actual state psi(t). So every correlator is a product of definite values, and S on one run is a1*(b1+b2) + a2*(b1-b2). Because a_i, b_j are +/-1, one bracket is 0 and the other is +/-2, so S_run is in [-2, 2], the declared range of S_run.",
+      "lhs": "S_run",
+      "rhs": "a1*(b1 + b2) + a2*(b1 - b2)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_run", "a1*b1 + a1*b2 + a2*b1 - a2*b2"],
+      "eliminate": []
+    }
+  ],
+  "prediction": {
+    "expr": "S_run",
+    "unit": "dimensionless",
+    "standard_range": [2.0648, 2.8285],
+    "source": "Measured: Storz et al., 'Loophole-free Bell inequality violation with superconducting circuits', Nature 617, 265-270 (2023), S = 2.0747 +/- 0.0033; the lower bound here is the value minus 3 sigma. Upper bound: Tsirelson bound 2*sqrt(2) = 2.8284..., B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). See also Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20. CAVEAT: the hypothesis is compared with data only through the ensemble average of S_run. That average stays inside [-2, 2] only if the distribution of ontological states does not depend on the measurement settings (statistical independence). 't Hooft (arXiv:1405.1548, ch. 3.6-3.8) explicitly rejects this (superdeterminism). With superdeterministic correlations, the per-run bound does not transfer to the measured S, and this prediction does not separate the hypothesis from standard physics. The Lean World model leaves setting choice unmodelled, so the Result does not cover this assumption."
+  }
+}

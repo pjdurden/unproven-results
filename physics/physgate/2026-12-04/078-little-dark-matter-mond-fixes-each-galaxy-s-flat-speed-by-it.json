@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "V":  {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "M":  {"unit": "kilogram", "range": [1.0e37, 1.0e42]},
+    "D":  {"unit": "kilogram", "range": [0.0, 1.0e41]},
+    "fd": {"unit": "dimensionless", "range": [0.0, 0.1]}
+  },
+  "equations": [
+    {"name": "deep_mond_flat_speed (orbit + deep-MOND limit, r -> infinity)", "lhs": "V**4", "rhs": "a0*G*(M + D)"},
+    {"name": "asymptotic_dark_fraction (hypothesis cap Md <= Mb/10 passed to the limit)", "lhs": "D", "rhs": "fd*M"}
+  ],
+  "derivations": [
+    {"claim": ["V**4/(a0*G*M)", "1 + fd"], "eliminate": ["a0", "D"]},
+    {"claim": ["(M + D)/M", "1 + fd"], "eliminate": ["D"]}
+  ],
+  "prediction": {
+    "expr": "1 + fd",
+    "unit": "dimensionless",
+    "standard_range": [6.0, 1.0e5],
+    "source": "Predicted quantity: the asymptotic total-to-baryonic mass ratio (M+D)/M of a rotationally supported galaxy. The Result caps it at 1.1. In LambdaCDM (hypothesis false), galaxy halos cannot hold more than the cosmic baryon fraction. Planck 2018 VI (Aghanim et al. 2020, A&A 641, A6) gives Omega_b h^2 = 0.02237 and Omega_c h^2 = 0.1200, so Omega_m/Omega_b = 6.36, and real galaxies are baryon-poor relative to that value (McGaugh, Schombert, de Blok & Zagursky 2010, ApJL 708, L14). The lower bound 6.0 is rounded down for safety. The upper bound covers dark-matter-dominated dwarfs and ultra-faint satellites with dynamical M/L of about 1e3 to 1e4 or more (Simon 2019, ARA&A 57, 375). Caveat: the Result's other output, 1.0e-10 <= V^4/(G M) <= 1.65e-10 m/s^2, is NOT disjoint from the observed baryonic Tully-Fisher relation (McGaugh 2012, AJ 143, 40; Lelli et al. 2016, ApJL 816, L14), so it cannot tell MOND from LambdaCDM on its own. Only the bounded dark mass can, and it is tested against total dynamical mass from weak lensing or satellite kinematics at large radius."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "x":     {"unit": "dimensionless", "range": [1.7, 1.9]},
+    "alpha": {"unit": "dimensionless", "range": [1.2, 1.3]},
+    "K":     {"unit": "dimensionless", "range": [5.74, 6.37]},
+    "d":     {"unit": "meter/second", "range": [2.2e5, 6.1e5]},
+    "eps":   {"unit": "dimensionless", "range": [5.7e-4, 1.92e-3]}
+  },
+  "equations": [
+    {"name": "Ellis-Baldwin amplification factor K = 2 + x(1+alpha)", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "Uniform anisotropy floor from the Lean Result: eps = K*|v_Mat - v_CMB| / ((K+1) c)", "lhs": "eps", "rhs": "K*d/((K + 1)*c)"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "(2 + x*(1 + alpha))*d/((3 + x*(1 + alpha))*c)"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*d/((3 + x*(1 + alpha))*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 2e-4],
+    "source": "Hypothesis-true range for d=|v_Mat - v_CMB|: the excess of the CatWISE2020 quasar dipole over the kinematic expectation, D_obs = 0.01554 vs D_kin ~ 0.0072-0.0077, at 4.9 sigma (sigma_D ~ 0.0017). That gives D_excess in [0.0048, 0.0116] at 2 sigma, and d = D_excess*c/K in about [2.2e5, 6.1e5] m/s. x and alpha are from the same paper: Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826. Standard range: under the cosmological principle the matter and CMB frames agree, up to the LCDM bulk-flow and clustering dipole on Gpc scales (no more than about 50 km/s). That gives eps <= 0.95*5e4/c ~ 1.6e-4, rounded up to 2e-4. Sources for the standard range: Secrest et al. 2021 (clustering-dipole estimate); Planck 2018 results I, A&A 641, A1 (v_CMB = 369.82 +/- 0.11 km/s); Tiwari & Nusser 2016, JCAP 03, 062. Caveat: the DESI 2026 analysis (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess dipole. If the d range is taken from that result instead, its lower end reaches about 0 and the interval would not be disjoint."
+  }
+}

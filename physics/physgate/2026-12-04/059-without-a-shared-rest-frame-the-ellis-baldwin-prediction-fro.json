@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "vCMB":  {"unit": "meter/second", "range": [369490, 370150]},
+    "vMat":  {"unit": "meter/second", "range": [600000, 1000000]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.2, 1.32]},
+    "K":     {"unit": "dimensionless", "range": [5.52, 6.176]},
+    "dT":    {"unit": "dimensionless", "range": [0.0012325, 0.0012347]},
+    "D":     {"unit": "dimensionless", "range": [0.011, 0.0207]},
+    "Dpred": {"unit": "dimensionless", "range": [0.0068, 0.0077]}
+  },
+  "equations": [
+    {"name": "Ellis-Baldwin prefactor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "kinematic CMB dipole (first order in v/c): (T(n)/T0 - 1) amplitude", "lhs": "dT", "rhs": "vCMB/c"},
+    {"name": "Ellis-Baldwin count dipole in the matter rest frame (hypothesis: vMat != vCMB)", "lhs": "D", "rhs": "K*vMat/c"},
+    {"name": "count dipole predicted from the CMB map, assuming a shared rest frame", "lhs": "Dpred", "rhs": "K*dT"}
+  ],
+  "derivations": [
+    {"claim": ["D - Dpred", "(2 + x*(1 + alpha))*(vMat - vCMB)/c"], "eliminate": ["D", "Dpred", "dT", "K"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0055, 0.009],
+    "source": "Standard physics (shared rest frame): D = (2 + x(1+alpha)) vCMB/c with vCMB = 369.82 +/- 0.11 km/s (Planck 2018 results I, A&A 641, A1 (2020), arXiv:1807.06205), and x ~ 1.7, alpha ~ 1.26 for CatWISE2020 quasars, which give an expected kinematic dipole of about 0.0072 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). The range is widened to [0.0055, 0.009] to allow for uncertainty in x and alpha and for a small intrinsic clustering dipole at z ~ 1. CAVEAT: the hypothesis (vMat != vCMB) does not fix |vMat|. Any nonzero difference satisfies it, so in general the prediction need not be disjoint from the standard range. The vMat range used here (600-1000 km/s) is the matter-frame velocity implied by the contested Secrest et al. measurement D = 0.01554 (about 4.9 sigma). The DESI 2026 study (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess, so this range reflects the claim being tested, not established physics."
+  }
+}

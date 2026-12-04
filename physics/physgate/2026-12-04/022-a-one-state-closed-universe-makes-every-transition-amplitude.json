@@ -1,0 +1,28 @@
+{
+  "notes": "Honest spec: the result is a structural statement about a dimensionless inner product. It involves no SI constant and gives no measurable number. The hypothesis predicts zero for the imaginary part of every closed-universe overlap (the reciprocity-violating phase). Standard physics, with a Hermitian inner product and no one-state reduction, allows any value in [-1, 1] for normalized states, and that range includes 0. The prediction interval is therefore NOT disjoint from standard_range, so this gate is expected to FAIL. That is correct: the hypothesis is untestable, as its source says. No observable was invented to force a pass.",
+  "symbols": {
+    "Gaa":    {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":    {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReG":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImG":    {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "Gba_re": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Gba_im": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "hermiticity_real_part (PSD Gram matrix is Hermitian: G(b,a) = conj G(a,b))", "lhs": "Gba_re", "rhs": "ReG"},
+    {"name": "hermiticity_imag_part", "lhs": "Gba_im", "rhs": "-ImG"},
+    {"name": "complex_rank_le_1 (real part of det of 2x2 Gram = 0)", "lhs": "Gaa*Gbb", "rhs": "ReG*Gba_re - ImG*Gba_im"},
+    {"name": "real_rank_le_1 (det of realified 2x2 Gram = 0)", "lhs": "Gaa*Gbb", "rhs": "ReG**2"}
+  ],
+  "derivations": [
+    {"claim": ["ImG**2", "0"], "eliminate": ["Gba_re", "Gba_im", "Gaa"]},
+    {"claim": ["Gba_re", "ReG"], "eliminate": ["Gba_re", "Gba_im", "Gaa", "ImG"]},
+    {"claim": ["Gba_im", "ImG"], "eliminate": ["Gba_re", "Gba_im", "Gaa", "ImG"]}
+  ],
+  "prediction": {
+    "expr": "ImG",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Standard quantum mechanics: the inner product is Hermitian, <b|a> = conj<a|b>, and for normalized states |<a|b>| <= 1 by Cauchy-Schwarz, so Im<a|b> can take any value in [-1, 1] (J. J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed., Cambridge Univ. Press 2020, Sec. 1.2). The hypothesis being tested: D. Harlow, M. Usatyuk, Y. Zhao, 'Quantum mechanics and observers for gravity in a closed universe', arXiv:2501.02359 (2025)."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [100, 2997924.58]}
+  },
+  "equations": [
+    {"name": "non-relativistic de Broglie wavelength of the halo boson, mass m = m_eV*eV/c**2 (Lean: deBroglie)", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"], "eliminate": ["v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [1.0e3, 2.0e6],
+    "source": "Observed dark-matter halo velocity dispersions without fuzzy DM: about 2-3 km/s in ultra-faint dwarf spheroidals (J. D. Simon, 'The Faintest Dwarf Galaxies', ARA&A 57, 375 (2019), arXiv:1901.05465), ~200 km/s for Milky Way-like halos, and up to ~1000-1500 km/s in rich clusters (e.g. Coma sigma ~ 1000 km/s; Girardi et al., ApJ 404, 38 (1993)). Note: standard CDM also allows much colder subhalos (Earth-mass microhalos, Diemand, Moore & Stadel, Nature 433, 389 (2005)), so this range is conservative. The predicted interval [~120, ~1.2e6] m/s overlaps this range, so this Result does not separate the hypothesis from standard physics, and the gate is expected to FAIL."
+  }
+}

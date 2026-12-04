@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "m_p":  {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "m_pm": {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "m_dm": {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]}
+  },
+  "equations": [
+    {"name": "mass clause of the hypothesis: the mirror proton (twin sigma(p)) has the same mass as the ordinary proton", "lhs": "m_pm", "rhs": "m_p"},
+    {"name": "Result part 2: the abundant dark species, mirror baryons in the mirror-matter model, is a twin, so its mass is a visible-sector mass", "lhs": "m_dm", "rhs": "m_pm"}
+  ],
+  "derivations": [
+    {"claim": ["m_dm", "m_p"], "eliminate": ["m_pm"]}
+  ],
+  "prediction": {
+    "expr": "m_p",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 2.0e19],
+    "source": "If the hypothesis is false, the dark matter particle or object mass is constrained only to the range from about 1e-22 eV (fuzzy/ultralight DM lower bound, ~1.8e-58 kg) up to the primordial-black-hole asteroid-mass window (~1e17-1e22 g, i.e. up to ~1e19 kg). See Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024), Review 'Dark Matter'; and B. Carr & F. Kuhnel, Annu. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838. Proton mass from CODATA 2022 (m_p = 1.67262192595(52)e-27 kg). NOTE: m_p lies inside this standard range, so the prediction interval is NOT disjoint and this gate is expected to FAIL. The Result is structural (zero visible charge, mass equal to some visible mass, a cap on the number of species) and gives no number that standard physics rules out."
+  }
+}

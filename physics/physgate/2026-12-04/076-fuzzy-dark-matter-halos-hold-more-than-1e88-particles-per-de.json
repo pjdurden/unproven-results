@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":     {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "massEV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "m":      {"unit": "kilogram", "range": [1.78266192e-58, 1.78266193e-56]},
+    "v":      {"unit": "meter/second", "range": [1e4, 3e5]},
+    "lam":    {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "f":      {"unit": "dimensionless", "range": [1, 1]},
+    "rho":    {"unit": "kilogram/meter**3", "range": [1e-23, 1e-18]},
+    "N":      {"unit": "dimensionless", "range": [1e88, 1e140]}
+  },
+  "equations": [
+    {"name": "particle rest mass from eV mass", "lhs": "m", "rhs": "massEV*eV/c**2"},
+    {"name": "non-relativistic de Broglie wavelength", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"},
+    {"name": "mean occupation of one de Broglie cell", "lhs": "N", "rhs": "f*rho*lam**3/m"}
+  ],
+  "derivations": [
+    {"claim": ["lam", "2*pi*hbar*c**2/(massEV*eV*v)"], "eliminate": ["m"]},
+    {"claim": ["N", "f*rho*(2*pi*hbar*c**2/(massEV*eV*v))**3*c**2/(massEV*eV)"], "eliminate": ["m", "lam"]},
+    {"claim": ["N", "f*rho*(2*pi*hbar)**3/(m**4*v**3)"], "eliminate": ["lam"]}
+  ],
+  "prediction": {
+    "expr": "f*rho*lam**3/m",
+    "unit": "dimensionless",
+    "standard_range": [0, 2.9e89],
+    "source": "Hui, Ostriker, Tremaine & Witten, Phys. Rev. D 95, 043541 (2017), arXiv:1610.08297, Sec. II (occupation number N ~ rho*lambda^3/m >> 1 for any boson lighter than ~ few eV), and Hui, Ann. Rev. Astron. Astrophys. 59, 247 (2021), arXiv:2101.11735 (ultralight bosons above the fuzzy range, e.g. m = 1e-19 eV, are still allowed). Upper end: a fully allowed 1e-19 eV boson that makes up all dark matter, with v = 1e4 m/s and rho = 1e-18 kg/m^3, gives N = rho*(2*pi*hbar/(m v))^3/m ≈ 2.9e89. Lower end: a species that makes up none of the dark matter (fraction = 0) gives N = 0; a 100 GeV WIMP gives N ~ 1e-46. The standard (non-fuzzy) range therefore overlaps the predicted interval [~1.6e88, ~1e138], so N ≥ 1e88 does not set the hypothesis apart from heavier ultralight bosons."
+  }
+}

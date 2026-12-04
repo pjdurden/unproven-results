@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "V":      {"unit": "dimensionless", "range": [0.90, 1.0]},
+    "S":      {"unit": "dimensionless", "range": [-2.8285, 2.8285]},
+    "E_ab":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp": {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Correlation, settings a=0, b=pi/4 (Born rule for a maximally entangled pair with visibility V; the World.agrees field forces the retrocausal model to reproduce it)", "lhs": "E_ab", "rhs": "V*cos(0 - pi/4)"},
+    {"name": "Correlation, settings a=0, b'=3pi/4", "lhs": "E_abp", "rhs": "V*cos(0 - 3*pi/4)"},
+    {"name": "Correlation, settings a'=pi/2, b=pi/4", "lhs": "E_apb", "rhs": "V*cos(pi/2 - pi/4)"},
+    {"name": "Correlation, settings a'=pi/2, b'=3pi/4", "lhs": "E_apbp", "rhs": "V*cos(pi/2 - 3*pi/4)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "E_ab - E_abp + E_apb + E_apbp"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [-2.8285, 2.8285],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) on quantum CHSH correlations: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). Measured value consistent with QM: S = 2.0747 +/- 0.0033, Storz et al., Nature 617, 265-270 (2023). NOTE: the retrocausal hidden-state law (Price 2010, arXiv:1002.0906; the Lean field World.agrees) is required to reproduce the Born statistics exactly. The Result's tilt in P(lambda <= q) concerns an unobservable hidden variable and gives no observable that differs from standard QM. This predicted interval [2.546, 2.828] lies inside standard_range, so the gate should FAIL. No distinguishing number exists, and none has been made up here."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [3.0e16, 3.0e30]},
+    "f":    {"unit": "dimensionless", "range": [0.2, 0.6]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0, 2.0e13]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":    {"unit": "kilogram", "range": [1.989e29, 3.978e31]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.67e-24, 1.67e-19]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]}
+  },
+  "equations": [
+    {"name": "antistar surface annihilation (hypothesis: accreted matter meets an equal mass of antimatter)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "Bondi-Hoyle accretion of interstellar gas onto a star", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"], "eliminate": ["Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, there is no antimatter at a stellar surface for accreted matter to annihilate with, so the annihilation gamma-ray luminosity of any Milky Way star is zero. Standard cosmology rules out antimatter domains of this kind: A. G. Cohen, A. De Rujula, S. L. Glashow, 'A Matter-Antimatter Universe?', ApJ 495, 539 (1998), arXiv:astro-ph/9707087. The accretion-annihilation model and the f range come from S. Dupourque, L. Tibaldo, P. von Ballmoos, 'Constraints on the antistar fraction in the Solar System neighborhood from the 10-year Fermi Large Area Telescope gamma-ray source catalog', Phys. Rev. D 103, 083016 (2021), arXiv:2103.10073. The Bondi accretion rate is from H. Bondi, MNRAS 112, 195 (1952). The ranges cover 0.1 to 20 solar masses, gas densities from about 0.001 to 100 H/cm^3, and effective speeds of 10 to 100 km/s."
+  }
+}

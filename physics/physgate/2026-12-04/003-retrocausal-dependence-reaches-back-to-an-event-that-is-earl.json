@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "V":      {"unit": "dimensionless", "range": [0.95, 0.99]},
+    "theta":  {"unit": "radian", "range": [0.78539, 0.78540]},
+    "E1":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E2":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E3":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E4":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":      {"unit": "dimensionless", "range": [0.0, 4.0]}
+  },
+  "equations": [
+    {"name": "singlet correlation, settings (a,b), relative angle theta (agrees-with-Born clause of World)", "lhs": "E1", "rhs": "-V*cos(theta)"},
+    {"name": "singlet correlation, settings (a,b'), relative angle 3*theta", "lhs": "E2", "rhs": "-V*cos(3*theta)"},
+    {"name": "singlet correlation, settings (a',b), relative angle theta", "lhs": "E3", "rhs": "-V*cos(theta)"},
+    {"name": "singlet correlation, settings (a',b'), relative angle theta", "lhs": "E4", "rhs": "-V*cos(theta)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "-(E1 - E2 + E3 + E4)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "V*(3*cos(theta) - cos(3*theta))"], "eliminate": ["E1", "E2", "E3", "E4", "S"]}
+  ],
+  "prediction": {
+    "expr": "V*(3*cos(theta) - cos(3*theta))",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Standard QM with the hypothesis false gives the same CHSH value S = 2*sqrt(2)*V at optimal angles, with V in [0,1], so S lies in [0, 2*sqrt(2)] (Tsirelson bound: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980); CHSH: Clauser, Horne, Shimony, Holt, Phys. Rev. Lett. 23, 880 (1969)). V = 0.95-0.99 is typical of photonic loophole-free tests (Giustina et al., PRL 115, 250401 (2015); Shalm et al., PRL 115, 250402 (2015)). The World structure's 'agrees' field requires the retrocausal model to reproduce the Born statistics exactly. Its predicted interval (about 2.69-2.80) therefore sits inside standard_range. This gate SHOULD FAIL: the Result (Price 2010, arXiv:1002.0906) restates the hypothesis in frame-independent terms and predicts no number that differs from standard physics."
+  }
+}

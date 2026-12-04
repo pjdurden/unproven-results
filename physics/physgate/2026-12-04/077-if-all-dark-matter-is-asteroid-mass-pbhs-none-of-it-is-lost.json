@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "M":      {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.22e-27, 2.28e-27]},
+    "rho_PBH":{"unit": "kilogram/meter**3", "range": [2.22e-27, 2.28e-27]},
+    "tau_H":  {"unit": "second", "range": [8.0e25, 9.0e43]},
+    "t_DM":   {"unit": "second", "range": [8.0e25, 9.0e43]}
+  },
+  "equations": [
+    {"name": "hypothesis: all dark matter is PBHs in the 1e17-1e23 g (1e14-1e20 kg) window", "lhs": "rho_PBH", "rhs": "rho_DM"},
+    {"name": "Hawking evaporation lifetime (Page 1976, photons+gravitons-only normalisation used in the Lean model)", "lhs": "tau_H", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "dark matter is gone when its constituent holes have evaporated", "lhs": "t_DM", "rhs": "tau_H"}
+  ],
+  "derivations": [
+    {"claim": ["t_DM", "5120*pi*G**2*M**3/(hbar*c**4)"], "eliminate": ["tau_H"]}
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [5.0e18, 1e300],
+    "source": "If the hypothesis is false, dark matter is stable particle DM (lifetime unbounded; 1e300 s stands in for infinity) or a decaying component that observations constrain only from below. The weakest model-independent bound on the lifetime of all of the dark matter is tau > ~160 Gyr ~ 5.0e18 s (Poulin, Serpico & Lesgourgues, JCAP 08 (2016) 036, arXiv:1606.02073, CMB+BAO+SNe). Channel-specific CMB/gamma-ray bounds reach tau > ~1e25-1e28 s (Slatyer & Wu, PRD 95, 023010 (2017), arXiv:1610.06933), and these also overlap the prediction. HONEST NOTE: the predicted disappearance time of 8.4e25-8.4e43 s (from M = 1e14-1e20 kg, G per CODATA 2018 ±1 sigma, exact hbar and c) lies inside the range standard physics allows. It is also 1e8-1e26 times the age of the universe, so it cannot be tested. This spec should FAIL the disjointness gate; the result does not make a testable prediction that differs from standard physics."
+  }
+}

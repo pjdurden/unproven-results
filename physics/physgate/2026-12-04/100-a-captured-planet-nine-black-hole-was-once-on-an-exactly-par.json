@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":    {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "M_sun":  {"unit": "kilogram", "range": [1.98837e30, 1.98845e30]},
+    "m":      {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "m_max":  {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "R_max":  {"unit": "meter", "range": [0.17737, 0.17743]},
+    "r":      {"unit": "meter", "range": [4.5e12, 1.5e14]},
+    "v_p":    {"unit": "meter/second", "range": [1.3e3, 7.7e3]},
+    "E_p":    {"unit": "meter**2/second**2", "range": [-1.0e-6, 1.0e-6]}
+  },
+  "equations": [
+    {"name": "mass cap of the proposal (FewEarthMasses upper bound)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "Schwarzschild radius at the mass cap (IsBlackHole bound)", "lhs": "R_max", "rhs": "2*G*m_max/c**2"},
+    {"name": "speed on the parabolic heliocentric orbit at distance r", "lhs": "v_p", "rhs": "sqrt(2*G*(M_sun + m)/r)"},
+    {"name": "two-body specific orbital energy at that state", "lhs": "E_p", "rhs": "v_p**2/2 - G*(M_sun + m)/r"}
+  ],
+  "derivations": [
+    {"claim": ["E_p", "0"], "eliminate": ["E_p", "v_p"]},
+    {"claim": ["R_max", "40*G*M_E/c**2"], "eliminate": ["R_max", "m_max"]}
+  ],
+  "prediction": {
+    "expr": "40*G*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [5.0e6, 3.0e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of about 0.5 to 20 Earth masses. Its physical radius is then about 0.8 to 4.7 Earth radii (R_E = 6.371e6 m), from the probabilistic mass-radius relation of Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614). Batygin, Adams, Brown & Becker 2019, Physics Reports 805, 1 (arXiv:1902.10103) describe it as a super-Earth or mini-Neptune of about 5 to 10 M_E with a radius of a few R_E."
+  }
+}

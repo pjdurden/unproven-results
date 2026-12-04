@@ -1,0 +1,6 @@
+prediction interval: [2.43515e-17, 5.05419e-14] 1/meter**3
+FAIL algebra: derivation 1 does not follow: Nrem*mrem = f*rhoDM
+FAIL algebra: derivation 2 does not follow: Nrem = f*rhoDM/(k*mP)
+FAIL algebra: derivation 3 does not follow: Vrem = (m0/mP)**4*lP**3
+FAIL algebra: derivation 4 does not follow: tevap = 5120*pi*tP*(m0/mP)**3
+PHYS GATE FAILED

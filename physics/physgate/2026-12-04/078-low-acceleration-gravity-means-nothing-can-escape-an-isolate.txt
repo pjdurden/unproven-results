@@ -1,0 +1,4 @@
+prediction interval: [265252.0, 324891.0] meter**2/second**2
+FAIL units: potential_rise_r_to_R_integral_of_g_eq_const_over_s: Dimension(length**2/time**2) vs Dimension(1)
+FAIL units: prediction is not in meter**2/second**2
+PHYS GATE FAILED

@@ -1,0 +1,3 @@
+prediction interval: [4.40704, 13.3858] second
+FAIL units: all non-dark decays emit a proton (beta decay n -> p e antinu, plus its radiative variant): Dimension(1/time) vs Dimension(1)
+PHYS GATE FAILED

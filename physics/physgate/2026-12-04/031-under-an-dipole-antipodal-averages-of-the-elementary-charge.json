@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":    {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":       {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "K":       {"unit": "ampere**2*second**2", "range": [3.5175e-36, 3.5177e-36]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2973e-3, 7.2975e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2972e-3, 7.2974e-3]},
+    "e_p":     {"unit": "coulomb", "range": [1.6020e-19, 1.6024e-19]},
+    "e_m":     {"unit": "coulomb", "range": [1.6020e-19, 1.6024e-19]},
+    "e_bar":   {"unit": "coulomb", "range": [1.6020e-19, 1.6024e-19]},
+    "bias":    {"unit": "coulomb", "range": [0, 1e-29]}
+  },
+  "equations": [
+    {"name": "K: alpha = e^2/(4 pi eps0 hbar c)", "lhs": "K", "rhs": "4*pi*eps0*hbar*c"},
+    {"name": "Hypothesis: dipole along the axis, n = d (n.d = 1)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "Hypothesis: dipole antipode, n = -d (n.d = -1)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "charge inferred toward d", "lhs": "e_p", "rhs": "sqrt(K*alpha_p)"},
+    {"name": "charge inferred toward -d", "lhs": "e_m", "rhs": "sqrt(K*alpha_m)"},
+    {"name": "charge from antipodally averaged alpha (avgCharge)", "lhs": "e_bar", "rhs": "sqrt(K*(alpha_p + alpha_m)/2)"},
+    {"name": "charge-averaging bias", "lhs": "bias", "rhs": "e_bar - (e_p + e_m)/2"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_p - alpha_m", "2*alpha0*A"], "eliminate": ["alpha_p", "alpha_m"]},
+    {"claim": ["e_p**2 - e_m**2", "2*K*alpha0*A"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e_bar**2", "K*alpha0"], "eliminate": ["e_bar", "alpha_p", "alpha_m"]},
+    {"claim": ["bias", "sqrt(K*(alpha0*(1 + A) + alpha0*(1 - A))/2) - (sqrt(K*alpha0*(1 + A)) + sqrt(K*alpha0*(1 - A)))/2"], "eliminate": ["bias", "e_bar", "e_p", "e_m", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(4*pi*eps0*hbar*c*alpha0)*A**2/((1 + sqrt(1 - A**2))*(2 + sqrt(1 + A) + sqrt(1 - A)))",
+    "unit": "coulomb",
+    "standard_range": [0, 0],
+    "source": "Standard physics (local position invariance, so alpha is isotropic): alpha(n) = alpha(-n) in every direction, so the antipodal charge-averaging bias is exactly 0. Constants: CODATA 2022, Mohr et al., Rev. Mod. Phys. 97, 025002 (2025): alpha = 7.2973525643(11)e-3, eps0 = 8.8541878188(14)e-12 F/m, hbar and c exact. Dipole amplitude A = 0.97(+0.22/-0.20)e-5, taken here at about 2 sigma: Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. Prediction expr is the rationalized form of e0*[1 - (sqrt(1+A)+sqrt(1-A))/2], which avoids cancellation in interval arithmetic; along the axis it is about e0*A^2/8, roughly 6e-31 to 4e-30 C."
+  }
+}

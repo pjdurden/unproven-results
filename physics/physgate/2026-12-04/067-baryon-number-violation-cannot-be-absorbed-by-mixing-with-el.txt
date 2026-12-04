@@ -1,0 +1,4 @@
+prediction interval: [5.21212e+38, 1.44837e+43] second
+FAIL algebra: derivation 1 does not follow: B_F = B_p
+FAIL algebra: derivation 2 does not follow: tau = hbar*(M_X*c**2)**4/(alpha_G**2*(m_p*c**2)**5)
+PHYS GATE FAILED

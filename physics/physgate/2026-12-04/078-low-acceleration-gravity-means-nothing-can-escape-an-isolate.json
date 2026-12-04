@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M":    {"unit": "kilogram", "range": [1.9884e30, 1.9885e30]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "r":    {"unit": "meter", "range": [2.9919e15, 2.9920e15]},
+    "R":    {"unit": "meter", "range": [2.9919e16, 2.9920e16]},
+    "s":    {"unit": "meter", "range": [2.9919e15, 2.9920e16]},
+    "gN":   {"unit": "meter/second**2", "range": [1.48e-13, 1.49e-11]},
+    "g":    {"unit": "meter/second**2", "range": [3.8e-12, 4.8e-11]},
+    "dPhi": {"unit": "meter**2/second**2", "range": [2.6e5, 3.3e5]}
+  },
+  "equations": [
+    {"name": "newtonian_field_of_isolated_point_mass", "lhs": "gN", "rhs": "G*M/s**2"},
+    {"name": "deep_mond_response_law_x_to_sqrt_a0_x", "lhs": "g**2", "rhs": "a0*gN"},
+    {"name": "potential_rise_r_to_R_integral_of_g_eq_const_over_s", "lhs": "dPhi", "rhs": "g*s*log(R/r)"}
+  ],
+  "derivations": [
+    {"claim": ["(g*s)**2", "G*M*a0"], "eliminate": ["gN", "g", "dPhi"]},
+    {"claim": ["dPhi**2", "G*M*a0*log(R/r)**2"], "eliminate": ["gN", "g", "dPhi"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(G*M*a0)*log(R/r)",
+    "unit": "meter**2/second**2",
+    "standard_range": [3.0e4, 5.0e4],
+    "source": "Test: potential rise per unit mass (escape work) from r = 2e4 AU to R = 2e5 AU (about 0.97 pc, inside the Sun's ~1.4 pc Jacobi radius) around one solar mass treated as isolated. Standard physics (Newton, hypothesis false): dPhi = GM(1/r - 1/R) = 3.99e4 m^2/s^2. This uses the IAU 2015 Resolution B3 nominal GM_sun = 1.3271244e20 m^3/s^2, CODATA 2018 G = 6.67430(15)e-11, and 1 AU = 1.495978707e11 m (IAU 2012 B2). The Galactic tide changes it by less than about 1e3 m^2/s^2 (Oort constants A, B: Bovy 2017, MNRAS 468, L63), and so does local dark matter, rho_DM about 0.01 Msun/pc^3 (Read 2014, J. Phys. G 41, 063101). The range is widened to [3.0e4, 5.0e4]. The prediction is a lower bound under the hypothesis: it keeps only the deep-MOND term, and the standard interpolating functions give law(x) >= sqrt(a0 x). Caveat: like the Lean World, this ignores MOND's external field effect. The Milky Way's field at the Sun is about 1.8 a0, so a full MOND treatment would bring the value back near Newtonian. The disjointness tests the hypothesis as formalized (isolated mass), not every MOND variant."
+  }
+}

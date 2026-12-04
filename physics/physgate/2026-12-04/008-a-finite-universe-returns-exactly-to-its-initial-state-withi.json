@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "t_P":    {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":    {"unit": "meter", "range": [1.616195e-35, 1.616291e-35]},
+    "R":      {"unit": "meter", "range": [1.4475e26, 1.5232e26]},
+    "S":      {"unit": "dimensionless", "range": [2.3e122, 2.9e122]},
+    "s0":     {"unit": "second", "range": [1, 1]},
+    "log10T": {"unit": "dimensionless", "range": [9.9e121, 1.27e122]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P", "rhs": "c*t_P"},
+    {"name": "cosmic_event_horizon_entropy_in_units_of_kB", "lhs": "S", "rhs": "pi*R**2/l_P**2"},
+    {"name": "ca_exact_recurrence_bound_T_le_n_tP_with_n_eq_exp_S", "lhs": "log10T", "rhs": "S/log(10) + log(t_P/s0)/log(10)"}
+  ],
+  "derivations": [
+    {"claim": ["log10T", "pi*R**2/(c**2*t_P**2)/log(10) + log(t_P/s0)/log(10)"], "eliminate": ["S", "l_P"]}
+  ],
+  "prediction": {
+    "expr": "pi*R**2/(c**2*t_P**2)/log(10) + log(t_P/s0)/log(10)",
+    "unit": "dimensionless",
+    "standard_range": [-43.27, 1e308],
+    "source": "Quantity: log10 of the upper bound (in seconds) on the time for the universe's state to return exactly, T <= n*t_P, where n = exp(S) and S is the entropy of the cosmic event horizon. Inputs: t_P from CODATA 2022 (NIST, physics.nist.gov/cuu/Constants), R_CEH = 15.7 +/- 0.4 Gly and S_CEH = 2.6 +/- 0.3 x 10^122 k_B from Egan & Lineweaver, ApJ 710, 1825 (2010), arXiv:0909.3983. Standard range: in unitary QM a finite system returns only approximately (Bocchieri & Loinger, Phys. Rev. 107, 337 (1957); Dyson, Kleban & Susskind, JHEP 10 (2002) 011, arXiv:hep-th/0208013, give a recurrence time of about exp(S)). Exact return is still allowed at any period from one Planck tick up to never, depending on the spectrum of U. So the standard range runs from log10(t_P/s) = -43.27 up to the largest representable value, which stands in for infinity. This range contains the prediction (~1.15e122). The gate should FAIL: the hypothesis rules out histories (exact recurrence never happening, or happening later than n ticks) but gives no value that standard physics forbids, and a time of order 10^(10^122) s cannot be observed."
+  }
+}

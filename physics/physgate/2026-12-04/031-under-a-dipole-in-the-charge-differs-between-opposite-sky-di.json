@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":    {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":       {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "costh":   {"unit": "dimensionless", "range": [1, 1]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "e_p":     {"unit": "ampere*second", "range": [1.6021e-19, 1.6023e-19]},
+    "e_m":     {"unit": "ampere*second", "range": [1.6021e-19, 1.6023e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis: dipole in alpha, direction n (n.d = costh)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A*costh)"},
+    {"name": "hypothesis: dipole in alpha, antipode -n ((-n).d = -costh)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A*costh)"},
+    {"name": "charge inferred in direction n: alpha = e^2/(4 pi eps0 hbar c)", "lhs": "e_p**2", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "charge inferred in direction -n: alpha = e^2/(4 pi eps0 hbar c)", "lhs": "e_m**2", "rhs": "4*pi*eps0*hbar*c*alpha_m"}
+  ],
+  "derivations": [
+    {"claim": ["e_p**2 + e_m**2", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e_p**2 - e_m**2", "8*pi*eps0*hbar*c*alpha0*A*costh"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["(e_p**2 - e_m**2)/(e_p**2 + e_m**2)", "A*costh"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "A*costh",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Under standard physics (Standard Model plus GR with the Einstein equivalence principle), alpha is a universal constant, so alpha(n) = alpha(-n) and e(d)^2 = e(-d)^2. The antipodal asymmetry (e(d)^2 - e(-d)^2)/(e(d)^2 + e(-d)^2) along any axis is therefore exactly 0. Value of alpha, with no direction dependence: CODATA 2022, Mohr et al., Rev. Mod. Phys. 97, 025002 (2025), arXiv:2409.03787, alpha = 7.2973525643(11)e-3. The hypothesised amplitude A = (0.97 +0.22/-0.20)e-5 (1 sigma) comes from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. The range used here is about 2 sigma, and the authors flag possible undetected systematics."
+  }
+}

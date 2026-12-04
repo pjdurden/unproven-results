@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar":     {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":        {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "ell_P":    {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "k":        {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "ell_star": {"unit": "meter", "range": [1.616237e-35, 1.616273e-34]},
+    "sigma":    {"unit": "meter**2", "range": [1e-72, 1e-71]},
+    "P":        {"unit": "1/meter**4", "range": [1e60, 1e143]},
+    "Q":        {"unit": "dimensionless", "range": [0, 1]}
+  },
+  "equations": [
+    {"name": "Planck length (definition)", "lhs": "ell_P**2", "rhs": "hbar*G/c**3"},
+    {"name": "dimensional-reduction crossover scale, k = O(1..10) Planck lengths (CDT / asymptotic-safety range)", "lhs": "ell_star", "rhs": "k*ell_P"},
+    {"name": "hypothesis model: local heat-kernel return probability with d_S = 4 - 2*ell_star**2/(sigma + ell_star**2), i.e. d_S -> 2 as sigma -> 0 and -> 4 as sigma -> oo (dimensionful form of Lean world w1)", "lhs": "P", "rhs": "1/(16*pi**2*sigma*(sigma + ell_star**2))"},
+    {"name": "observable of the Result: return probability against the 4D sigma**-2 law", "lhs": "Q", "rhs": "sigma**2*P"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "sigma/(16*pi**2*(sigma + ell_star**2))"], "eliminate": ["P"]},
+    {"claim": ["Q", "sigma/(16*pi**2*(sigma + k**2*ell_P**2))"], "eliminate": ["P", "ell_star"]},
+    {"claim": ["Q*16*pi**2*(sigma + k**2*hbar*G/c**3)", "sigma"], "eliminate": ["P", "ell_star", "ell_P"]}
+  ],
+  "prediction": {
+    "expr": "sigma/(16*pi**2*(sigma + k**2*ell_P**2))",
+    "unit": "dimensionless",
+    "standard_range": [0.0063, 0.0064],
+    "source": "Standard physics (smooth 4D spacetime, hypothesis false): the heat-kernel diagonal K(x,x;sigma) = (4*pi*sigma)**-2 * (1 + sigma*R/6 + O(sigma**2)), so sigma**2*P = 1/(16*pi**2) = 0.0063326 up to curvature corrections of order sigma*R, which are below 1e-60 for any observed curvature at sigma <= 1e-71 m^2. D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279-360, arXiv:hep-th/0306138, Sec. 4.1 (a_0 = (4*pi)^(-n/2) * vol, a_2 contains R/6). The hypothesis model is S. Carlip, 'Dimension and dimensional reduction in quantum gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417. Caveat: the specific interpolating form of P and the range of k are modelling choices. The Lean Result only proves sigma**2*P -> 0. The probe scale sigma ~ 0.004-0.04 ell_P**2 is far below anything we can reach by experiment, so the hypothesis stays untestable in practice."
+  }
+}

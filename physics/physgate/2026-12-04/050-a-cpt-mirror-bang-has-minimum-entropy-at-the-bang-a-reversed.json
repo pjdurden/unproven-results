@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "m_N": {"unit": "kilogram", "range": [8.38e-19, 8.73e-19]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "E_N": {"unit": "joule", "range": [7.53e-2, 7.85e-2]}
+  },
+  "equations": [
+    {"name": "rest energy of the dark-matter right-handed neutrino (BFT 2018: m_N = 4.8e8 GeV/c^2, fixed by the observed Omega_DM under the CPT-symmetric-universe hypothesis)", "lhs": "E_N", "rhs": "m_N*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["E_N", "m_N*c**2"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "m_N*c**2",
+    "unit": "joule",
+    "standard_range": [2.08e-17, 1.96e9],
+    "source": "Standard physics without the hypothesis does not fix the dark-matter mass. For fermionic DM, the phase-space (Tremaine-Gunn) bound from dwarf galaxies gives m > 0.13 keV = 2.08e-17 J (Alvey et al., MNRAS 501 (2021) 1188, arXiv:2010.03572). Non-thermally produced superheavy DM is viable up to about the Planck mass, 1.22e19 GeV = 1.96e9 J (Chung, Kolb, Riotto, PRD 59 (1999) 023501, arXiv:hep-ph/9802238; the Griest-Kamionkowski unitarity bound, PRL 64 (1990) 615, applies only to thermal relics). The BFT value 4.8e8 GeV = 7.7e-2 J (arXiv:1803.08928) is inside this range, so an honest check will NOT find the prediction disjoint from standard physics. The m_N range here only reflects the Planck 2018 uncertainty on Omega_c h^2 propagated through m proportional to (Omega_c h^2)^(2/5). It ignores the paper's order-one theoretical prefactor uncertainty, so the real spread is wider."
+  }
+}

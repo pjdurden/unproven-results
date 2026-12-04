@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "tau_n": {"unit": "second", "range": [876.9, 879.0]},
+    "Br_dark": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1376e-3, 1.1404e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.72e-5]},
+    "Gamma_x": {"unit": "1/second", "range": [0.0, 1.2e-3]},
+    "Gamma_loss": {"unit": "1/second", "range": [5.68e-6, 1.22e-3]},
+    "tau_beam": {"unit": "second", "range": [881.0, 893.0]}
+  },
+  "equations": [
+    {"name": "bottle lifetime counts all decays: total rate is the inverse of the storage lifetime", "lhs": "Gamma_tot", "rhs": "1/tau_n"},
+    {"name": "hypothesis: dark branching fraction of about one percent", "lhs": "Gamma_dark", "rhs": "Br_dark*Gamma_tot"},
+    {"name": "result: every dark channel is visibly baryon-free, so the baryon-loss rate is the dark rate plus a nonnegative remainder", "lhs": "Gamma_loss", "rhs": "Gamma_dark + Gamma_x"},
+    {"name": "beam lifetime counts only proton-emitting decays (total minus dark)", "lhs": "tau_beam", "rhs": "1/(Gamma_tot - Gamma_dark)"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_dark", "Br_dark/tau_n"], "eliminate": ["Gamma_tot"]},
+    {"claim": ["Gamma_loss", "Br_dark/tau_n + Gamma_x"], "eliminate": ["Gamma_dark", "Gamma_tot"]},
+    {"claim": ["Gamma_loss*tau_n", "Br_dark + Gamma_x*tau_n"], "eliminate": ["Gamma_dark", "Gamma_tot"]},
+    {"claim": ["tau_beam", "tau_n/(1 - Br_dark)"], "eliminate": ["Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "Br_dark/tau_n + Gamma_x",
+    "unit": "1/second",
+    "standard_range": [0.0, 1e-150],
+    "source": "In the Standard Model (hypothesis false), the only process that violates baryon number is the electroweak anomaly/instanton, and at zero temperature it is suppressed by exp(-16*pi^2/g^2) ~ 1e-162 relative to weak rates ('t Hooft, Phys. Rev. Lett. 37, 8 (1976)). That puts the free-neutron rate of visibly-baryon-free decays at about Gamma_n * 1e-162 < 1e-150 s^-1, effectively zero. Gamma_n = 1/tau_n, with tau_n = 877.75 +0.28 -0.16 (stat) +0.22 -0.16 (syst) s from the UCNtau bottle measurement (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)) and 878.4 +/- 0.5 s from the PDG 2024 average (Navas et al., Phys. Rev. D 110, 030001 (2024)). The symbol range [876.9, 879.0] s covers both. For comparison, the beam lifetime is 887.7 +/- 2.2 s (Yue et al., Phys. Rev. Lett. 111, 222501 (2013)). The hypothesis's consequence tau_beam = tau_n/(1 - Br_dark), in [881, 893] s, is the derivation step checked above."
+  }
+}

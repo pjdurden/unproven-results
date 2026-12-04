@@ -1,0 +1,3 @@
+prediction interval: [5.68828e-6, 0.00121711] 1/second
+FAIL units: beam lifetime counts only proton-emitting decays (total minus dark): Dimension(time, T) vs Dimension(1)
+PHYS GATE FAILED

@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_sun": {"unit": "kilogram", "range": [1.9883e30, 1.9885e30]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "f":     {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "r_s":   {"unit": "meter", "range": [4.43e-3, 0.1775]},
+    "r_c":   {"unit": "meter", "range": [3.0e13, 1.8e14]},
+    "v_c":   {"unit": "meter/second", "range": [500, 2700]},
+    "E_s":   {"unit": "meter**2/second**2", "range": [1.0e3, 5.0e5]},
+    "E_c":   {"unit": "meter**2/second**2", "range": [-1.2e6, -5.0e5]},
+    "dE":    {"unit": "meter**2/second**2", "range": [-1.7e6, -5.01e5]},
+    "t_s":   {"unit": "second", "range": [0, 1.0e13]},
+    "t_c":   {"unit": "second", "range": [2.0e13, 3.0e15]},
+    "Pw":    {"unit": "meter**2/second**3", "range": [-1.7e-7, -1.6e-10]}
+  },
+  "equations": [
+    {"name": "few_earth_masses", "lhs": "m", "rhs": "f*M_E"},
+    {"name": "is_black_hole_horizon", "lhs": "r_s", "rhs": "2*G*m/c**2"},
+    {"name": "two_body_energy_at_capture", "lhs": "E_c", "rhs": "v_c**2/2 - G*(M_sun + m)/r_c"},
+    {"name": "energy_change_over_capture", "lhs": "dE", "rhs": "E_c - E_s"},
+    {"name": "mean_value_theorem_power", "lhs": "Pw*(t_c - t_s)", "rhs": "dE"}
+  ],
+  "derivations": [
+    {"claim": ["r_s", "2*G*f*M_E/c**2"], "eliminate": ["m"]},
+    {"claim": ["Pw", "(v_c**2/2 - G*(M_sun + f*M_E)/r_c - E_s)/(t_c - t_s)"], "eliminate": ["dE", "E_c", "m"]}
+  ],
+  "prediction": {
+    "expr": "2*G*f*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 4.0e7],
+    "source": "If the hypothesis is false, the body shaping the outer orbits is an ordinary planet of 0.5-20 Earth masses. Its physical radius then follows the empirical mass-radius relation (Chen & Kipping 2017, ApJ 834, 17, 'Probabilistic Forecasting of the Masses and Radii of Other Worlds'): about 0.8 R_E at 0.5 M_E up to about 4-6 R_E at 20 M_E, i.e. roughly 5e6 to 3.8e7 m. Batygin et al. 2019 (Phys. Rep. 805, 1, 'The Planet Nine Hypothesis') give a radius of about 2-4 R_E for the preferred 5-10 M_E. The range is widened slightly at both ends. Under the hypothesis the body lies inside its Schwarzschild radius 2Gm/c^2, about 4.4 mm to 18 cm (Scholtz & Unwin 2020, PRL 125, 051103, arXiv:1909.11090)."
+  }
+}

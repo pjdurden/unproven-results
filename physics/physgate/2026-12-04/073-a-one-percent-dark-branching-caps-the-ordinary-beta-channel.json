@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.4, 878.1]},
+    "B": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "b_H": {"unit": "dimensionless", "range": [3.5e-6, 4.5e-6]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1388e-3, 1.1398e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.71e-5]},
+    "Gamma_H": {"unit": "1/second", "range": [3.98e-9, 5.13e-9]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1217e-3, 1.1341e-3]},
+    "tau_beam": {"unit": "second", "range": [881.7, 891.6]}
+  },
+  "equations": [
+    {"name": "bottle counts surviving neutrons: total width is the inverse bottle lifetime", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: dark branching fraction B (about 1 percent) of the total width", "lhs": "Gamma_dark", "rhs": "B*Gamma_tot"},
+    {"name": "standard physics: bound-state beta decay n -> H anti-nu emits no free proton", "lhs": "Gamma_H", "rhs": "b_H*Gamma_tot"},
+    {"name": "width with a free proton in the final state (beta incl. radiative) is what remains", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark - Gamma_H"},
+    {"name": "beam counts emitted protons: beam lifetime is the inverse proton width", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["tau_beam", "tau_bottle/(1 - B - b_H)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_H", "Gamma_p"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*(B + b_H)/(1 - B - b_H)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_H", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*(B + b_H)/(1 - B - b_H)",
+    "unit": "second",
+    "standard_range": [0.0, 0.005],
+    "source": "In the Standard Model (no dark channel) every free-neutron decay except bound-state beta decay n -> H anti-nu emits a proton, so tau_beam - tau_bottle = tau_bottle*b_H/(1 - b_H), about 0.0034 s, using BR(n -> H anti-nu) = 3.9e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959). tau_bottle = 877.75 +0.28 (stat) +0.22/-0.16 (syst) s from UCNtau (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375). Dark-branching hypothesis: Fornal and Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

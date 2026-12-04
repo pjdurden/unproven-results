@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "tau":  {"unit": "second",          "range": [1e-43, 1e-10]},
+    "c1":   {"unit": "1/second",        "range": [2.0e-20, 2.2e-20]},
+    "c2":   {"unit": "1/second**2",     "range": [0.0, 0.0]},
+    "a_pp": {"unit": "1/second**2",     "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "CPT mirror: conformal scale factor a(tau) = c1*tau + c2*tau**2 is odd, a(tau) = -a(-tau)",
+      "lhs": "c1*tau + c2*tau**2",
+      "rhs": "-(c1*(-tau) + c2*(-tau)**2)"
+    },
+    {
+      "name": "second conformal-time derivative of a(tau) = c1*tau + c2*tau**2 at the Bang",
+      "lhs": "a_pp",
+      "rhs": "2*c2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["2*c2", "0"], "eliminate": ["c2"]},
+    {"claim": ["a_pp", "0"], "eliminate": ["a_pp", "c2"]}
+  ],
+  "prediction": {
+    "expr": "2*c2",
+    "unit": "1/second**2",
+    "standard_range": [7.2e-37, 7.8e-37],
+    "source": "Standard FLRW (hypothesis false): in conformal time a'' = (4*pi*G/3)(rho - 3p/c^2) a^3, radiation is trace-free, so a''(0) = (4*pi*G/3) rho_m0 = H0^2 Omega_m / 2 = (Omega_m h^2)(100 km/s/Mpc)^2 / 2 with (100 km/s/Mpc)^2 = 1.0503e-35 s^-2. Planck 2018 VI (arXiv:1807.06209, Table 2): Omega_c h^2 = 0.1200 +/- 0.0012, Omega_b h^2 = 0.02237 +/- 0.00015, so Omega_m h^2 ~ 0.143 (range 0.138-0.148 taken, including the neutrino contribution) gives a''(0) in [7.2e-37, 7.8e-37] s^-2. c1 = H0 sqrt(Omega_r) with Omega_r h^2 ~ 4.15e-5 (Planck 2018, with photons and 3 standard neutrinos). Caveat: the hypothesis gives a''(0) = 0, which with standard Friedmann dynamics requires rho_m a^3 = 0, i.e. no dust term. Observation already contradicts this unless the model changes how matter continues through the Bang (see Boyle, Finn, Turok, arXiv:1803.08928). This is a conflict with the data, not a new prediction."
+  }
+}

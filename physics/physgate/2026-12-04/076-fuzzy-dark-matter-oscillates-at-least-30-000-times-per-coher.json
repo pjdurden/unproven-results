@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m":    {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1.0e2, 1.3e6]},
+    "tau":  {"unit": "second", "range": [2.5e12, 2.6e18]},
+    "f":    {"unit": "hertz", "range": [2.4e-8, 2.5e-6]},
+    "Q":    {"unit": "dimensionless", "range": [5.0e4, 1.0e13]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength, lambda = 2*pi*hbar/(m_kg*v) with m_kg = m*eV/c^2", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m*eV*v)"},
+    {"name": "coherence time = crossing time of one de Broglie wavelength", "lhs": "tau", "rhs": "lam/v"},
+    {"name": "Compton oscillation frequency f = m c^2/(2 pi hbar)", "lhs": "f", "rhs": "m*eV/(2*pi*hbar)"},
+    {"name": "quality factor = oscillations per coherence time", "lhs": "Q", "rhs": "tau*f"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "lam**2*m*eV/(2*pi*hbar*c**2)"], "eliminate": ["v"]},
+    {"claim": ["Q", "c**2/v**2"], "eliminate": ["tau", "f", "lam"]}
+  ],
+  "prediction": {
+    "expr": "lam**2*m*eV/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [0, 4.7e15],
+    "source": "If the hypothesis is false, the dark matter is either heavier than 1e-20 eV or not a wave at all. Then tau = 2*pi*hbar*c^2/(m*eV*v^2). The largest value comes from the lightest allowed ultralight boson, m >= 2e-20 eV (Lyman-alpha forest bound: Rogers & Peiris, PRL 126, 071302 (2021), arXiv:2007.12705), combined with the coldest halos, v >= 2 km/s (ultra-faint dwarf velocity dispersions: Simon, ARA&A 57, 375 (2019), arXiv:1901.05465). That gives tau_max ~ 4.7e15 s. Heavier candidates push tau toward 0: about 1e-2 s for a QCD axion at 1e-6 eV, and far less for WIMPs. HONESTY NOTE: The hypothesis interval for tau is [2.6e12, 2.6e18] s, which overlaps this range, so the gate should FAIL. A coherence time like this is not unique to 1e-22 to 1e-20 eV bosons. The other result, Q = c^2/v^2 (derivation 2), does not depend on mass. It is the same for any wave dark matter, such as axions with Q ~ 1e6, so it cannot tell the hypothesis apart from standard physics either."
+  }
+}

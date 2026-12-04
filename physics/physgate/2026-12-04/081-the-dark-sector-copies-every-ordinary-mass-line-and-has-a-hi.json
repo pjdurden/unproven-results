@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "hbar":         {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":            {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_e":          {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":          {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "alpha":        {"unit": "dimensionless", "range": [7.2973525e-3, 7.2973526e-3]},
+    "m_eM":         {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_pM":         {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "alpha_M":      {"unit": "dimensionless", "range": [7.2973525e-3, 7.2973526e-3]},
+    "a0M":          {"unit": "meter", "range": [5.2917721e-11, 5.2917722e-11]},
+    "k":            {"unit": "dimensionless", "range": [0.1, 100]},
+    "sigma":        {"unit": "meter**2", "range": [8.79e-22, 8.80e-19]},
+    "sigma_over_m": {"unit": "meter**2/kilogram", "range": [5.0e5, 6.0e8]}
+  },
+  "equations": [
+    {"name": "mirror electron twin has the ordinary electron mass (hypothesis: mass(sigma p) = mass p)", "lhs": "m_eM", "rhs": "m_e"},
+    {"name": "mirror proton twin has the ordinary proton mass (hypothesis: mass(sigma p) = mass p)", "lhs": "m_pM", "rhs": "m_p"},
+    {"name": "mirror electromagnetism has the ordinary coupling (hypothesis: charge(sigma p, tau f) = charge(p, f))", "lhs": "alpha_M", "rhs": "alpha"},
+    {"name": "Bohr radius of mirror hydrogen", "lhs": "a0M", "rhs": "hbar/(m_eM*c*alpha_M)"},
+    {"name": "mirror H-H elastic self-scattering cross-section; k is the atomic-physics factor relative to pi*a0^2 across halo collision energies", "lhs": "sigma", "rhs": "k*pi*a0M**2"},
+    {"name": "self-interaction cross-section per unit mass of mirror-hydrogen dark matter", "lhs": "sigma_over_m", "rhs": "sigma/(m_pM + m_eM)"}
+  ],
+  "derivations": [
+    {"claim": ["a0M", "hbar/(m_e*c*alpha)"], "eliminate": ["m_eM", "alpha_M"]},
+    {"claim": ["sigma_over_m", "k*pi*hbar**2/(m_e**2*c**2*alpha**2*(m_p + m_e))"], "eliminate": ["m_eM", "m_pM", "alpha_M", "a0M", "sigma"]}
+  ],
+  "prediction": {
+    "expr": "k*pi*hbar**2/(m_e**2*c**2*alpha**2*(m_p + m_e))",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0, 0.125],
+    "source": "Collisionless (standard CDM) dark matter is bounded by the Bullet Cluster at sigma/m < 1.25 cm^2/g = 0.125 m^2/kg: Randall, Markevitch, Clowe, Gonzalez & Bradac, ApJ 679, 1173 (2008), arXiv:0704.0261. Constants: CODATA 2022 (NIST). Note that the predicted value applies to mirror dark matter in diffuse atomic form. The cluster bound excludes that form unless mirror matter collapses into compact objects or is mostly ionized plasma, as in Foot's dissipative halo models."
+  }
+}

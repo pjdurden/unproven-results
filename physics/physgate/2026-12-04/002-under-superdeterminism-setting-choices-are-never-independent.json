@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "V":    {"unit": "dimensionless", "range": [0.90, 1.0]},
+    "thA0": {"unit": "radian", "range": [-0.01, 0.01]},
+    "thA1": {"unit": "radian", "range": [1.5608, 1.5808]},
+    "thB0": {"unit": "radian", "range": [0.7754, 0.7954]},
+    "thB1": {"unit": "radian", "range": [-0.7954, -0.7754]},
+    "E00":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":    {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "setting A0 (Z axis)", "lhs": "thA0", "rhs": "0"},
+    {"name": "setting A1 (X axis)", "lhs": "thA1", "rhs": "pi/2"},
+    {"name": "setting B0", "lhs": "thB0", "rhs": "pi/4"},
+    {"name": "setting B1", "lhs": "thB1", "rhs": "-pi/4"},
+    {"name": "QuantumStatistics (hypothesis): Born-rule correlation for |00>+|11> with x-z plane observables, visibility V", "lhs": "E00", "rhs": "V*cos(thA0 - thB0)"},
+    {"name": "QuantumStatistics (hypothesis)", "lhs": "E01", "rhs": "V*cos(thA0 - thB1)"},
+    {"name": "QuantumStatistics (hypothesis)", "lhs": "E10", "rhs": "V*cos(thA1 - thB0)"},
+    {"name": "QuantumStatistics (hypothesis)", "lhs": "E11", "rhs": "V*cos(thA1 - thB1)"},
+    {"name": "CHSH combination (as in BellViolation)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["E00", "V*sqrt(2)/2"], "eliminate": ["thA0", "thB0"]},
+    {"claim": ["E11", "-V*sqrt(2)/2"], "eliminate": ["thA1", "thB1"]},
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["E00", "E01", "E10", "E11", "thA0", "thA1", "thB0", "thB1"]}
+  ],
+  "prediction": {
+    "expr": "V*cos(thA0 - thB0) + V*cos(thA0 - thB1) + V*cos(thA1 - thB0) - V*cos(thA1 - thB1)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980), doi:10.1007/BF00417500. Measured cosmic Bell test violation consistent with QM: D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. Note: the hypothesis requires QuantumStatistics, so superdeterminism reproduces exactly the quantum CHSH value (Hossenfelder & Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462). The Result is only a statistical dependence between the settings and the universe's initial data. No measured observable is linked to that dependence, so this predicted interval overlaps standard_range and the gate is expected to fail: there is no testable deviation."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "B":     {"unit": "joule/meter**3", "range": [9.21e33, 1.437e34]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "mu":    {"unit": "joule", "range": [4.40e-11, 4.95e-11]},
+    "nB":    {"unit": "1/meter**3", "range": [2.74e44, 3.87e44]},
+    "eps":   {"unit": "joule/meter**3", "range": [3.68e34, 5.75e34]},
+    "EA":    {"unit": "joule", "range": [1.326e-10, 1.4835e-10]}
+  },
+  "equations": [
+    {"name": "zero_pressure_quark_chemical_potential (MIT bag, massless u=d=s, P = 3*mu**4/(4*pi**2*(hbar*c)**3) - B = 0)",
+     "lhs": "mu", "rhs": "(4*pi**2*B*(hbar*c)**3/3)**(1/4)"},
+    {"name": "baryon_density (3 flavours x 3 colours x 2 spins, n_B = (1/3)*sum_f mu**3/(pi**2*(hbar*c)**3))",
+     "lhs": "nB", "rhs": "mu**3/(pi**2*(hbar*c)**3)"},
+    {"name": "energy_density (bag model: quark kinetic part 9*mu**4/(4*pi**2*(hbar*c)**3) plus B)",
+     "lhs": "eps", "rhs": "9*mu**4/(4*pi**2*(hbar*c)**3) + B"},
+    {"name": "energy_per_baryon of bulk strange quark matter (the hypothesis: this is the true ground state)",
+     "lhs": "EA", "rhs": "eps/nB"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "4*B"], "eliminate": ["mu"]},
+    {"claim": ["EA", "sqrt(2*pi)*3**(3/4)*(B*(hbar*c)**3)**(1/4)"], "eliminate": ["mu", "nB", "eps"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(2*pi)*3**(3/4)*(B*(hbar*c)**3)**(1/4)",
+    "unit": "joule",
+    "standard_range": [1.4906e-10, 1.0e-9],
+    "source": "Standard physics (hypothesis false): no bulk baryonic matter lies below the lowest mass per nucleon, neutral 56Fe: M(56Fe) = 55.93493633 u (AME2020, M. Wang et al., Chin. Phys. C 45, 030003 (2021)), times 931.49410242 MeV/u (CODATA 2018), divided by 56, gives 930.412 MeV = 1.49068e-10 J per baryon. The lower edge is set just below this. The upper edge of 1e-9 J (about 6 GeV) is only a placeholder, because standard physics puts no upper limit on this quantity. Prediction: E/A of massless three-flavour MIT-bag strange matter, E/A = sqrt(2*pi)*3^(3/4)*B^(1/4) = 5.714*B^(1/4). B^(1/4) runs from 145 MeV (needed so that two-flavour ud matter stays above iron, as the Lean World requires with ud_unstable) to 162 MeV (needed so that SQM lies below iron, the Hypothesis), which gives E/A from 828.5 to 925.7 MeV. Bag-model stability window from E. Farhi and R. L. Jaffe, Phys. Rev. D 30, 2379 (1984). Bag-constant ranges and current constraints are in arXiv:2507.12817. Caveat: the 145 to 162 MeV range is taken from the stability window, so the gap from 930.4 MeV comes from that choice and is not an independent measurement. Nonzero strange-quark mass and QCD corrections move the window but keep E/A below 930.4 MeV whenever the hypothesis holds. The Lean Result (degeneracy of each nucleus with some strange composition) has no number of its own to test. This spec tests the premise it depends on: E/A(SQM) < E/A(56Fe)."
+  }
+}

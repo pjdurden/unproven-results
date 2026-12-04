@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "S":         {"unit": "joule/kelvin", "range": [1.0e2, 1.0e6]},
+    "k_B":       {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "N":         {"unit": "dimensionless", "range": [7.2e24, 7.3e28]},
+    "delta":     {"unit": "dimensionless", "range": [0.0, 1.0e-300]},
+    "k":         {"unit": "dimensionless", "range": [2, 1.0e6]},
+    "rank_pert": {"unit": "dimensionless", "range": [2, 1.0e6]},
+    "rank_G":    {"unit": "dimensionless", "range": [1, 1]},
+    "rank_C":    {"unit": "dimensionless", "range": [1, 1.0e6]}
+  },
+  "equations": [
+    {"name": "observer degrees of freedom = thermodynamic entropy of observer/apparatus in units of k_B (S from ~1e2 J/K lab detector to ~1e6 J/K human body)", "lhs": "N", "rhs": "S/k_B"},
+    {"name": "HUZ observer-relative error: deviation of observed probabilities from standard Born-rule QM is exponentially small in N", "lhs": "delta", "rhs": "exp(-N)"},
+    {"name": "pert_indep: perturbative Gram matrix on k = n+1 independent preparations is positive definite, so full rank", "lhs": "rank_pert", "rhs": "k"},
+    {"name": "Hypothesis (ii): nonperturbative Gram rank saturates the one-dimensional bound", "lhs": "rank_G", "rhs": "1"},
+    {"name": "rank subadditivity on pert = C + G, at the bound (rank_C >= rank_pert - rank_G)", "lhs": "rank_C", "rhs": "rank_pert - rank_G"}
+  ],
+  "derivations": [
+    {"claim": ["rank_C", "k - 1"], "eliminate": ["rank_pert", "rank_G"]},
+    {"claim": ["delta", "exp(-S/k_B)"], "eliminate": ["N"]}
+  ],
+  "prediction": {
+    "expr": "exp(-S/k_B)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e-2],
+    "source": "Standard QM predicts exactly zero deviation from the Born rule. The best direct test (third-order interference / Sorkin parameter, three-slit experiment) bounds any deviation only to about 1e-2: U. Sinha, C. Couteau, T. Jennewein, R. Laflamme, G. Weihs, 'Ruling Out Multi-Order Interference in Quantum Mechanics', Science 329, 418 (2010), doi:10.1126/science.1190545. HONESTY NOTE: the Lean Result (correction C = pert - G has unbounded rank) is a structural statement about the Hilbert space, not a measurable number. The only observable consequence, the error exp(-S/k_B) <= exp(-7e24) (Harlow-Usatyuk-Zhao, arXiv:2501.02359), lies inside the experimentally allowed band and cannot be told apart from standard physics. The gate SHOULD fail (the intervals overlap). That matches the hypothesis's stated status: currently untestable."
+  }
+}

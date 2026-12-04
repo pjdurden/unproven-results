@@ -1,0 +1,6 @@
+prediction interval: [0.00443454, 0.177423] meter
+FAIL units: energy_change_over_capture: Dimension(length**2/time**2) vs Dimension(1)
+FAIL units: mean_value_theorem_power: Dimension(1) vs Dimension(length**2/time**2)
+FAIL algebra: derivation 1 does not follow: r_s = 2*G*f*M_E/c**2
+FAIL algebra: derivation 2 does not follow: Pw = (v_c**2/2 - G*(M_sun + f*M_E)/r_c - E_s)/(t_c - t_s)
+PHYS GATE FAILED

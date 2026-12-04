@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "mP":    {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "tP":    {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "m0":    {"unit": "kilogram", "range": [2.1765e-2, 1.73e11]},
+    "x":     {"unit": "dimensionless", "range": [1.0e6, 7.95e18]},
+    "tevap": {"unit": "second", "range": [8.67e-22, 4.36e17]},
+    "tlife": {"unit": "second", "range": [5.39e-20, 2.2e32]}
+  },
+  "equations": [
+    {"name": "mass_ratio (x = m0/m_P, macroscopic floor x >= 1e6)", "lhs": "x", "rhs": "m0/mP"},
+    {"name": "hawking_evaporation_time (standard law used in the Lean World)", "lhs": "tevap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "rovelli_vidotto_white_hole_lifetime (hypothesis lower bound, taken at equality)", "lhs": "tlife", "rhs": "tP*(m0/mP)**4"}
+  ],
+  "derivations": [
+    {"claim": ["tlife", "x*tevap/(5120*pi)"], "eliminate": ["tlife", "tevap", "x"]},
+    {"claim": ["tlife/tevap", "m0/(5120*pi*mP)"], "eliminate": ["tlife", "tevap"]}
+  ],
+  "prediction": {
+    "expr": "tP*(m0/mP)**4",
+    "unit": "second",
+    "standard_range": [0.0, 8.68e-37],
+    "source": "Hypothesis false: no white-hole remnant exists, and a hole that has shrunk to the 1 to 10 m_P remnant mass finishes Hawking evaporation within t = 5120*pi*t_P*(m/m_P)^3 <= 5120*pi*1000*t_P ≈ 8.67e-37 s. Sources: S. W. Hawking, Commun. Math. Phys. 43, 199 (1975); D. N. Page, Phys. Rev. D 13, 198 (1976) for the lifetime law. Planck constants are CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). The m0 upper bound is the largest mass that has evaporated within the cosmic age, t_univ = 13.787 ± 0.020 Gyr (Planck 2018, A&A 641, A6), using the same 5120*pi law. Caveat: semiclassical evaporation is extrapolated down to the Planck scale, where it is not tested."
+  }
+}

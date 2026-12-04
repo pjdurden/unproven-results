@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.0]},
+    "Br": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [0.0011376, 0.0011403]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.688e-6, 1.7105e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [0.0011205, 0.0011346]},
+    "tau_beam": {"unit": "second", "range": [881.4, 892.4]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons: lifetime is the inverse of the total decay rate", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: dark branching fraction Br (between 1/200 and 3/200) of the total rate", "lhs": "Gamma_dark", "rhs": "Br*Gamma_tot"},
+    {"name": "all non-dark decays emit a proton (beta decay n -> p e antinu, plus its radiative variant)", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam method counts emitted protons: lifetime is the inverse of the proton-producing rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*Br/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*Br/(1 - Br)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "Predicted quantity: the beam-minus-bottle neutron lifetime difference. If the hypothesis is false, every free-neutron decay emits a proton, except the two-body bound-state decay n -> H + antinu, where the proton is bound in hydrogen and the beam method does not count it. That decay has a branching ratio of about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959; Nemenov, Sov. J. Nucl. Phys. 31, 115 (1980)), so tau_beam - tau_bottle is about 4e-6 * 878 s = 0.0035 s. The range [0, 0.01] s is that value with generous margin. The tau_bottle range [877.0, 879.0] s covers UCNtau, tau = 877.75 +0.28(stat) +0.22/-0.16(sys) s (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)), and the PDG 2024 average of 878.4 +/- 0.5 s (Navas et al., Phys. Rev. D 110, 030001 (2024)). The Br range [0.005, 0.015] is the Lean Hypothesis (1/200 <= darkBranching < 3/200), which follows Fornal and Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124. The measured beam lifetime, 887.7 +/- 1.2(stat) +/- 1.9(sys) s (Yue et al., Phys. Rev. Lett. 111, 222501 (2013)), gives an observed gap of about 10 s. That gap sits inside the predicted interval of about [4.41, 13.39] s."
+  }
+}

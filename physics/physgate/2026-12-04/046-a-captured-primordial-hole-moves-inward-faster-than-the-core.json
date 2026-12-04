@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "pi":    {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589793]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 1.0]},
+    "eff":   {"unit": "dimensionless", "range": [1e-10, 0.42]},
+    "m":     {"unit": "kilogram", "range": [1e14, 2e25]},
+    "acc":   {"unit": "kilogram/second", "range": [0, 3e19]},
+    "mdot":  {"unit": "kilogram/second", "range": [0, 3e19]},
+    "L":     {"unit": "watt", "range": [1e23, 1e32]},
+    "Lnuc":  {"unit": "watt", "range": [0, 1e32]},
+    "Lgrav": {"unit": "watt", "range": [-1e29, 1e29]},
+    "Lacc":  {"unit": "watt", "range": [0, 2.6e26]},
+    "Ledd":  {"unit": "watt", "range": [2e13, 3e26]},
+    "fgrav": {"unit": "dimensionless", "range": [-1e-3, 1e-3]},
+    "facc":  {"unit": "dimensionless", "range": [0, 1]}
+  },
+  "equations": [
+    {"name": "accretion luminosity (Lacc = eff*acc*c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "hole growth law (dm/dt = (1-eff)*acc)", "lhs": "mdot", "rhs": "(1 - eff)*acc"},
+    {"name": "Eddington luminosity of the hole (upper bound on Lacc)", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "energy balance of the star", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "gravothermal fraction of luminosity", "lhs": "fgrav", "rhs": "Lgrav/L"},
+    {"name": "accretion fraction of luminosity", "lhs": "facc", "rhs": "Lacc/L"}
+  ],
+  "derivations": [
+    {"claim": ["mdot", "facc*L*(1 - eff)/(eff*c**2)"], "eliminate": ["acc", "Lacc"]},
+    {"claim": ["Lnuc/L", "1 - fgrav - facc"], "eliminate": ["Lnuc", "Lgrav", "Lacc"]}
+  ],
+  "prediction": {
+    "expr": "1 - fgrav - facc",
+    "unit": "dimensionless",
+    "standard_range": [0.999, 1.001],
+    "source": "Bahcall, Pinsonneault & Basu 2001, ApJ 555, 990 (standard solar model: gravothermal term |Lgrav|/L well below 1e-3 on the main sequence, so Lnuc/L = 1 to that precision); Borexino Collaboration 2018, Nature 562, 505 (pp-chain neutrino-inferred solar luminosity agrees with the photon luminosity within errors). Honesty note: neither the hypothesis nor the Lean Result puts a lower bound on facc = Lacc/L. It only needs facc > 0. And Eddington-limited accretion onto an asteroid-to-sub-lunar-mass PBH (m <= ~2e25 kg) gives Lacc <= ~2.6e26 W, which can be far below L. So the predicted interval for Lnuc/L overlaps standard_range, and this gate should FAIL. As stated, the hypothesis makes no prediction that is disjoint from standard physics at the single-star level. The authors point to stellar population statistics as the real test."
+  }
+}

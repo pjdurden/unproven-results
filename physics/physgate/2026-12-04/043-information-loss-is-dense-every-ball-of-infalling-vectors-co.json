@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e11, 1e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6741e-11, 6.6745e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "S_BH":  {"unit": "dimensionless", "range": [2.6e38, 2.7e40]},
+    "S_rad": {"unit": "dimensionless", "range": [2.6e38, 2.7e40]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of a Schwarzschild black hole of mass M, in units of k_B (known physics)",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (information loss, Hawking 1976): a pure infalling state evaporates to exactly thermal radiation, whose fine-grained (von Neumann) entropy in units of k_B is at least the initial S_BH. This takes the minimal value allowed by the generalized second law.",
+      "lhs": "S_rad",
+      "rhs": "S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "4*pi*G*M**2/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*G*M**2/(hbar*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Fine-grained entropy (units of k_B) of the complete radiation left after a black hole formed from a pure state has fully evaporated. If evolution is unitary (hypothesis false), the final state is pure, so S = 0 exactly: D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; see also Unruh & Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140. Under information loss, S >= 4*pi*G*M^2/(hbar*c): S. W. Hawking, Phys. Rev. D 14, 2460 (1976). The mass range is for primordial black holes finishing evaporation today, M ~ 5e11 kg: B. J. Carr et al., Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297. CAVEAT: this separation is a matter of definition, not something that can be measured. Fine-grained entropy of ~1e38-1e40 radiated quanta cannot be observed, so the gate passing does not make the hypothesis testable (status: currently untestable). The Lean Result (information loss is dense in state space) is a mathematical consequence of the hypothesis and gives no separate numerical prediction. The number here is Hawking's original semiclassical consequence."
+  }
+}

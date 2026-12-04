@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "r_s":   {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "t_ev":  {"unit": "second", "range": [8.3e25, 8.5e43]}
+  },
+  "equations": [
+    {"name": "Schwarzschild radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "Hawking lifetime (photon-only geometric-optics estimate used in the Lean file)", "lhs": "t_ev", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"}
+  ],
+  "derivations": [
+    {"claim": ["t_ev", "640*pi*c**2*r_s**3/(G*hbar)"], "eliminate": ["M"]},
+    {"claim": ["r_s", "2*G*M/c**2"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [4.0e23, 8.5e43],
+    "source": "Standard semiclassical Hawking evaporation for black holes of 1e14-1e20 kg (1e17-1e23 g): tau ~ 407 s * f(M)^-1 * (M/1e10 g)^3 (Carr, Kohri, Sendouda & Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297, Sec. II; MacGibbon, Phys. Rev. D 44, 376 (1991)), and tau ~ 8.66e-27 (M/g)^3 s (Page, Phys. Rev. D 13, 198 (1976)). The upper end matches the 5120*pi*G^2*M^3/(hbar*c^4) estimate at 1e20 kg. NOTE: this lifetime comes from GR plus QFT for any black hole of that mass. It does not depend on whether such black holes make up the dark matter, so the predicted interval [~8.4e25, ~8.4e43] s lies inside the standard range. The gate should FAIL on disjointness. The Lean Result restates standard Hawking and Schwarzschild physics over the hypothesis window, so it is not a discriminating prediction."
+  }
+}

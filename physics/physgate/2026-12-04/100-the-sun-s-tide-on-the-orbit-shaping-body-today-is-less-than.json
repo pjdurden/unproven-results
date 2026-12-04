@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_sun":  {"unit": "kilogram", "range": [1.9884e30, 1.9885e30]},
+    "M_E":    {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "d_N":    {"unit": "meter", "range": [4.45e12, 4.55e12]},
+    "f":      {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "mu":     {"unit": "dimensionless", "range": [0.5, 20.0]},
+    "D":      {"unit": "dimensionless", "range": [1.0, 40.0]},
+    "m":      {"unit": "kilogram", "range": [2.98e24, 1.195e26]},
+    "R":      {"unit": "meter", "range": [4e-9, 0.18]},
+    "d":      {"unit": "meter", "range": [4.45e12, 1.82e14]},
+    "a_tide": {"unit": "meter/second**2", "range": [1e-32, 1e-18]},
+    "g_s":    {"unit": "meter/second**2", "range": [1e15, 1e34]}
+  },
+  "equations": [
+    {"name": "solar tidal acceleration across the body (known physics)", "lhs": "a_tide", "rhs": "2*G*M_sun*R/d**3"},
+    {"name": "surface gravity of the body (known physics)", "lhs": "g_s", "rhs": "G*m/R**2"},
+    {"name": "hypothesis: black hole, mass held within a fraction f <= 1 of its Schwarzschild radius", "lhs": "R", "rhs": "f*2*G*m/c**2"},
+    {"name": "hypothesis: few Earth masses, m = mu*M_E with 1/2 <= mu <= 20", "lhs": "m", "rhs": "mu*M_E"},
+    {"name": "hypothesis: captured and bound beyond Neptune now, d = D*d_N with D > 1", "lhs": "d", "rhs": "D*d_N"}
+  ],
+  "derivations": [
+    {"claim": ["a_tide/g_s", "2*M_sun*R**3/(m*d**3)"], "eliminate": ["a_tide", "g_s"]},
+    {"claim": ["a_tide/g_s", "16*f**3*mu**2*G**3*M_sun*M_E**2/(c**6*D**3*d_N**3)"], "eliminate": ["a_tide", "g_s", "R", "m", "d"]}
+  ],
+  "prediction": {
+    "expr": "16*f**3*mu**2*G**3*M_sun*M_E**2/(c**6*D**3*d_N**3)",
+    "unit": "dimensionless",
+    "standard_range": [5e-18, 5e-14],
+    "source": "Ratio of solar tide to surface gravity, 2*M_sun*R**3/(m*d**3), for Planet Nine as an ordinary planet. Mass 5-10 M_E, a = 400-800 AU and e = 0.2-0.5, so the present distance is about 300-1200 AU: Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103). Radius 1.5-4 R_E for that mass from the mass-radius relation of Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614). The resulting ratio runs from about 1.0e-17 (10 M_E, 1.5 R_E, 1200 AU) to 2.4e-14 (5 M_E, 4 R_E, 300 AU)."
+  }
+}

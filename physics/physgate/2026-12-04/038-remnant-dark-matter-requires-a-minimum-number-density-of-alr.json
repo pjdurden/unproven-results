@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [2.208e-27, 2.300e-27]},
+    "m_P":     {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "f_rem":   {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "m_rem":   {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.208e-29, 2.300e-27]},
+    "N_evap":  {"unit": "1/meter**3", "range": [1.01e-22, 1.06e-19]}
+  },
+  "equations": [
+    {"name": "remnant_share_of_dark_matter (hypothesis: remnants are a fraction f_rem >= 1% of rho_DM)", "lhs": "rho_rem", "rhs": "f_rem*rho_DM"},
+    {"name": "remnant_density_from_count (hypothesis: every evaporated hole leaves one surviving white hole of mass m_rem in [m_P, 10 m_P])", "lhs": "rho_rem", "rhs": "m_rem*N_evap"}
+  ],
+  "derivations": [
+    {"claim": ["N_evap", "f_rem*rho_DM/m_rem"], "eliminate": ["rho_rem", "N_evap"]}
+  ],
+  "prediction": {
+    "expr": "f_rem*rho_DM/m_rem",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 1.0e3],
+    "source": "If the hypothesis is false, standard physics sets no lower bound on the present number density of primordial black holes that have already evaporated: zero is allowed. Holes light enough to have evaporated by now (and especially those with M <~ 1e9 g, which evaporate before BBN) are essentially unconstrained unless they leave stable Planck relics. See Carr, Kohri, Sendouda & Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Sec. 3 and Fig. 1 (beta'(M) constraints). The upper end comes from a formation fraction beta <= 1 at horizon-mass formation for m0 >= 1e6 m_P: n/s <~ (m_P/m0)^(3/2) ~ 1e-9, times the present entropy density s_0 ~ 2.9e9 m^-3 (Planck 2018 VI, arXiv:1807.06209), which gives a few per m^3. It is rounded up to 1e3 m^-3 as a generous bound. rho_DM = Omega_c h^2 * rho_crit/h^2 with Omega_c h^2 = 0.1200 +/- 0.0012 (2 sigma range used) and rho_crit/h^2 = 1.87834e-26 kg m^-3 (Planck 2018 VI; PDG 2024). m_P = 2.176434(24)e-8 kg (CODATA 2018). NOTE: the predicted interval [~1.0e-22, ~1.1e-19] m^-3 lies inside standard_range, so this gate should FAIL. The result is a necessary consequence of the hypothesis, but standard physics already allows it, so it cannot tell the two apart."
+  }
+}

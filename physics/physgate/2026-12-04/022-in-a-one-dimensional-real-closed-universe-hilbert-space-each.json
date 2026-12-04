@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c_a":  {"unit": "dimensionless", "range": [0.999, 1.001]},
+    "c_b":  {"unit": "dimensionless", "range": [0.999, 1.001]},
+    "G_aa": {"unit": "dimensionless", "range": [0.998, 1.002]},
+    "G_bb": {"unit": "dimensionless", "range": [0.998, 1.002]},
+    "G_ab": {"unit": "dimensionless", "range": [-1.002, 1.002]}
+  },
+  "equations": [
+    {"name": "hypothesis (ii)+(iii): every prepared state is a real multiple c_a of one state |psi>, so <a|a> = c_a^2", "lhs": "G_aa", "rhs": "c_a**2"},
+    {"name": "hypothesis (ii)+(iii): <b|b> = c_b^2", "lhs": "G_bb", "rhs": "c_b**2"},
+    {"name": "hypothesis (ii)+(iii): <a|b> = c_a*c_b, which is real because the c are real", "lhs": "G_ab", "rhs": "c_a*c_b"}
+  ],
+  "derivations": [
+    {"claim": ["G_ab**2", "G_aa*G_bb"], "eliminate": ["G_ab", "G_aa", "G_bb"]}
+  ],
+  "prediction": {
+    "expr": "(c_a*c_b)**2/(c_a**2*c_b**2)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Fidelity F = |<a|b>|^2/(<a|a><b|b>) between two closed-universe preparations. If the hypothesis is false (perturbative / ordinary QM Hilbert space), Cauchy-Schwarz allows any F in [0,1]: Nielsen & Chuang, Quantum Computation and Quantum Information (Cambridge UP, 2000), Sec. 9.2.2. The hypothesis forces F = 1, and 1 is inside [0,1], so the prediction is NOT disjoint from standard physics and this gate should FAIL. That failure is correct. No physical constant (G, hbar, c) enters, so there is no SI value that could separate the two. The overlap is also not measurable from inside the universe. Harlow-Usatyuk-Zhao (arXiv:2501.02359) argue that observer-relative physics reproduces standard predictions with errors ~exp(-N_observer dof), and those errors are far below any measurement floor. Status: untestable."
+  }
+}
