@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "H0":      {"unit": "1/second", "range": [2.17e-18, 2.40e-18]},
+    "Omega_L": {"unit": "dimensionless", "range": [0.67, 0.70]},
+    "Lambda":  {"unit": "1/meter**2", "range": [1.05e-52, 1.35e-52]},
+    "t_Pl":    {"unit": "second", "range": [5.3911e-44, 5.3914e-44]},
+    "S":       {"unit": "dimensionless", "range": [2.6e122, 3.5e122]},
+    "ln_n":    {"unit": "dimensionless", "range": [2.6e122, 3.5e122]},
+    "L_max":   {"unit": "dimensionless", "range": [2.6e122, 3.5e122]}
+  },
+  "equations": [
+    {"name": "planck_time_is_one_automaton_tick", "lhs": "t_Pl", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "cosmological_constant_from_LCDM", "lhs": "Lambda", "rhs": "3*Omega_L*H0**2/c**2"},
+    {"name": "gibbons_hawking_de_sitter_entropy_in_units_of_kB", "lhs": "S", "rhs": "3*pi*c**3/(G*hbar*Lambda)"},
+    {"name": "holographic_hilbert_dimension_ln_n_equals_S", "lhs": "ln_n", "rhs": "S"},
+    {"name": "CA_hypothesis_result_recurrence_period_at_most_n_ticks_L_max_is_ln_of_T_max_over_t_Pl", "lhs": "L_max", "rhs": "ln_n"}
+  ],
+  "derivations": [
+    {"claim": ["L_max", "3*pi*c**3/(G*hbar*Lambda)"], "eliminate": ["ln_n", "S"]},
+    {"claim": ["L_max", "pi*c**5/(G*hbar*Omega_L*H0**2)"], "eliminate": ["ln_n", "S", "Lambda"]}
+  ],
+  "prediction": {
+    "expr": "log(pi*c**5/(G*hbar*Omega_L*H0**2))",
+    "unit": "dimensionless",
+    "standard_range": [1e121, 1e308],
+    "source": "Quantity is ln ln(T_rec/t_Pl), the double log of the exact-recurrence time of the de Sitter horizon patch, in Planck times. Under the hypothesis it is at most ln S, about 282. In standard unitary QM, a Hilbert space of dimension e^S with a generic (rationally independent) spectrum never recurs exactly; it only recurs approximately, on the Poincare time ~ exp(exp(S)) t_Pl, so ln ln(T_rec/t_Pl) >~ S ~ 1e122 (exact recurrence: infinite, capped here at 1e308). Barbon & Rabinovici, 'Very long time scales and black hole thermal equilibrium', JHEP 0311:047 (2003), arXiv:hep-th/0308063 (Heisenberg time e^S vs Poincare recurrence time e^{e^S}); see also Dyson, Kleban & Susskind, JHEP 0210:011 (2002), arXiv:hep-th/0208013, for S of de Sitter space. Constants: CODATA 2018 (G, hbar, c); Planck 2018 VI, A&A 641, A6 (Omega_L = 0.6847 +/- 0.0073, H0 = 67.4 km/s/Mpc), widened to 74 km/s/Mpc for the SH0ES tension (Riess et al. 2022, ApJL 934, L7). Caveats: (1) The prediction is an upper bound, not a point value. (2) Taking ln n = S assumes the holographic or de Sitter-entropy count of states. (3) The result cannot be tested in practice, because both timescales are far beyond any possible observation."
+  }
+}

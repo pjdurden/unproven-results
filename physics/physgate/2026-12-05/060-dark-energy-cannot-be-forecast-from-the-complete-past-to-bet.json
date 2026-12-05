@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":        {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "H0":       {"unit": "1/second", "range": [2.13e-18, 2.43e-18]},
+    "Omega_m":  {"unit": "dimensionless", "range": [0.28, 0.35]},
+    "rho_crit": {"unit": "kilogram/meter**3", "range": [8.0e-27, 1.07e-26]},
+    "rho_M":    {"unit": "kilogram/meter**3", "range": [2.2e-27, 3.8e-27]},
+    "N":        {"unit": "dimensionless", "range": [1e243, 1e244]},
+    "c":        {"unit": "dimensionless", "range": [0.1, 10]},
+    "rho_L_rms":{"unit": "kilogram/meter**3", "range": [2.2e-28, 3.8e-26]},
+    "alpha":    {"unit": "kilogram/meter**3", "range": [6.9e93, 3.8e96]},
+    "delta_min":{"unit": "kilogram/meter**3", "range": [1.1e-28, 1.9e-28]}
+  },
+  "equations": [
+    {"name": "Friedmann critical density (known physics)", "lhs": "rho_crit", "rhs": "3*H0**2/(8*pi*G)"},
+    {"name": "present matter density (known physics)", "lhs": "rho_M", "rhs": "Omega_m*rho_crit"},
+    {"name": "hypothesis clause 1: Poisson noise of N causal-set elements, rms amplitude", "lhs": "rho_L_rms", "rhs": "alpha/sqrt(N)"},
+    {"name": "hypothesis clause 2: rms dark energy comparable to ambient density, c in [1/10, 10]", "lhs": "rho_L_rms", "rhs": "c*rho_M"},
+    {"name": "Result: unavoidable one-step forecast error lower bound (5% of rho_M)", "lhs": "delta_min", "rhs": "rho_M/20"}
+  ],
+  "derivations": [
+    {"claim": ["delta_min", "Omega_m*3*H0**2/(160*pi*G)"], "eliminate": ["rho_M", "rho_crit"]},
+    {"claim": ["delta_min", "rho_L_rms/(20*c)"], "eliminate": ["rho_M"]},
+    {"claim": ["delta_min", "alpha/(20*c*sqrt(N))"], "eliminate": ["rho_M", "rho_L_rms"]}
+  ],
+  "prediction": {
+    "expr": "Omega_m*3*H0**2/(160*pi*G)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0, 0],
+    "source": "In standard LambdaCDM the dark-energy density is a fixed constant rho_Lambda = Lambda c^2/(8 pi G) (Weinberg, Rev. Mod. Phys. 61, 1 (1989); Planck Collaboration 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209). In deterministic alternatives such as quintessence, rho_DE(t) is set by field equations and initial data (Copeland, Sami, Tsujikawa, Int. J. Mod. Phys. D 15, 1753 (2006), arXiv:hep-th/0603057). In both cases the next-epoch dark-energy density is a deterministic function of the past, so the minimum unavoidable forecast error is exactly 0. Inputs: H0 in 66-75 km/s/Mpc covers Planck 2018 (67.4+/-0.5) and SH0ES (Riess et al. 2022, ApJL 934, L7: 73.0+/-1.0). Omega_m in 0.28-0.35 covers Planck 2018 (0.315+/-0.007) and DESI DR2 BAO (2025). G from CODATA 2018."
+  }
+}

@@ -1,0 +1,4 @@
+prediction interval: [1.31643e-28, 6.58213e-25] second
+FAIL algebra: derivation 1 does not follow: r = -1
+FAIL algebra: derivation 3 does not follow: D*(p2 + mE**2)*(p2 + ME**2) = (M**2 - m**2)*c**4
+PHYS GATE FAILED

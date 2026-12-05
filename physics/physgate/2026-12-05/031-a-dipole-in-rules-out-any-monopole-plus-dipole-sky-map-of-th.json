@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "alpha0":      {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":           {"unit": "dimensionless", "range": [0.6e-5, 1.45e-5]},
+    "hbar":        {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":           {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eps0":        {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "pi":          {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589794]},
+    "alpha_plus":  {"unit": "dimensionless", "range": [7.2973e-3, 7.2976e-3]},
+    "alpha_minus": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_perp":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "e_plus":      {"unit": "ampere*second", "range": [1.6021e-19, 1.6023e-19]},
+    "e_minus":     {"unit": "ampere*second", "range": [1.6020e-19, 1.6022e-19]},
+    "e_perp":      {"unit": "ampere*second", "range": [1.6021e-19, 1.6022e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis: alpha along dipole axis d (n = d, cos theta = 1)", "lhs": "alpha_plus", "rhs": "alpha0*(1 + A)"},
+    {"name": "hypothesis: alpha along anti-axis (n = -d, cos theta = -1)", "lhs": "alpha_minus", "rhs": "alpha0*(1 - A)"},
+    {"name": "hypothesis: alpha perpendicular to axis (n . d = 0)", "lhs": "alpha_perp", "rhs": "alpha0"},
+    {"name": "charge implied along d, from alpha = e^2/(4 pi eps0 hbar c)", "lhs": "e_plus", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_plus)"},
+    {"name": "charge implied along -d", "lhs": "e_minus", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_minus)"},
+    {"name": "charge implied perpendicular to d", "lhs": "e_perp", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_perp)"}
+  ],
+  "derivations": [
+    {"claim": ["(e_plus**2 - e_minus**2)/(e_plus**2 + e_minus**2)", "A"],
+     "eliminate": ["e_plus", "e_minus", "alpha_plus", "alpha_minus"]},
+    {"claim": ["e_perp**2", "(e_plus**2 + e_minus**2)/2"],
+     "eliminate": ["e_plus", "e_minus", "e_perp", "alpha_plus", "alpha_minus", "alpha_perp"]},
+    {"claim": ["e_plus**2 - e_minus**2", "8*pi*eps0*hbar*c*alpha0*A"],
+     "eliminate": ["e_plus", "e_minus", "alpha_plus", "alpha_minus"]}
+  ],
+  "prediction": {
+    "expr": "A",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, alpha is the same in every sky direction, so the fractional dipole amplitude A = (e_+^2 - e_-^2)/(e_+^2 + e_-^2) = (alpha(d) - alpha(-d))/(alpha(d) + alpha(-d)) is exactly 0. That follows from local position invariance in the Einstein equivalence principle: J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514; C. M. Will, Living Rev. Relativ. 17, 4 (2014), arXiv:1403.7377. Constant alpha0 is the CODATA 2022 value 7.2973525643(11)e-3 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)), and the symbol range is +/-1 sigma. The hypothesis range for A is about 2 sigma around Webb et al. 2011, PRL 107, 191101 (arXiv:1008.3907), A = 0.97(+0.22/-0.20)e-5, and King et al. 2012, MNRAS 422, 3370, A = 1.02(21)e-5. Caveat: the higher-multipole residual in e(n) required by the Lean Result is about A^2/8 ~ 1e-11, far below what can be measured. So the testable number here is the alpha/e^2 dipole amplitude A. Later ESPRESSO and UVES measurements are consistent with A = 0 (e.g. Murphy et al. 2022, A&A 658, A123; Wilczynska et al. 2020, Sci. Adv. 6, eaay9672)."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "r_q":        {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "r_rest":     {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "hbar":       {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "M_q":        {"unit": "joule", "range": [1.602176634e-7, 3.204353268e-6]},
+    "gamma_frac": {"unit": "dimensionless", "range": [1e-3, 0.5]},
+    "Gamma":      {"unit": "joule", "range": [1.602176634e-10, 1.602176634e-6]},
+    "E_im":       {"unit": "joule", "range": [8.01088317e-11, 8.01088317e-7]},
+    "t_adv":      {"unit": "second", "range": [6.5e-29, 6.6e-25]}
+  },
+  "equations": [
+    {"name": "pair_uv_rule (partner alone cancels light pole's 1/p^2 tail: 1 + r_q = 0)", "lhs": "1 + r_q", "rhs": "0"},
+    {"name": "total_residue_sum_rule (full propagator UV-finite: 1 + sum of extra residues = 0)", "lhs": "1 + r_q + r_rest", "rhs": "0"},
+    {"name": "partner_width (LW partner rest energy M_q, fractional width gamma_frac)", "lhs": "Gamma", "rhs": "gamma_frac*M_q"},
+    {"name": "partner_pole_upper_half_plane (Im E0 = +Gamma/2)", "lhs": "E_im", "rhs": "Gamma/2"},
+    {"name": "acausal_precursor_time (|e^{-i E0 t/hbar}|^2 for t<0 decays as e^{2 E_im t/hbar})", "lhs": "t_adv", "rhs": "hbar/(2*E_im)"}
+  ],
+  "derivations": [
+    {"claim": ["r_q", "-1"], "eliminate": []},
+    {"claim": ["r_rest", "0"], "eliminate": ["r_q"]},
+    {"claim": ["t_adv", "hbar/(gamma_frac*M_q)"], "eliminate": ["E_im", "Gamma"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(gamma_frac*M_q)",
+    "unit": "second",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (hypothesis false): microcausality. Fields commute at spacelike separation and propagators are retarded (analytic for Im E > 0), so decay products cannot appear before their source. Time advance = 0. Refs: S. Weinberg, The Quantum Theory of Fields Vol. I (CUP 1995), Sec. 5.1 and Sec. 3.6; Streater & Wightman, PCT, Spin and Statistics, and All That (1964), Ch. 3. Lee-Wick prediction: Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845. Partner masses of 1-20 TeV reflect electroweak-precision lower bounds of a few TeV on Lee-Wick gauge partners (Underwood & Zwicky, PRD 79, 035016 (2009), arXiv:0805.3296) and the upper limit set by naturalness. Caveat: the predicted advance of about 1e-28 to 1e-24 s is many orders of magnitude below LHC detector timing resolution (about 1e-11 s). The gap from 0 is real but cannot currently be measured."
+  }
+}

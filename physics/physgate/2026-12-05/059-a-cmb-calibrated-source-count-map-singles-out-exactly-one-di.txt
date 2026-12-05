@@ -1,0 +1,3 @@
+prediction interval: [0.00657288, 0.0131391] dimensionless
+FAIL units: peak direction n = d/|d|, d = vMat - vCMB: projected velocity difference equals |d| (Cauchy-Schwarz equality case): Dimension(length/time) vs Dimension(1)
+PHYS GATE FAILED

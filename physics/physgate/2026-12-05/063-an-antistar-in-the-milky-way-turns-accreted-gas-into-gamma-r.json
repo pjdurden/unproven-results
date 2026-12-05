@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e6, 1e10]},
+    "L":    {"unit": "watt", "range": [5.39e22, 8.99e26]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity of an antistar accreting ordinary ISM gas (each kg of gas annihilates 1 kg of antimatter; f = gamma fraction of p-pbar annihilation energy, ~0.3-0.5 via pi0 -> 2 gamma)", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["L/Mdot", "2*f*c**2"], "eliminate": ["L"]}
+  ],
+  "prediction": {
+    "expr": "2*f*c**2",
+    "unit": "meter**2/second**2",
+    "standard_range": [0, 3.78e16],
+    "source": "Without antimatter, accretion can release at most the binding energy at the innermost stable circular orbit: total radiated energy per accreted mass <= (1 - 1/sqrt(3)) c^2 = 0.42 c^2 ~ 3.78e16 J/kg for a maximally spinning Kerr black hole (Bardeen, Press & Teukolsky 1972, ApJ 178, 347; Novikov & Thorne 1973, in Black Holes, Les Houches). Realistic spin limit 0.32 c^2 (Thorne 1974, ApJ 191, 507). Normal stars give only GM/R ~ 2e11 J/kg, and neutron stars ~0.1-0.2 c^2. This bounds total luminosity per unit accretion, so it also bounds the gamma-ray part. Gamma fraction f of p-pbar annihilation at rest: about 1/3 to 1/2 of 2 m_p c^2 goes into pi0 photons (Klempt, Batty & Richard 2005, Phys. Rep. 413, 197; Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073)."
+  }
+}

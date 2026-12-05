@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "alpha":   {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "m_e":     {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_H":     {"unit": "kilogram", "range": [1.67353e-27, 1.67357e-27]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "m_e_m":   {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_H_m":   {"unit": "kilogram", "range": [1.67353e-27, 1.67357e-27]},
+    "a0_m":    {"unit": "meter", "range": [5.291772090e-11, 5.291772121e-11]},
+    "k":       {"unit": "dimensionless", "range": [1.5, 160]},
+    "sigma_m": {"unit": "meter**2", "range": [4.2e-21, 4.5e-19]}
+  },
+  "equations": [
+    {"name": "mirror twin of the electron has equal mass (Hypothesis: mass(sigma p) = mass p)", "lhs": "m_e_m", "rhs": "m_e"},
+    {"name": "mirror twin of the hydrogen atom has equal mass", "lhs": "m_H_m", "rhs": "m_H"},
+    {"name": "mirror electromagnetism couples like ordinary electromagnetism (Hypothesis: charge(sigma p, tau f) = charge(p, f))", "lhs": "alpha_m", "rhs": "alpha"},
+    {"name": "Bohr radius of mirror hydrogen", "lhs": "a0_m", "rhs": "hbar/(m_e_m*c*alpha_m)"},
+    {"name": "low-energy elastic mirror-H/mirror-H cross section in atomic units (k from about 0.5*pi to about 50*pi a0^2, which covers the ab initio H-H values at sub-eV to eV energies)", "lhs": "sigma_m", "rhs": "k*a0_m**2"}
+  ],
+  "derivations": [
+    {"claim": ["a0_m", "hbar/(m_e*c*alpha)"], "eliminate": ["a0_m", "m_e_m", "alpha_m"]},
+    {"claim": ["sigma_m/m_H_m", "k*hbar**2/(m_e**2*c**2*alpha**2*m_H)"], "eliminate": ["sigma_m", "a0_m", "m_e_m", "alpha_m", "m_H_m"]}
+  ],
+  "prediction": {
+    "expr": "k*hbar**2/(m_e**2*c**2*alpha**2*m_H)",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0, 10],
+    "source": "Dark-matter self-interaction cross section per unit mass, sigma/m. Standard physics (no mirror sector; CDM or generic SIDM) allows sigma/m from 0 up to the observational limits. Cluster limits: sigma/m < 1.25 cm^2/g = 0.125 m^2/kg (Randall, Markevitch, Clowe, Gonzalez & Bradac 2008, ApJ 679, 1173, arXiv:0704.0261). Range widened to 10 m^2/kg (100 cm^2/g) to cover the largest velocity-dependent SIDM values fit to dwarf galaxies (Tulin & Yu 2018, Phys. Rep. 730, 1, arXiv:1705.02358). Caveat: the prediction assumes the dark matter is atomic mirror hydrogen gas that collides like ordinary H. Foot-type models with ionized, dissipative halos or matter collapsed into mirror stars change this mapping (Foot 2014, IJMPA 29, 1430013, arXiv:1401.3965)."
+  }
+}

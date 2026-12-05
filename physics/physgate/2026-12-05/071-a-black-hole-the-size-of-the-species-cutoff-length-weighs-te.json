@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "E_P":    {"unit": "joule", "range": [1.9560e9, 1.9562e9]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "E_th":   {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "L":      {"unit": "meter", "range": [5.10e-20, 5.12e-19]},
+    "M":      {"unit": "kilogram", "range": [3.44e7, 3.45e8]}
+  },
+  "equations": [
+    {"name": "planck_energy (observed Planck energy, known physics)", "lhs": "E_P**2", "rhs": "hbar*c**5/G"},
+    {"name": "species_bound (hypothesis: N species share gravity, Dvali 0706.2050)", "lhs": "Lambda**2*N", "rhs": "E_P**2"},
+    {"name": "cutoff_length (reduced Compton length of the cutoff energy)", "lhs": "L", "rhs": "hbar*c/Lambda"},
+    {"name": "schwarzschild (4D GR: Schwarzschild radius equals cutoff length)", "lhs": "2*G*M/c**2", "rhs": "L"},
+    {"name": "bh_at_cutoff (model: micro black holes form at the cutoff)", "lhs": "E_th", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["M*c**2", "Lambda*N/2"], "eliminate": ["M", "L", "G", "N"]},
+    {"claim": ["M**2", "hbar*c*N/(4*G)"], "eliminate": ["M", "L", "N", "G"]},
+    {"claim": ["M*c**2/E_th", "N/2"], "eliminate": ["M", "L", "G", "N", "E_th"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c*N/G)/2",
+    "unit": "kilogram",
+    "standard_range": [1.0e-8, 4.0e-7],
+    "source": "With the hypothesis false, the gravitating species are the Standard Model fields, N ~ 1 to 1e3 (the SM has on the order of 1e2 fields and degrees of freedom; PDG Review of Particle Physics, R.L. Workman et al., PTEP 2022, 083C01). Then the cutoff is near the Planck energy, and the black hole whose Schwarzschild radius equals the cutoff length has mass sqrt(N)*m_P/2, with m_P = sqrt(hbar*c/G) = 2.176434e-8 kg (CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). That gives 1.09e-8 to 3.44e-7 kg. Species-bound relation from Dvali, arXiv:0706.2050, and Dvali & Redi, arXiv:0710.4344."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "m_e": {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p": {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "n_e": {"unit": "1/meter**3", "range": [1e26, 4e29]},
+    "n_p": {"unit": "1/meter**3", "range": [1e26, 4e29]},
+    "v_e": {"unit": "meter/second", "range": [2.5e-8, 400.0]},
+    "v_p": {"unit": "meter/second", "range": [1e-4, 1e-1]},
+    "J_m": {"unit": "kilogram/(meter**2*second)", "range": [3.3e-5, 135.0]}
+  },
+  "equations": [
+    {"name": "zero electric supercurrent: proton pairs (+2e) and electron pairs (-2e) carry equal particle currents", "lhs": "n_e*v_e", "rhs": "n_p*v_p"},
+    {"name": "mass supercurrent of electron pairs (mass 2 m_e) and proton pairs (mass 2 m_p)", "lhs": "J_m", "rhs": "2*m_e*n_e*v_e + 2*m_p*n_p*v_p"}
+  ],
+  "derivations": [
+    {"claim": ["2*n_p*v_p - 2*n_e*v_e", "0"], "eliminate": ["v_e"]},
+    {"claim": ["J_m", "2*(m_e + m_p)*n_p*v_p"], "eliminate": ["v_e"]}
+  ],
+  "prediction": {
+    "expr": "2*(m_e + m_p)*n_p*v_p",
+    "unit": "kilogram/(meter**2*second)",
+    "standard_range": [0.0, 0.0],
+    "source": "With the hypothesis false, there is no proton condensate, and the only supercurrent comes from electron Cooper pairs. If the electric current is zero, then n_e v_e = 0, so the persistent (dissipationless) mass supercurrent is exactly 0. Any mass flow in a normal liquid metal is viscous and dies away. See M. Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004), ch. 1 and 4 (London theory: the supercurrent is j_s = -2e n_s v_s, carried by charged pairs only). For the two-component contrast, see E. Babaev, A. Sudbø, N. W. Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408. Pair-density bounds use a metallic-hydrogen proton density of about 3.6e29–7.8e29 m^-3 (0.6–1.3 g/cm^3) at 400–500 GPa (J. M. McMahon et al., Rev. Mod. Phys. 84, 1607 (2012)), halved for pairs, with a lower bound of 1e26 m^-3 to allow a small condensate fraction. Masses are CODATA 2018."
+  }
+}

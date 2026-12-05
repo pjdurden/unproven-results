@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "sigma": {"unit": "meter**2", "range": [1e-71, 1e-66]},
+    "P":     {"unit": "1/meter**4", "range": [1e125, 1e145]},
+    "dP":    {"unit": "1/meter**6", "range": [-1e217, -1e190]},
+    "d_S":   {"unit": "dimensionless", "range": [2, 4]},
+    "c":     {"unit": "dimensionless", "range": [3, 3]},
+    "gp":    {"unit": "1/meter**2", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "spectral_dimension_definition", "lhs": "d_S", "rhs": "-2*sigma*dP/P"},
+    {"name": "tilted_log_return_probability_slope", "lhs": "gp", "rhs": "dP/P + c/(2*sigma)"},
+    {"name": "darboux_zero_of_tilted_slope", "lhs": "2*sigma*dP", "rhs": "-c*P"}
+  ],
+  "derivations": [
+    {"claim": ["gp", "(c - d_S)/(2*sigma)"], "eliminate": ["gp", "d_S", "dP"]},
+    {"claim": ["d_S", "c"], "eliminate": ["gp", "d_S", "dP"]}
+  ],
+  "prediction": {
+    "expr": "c",
+    "unit": "dimensionless",
+    "standard_range": [4, 4],
+    "source": "Standard physics (smooth classical 4D spacetime, no dimensional reduction): the heat kernel is P(sigma) = (4*pi*sigma)^-2, so d_S = 4 exactly at every diffusion scale. See Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417, Sec. 2; large-scale value d_S = 4.02 +/- 0.1 in Ambjorn, Jurkiewicz & Loll, Phys. Rev. Lett. 95 (2005) 171301, arXiv:hep-th/0505113. CAVEAT: the scale sigma where d_S = 3 is not fixed by the result. The symbol range (about 0.04 to 4000 Planck areas, l_P^2 = 2.612e-70 m^2) is a model assumption, far beyond experimental reach, so it does not make the prediction directly testable."
+  }
+}

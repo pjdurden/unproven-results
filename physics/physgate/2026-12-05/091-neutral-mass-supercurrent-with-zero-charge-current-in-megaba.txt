@@ -1,0 +1,4 @@
+prediction interval: [3.34707e-5, 133.883] kilogram/(meter**2*second)
+FAIL algebra: derivation 1 does not follow: 2*n_p*v_p - 2*n_e*v_e = 0
+FAIL algebra: derivation 2 does not follow: J_m = 2*(m_e + m_p)*n_p*v_p
+PHYS GATE FAILED

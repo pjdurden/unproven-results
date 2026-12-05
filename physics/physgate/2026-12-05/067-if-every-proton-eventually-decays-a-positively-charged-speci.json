@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "m_p": {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_b": {"unit": "kilogram", "range": [0, 1.6726219265e-27]},
+    "m_X": {"unit": "kilogram", "range": [0, 1.6726219265e-27]},
+    "T":   {"unit": "joule", "range": [0, 1.5032776181e-10]}
+  },
+  "equations": [
+    {
+      "name": "energy conservation in the proton rest frame for an open channel p -> b + X (b = positive charge carrier, X = all other products of total rest mass m_X, T = total kinetic energy released, T > 0 by the kinematic condition)",
+      "lhs": "m_p*c**2",
+      "rhs": "m_b*c**2 + m_X*c**2 + T"
+    }
+  ],
+  "derivations": [
+    {"claim": ["m_b", "m_p - m_X - T/c**2"], "eliminate": ["m_b"]}
+  ],
+  "prediction": {
+    "expr": "m_p - m_X - T/c**2",
+    "unit": "kilogram",
+    "standard_range": [9.1093837111e-31, 9.1093837167e-31],
+    "source": "CODATA 2022 electron (positron) mass m_e = 9.1093837139(28)e-31 kg, Mohr et al., Rev. Mod. Phys. 97, 025002 (2025); https://physics.nist.gov/cgi-bin/cuu/Value?me. In standard physics with conserved baryon number, the positron is already a positively charged species lighter than the proton. The hypothesis only bounds the carrier mass to [0, m_p) and gives no particular value, so the predicted interval CONTAINS this standard value. The Result does not tell the hypothesis apart from standard physics, and the gate should fail on disjointness. The testable consequence is a finite proton lifetime: Super-K tau/B(p -> e+ pi0) > 2.4e34 yr, arXiv:2010.16098."
+  }
+}

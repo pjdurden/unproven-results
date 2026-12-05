@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":       {"unit": "dimensionless", "range": [0.3, 0.5]},
+    "Mdot0":   {"unit": "kilogram/second", "range": [1e5, 1e10]},
+    "Mdot_s":  {"unit": "kilogram/second", "range": [1e5, 1e10]},
+    "L_s":     {"unit": "watt", "range": [1.79e22, 8.99e26]},
+    "L_gal":   {"unit": "watt", "range": [1.79e22, 8.99e26]}
+  },
+  "equations": [
+    {"name": "annihilation law for an antistar (ordinary ISM accreted at Mdot_s annihilates an equal antimatter mass; fraction f of 2*Mdot_s*c^2 leaves as gamma rays)", "lhs": "L_s", "rhs": "2*f*Mdot_s*c**2"},
+    {"name": "premise at its floor: the antimatter-born Milky Way source accretes at the minimum rate Mdot0 (Bondi-Hoyle accretion of ISM onto a star, ~1e5-1e10 kg/s)", "lhs": "Mdot_s", "rhs": "Mdot0"},
+    {"name": "galactic total at its floor: the sum over sources is bounded below by the single antistar term (all other terms >= 0)", "lhs": "L_gal", "rhs": "L_s"}
+  ],
+  "derivations": [
+    {"claim": ["L_s", "2*f*Mdot0*c**2"], "eliminate": ["Mdot_s"]},
+    {"claim": ["L_gal", "2*f*Mdot0*c**2"], "eliminate": ["L_s", "Mdot_s"]}
+  ],
+  "prediction": {
+    "expr": "2*f*Mdot0*c**2",
+    "unit": "watt",
+    "standard_range": [0, 1.5e31],
+    "source": "Standard physics (no antistars) has no stellar baryon-antibaryon annihilation, but the Milky Way's measured total annihilation gamma-ray output is not zero: Galactic positron annihilation at ~(2-5)e43 e+/s gives ~1e30-1e31 W in the 511 keV line and positronium continuum. Prantzos et al. 2011, Rev. Mod. Phys. 83, 1001 (arXiv:1009.4620); Siegert et al. 2016, A&A 586, A84 (arXiv:1512.00325). Antistar candidate limits: Dupourque, Tibaldo & von Ballmoos 2021, Phys. Rev. D 103, 083016 (arXiv:2103.10073). f range for p-pbar annihilation from pi0 and secondary e+ annihilation photons: Backenstoss et al. 1983, Nucl. Phys. B 228, 424."
+  }
+}

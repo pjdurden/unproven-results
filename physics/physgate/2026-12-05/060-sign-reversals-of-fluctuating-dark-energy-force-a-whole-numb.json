@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "H0":      {"unit": "1/second", "range": [2.1713e-18, 2.3982e-18]},
+    "l_P":     {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "f_V":     {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "alpha":   {"unit": "dimensionless", "range": [0.001, 10.0]},
+    "V4":      {"unit": "meter**4", "range": [1.06e102, 3.6e104]},
+    "N_atoms": {"unit": "dimensionless", "range": [1.5e240, 5.3e242]},
+    "dN":      {"unit": "dimensionless", "range": [1.2e120, 7.3e121]},
+    "Lambda":  {"unit": "1/meter**2", "range": [5.2e-56, 6.5e-51]}
+  },
+  "equations": [
+    {"name": "causal-past 4-volume today: Hubble 4-volume times a dimensionless factor of order 0.01-1 (standard FRW)", "lhs": "V4", "rhs": "f_V*(c/H0)**4"},
+    {"name": "mean number of causal-set elements at Planck sprinkling density (Lean: unit density, cnt k ~ Poisson(V k))", "lhs": "N_atoms", "rhs": "V4/l_P**4"},
+    {"name": "Poisson r.m.s. fluctuation of the count", "lhs": "dN", "rhs": "sqrt(N_atoms)"},
+    {"name": "hypothesis clause (1): Lambda in Planck units = alpha*(N-V)/V, taking the r.m.s. size of (N-V)", "lhs": "Lambda*l_P**2", "rhs": "alpha*dN/N_atoms"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda", "alpha/sqrt(V4)"], "eliminate": ["N_atoms", "dN"]},
+    {"claim": ["Lambda", "alpha*H0**2/(c**2*sqrt(f_V))"], "eliminate": ["N_atoms", "dN", "V4"]}
+  ],
+  "prediction": {
+    "expr": "alpha*H0**2/(c**2*sqrt(f_V))",
+    "unit": "1/meter**2",
+    "standard_range": [1.0e-52, 1.35e-52],
+    "source": "Standard LCDM: Lambda = 3*Omega_Lambda*H0^2/c^2 with Omega_Lambda = 0.6847 +/- 0.0073 (Planck 2018 VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209, Table 2) and H0 between 67.4 +/- 0.5 (Planck 2018) and 73.04 +/- 1.04 km/s/Mpc (Riess et al. 2022, ApJL 934, L7, arXiv:2112.04510), so Lambda is about 1.0e-52 to 1.35e-52 m^-2. HONESTY NOTE: the Sorkin / Ahmed-Dodelson-Greene-Sorkin (astro-ph/0209274) magnitude Lambda ~ alpha/sqrt(V4) ~ H0^2/c^2 was built to reproduce the observed value, so the prediction interval [~5e-56, ~6e-51] m^-2 contains standard_range and this gate is expected to FAIL the disjointness test. The Lean Result (some integer lies strictly between V_k and V_{k+1}, and V_k > k) has no SI consequence that can be tested: today V4/l_P^4 is about 1e240-1e243, so the constraint holds trivially in any realistic cosmology. Real tests of the hypothesis would use the time dependence of w(z), for example DESI DR2 evolving dark energy (arXiv:2503.14738), not this magnitude."
+  }
+}

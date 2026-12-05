@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "m1":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "m0":  {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "E":   {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire of the actual state (self-copy mechanism: P(ON|ON) = m1)", "lhs": "P", "rhs": "m1"},
+    {"name": "cut repertoire (self-loop severed, input replaced by uniform noise over ON/OFF)", "lhs": "Q", "rhs": "(m1 + m0)/2"},
+    {"name": "intrinsic difference at the actual state, in nats (cause and effect losses are equal here)", "lhs": "Phi", "rhs": "P*log(P/Q)"},
+    {"name": "HYPOTHESIS (IIT): quantity of experience equals Phi", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "m1*log(2*m1/(m1 + m0))"], "eliminate": ["P", "Q"]},
+    {"claim": ["E", "m1*log(2*m1/(m1 + m0))"], "eliminate": ["Phi", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "m1*log(2*m1/(m1 + m0))",
+    "unit": "dimensionless",
+    "standard_range": [-1e308, 1e308],
+    "source": "NOTE: This range covers almost every value on purpose, so the gate is expected to FAIL. Standard physics has no quantity of experience. If the hypothesis is false, E is a free field that physics does not constrain, as the frozen Lean file shows: in its world wNo the self-loop has Phi >= log 2 but no experience. So no honest standard range can exclude log 2 ~ 0.693 nats. Phi itself is a standard information-theoretic function of the TPM and comes out as log 2 whether or not IIT is true, so it cannot tell the two apart either. The result makes no physical prediction that differs from standard physics. Sources: Tononi et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023), for the Phi definition; Cogitate Consortium (Melloni et al.), 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature (2025), PMID 40307561, which found no physical measurement that fixes a quantity of experience; Chalmers, 'Facing up to the problem of consciousness', J. Consciousness Studies 2(3):200-219 (1995)."
+  }
+}

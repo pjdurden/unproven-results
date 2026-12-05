@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67427e-11, 6.67433e-11]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb_i": {"unit": "kilogram", "range": [1.0e38, 1.0e42]},
+    "Mb_j": {"unit": "kilogram", "range": [1.0e38, 1.0e42]},
+    "fd_i": {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "fd_j": {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "r_i":  {"unit": "meter", "range": [1.0e20, 1.0e22]},
+    "r_j":  {"unit": "meter", "range": [1.0e20, 1.0e22]},
+    "gN_i": {"unit": "meter/second**2", "range": [1.0e-14, 1.0e-10]},
+    "gN_j": {"unit": "meter/second**2", "range": [1.0e-14, 1.0e-10]},
+    "V_i":  {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "V_j":  {"unit": "meter/second", "range": [2.0e4, 3.5e5]}
+  },
+  "equations": [
+    {"name": "newtonian_accel_i (baryons plus capped dark mass Md_i = fd_i*Mb_i)", "lhs": "gN_i", "rhs": "G*Mb_i*(1 + fd_i)/r_i**2"},
+    {"name": "newtonian_accel_j (baryons plus capped dark mass Md_j = fd_j*Mb_j)", "lhs": "gN_j", "rhs": "G*Mb_j*(1 + fd_j)/r_j**2"},
+    {"name": "deep_mond_orbit_i (hypothesis: v^2/r = sqrt(a0*gN) for gN << a0)", "lhs": "V_i**2/r_i", "rhs": "sqrt(a0*gN_i)"},
+    {"name": "deep_mond_orbit_j (hypothesis: v^2/r = sqrt(a0*gN) for gN << a0)", "lhs": "V_j**2/r_j", "rhs": "sqrt(a0*gN_j)"}
+  ],
+  "derivations": [
+    {"claim": ["V_i**4", "a0*G*Mb_i*(1 + fd_i)"], "eliminate": ["gN_i", "V_i"]},
+    {"claim": ["V_j**4", "a0*G*Mb_j*(1 + fd_j)"], "eliminate": ["gN_j", "V_j"]},
+    {"claim": ["Mb_i*V_j**4/(Mb_j*V_i**4)", "(1 + fd_j)/(1 + fd_i)"], "eliminate": ["gN_i", "gN_j", "V_i", "V_j"]}
+  ],
+  "prediction": {
+    "expr": "(1 + fd_j)/(1 + fd_i)",
+    "unit": "dimensionless",
+    "standard_range": [0.5, 2.0],
+    "source": "Standard physics (Newtonian dynamics + LCDM halos, hypothesis false): hydrodynamic and semi-analytic LCDM galaxy models predict an intrinsic BTFR scatter of about 0.1-0.15 dex in baryonic mass at fixed flat speed (Dutton 2012, MNRAS 424, 3123, arXiv:1206.1855; Santos-Santos et al. 2016, MNRAS 455, 476, arXiv:1510.00004). For the ratio of two galaxies that scatter grows by sqrt(2), so a +/-2 sigma band is about +/-0.3 dex, giving roughly [0.5, 2.0]. The observed SPARC BTFR has a small intrinsic scatter (Lelli, McGaugh, Schombert & Pawlowski 2019, MNRAS 484, 3267, arXiv:1901.05966) that does not yet rule out either model. NOTE: this honest standard range contains the predicted interval [1/1.1, 1.1], so the disjointness check should FAIL. The MOND-plus-10%-dark-matter BTFR tightness does not cleanly separate from LCDM on this ratio alone."
+  }
+}

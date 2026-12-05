@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "lam": {"unit": "dimensionless", "range": [0.1, 1.414]},
+    "eps": {"unit": "dimensionless", "range": [0.005, 1.0]},
+    "w":   {"unit": "dimensionless", "range": [-1.0, -0.333]}
+  },
+  "equations": [
+    {"name": "Hubble slow-down rate eps = -Hdot/H^2 on the scalar-dominated scaling attractor of V = V0*exp(-lam*phi/Mpl), where lam = Mpl*|dV/dphi|/V is the de Sitter gradient that OOSV require to be nonzero (Copeland, Liddle, Wands 1998)", "lhs": "eps", "rhs": "lam**2/2"},
+    {"name": "Flat-FRW identity linking eps to the equation of state w = p/rho of the dominant fluid", "lhs": "eps", "rhs": "3*(1 + w)/2"}
+  ],
+  "derivations": [
+    {"claim": ["w", "lam**2/3 - 1"], "eliminate": ["eps", "w"]}
+  ],
+  "prediction": {
+    "expr": "lam**2/3 - 1",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, -1.0],
+    "source": "Standard LambdaCDM: a cosmological constant has w = -1 exactly at all times, so the late-time attractor value is w_inf = -1 (Planck 2018 results VI, arXiv:1807.06209, Sec. 7.4). Caveats: (1) The prediction is the asymptotic future equation of state on the scalar-dominated attractor, not today's w0. Today Omega_DE is about 0.7, so a thawing field has 1+w0 smaller than lam^2/3, and the 3-sigma DESI-era hint (arXiv:2503.14738) is not a direct test of this number. (2) The lam range [0.1, sqrt(2)] is an assumption. The upper end comes from requiring acceleration (lam < sqrt(2)). The lower end 0.1 is chosen. The Lean hypothesis (no positive local minimum) and the Lean Result (a runaway direction exists) only imply lam > 0, not a fixed lower bound. OOSV (arXiv:1806.08362) conjecture lam >= c ~ O(1). Agrawal-Obied-Steinhardt-Vafa (arXiv:1806.09718) find data allow about lam <= 0.6. If lam may approach 0, the prediction can come arbitrarily close to -1 and is not separable from LambdaCDM by any finite measurement. (3) The Lean Result proves only that a runaway valley exists. It does not imply an exponential potential; that form is a modelling choice added here."
+  }
+}

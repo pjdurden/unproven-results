@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [3.204353268e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 1.0e-20]}
+  },
+  "equations": [
+    {
+      "name": "compositeness size: a composite fermion's spatial extent is set by its binding/compositeness energy scale (Lean: radius ~ 1/Lambda, r > 0 iff card(content) >= 2). Lambda lower end = 20 TeV, conservatively below current LHC dilepton contact-interaction limits; upper end = Planck energy 1.22e19 GeV",
+      "lhs": "r",
+      "rhs": "hbar*c/Lambda"
+    }
+  ],
+  "derivations": [
+    {"claim": ["r*Lambda", "hbar*c"], "eliminate": ["r"]},
+    {"claim": ["r", "hbar*c/Lambda"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model: quarks and leptons are pointlike elementary fields, so the radius is exactly 0 and there are no contact-interaction form factors. Particle Data Group, R.L. Workman et al. (2022) and S. Navas et al., Phys. Rev. D 110, 030001 (2024), 'Searches for Quark and Lepton Compositeness' review. Experimental bounds consistent with r = 0: ATLAS, JHEP 11 (2020) 005 (arXiv:2006.12946), llqq contact scale Lambda > 35 TeV; CMS, JHEP 07 (2021) 208 (arXiv:2103.02708)."
+  }
+}

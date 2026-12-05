@@ -1,0 +1,42 @@
+{
+  "symbols": {
+    "e":        {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eps0":     {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":   {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":        {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "cu":       {"unit": "dimensionless", "range": [-1, 1]},
+    "cv":       {"unit": "dimensionless", "range": [-1, 1]},
+    "cx":       {"unit": "dimensionless", "range": [-1, 1]},
+    "alpha_up": {"unit": "dimensionless", "range": [7.297e-3, 7.298e-3]},
+    "alpha_um": {"unit": "dimensionless", "range": [7.297e-3, 7.298e-3]},
+    "alpha_vp": {"unit": "dimensionless", "range": [7.297e-3, 7.298e-3]},
+    "alpha_vm": {"unit": "dimensionless", "range": [7.297e-3, 7.298e-3]},
+    "alpha_xp": {"unit": "dimensionless", "range": [7.297e-3, 7.298e-3]},
+    "alpha_xm": {"unit": "dimensionless", "range": [7.297e-3, 7.298e-3]}
+  },
+  "equations": [
+    {"name": "fine-structure constant (sky mean)", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole, direction u", "lhs": "alpha_up", "rhs": "alpha0*(1 + A*cu)"},
+    {"name": "dipole, direction -u ((-u).d = -cu)", "lhs": "alpha_um", "rhs": "alpha0*(1 - A*cu)"},
+    {"name": "dipole, direction v", "lhs": "alpha_vp", "rhs": "alpha0*(1 + A*cv)"},
+    {"name": "dipole, direction -v", "lhs": "alpha_vm", "rhs": "alpha0*(1 - A*cv)"},
+    {"name": "dipole, direction x", "lhs": "alpha_xp", "rhs": "alpha0*(1 + A*cx)"},
+    {"name": "dipole, direction -x", "lhs": "alpha_xm", "rhs": "alpha0*(1 - A*cx)"},
+    {"name": "Parseval for orthonormal triad and unit axis d: (u.d)^2+(v.d)^2+(x.d)^2 = d.d = 1", "lhs": "cu**2 + cv**2 + cx**2", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_up - alpha_um", "2*alpha0*A*cu"], "eliminate": ["alpha_up", "alpha_um"]},
+    {"claim": ["alpha_vp - alpha_vm", "2*alpha0*A*cv"], "eliminate": ["alpha_vp", "alpha_vm"]},
+    {"claim": ["alpha_xp - alpha_xm", "2*alpha0*A*cx"], "eliminate": ["alpha_xp", "alpha_xm"]},
+    {"claim": ["(alpha_up - alpha_um)**2 + (alpha_vp - alpha_vm)**2 + (alpha_xp - alpha_xm)**2", "4*alpha0**2*A**2*(cu**2 + cv**2 + cx**2)"], "eliminate": ["alpha_up", "alpha_um", "alpha_vp", "alpha_vm", "alpha_xp", "alpha_xm"]},
+    {"claim": ["(alpha_up - alpha_um)**2 + (alpha_vp - alpha_vm)**2 + (alpha_xp - alpha_xm)**2", "4*alpha0**2*A**2"], "eliminate": ["alpha_up", "alpha_um", "alpha_vp", "alpha_vm", "alpha_xp", "alpha_xm", "cx"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics (hypothesis false): alpha is the same in every direction (local Lorentz invariance and the Einstein equivalence principle; Uzan, Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514), so every forward-backward difference is zero and C = 0 exactly. Constants are from CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)): alpha = 7.2973525643(11)e-3, eps0 = 8.8541878188(14)e-12 F/m, and e, hbar, c are exact or derived from exact SI values. The hypothesis range A = 0.97(+0.22/-0.20)e-5 is taken at about 2 sigma from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907, which gives C between about 6.9e-15 and 4.2e-14. Caveat: being disjoint from [0,0] is trivial because A > 0 is put in by hand. In real data, per-absorber noise of sigma(dalpha/alpha) ~ 1e-6 to a few 1e-6 gives an estimated C a noise floor of roughly 1e-16 to 1e-15 or more, and unknown systematics such as wavelength distortions could be larger (Whitmore & Murphy, MNRAS 447, 446 (2015)). Later analyses also find weaker or null dipoles (Wilczynska et al., Sci. Adv. 6, eaay9672 (2020); Murphy et al., A&A 658, A123 (2022)). So observation does not cleanly separate this prediction from zero."
+  }
+}

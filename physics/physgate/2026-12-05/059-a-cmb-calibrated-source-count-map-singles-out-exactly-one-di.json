@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":      {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "T_n":     {"unit": "kelvin", "range": [2.7180, 2.7330]},
+    "nbar":    {"unit": "1/steradian", "range": [2.0e5, 2.6e5]},
+    "N_n":     {"unit": "1/steradian", "range": [1.9e5, 2.7e5]},
+    "vCMB_n":  {"unit": "meter/second", "range": [-369930, 369930]},
+    "vMat_n":  {"unit": "meter/second", "range": [-8.9e5, 8.9e5]},
+    "x":       {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha":   {"unit": "dimensionless", "range": [1.20, 1.32]},
+    "K":       {"unit": "dimensionless", "range": [5.63, 6.06]},
+    "R":       {"unit": "dimensionless", "range": [-0.02, 0.02]},
+    "dv":      {"unit": "meter/second", "range": [3.5e5, 6.5e5]},
+    "D_res":   {"unit": "dimensionless", "range": [0.0, 0.02]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic (first order in v/c, projected on direction n)", "lhs": "T_n", "rhs": "T0*(1 + vCMB_n/c)"},
+    {"name": "counts_ellisBaldwin (projected on direction n)", "lhs": "N_n", "rhs": "nbar*(1 + (2 + x*(1 + alpha))*vMat_n/c)"},
+    {"name": "Kfactor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "residual (CMB-calibrated count residual)", "lhs": "R", "rhs": "N_n/nbar - 1 - K*(T_n/T0 - 1)"},
+    {"name": "peak direction n = d/|d|, d = vMat - vCMB: projected velocity difference equals |d| (Cauchy-Schwarz equality case)", "lhs": "dv", "rhs": "vMat_n - vCMB_n"},
+    {"name": "residual dipole amplitude = residual at its unique maximum", "lhs": "D_res", "rhs": "R"}
+  ],
+  "derivations": [
+    {"claim": ["N_n/nbar - 1 - K*(T_n/T0 - 1)", "K*(vMat_n - vCMB_n)/c"], "eliminate": ["T_n", "N_n", "K"]},
+    {"claim": ["D_res", "K*dv/c"], "eliminate": ["D_res", "R", "T_n", "N_n", "K", "dv"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*dv/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.004],
+    "source": "Secrest, von Hausegger, Rameez, Mohayaee, Sarkar, Colin 2021, ApJL 908 L51 (arXiv:2009.14826): CatWISE2020 quasars, x≈1.7, alpha≈1.26, observed dipole D=0.0155 vs kinematic expectation 0.0072 from the CMB velocity; their mocks show that with matter and CMB sharing a rest frame, the residual (observed minus CMB-predicted) dipole is only shot noise plus local clustering, about 0.002 (1 sigma), so 2 sigma gives |D_res| <~ 0.004. CMB velocity 369.82±0.11 km/s: Planck 2018 I (arXiv:1807.06205). T0=2.72548±0.00057 K: Fixsen 2009, ApJ 707, 916. The dv range [350, 650] km/s is the roughly 2 sigma range of |v_mat - v_CMB| implied by the Secrest et al. excess (central value about 500 km/s at a 28 degree offset), so this prediction assumes their measurement is right. DESI 2026 (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant deviation, so the evidence is contested. The hypothesis on its own (vMat != vCMB) allows dv to be arbitrarily close to 0."
+  }
+}

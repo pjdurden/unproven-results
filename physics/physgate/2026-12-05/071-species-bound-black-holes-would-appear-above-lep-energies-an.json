@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "N":     {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "M_P":   {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda":{"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "E_bh":  {"unit": "joule", "range": [6.18e-8, 6.19e-7]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali: Lambda^2 * N = (M_P c^2)^2)", "lhs": "Lambda**2 * N", "rhs": "(M_P * c**2)**2"},
+    {"name": "bh_at_cutoff (smallest semiclassical black hole forms at the cutoff)", "lhs": "E_bh", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["E_bh**2 * N", "(M_P * c**2)**2"], "eliminate": ["Lambda"]},
+    {"claim": ["E_bh", "M_P * c**2 / sqrt(N)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "M_P * c**2 / sqrt(N)",
+    "unit": "joule",
+    "standard_range": [1.602e7, 1.971e9],
+    "source": "If the hypothesis is false, the number of gravitationally coupled species N is the Standard Model count, about 1e2 (up to about 1e3 if modest BSM sectors are added). Then the species cutoff is Lambda = M_P c^2 / sqrt(N), between about 1e17 GeV and the Planck energy M_P c^2 = 1.22089e19 GeV, i.e. about 1.60e7 J to 1.96e9 J (1 GeV = 1.602176634e-10 J). M_P = 2.176434(24)e-8 kg, from CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)); c is exact (SI 2019). Species bound: G. Dvali, arXiv:0706.2050; G. Dvali and M. Redi, Phys. Rev. D 77, 045027 (2008), arXiv:0710.4344. Quantum gravity at the Planck scale in standard physics: PDG Review of Particle Physics (Navas et al., Phys. Rev. D 110, 030001 (2024)), 'Extra Dimensions' review."
+  }
+}

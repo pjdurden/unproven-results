@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "x":     {"unit": "dimensionless", "range": [0.0, 4.0]},
+    "y":     {"unit": "dimensionless", "range": [-3.0, 4.0]},
+    "z":     {"unit": "dimensionless", "range": [-0.6667, 0.6667]},
+    "t":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "delta": {"unit": "dimensionless", "range": [0.0, 0.09524]},
+    "Ic":    {"unit": "dimensionless", "range": [-7.0, 7.0]},
+    "B":     {"unit": "dimensionless", "range": [0.0, 1.4286]},
+    "kappa": {"unit": "dimensionless", "range": [-0.01, 0.01]}
+  },
+  "equations": [
+    {"name": "linearity of I3 under contamination (I3of_contaminated): Ic = I3((1-t)p + t q + r), x = I3(p) on the witnessing triple (case x > 0), y = I3(q), z = I3(r)",
+     "lhs": "Ic", "rhs": "(1 - t)*x + t*y + z"},
+    {"name": "tolerance choice, step 5 (x > 0 branch, so |x| = x)",
+     "lhs": "delta", "rhs": "x/42"},
+    {"name": "step 6 bound: |t x - t y| <= 8 t < 8 delta and |z| < 7 delta",
+     "lhs": "B", "rhs": "8*delta + 7*delta"}
+  ],
+  "derivations": [
+    {"claim": ["x", "t*x - t*y - z + Ic"], "eliminate": ["Ic"]},
+    {"claim": ["B", "15*x/42"], "eliminate": ["delta"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard range: the Born rule makes the Sorkin term I3 vanish identically for disjoint path sets, so the normalized Sorkin parameter kappa = I3 / (sum of |two-path terms|) is 0 (R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Corrections from non-classical (looped) paths make the realistic standard value slightly nonzero and dependent on the geometry (R. Sawant et al., PRL 113, 120406 (2014); O. S. Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016)). Widening the standard range to include them only adds overlap. Hypothesis range for kappa: the hypothesis says kappa != 0 but gives no size for it. Three-slit photon experiments bound |kappa| at about 1e-2 (U. Sinha et al., Science 329, 418 (2010), arXiv:1007.4193). So the honest interval is [-1e-2, 1e-2] with 0 excluded only as a single point. Interval arithmetic cannot represent that hole, so this interval contains standard_range. This gate is EXPECTED TO FAIL the disjointness check, and that failure is correct. The Result is a robustness theorem (delta = |x|/42 > 0, contradiction 1 < 15/42). It gives no number that differs from standard physics. A quantitative test needs a separate hypothesis that fixes a lower bound on |kappa|."
+  }
+}

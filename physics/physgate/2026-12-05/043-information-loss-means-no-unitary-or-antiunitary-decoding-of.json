@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "M":      {"unit": "kilogram", "range": [1.9884e30, 1.9885e30]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":      {"unit": "dimensionless", "range": [1.3, 1.7]},
+    "S_BH":   {"unit": "dimensionless", "range": [1.04e77, 1.06e77]},
+    "S_rad":  {"unit": "dimensionless", "range": [1.35e77, 1.81e77]},
+    "S_fine": {"unit": "dimensionless", "range": [1.35e77, 1.81e77]}
+  },
+  "equations": [
+    {"name": "Bekenstein-Hawking entropy of the initial black hole, in units of k_B", "lhs": "S_BH", "rhs": "4*pi*G*M**2/(hbar*c)"},
+    {"name": "Coarse-grained (thermal) entropy of the complete Hawking radiation emitted into vacuum; f is about 1.3-1.7 depending on the species emitted (Zurek 1982; Page 1983)", "lhs": "S_rad", "rhs": "f*S_BH"},
+    {"name": "HYPOTHESIS (information loss): the final radiation is exactly Hawking's mixed thermal state, so its fine-grained von Neumann entropy equals its thermal entropy", "lhs": "S_fine", "rhs": "S_rad"}
+  ],
+  "derivations": [
+    {"claim": ["S_fine", "4*pi*f*G*M**2/(hbar*c)"], "eliminate": ["S_rad", "S_BH"]}
+  ],
+  "prediction": {
+    "expr": "4*pi*f*G*M**2/(hbar*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Unitary evolution (hypothesis false): a black hole formed from a pure state evaporates into radiation in a pure state, so the radiation's fine-grained entropy after complete evaporation is exactly 0 (purity 1); the Page curve returns to zero. D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. Information-loss value: S. W. Hawking, Phys. Rev. D 14, 2460 (1976). Radiation-to-BH entropy ratio f: W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982); D. N. Page, Phys. Rev. Lett. 50, 1013 (1983). CAVEAT: the two values are clearly different, but neither can be measured. A solar-mass black hole takes about 1e67 years to evaporate, and the fine-grained entropy of all of its radiation is not observable in practice. Passing this gate shows the two predictions differ. It does not show the hypothesis is testable, which matches its stated status as 'currently untestable'."
+  }
+}

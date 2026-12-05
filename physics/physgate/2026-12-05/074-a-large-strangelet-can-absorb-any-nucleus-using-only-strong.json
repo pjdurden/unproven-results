@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "m_Fe": {"unit": "kilogram", "range": [9.28821e-26, 9.28822e-26]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "N":    {"unit": "dimensionless", "range": [56, 56]},
+    "e_Fe": {"unit": "joule", "range": [1.49068e-10, 1.49069e-10]},
+    "e_S":  {"unit": "joule", "range": [1.28174e-10, 1.49002e-10]},
+    "Q":    {"unit": "joule", "range": [3.6e-12, 1.2e-9]}
+  },
+  "equations": [
+    {"name": "iron_energy_per_baryon (neutral 56Fe atom rest energy per nucleon, ~930.41 MeV)", "lhs": "e_Fe", "rhs": "m_Fe*c**2/N"},
+    {"name": "heat released when a bulk strange lump absorbs one 56Fe atom and relaxes to its ground composition (bulk limit, per Result: strong-only absorption already lowers energy, weak decays bring it to e_S)", "lhs": "Q", "rhs": "N*(e_Fe - e_S)"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "m_Fe*c**2 - N*e_S"], "eliminate": ["Q", "e_Fe"]}
+  ],
+  "prediction": {
+    "expr": "m_Fe*c**2 - N*e_S",
+    "unit": "joule",
+    "standard_range": [-2.5e-9, 0],
+    "source": "If the hypothesis is false, 56Fe is the lowest-energy baryonic matter. Its atomic mass is 55.9349363 u (AME2020: Wang et al., Chin. Phys. C 45, 030003 (2021)), which gives 930.41 MeV per baryon. Any bulk strange quark matter then has e_S >= e_Fe, so absorbing a 56Fe atom into it releases Q <= 0. The lower bound -2.5e-9 J (about -15.6 GeV, i.e. e_S up to about 1.21 GeV per baryon) covers the MIT bag model's unbound strange-matter energies for B^(1/4) up to about 200 MeV and m_s about 100 to 300 MeV (Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984)). If the hypothesis is true, Farhi & Jaffe's bag-model window, where 2-flavour matter sits above iron but 3-flavour matter sits below it, gives e_S of about 800 to 930 MeV (1.28174e-10 to 1.49002e-10 J). The upper end is cut 0.41 MeV below e_Fe so the strict inequality survives closed-interval arithmetic."
+  }
+}

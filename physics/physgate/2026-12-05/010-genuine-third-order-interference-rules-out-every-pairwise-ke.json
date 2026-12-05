@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "P_A":   {"unit": "1/second", "range": [0.0, 1.0e6]},
+    "P_B":   {"unit": "1/second", "range": [0.0, 1.0e6]},
+    "P_C":   {"unit": "1/second", "range": [0.0, 1.0e6]},
+    "P_AB":  {"unit": "1/second", "range": [0.0, 4.0e6]},
+    "P_BC":  {"unit": "1/second", "range": [0.0, 4.0e6]},
+    "P_AC":  {"unit": "1/second", "range": [0.0, 4.0e6]},
+    "P_ABC": {"unit": "1/second", "range": [0.0, 9.0e6]},
+    "D_AA":  {"unit": "1/second", "range": [0.0, 1.0e6]},
+    "D_BB":  {"unit": "1/second", "range": [0.0, 1.0e6]},
+    "D_CC":  {"unit": "1/second", "range": [0.0, 1.0e6]},
+    "D_AB":  {"unit": "1/second", "range": [-1.0e6, 1.0e6]},
+    "D_BA":  {"unit": "1/second", "range": [-1.0e6, 1.0e6]},
+    "D_BC":  {"unit": "1/second", "range": [-1.0e6, 1.0e6]},
+    "D_CB":  {"unit": "1/second", "range": [-1.0e6, 1.0e6]},
+    "D_AC":  {"unit": "1/second", "range": [-1.0e6, 1.0e6]},
+    "D_CA":  {"unit": "1/second", "range": [-1.0e6, 1.0e6]},
+    "eps":   {"unit": "1/second", "range": [-9.0e6, 9.0e6]},
+    "delta": {"unit": "1/second", "range": [1.0e2, 1.2e7]},
+    "kappa": {"unit": "dimensionless", "range": [1.0e-12, 1.0e-2]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term I3 (detection rate at one detector pixel, slits A,B,C)", "lhs": "eps", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Normalised Sorkin parameter (hypothesis: kappa != 0; magnitude NOT fixed by the hypothesis, upper end set by the Sinha et al. 2010 experimental bound)", "lhs": "kappa", "rhs": "eps/delta"},
+    {"name": "Pairwise-kernel rule, single slit A (Born rule / density matrix / decoherence functional: the rule the Result rules out)", "lhs": "P_A", "rhs": "D_AA"},
+    {"name": "Pairwise-kernel rule, single slit B", "lhs": "P_B", "rhs": "D_BB"},
+    {"name": "Pairwise-kernel rule, single slit C", "lhs": "P_C", "rhs": "D_CC"},
+    {"name": "Pairwise-kernel rule, slits A,B", "lhs": "P_AB", "rhs": "D_AA + D_BB + D_AB + D_BA"},
+    {"name": "Pairwise-kernel rule, slits B,C", "lhs": "P_BC", "rhs": "D_BB + D_CC + D_BC + D_CB"},
+    {"name": "Pairwise-kernel rule, slits A,C", "lhs": "P_AC", "rhs": "D_AA + D_CC + D_AC + D_CA"},
+    {"name": "Pairwise-kernel rule, slits A,B,C (all nine ordered pairs)", "lhs": "P_ABC", "rhs": "D_AA + D_BB + D_CC + D_AB + D_BA + D_BC + D_CB + D_AC + D_CA"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "0"], "eliminate": ["P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC"]},
+    {"claim": ["kappa", "0"], "eliminate": ["eps", "P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e-2, 1.0e-2],
+    "source": "Standard QM (Born rule, any pairwise kernel) gives kappa = 0 exactly for ideal disjoint paths: Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003. Real slits are not ideal disjoint paths, and standard QM predicts a small nonzero kappa from looped (non-classical) trajectories that depends on the geometry: Sawant, Samuel, Sinha, Sinha, Sinha, PRL 113, 120406 (2014); observed in a plasmonic setup by Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). The experimental three-slit photon bound, |kappa| <~ 1e-2, is from Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. The band [-1e-2, 1e-2] covers the ideal-Born value 0 plus the corrections and systematics that standard physics allows at today's sensitivity. HONESTY NOTE: the hypothesis only says I3 != 0. It does not predict a magnitude or a sign. Any value of kappa it permits that is not already excluded by experiment lies inside |kappa| <~ 1e-2, so the prediction interval [1e-12, 1e-2] overlaps standard_range. This gate should FAIL. The Result is a no-go theorem about probability rules and does not make a new number that can be told apart from standard physics."
+  }
+}

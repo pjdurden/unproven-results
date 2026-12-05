@@ -1,0 +1,5 @@
+prediction interval: [3.15576e+145, 3.15576e+147] second
+FAIL algebra: derivation 1 does not follow: Gamma*c**3*t**4 = (t/tau)**4
+FAIL algebra: derivation 2 does not follow: S = exp(-(t/tau)**4)
+FAIL prediction [3.15576e+145, 3.15576e+147] overlaps standard physics [3.15576e+65, 1e+308]: not testable against it
+PHYS GATE FAILED

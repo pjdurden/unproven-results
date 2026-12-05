@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb":  {"unit": "kilogram", "range": [2.0e38, 2.0e42]},
+    "Md":  {"unit": "kilogram", "range": [0.0, 2.0e41]},
+    "f":   {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "q":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "r":   {"unit": "meter", "range": [3.0e19, 3.0e21]},
+    "x":   {"unit": "meter/second**2", "range": [1.0e-14, 1.0e-9]},
+    "law": {"unit": "meter/second**2", "range": [1.0e-13, 1.0e-9]},
+    "v":   {"unit": "meter/second", "range": [2.0e4, 4.0e5]}
+  },
+  "equations": [
+    {"name": "newtonian_acceleration_from_enclosed_mass", "lhs": "x", "rhs": "G*(Mb + Md)/r**2"},
+    {"name": "deep_mond_response (q = law/sqrt(a0*x) -> 1 as x -> 0+)", "lhs": "law", "rhs": "q*sqrt(a0*x)"},
+    {"name": "circular_orbit", "lhs": "v**2/r", "rhs": "law"},
+    {"name": "low_dark_matter (Md = f*Mb, 0 <= f <= 1/10)", "lhs": "Md", "rhs": "f*Mb"}
+  ],
+  "derivations": [
+    {"claim": ["v**4", "q**2*a0*G*(Mb + Md)"], "eliminate": ["x", "law", "v", "Md"]},
+    {"claim": ["v**4", "q**2*a0*G*Mb*(1 + f)"], "eliminate": ["x", "law", "v", "Md"]},
+    {"claim": ["v**4/(G*Mb)", "q**2*a0*(1 + f)"], "eliminate": ["x", "law", "v", "Md"]}
+  ],
+  "prediction": {
+    "expr": "q**2*a0*(1 + f)",
+    "unit": "meter/second**2",
+    "standard_range": [5.0e-12, 3.0e-9],
+    "source": "Baryonic Tully-Fisher normalization V_flat^4/(G*M_b) under LambdaCDM with Newtonian gravity. Halo scaling M200 = V200^3/(10*G*H0) gives V_flat^4/(G*M_b) = 10*H0*k^4*V200/(eps*f_b), where k = V_flat/V200 is 1 to 1.5, V_flat is 30 to 300 km/s, eps = M_b/(f_b*M200) is about 0.05 to 0.6 (McGaugh et al. 2010, ApJ 708, L14; Moster, Naab & White 2013, MNRAS 428, 3121), and H0 = 67.4 km/s/Mpc, f_b = Omega_b/Omega_m = 0.157 (Planck 2018 VI, A&A 641, A6). Those inputs give roughly 7e-12 to 3e-9 m/s^2. LambdaCDM hydrodynamic simulations reproduce the observed BTFR, whose normalization is about 1.2e-10 to 1.6e-10 m/s^2 (McGaugh 2012, AJ 143, 40; Lelli, McGaugh & Schombert 2016, ApJ 816, L14), inside this window (Sales et al. 2017, MNRAS 464, 2419; Di Cintio & Lelli 2016, MNRAS 456, L127). The MOND interval [1.0e-10, 1.65e-10] therefore overlaps the standard range, so this gate is expected to FAIL. A fixed BTFR normalization alone does not separate MOND from LambdaCDM. What actually separates them is the low-dark-matter clause, Md/Mb <= 0.1, compared with the cosmic Omega_c/Omega_b of about 5.4 from Planck 2018."
+  }
+}

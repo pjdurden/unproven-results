@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "tau": {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "Gamma": {"unit": "1/(meter**3*second)", "range": [3.742e-616, 3.742e-608]},
+    "c": {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "t": {"unit": "second", "range": [3.15576e107, 3.15576e107]},
+    "S": {"unit": "dimensionless", "range": [0.9999999999999999, 1.0]}
+  },
+  "equations": [
+    {"name": "lifetime_definition_one_bubble_in_past_lightcone_4volume", "lhs": "Gamma*c**3*tau**4", "rhs": "1"},
+    {"name": "poisson_survival_probability_at_t", "lhs": "S", "rhs": "exp(-Gamma*c**3*t**4)"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma*c**3*t**4", "(t/tau)**4"], "eliminate": ["Gamma"]},
+    {"claim": ["S", "exp(-(t/tau)**4)"], "eliminate": ["Gamma"]}
+  ],
+  "prediction": {
+    "expr": "tau",
+    "unit": "second",
+    "standard_range": [3.15576e65, 1.0e308],
+    "source": "Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124: in the SM with no new physics, the lifetime is 10^139 yr at the central values, with a 95% CL range of about 10^58 to 10^549 yr. That spread comes mostly from the top pole mass (PDG 2024: m_t = 172.57 +/- 0.29 GeV) and from alpha_s(M_Z) = 0.1180 +/- 0.0009. See also Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536: the vacuum is absolutely stable (tau = infinity) for M_t below about 171.5 GeV, which is within roughly 3 sigma of the measured value. New physics below the Planck scale can push tau anywhere from much shorter to infinite. Physics without this hypothesis therefore allows tau from about 10^58 yr (3.16e65 s) up to infinity. The upper bound here is capped at 1e308 s, near the largest double-precision float, because 10^549 yr and infinity cannot be represented. Julian year = 31557600 s (IAU). t = 10^100 yr. HONEST CAVEATS: (1) The hypothesis window 10^138 to 10^140 yr lies entirely inside the SM's own uncertainty band, so the prediction interval is not disjoint from standard_range and this gate should FAIL. (2) Gamma in SI units (1/(c^3 tau^4), about 3.7e-616 to 3.7e-608 m^-3 s^-1) underflows IEEE doubles to 0. The S lower bound 1 - 1e-152 is not representable either, so its range is widened outward to the nearest double below 1. (3) No observation can tell metastable from stable here: the survival probability over the age of the universe is 1 - O(10^-511) either way."
+  }
+}

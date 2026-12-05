@@ -1,0 +1,3 @@
+prediction interval: [5.39253e+21, 8.98755e+26] watt
+FAIL prediction [5.39253e+21, 8.98755e+26] overlaps standard physics [0, 1.5e+31]: not testable against it
+PHYS GATE FAILED

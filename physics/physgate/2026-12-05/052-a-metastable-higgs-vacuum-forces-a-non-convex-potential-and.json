@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "tau":  {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "year": {"unit": "second", "range": [31557600.0, 31557600.0]},
+    "L":    {"unit": "dimensionless", "range": [138.0, 140.0]},
+    "B":    {"unit": "dimensionless", "range": [552.0, 560.0]}
+  },
+  "equations": [
+    {"name": "lifetime_definition_Gamma_tau4_eq_1_in_log_form: B = -log10(Gamma * yr^4) and Gamma*tau^4 = 1 give log10(tau/yr) = B/4", "lhs": "L", "rhs": "B/4"},
+    {"name": "lifetime_in_seconds_from_log10_years (Julian year, IAU)", "lhs": "tau", "rhs": "year*10**L"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "year*10**(B/4)"], "eliminate": ["L"]}
+  ],
+  "prediction": {
+    "expr": "year*10**(B/4)",
+    "unit": "second",
+    "standard_range": [4.351e17, 1.7976931348623157e308],
+    "source": "Lower bound is the observed survival of our vacuum for at least the age of the universe, 13.787 +/- 0.020 Gyr = 4.351e17 s (Planck Collaboration 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209, Table 2). If the hypothesis is false, standard physics allows any lifetime above that bound: a stable vacuum (tau = infinity, here capped at the largest IEEE double), or metastability with a lifetime outside 10^138-10^140 yr, e.g. from top-mass/alpha_s uncertainties or gravitational corrections (Chigusa, Moroi, Shoji, PRL 119, 211801 (2017), arXiv:1707.09301; Andreassen, Frost, Schwartz, PRD 97, 056006 (2018), arXiv:1707.08124; Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536). HONEST NOTE: the predicted interval [3.16e145, 3.16e147] s lies inside this range, so this gate is expected to FAIL. A 10^139-yr lifetime cannot be told apart from a stable vacuum by any observation, and the Lean Result (a non-convex V and an unbounded wall Lorentz factor) gives no number that standard physics rules out. Do not substitute 10^-617-scale SI values of Gamma: they underflow IEEE doubles, which is why this spec uses the log-form B."
+  }
+}

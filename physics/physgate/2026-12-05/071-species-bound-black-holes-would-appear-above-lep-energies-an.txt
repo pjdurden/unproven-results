@@ -1,0 +1,4 @@
+prediction interval: [6.1856e-8, 6.18574e-7] joule
+FAIL algebra: derivation 1 does not follow: E_bh**2 * N = (M_P * c**2)**2
+FAIL algebra: derivation 2 does not follow: E_bh = M_P * c**2 / sqrt(N)
+PHYS GATE FAILED

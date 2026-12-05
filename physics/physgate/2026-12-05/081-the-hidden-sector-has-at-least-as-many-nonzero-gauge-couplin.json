@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "e":      {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176635e-19]},
+    "eps0":   {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.85418781e-12, 8.85418783e-12]},
+    "m_e":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":    {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "me_m":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "e_m":    {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176635e-19]},
+    "a0m":    {"unit": "meter", "range": [5.29177e-11, 5.29178e-11]},
+    "mH_m":   {"unit": "kilogram", "range": [1.6735328e-27, 1.6735329e-27]},
+    "sigma":  {"unit": "meter**2", "range": [8.797e-21, 8.798e-21]},
+    "s_over_m": {"unit": "meter**2/kilogram", "range": [5.25e6, 5.27e6]}
+  },
+  "equations": [
+    {"name": "hypothesis: mirror electron mass equals electron mass (w.mass (σ p) = w.mass p)", "lhs": "me_m", "rhs": "m_e"},
+    {"name": "hypothesis: mirror charge under mirror EM equals ordinary charge (charge (σ p) (τ f) = charge p f)", "lhs": "e_m", "rhs": "e"},
+    {"name": "Bohr radius of mirror hydrogen (ordinary atomic physics applied in mirror sector)", "lhs": "a0m", "rhs": "4*pi*eps0*hbar**2/(me_m*e_m**2)"},
+    {"name": "mirror hydrogen mass (binding energy neglected, ~1e-8 relative)", "lhs": "mH_m", "rhs": "m_p + me_m"},
+    {"name": "geometric self-scattering cross section of mirror hydrogen atoms (order-of-magnitude lower estimate; real low-energy H-H elastic cross sections are larger)", "lhs": "sigma", "rhs": "pi*a0m**2"},
+    {"name": "dark-matter self-interaction cross section per unit mass", "lhs": "s_over_m", "rhs": "sigma/mH_m"}
+  ],
+  "derivations": [
+    {"claim": ["a0m", "4*pi*eps0*hbar**2/(m_e*e**2)"], "eliminate": ["a0m", "me_m", "e_m"]},
+    {"claim": ["s_over_m", "pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/(m_p + m_e)"], "eliminate": ["s_over_m", "sigma", "a0m", "mH_m", "me_m", "e_m"]}
+  ],
+  "prediction": {
+    "expr": "pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/(m_p + m_e)",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0, 0.125],
+    "source": "Standard LCDM (hypothesis false): dark matter is collisionless, sigma/m ~ 0. Observational upper bound from the Bullet Cluster 1E 0657-56: sigma/m < 1.25 cm^2/g = 0.125 m^2/kg (Randall, Markevitch, Clowe, Gonzalez & Bradac 2008, ApJ 679, 1173, arXiv:0704.0261). Caveat: the prediction (~5.3e6 m^2/kg = 5.3e7 cm^2/g) is for neutral atomic mirror hydrogen gas. Foot-Volkas mirror dark matter avoids this bound only through dissipative plasma-halo dynamics or by collapsing mirror baryons into compact objects (mirror stars), so passing this gate shows a clash with the simple 'atomic mirror gas = all DM' reading. It does not exclude every mirror-sector model."
+  }
+}

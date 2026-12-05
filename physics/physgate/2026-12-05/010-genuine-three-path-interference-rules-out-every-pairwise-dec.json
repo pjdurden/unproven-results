@@ -1,0 +1,56 @@
+{
+  "symbols": {
+    "P_A":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":      {"unit": "dimensionless", "range": [1.0e-4, 5.0e-4]},
+    "delta":   {"unit": "dimensionless", "range": [0.1, 0.5]},
+    "D_AA":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_BB":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_CC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_AB":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D_BA":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D_BC":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D_CB":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D_AC":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D_CA":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Q_A":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_B":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_C":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AB":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_BC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_ABC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3_pair": {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term of the measured statistics (hypothesis: I3 != 0)",
+     "lhs": "I3",
+     "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "pairwise model, single slit A", "lhs": "Q_A", "rhs": "D_AA"},
+    {"name": "pairwise model, single slit B", "lhs": "Q_B", "rhs": "D_BB"},
+    {"name": "pairwise model, single slit C", "lhs": "Q_C", "rhs": "D_CC"},
+    {"name": "pairwise model, slits A+B", "lhs": "Q_AB", "rhs": "D_AA + D_BB + D_AB + D_BA"},
+    {"name": "pairwise model, slits B+C", "lhs": "Q_BC", "rhs": "D_BB + D_CC + D_BC + D_CB"},
+    {"name": "pairwise model, slits A+C", "lhs": "Q_AC", "rhs": "D_AA + D_CC + D_AC + D_CA"},
+    {"name": "pairwise model, slits A+B+C", "lhs": "Q_ABC",
+     "rhs": "D_AA + D_BB + D_CC + D_AB + D_BA + D_BC + D_CB + D_AC + D_CA"},
+    {"name": "Sorkin third-order term of any pairwise (decoherence-functional) model",
+     "lhs": "I3_pair",
+     "rhs": "Q_ABC - Q_AB - Q_BC - Q_AC + Q_A + Q_B + Q_C"}
+  ],
+  "derivations": [
+    {"claim": ["I3_pair", "0"],
+     "eliminate": ["I3_pair", "Q_A", "Q_B", "Q_C", "Q_AB", "Q_BC", "Q_AC", "Q_ABC"]}
+  ],
+  "prediction": {
+    "expr": "I3 / delta",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e-4, 1.0e-4],
+    "source": "Prediction is the normalized Sorkin parameter kappa = I3/delta (delta = |I2_AB|+|I2_BC|+|I2_AC| at the detector), as defined in U. Sinha et al., Science 329, 418 (2010). Standard physics: the Born rule gives I3 = 0 exactly for ideal path sets (R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). The only nonzero standard-physics contribution comes from non-classical (looped) paths in real slit geometries, which give a small kappa that depends on wavelength and slit geometry (R. Sawant, J. Samuel, A. Sinha, S. Sinha, U. Sinha, PRL 113, 120406 (2014)). For micron-scale optical three-slit setups this is well below the +-1e-4 band used here, which is a deliberately generous standard band. CAVEATS: (1) The hypothesis fixes neither the size nor the sign of I3. Only the kappa > 0 branch is encoded, and the I3 range [1e-4, 5e-4] is a chosen post-quantum window, not something derived. (2) Experimental bounds already constrain this window: Sinha et al. 2010 give |kappa| of order 1e-2, and later multipath photon work (T. Kauten et al., New J. Phys. 19, 033017 (2017)) gives tighter bounds of order 1e-3 or below. The upper part of the predicted interval may therefore already be excluded. (3) The derivation step checks the Result: every pairwise model has I3_pair = 0 identically. Kappa outside the standard band separates the hypothesis from Born-rule physics only to the extent that the looped-path estimate holds for the specific apparatus."
+  }
+}

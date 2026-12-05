@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "V":  {"unit": "meter/second", "range": [1.481e5, 1.521e5]},
+    "M":  {"unit": "kilogram", "range": [5.2e40, 9.0e40]},
+    "r":  {"unit": "meter", "range": [1.0e21, 2.0e21]},
+    "T":  {"unit": "kilogram", "range": [4.8e40, 8.1e40]},
+    "Md": {"unit": "kilogram", "range": [0.0, 2.9e40]},
+    "R":  {"unit": "dimensionless", "range": [0.5, 1.6]}
+  },
+  "equations": [
+    {"name": "deep-MOND circular orbit at large radius (law(x) -> sqrt(a0*x), x = G*T/r**2, flat speed V)", "lhs": "V**2/r", "rhs": "sqrt(a0*G*T)/r"},
+    {"name": "asymptotic enclosed dark mass = total minus baryonic", "lhs": "Md", "rhs": "T - M"},
+    {"name": "asymptotic total-to-baryonic (dynamical-to-baryonic) mass ratio", "lhs": "R", "rhs": "(M + Md)/M"}
+  ],
+  "derivations": [
+    {"claim": ["T", "V**4/(a0*G)"], "eliminate": ["T"]},
+    {"claim": ["Md", "V**4/(a0*G) - M"], "eliminate": ["T", "Md"]},
+    {"claim": ["R", "V**4/(a0*G*M)"], "eliminate": ["T", "Md", "R"]}
+  ],
+  "prediction": {
+    "expr": "V**4/(a0*G*M)",
+    "unit": "dimensionless",
+    "standard_range": [5.0, 1.0e4],
+    "source": "Predicted quantity: total-to-baryonic mass ratio enclosed at large radius for NGC 3198. Inputs: V_flat = 150.1 +/- 2.0 km/s, L[3.6] = 3.83e10 L_sun, M_HI = 1.087e10 M_sun (gas = 1.33*M_HI), stellar M/L at 3.6um in 0.3-0.8, giving M_b = 2.6e10-4.5e10 M_sun (Lelli, McGaugh & Schombert 2016, AJ 152, 157, SPARC, arXiv:1606.09251). a0 window from the Lean hypothesis. G from CODATA 2018. Standard range: in LambdaCDM the mass within the virial radius has M_tot/M_b >= Omega_m/Omega_b = (0.1200+0.02237)/0.02237 = 6.4 (Planck 2018 VI, A&A 641, A6, arXiv:1807.06209), and disc galaxies hold fewer baryons than the cosmic fraction, so the ratio is larger, about 10 to 1e3+ (McGaugh et al. 2010, ApJL 708, L14, arXiv:0911.2700; Moster, Naab & White 2013, MNRAS 428, 3121, arXiv:1205.5807). The lower bound 5 sits a little below 6.4 to allow for scatter. Caveat: the Newtonian enclosed mass V**2*r/G grows without limit, so the two pictures are compared at the virial radius (~200-300 kpc), not as r -> infinity."
+  }
+}

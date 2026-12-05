@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "F": {"unit": "watt/meter**2", "range": [5e-16, 5e-15]},
+    "R_gal": {"unit": "meter", "range": [4.3e20, 7.7e20]},
+    "x_obs": {"unit": "meter", "range": [2.51e20, 2.54e20]},
+    "f": {"unit": "dimensionless", "range": [0.2, 0.6]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "d": {"unit": "meter", "range": [0, 1.03e21]},
+    "L_gamma": {"unit": "watt", "range": [0, 3.3e28]},
+    "Mdot": {"unit": "kilogram/second", "range": [0, 1.83e12]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity of an antistar accreting ordinary ISM (L = f * 2 * Mdot * c^2)", "lhs": "L_gamma", "rhs": "2*f*Mdot*c**2"},
+    {"name": "survey flux cap at saturation (L = 4 pi F d^2)", "lhs": "L_gamma", "rhs": "4*pi*F*d**2"},
+    {"name": "triangle-inequality bound at saturation (d = R_gal + |x|)", "lhs": "d", "rhs": "R_gal + x_obs"}
+  ],
+  "derivations": [
+    {"claim": ["Mdot", "2*pi*F*(R_gal + x_obs)**2/(f*c**2)"], "eliminate": ["L_gamma", "d", "Mdot"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*F*(R_gal + x_obs)**2/(f*c**2)",
+    "unit": "kilogram/second",
+    "standard_range": [0, 1e17],
+    "source": "Bondi-Hoyle accretion Mdot = 4*pi*G^2*M^2*rho/(v^2+c_s^2)^(3/2) for Milky Way stars (Bondi 1952, MNRAS 112, 195; review: Edgar 2004, New Astron. Rev. 48, 843, arXiv:astro-ph/0406166). The range runs from ~0 (hot ionized medium, or accretion halted by winds or radiation) through ~5e7 kg/s (1 Msun, n~1 cm^-3, v~20 km/s) to ~1e17 kg/s (1 Msun in a dense molecular core, n~1e5 cm^-3, v~1 km/s). If the hypothesis is false, a gamma-ray non-detection does not limit accretion at all. F is the Fermi-LAT 4FGL point-source energy-flux threshold, ~0.5-5e-12 erg cm^-2 s^-1 (Abdollahi et al. 2020, ApJS 247, 33; Dupourque et al. 2021, PRD 103, 083016, arXiv:2103.10073). R_gal is 14-25 kpc. |x| is R0 = 8.178 kpc (GRAVITY Collab. 2019, A&A 625, L10). f is the fraction of p-pbar annihilation energy that leaves as gamma rays, ~0.2-0.6. With these honest ranges the bound falls in ~2.7e10 to ~1.8e12 kg/s. That interval lies inside the standard range, so the gate is expected to FAIL: this bound does not separate the hypothesis from standard physics."
+  }
+}

@@ -1,0 +1,4 @@
+FAIL algebra: derivation 2 does not follow: c**2 = f**2*rhoM**2*kappa*(cl*t0)**4*cl**6/(hbar*G)**2
+FAIL algebra: derivation 3 does not follow: c**2 = f**2*(OmM*3*H0**2/(8*pi*G))**2*kappa*(cl*t0)**4*cl**6/(hbar*G)**2
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

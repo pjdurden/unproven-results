@@ -1,0 +1,5 @@
+prediction interval: [0.533918, 1.54211] dimensionless
+FAIL units: asymptotic enclosed dark mass = total minus baryonic: Dimension(mass, M) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: T = V**4/(a0*G)
+FAIL algebra: derivation 2 does not follow: Md = V**4/(a0*G) - M
+PHYS GATE FAILED

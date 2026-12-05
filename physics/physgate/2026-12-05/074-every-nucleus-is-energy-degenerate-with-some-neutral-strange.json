@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "m_Fe":   {"unit": "kilogram", "range": [9.28821e-26, 9.28822e-26]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "A":      {"unit": "dimensionless", "range": [56, 56]},
+    "E_Fe":   {"unit": "joule", "range": [1.490680e-10, 1.490690e-10]},
+    "E_part": {"unit": "joule", "range": [1.490680e-10, 1.490690e-10]}
+  },
+  "equations": [
+    {"name": "energy per baryon of a neutral 56Fe atom (rest energy of the atom, electrons included, divided by A)", "lhs": "E_Fe", "rhs": "m_Fe*c**2/A"},
+    {"name": "Result: the neutral strange quark-matter partner of 56Fe has the same energy per baryon (IVT crossing, needs the Bodmer-Witten hypothesis)", "lhs": "E_part", "rhs": "E_Fe"}
+  ],
+  "derivations": [
+    {"claim": ["E_part", "m_Fe*c**2/A"], "eliminate": ["E_Fe"]}
+  ],
+  "prediction": {
+    "expr": "m_Fe*c**2/A",
+    "unit": "joule",
+    "standard_range": [1.490680e-10, 1.78750e-10],
+    "source": "Atomic mass of 56Fe: 55.9349363 u (AME2020, Wang et al., Chin. Phys. C 45, 030003 (2021)). u = 1.66053906892e-27 kg and c are CODATA 2022. E_Fe = 930.412 MeV = 1.490684e-10 J per baryon. If the hypothesis is false, every neutral bulk quark-matter composition has E/A >= E_Fe (Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984); Witten, Phys. Rev. D 30, 272 (1984)). The upper end of the range is the Lambda hyperon rest energy, 1115.683 MeV (PDG 2024, Navas et al., Phys. Rev. D 110, 030001). Standard physics does not give a sharp upper bound; this value is only a loose ceiling. Note: the lower end of standard_range is E_Fe itself, the same number the Result predicts. The two intervals therefore overlap, and this gate is expected to FAIL. The Result gives no numerical value that separates it from standard physics. The only observable content is the hypothesis itself: E/A_min(SQM) < 930.4 MeV."
+  }
+}

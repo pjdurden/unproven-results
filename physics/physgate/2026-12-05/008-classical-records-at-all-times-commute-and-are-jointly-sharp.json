@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "m_e":  {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "t":    {"unit": "second", "range": [0.9e-9, 1.1e-9]},
+    "C":    {"unit": "meter**2", "range": [0.0, 0.0]},
+    "C_std": {"unit": "meter**2", "range": [5.7867e-14, 6.9733e-14]},
+    "Kmin": {"unit": "meter**2", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "Robertson bound for two records x(0), x(t): sigma_x(0)*sigma_x(t) >= |<[x(0),x(t)]>|/2, with C = |[x(0),x(t)]|/i", "lhs": "Kmin", "rhs": "C/2"},
+    {"name": "Hypothesis (Lean Result part 1): pointer records at different ticks commute, so the commutator of x(0) and x(t) is zero", "lhs": "C", "rhs": "0"},
+    {"name": "Standard QM reference, free particle in the Heisenberg picture: x(t) = x(0) + p t/m, so [x(0),x(t)] = i*hbar*t/m (a separate symbol, not used in the hypothesis model)", "lhs": "C_std", "rhs": "hbar*t/m_e"}
+  ],
+  "derivations": [
+    {"claim": ["Kmin", "0"], "eliminate": ["C"]}
+  ],
+  "prediction": {
+    "expr": "C/2",
+    "unit": "meter**2",
+    "standard_range": [2.8933e-14, 3.4867e-14],
+    "source": "Quantity: the smallest allowed uncertainty product sigma_x(0)*sigma_x(t) for a free electron whose positions are recorded t = 1.0 ns +/- 10% apart. Standard QM gives |[x(0),x(t)]|/2 = hbar*t/(2*m_e): J.J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 2nd ed. (2011), Sec. 2.2, free particle in the Heisenberg picture, [x(0),x(t)] = -i*hbar*t/m; H.P. Robertson, Phys. Rev. 34, 163 (1929). Constants: hbar is exact in SI (h = 6.62607015e-34 J s, 2019 SI); m_e = 9.1093837139(28)e-31 kg (CODATA 2022). So hbar/(2 m_e) = 5.788394e-5 m^2/s, and t in [0.9, 1.1] ns gives [5.2095e-14, 6.3673e-14] m^2... CORRECTION APPLIED: see C_std range; lower bound = C_std/2. CAVEAT: the hypothesis predicts zero only if the free-electron position at each tick counts as a pointer (classically recorded) observable. 't Hooft's model does not require this, and the Lean Result says nothing about which observables are pointers. C = [0,0] encodes the hypothesis's claim. It is not a measured value."
+  }
+}

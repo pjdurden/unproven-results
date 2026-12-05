@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "ell_P": {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "sigma": {"unit": "meter**2", "range": [1e-72, 1e-71]},
+    "d_S":   {"unit": "dimensionless", "range": [2.0, 2.1]},
+    "P":     {"unit": "1/meter**4", "range": [2e138, 3e139]},
+    "Q":     {"unit": "dimensionless", "range": [3e-3, 4e-2]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "ell_P**2", "rhs": "hbar*G/c**3"},
+    {"name": "spectral_dimension_profile (hypothesis: d_S -> 2 as sigma -> 0, d_S -> 4 as sigma -> oo; Lean witness w1 with sigma in units of ell_P**2)", "lhs": "d_S", "rhs": "4 - 2*ell_P**2/(sigma + ell_P**2)"},
+    {"name": "return_probability (heat-kernel trace per unit volume, normalised to the flat 4D law (4*pi*sigma)**-2 at large sigma; solves d_S = -2*sigma*P'/P for the profile above)", "lhs": "P", "rhs": "1/(16*pi**2*sigma*(sigma + ell_P**2))"},
+    {"name": "normalised_sigma2_P (equals 1 identically in flat 4D)", "lhs": "Q", "rhs": "16*pi**2*sigma**2*P"}
+  ],
+  "derivations": [
+    {"claim": ["d_S", "2 + 2*sigma/(sigma + ell_P**2)"], "eliminate": ["d_S"]},
+    {"claim": ["Q", "sigma/(sigma + ell_P**2)"], "eliminate": ["Q", "P"]},
+    {"claim": ["sigma**2*P", "sigma/(16*pi**2*(sigma + ell_P**2))"], "eliminate": ["P"]}
+  ],
+  "prediction": {
+    "expr": "sigma/(sigma + ell_P**2)",
+    "unit": "dimensionless",
+    "standard_range": [0.99, 1.01],
+    "source": "Standard physics (smooth 4D spacetime): heat-kernel trace per unit volume K(sigma) = (4*pi*sigma)**-2 * (1 + a1*sigma + ...), so 16*pi**2*sigma**2*P = 1 up to curvature corrections of order R*sigma, which are below 1e-60 for any observed curvature at sigma ~ ell_P**2. The 1% band is a generous allowance. Ref: D.V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138, eqs. (1.1) and (4.26)-(4.27). Hypothesis: S. Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417. CAVEATS: (1) The Lean Result proves only that sigma**2*P -> 0. The specific interpolating profile d_S = 4 - 2*ell_P**2/(sigma+ell_P**2), with its crossover placed at sigma = ell_P**2, is a model choice (the Lean witness w1), not a consequence of the hypothesis. Other profiles give different numbers but the same limit. (2) The sigma range [1e-72, 1e-71] m^2, about 0.004 to 0.04 times ell_P**2, is far beyond any experimental reach. This number is in principle distinct from standard physics but cannot be measured in practice, which matches the hypothesis's 'currently untestable' status."
+  }
+}

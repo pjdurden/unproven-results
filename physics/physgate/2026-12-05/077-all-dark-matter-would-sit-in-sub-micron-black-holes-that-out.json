@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "t_U":   {"unit": "second", "range": [4.344e17, 4.357e17]},
+    "r_s":   {"unit": "meter", "range": [1.485e-13, 1.486e-7]},
+    "tau":   {"unit": "second", "range": [8.40e25, 8.42e43]},
+    "N":     {"unit": "dimensionless", "range": [1.92e8, 1.94e26]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "hawking_lifetime", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "lifetime_in_cosmic_ages", "lhs": "N", "rhs": "tau/t_U"}
+  ],
+  "derivations": [
+    {"claim": ["N", "5120*pi*G**2*M**3/(hbar*c**4*t_U)"], "eliminate": ["tau"]},
+    {"claim": ["tau", "640*pi*c**2*r_s**3/(G*hbar)"], "eliminate": ["M"]},
+    {"claim": ["N", "640*pi*c**2*r_s**3/(G*hbar*t_U)"], "eliminate": ["tau", "M"]}
+  ],
+  "prediction": {
+    "expr": "2*G*M/c**2",
+    "unit": "meter",
+    "standard_range": [0, 3.24e-35],
+    "source": "Hypothesis false means the dark matter is not black holes in this mass window, so in the standard picture it is an elementary particle with mass between about 1e-22 eV (1.8e-58 kg; fuzzy-DM lower bound, Hui, Ostriker, Tremaine & Witten, PRD 95, 043541 (2017), arXiv:1610.08297) and the Planck mass m_P = 2.176e-8 kg. Above m_P, an elementary particle's Compton wavelength falls inside its own horizon (PDG 2024, Review of Particle Physics, 'Dark Matter' review, Baudis & Profumo; m_P and l_P from CODATA 2018). That caps its gravitational radius 2Gm/c^2 at 2*l_P = 3.23e-35 m. CAVEAT: the bound does not apply to non-elementary dark matter (composite or macroscopic objects such as axion stars or quark nuggets), or to black holes outside the window that make up only part of the dark matter (Carr & Kuhnel 2020, arXiv:2006.02838)."
+  }
+}

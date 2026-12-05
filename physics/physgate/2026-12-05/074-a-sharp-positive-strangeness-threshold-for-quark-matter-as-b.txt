@@ -1,0 +1,4 @@
+prediction interval: [0.0439682, 0.312013] dimensionless
+FAIL units: quark electric charge density (strangelet smaller than electron screening length, so no electrons inside): Dimension(length**(-3)) vs Dimension(1)
+FAIL prediction [0.0439682, 0.312013] overlaps standard physics [0.25, 1.0]: not testable against it
+PHYS GATE FAILED

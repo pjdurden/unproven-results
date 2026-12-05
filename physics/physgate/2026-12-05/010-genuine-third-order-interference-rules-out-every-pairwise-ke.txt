@@ -1,0 +1,5 @@
+prediction interval: [1.0e-12, 0.01] dimensionless
+FAIL algebra: derivation 1 does not follow: eps = 0
+FAIL algebra: derivation 2 does not follow: kappa = 0
+FAIL prediction [1.0e-12, 0.01] overlaps standard physics [-0.01, 0.01]: not testable against it
+PHYS GATE FAILED

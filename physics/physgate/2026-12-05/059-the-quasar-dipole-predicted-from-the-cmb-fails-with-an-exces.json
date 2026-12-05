@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "v_CMB":   {"unit": "meter/second", "range": [369600, 370100]},
+    "x":       {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha":   {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "D_mat":   {"unit": "dimensionless", "range": [0.0137, 0.0175]},
+    "theta":   {"unit": "radian", "range": [0.262, 0.698]},
+    "F":       {"unit": "dimensionless", "range": [5.36, 6.32]},
+    "D_kin":   {"unit": "dimensionless", "range": [0.0066, 0.0079]},
+    "v_mat":   {"unit": "meter/second", "range": [650000, 980000]},
+    "u":       {"unit": "meter/second", "range": [300000, 760000]},
+    "R":       {"unit": "dimensionless", "range": [0.0063, 0.0135]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_factor", "lhs": "F", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "kinematic_dipole_expected_from_CMB_velocity", "lhs": "D_kin", "rhs": "F*v_CMB/c"},
+    {"name": "observed_matter_dipole_ellis_baldwin", "lhs": "D_mat", "rhs": "F*v_mat/c"},
+    {"name": "relative_velocity_law_of_cosines", "lhs": "u**2", "rhs": "v_mat**2 + v_CMB**2 - 2*v_mat*v_CMB*cos(theta)"},
+    {"name": "residual_eq_amplitude_hypothesis_vMat_ne_vCMB", "lhs": "R", "rhs": "F*u/c"}
+  ],
+  "derivations": [
+    {"claim": ["D_mat - D_kin", "F*(v_mat - v_CMB)/c"], "eliminate": ["D_mat", "D_kin"]},
+    {"claim": ["R**2", "(D_mat - D_kin*cos(theta))**2 + (D_kin*sin(theta))**2"], "eliminate": ["R", "u", "D_mat", "D_kin"]}
+  ],
+  "prediction": {
+    "expr": "sqrt((D_mat - (2 + x*(1 + alpha))*v_CMB/c*cos(theta))**2 + ((2 + x*(1 + alpha))*v_CMB/c*sin(theta))**2)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0.006],
+    "source": "Under the cosmological principle (vMat = vCMB) the count dipole left after subtracting the CMB-predicted kinematic dipole is zero. Only a small clustering dipole (about 1e-3 or less for z~1 quasars; Tiwari & Nusser 2016, JCAP 03 (2016) 062, arXiv:1509.02532) and shot noise remain. For N about 1.36e6 CatWISE2020 quasars, shot noise gives sigma = sqrt(3/N) ≈ 0.0015 per component. The 3-sigma upper bound on the norm of a 3-D residual vector is about 3.76 sigma ≈ 0.0056, and adding clustering gives about 0.006. Inputs: v_CMB = 369.82 ± 0.11 km/s (Planck 2018 I, A&A 641, A1, arXiv:1807.06205). x ≈ 1.7, alpha ≈ 1.26, expected kinematic dipole 0.0072, observed D = 0.01554, separation from the CMB dipole 27.8 degrees, about 4.9 sigma (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). Contested: a 2026 DESI analysis finds no significant deviation (A&A 2026, aa56955-25; arXiv:2510.23769)."
+  }
+}

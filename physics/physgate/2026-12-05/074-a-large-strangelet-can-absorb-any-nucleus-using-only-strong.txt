@@ -1,0 +1,3 @@
+prediction interval: [3.71484e-12, 1.17009e-9] joule
+FAIL units: heat released when a bulk strange lump absorbs one 56Fe atom and relaxes to its ground composition (bulk limit, per Result: strong-only absorption already lowers energy, weak decays bring it to e_S): Dimension(energy, E) vs Dimension(1)
+PHYS GATE FAILED

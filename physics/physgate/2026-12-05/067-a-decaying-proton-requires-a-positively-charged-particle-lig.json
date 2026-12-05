@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "m_p": {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "m_a": {"unit": "kilogram", "range": [0.0, 1.67262192647e-27]},
+    "m_b": {"unit": "kilogram", "range": [0.0, 1.67262192647e-27]},
+    "K":   {"unit": "joule", "range": [0.0, 1.5032776e-10]},
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "q_p": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_a": {"unit": "coulomb", "range": [1.602176634e-19, 3.204353268e-19]},
+    "q_b": {"unit": "coulomb", "range": [-1.602176634e-19, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "charge conservation in the baryon-violating proton decay p -> a + (rest); a is the positively charged product, q_b is the total charge of the other products",
+      "lhs": "q_p",
+      "rhs": "q_a + q_b"
+    },
+    {
+      "name": "energy conservation in the proton rest frame (kinematically allowed decay): rest energy = product rest energies + kinetic energy released K >= 0; m_b = summed mass of the other products >= 0",
+      "lhs": "m_p*c**2",
+      "rhs": "(m_a + m_b)*c**2 + K"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["q_b", "q_p - q_a"],
+      "eliminate": ["q_b"]
+    },
+    {
+      "claim": ["m_a", "m_p - m_b - K/c**2"],
+      "eliminate": ["m_a"]
+    }
+  ],
+  "prediction": {
+    "expr": "m_p - m_b - K/c**2",
+    "unit": "kilogram",
+    "standard_range": [9.1093837111e-31, 9.1093837167e-31],
+    "source": "Standard physics already contains a positively charged particle lighter than the proton: the positron. By CPT symmetry its mass equals the electron mass, m_e = 9.1093837139(28)e-31 kg (CODATA 2022, NIST, https://physics.nist.gov/cgi-bin/cuu/Value?me). PDG Review of Particle Physics (Navas et al., Phys. Rev. D 110, 030001 (2024)) bounds |m_e+ - m_e-|/m < 8e-9. The range given here is CODATA ±1 sigma. NOTE: the predicted interval [~ -1.67e-27, 1.67e-27] kg contains this range, so the gate should FAIL. The Result (some charged species is lighter than the proton) also holds when the hypothesis is false, so it does not tell the hypothesis apart from standard physics. The quantity that would tell them apart is the proton lifetime: tau/B(p -> e+ pi0) > 2.4e34 yr (Super-Kamiokande, arXiv:2010.16098). The Lean Result does not constrain the lifetime."
+  }
+}

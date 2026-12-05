@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.693147, 0.693148]},
+    "k_B": {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "T":   {"unit": "kelvin", "range": [295.0, 315.0]},
+    "E":   {"unit": "joule", "range": [2.823e-21, 3.015e-21]}
+  },
+  "equations": [
+    {"name": "intact_repertoire_self_loop (C1/E1: p(s|s) = 1)", "lhs": "P", "rhs": "1"},
+    {"name": "cut_repertoire_self_loop (C2/E2: noised input gives 1/2)", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic_difference_at_actual_state (Phi of self-copying bit, nats)", "lhs": "Phi", "rhs": "P*log(P/Q)"},
+    {"name": "landauer_cost_of_erasing_the_integrated_information", "lhs": "E", "rhs": "k_B*T*Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P", "Q"]},
+    {"claim": ["E", "k_B*T*log(2)"], "eliminate": ["E", "Phi", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "k_B*T*log(2)",
+    "unit": "joule",
+    "standard_range": [2.823e-21, 3.015e-21],
+    "source": "Landauer, IBM J. Res. Dev. 5, 183 (1961); Berut et al., Nature 483, 187 (2012), measured minimum erasure heat k_B T ln 2 for one bit at 295-315 K. HONESTY NOTE: IIT (Tononi 2004; Albantakis et al., PLoS Comput. Biol. 19, e1011465 (2023)) and the Lean Result concern only phenomenal facts (conscious/quantity/quality). Phi is a quantity computed from the TPM and has the same value whether or not the hypothesis is true. The only physical number available, the thermodynamic cost of the ln 2 nats of integrated information, is therefore identical under standard physics. Prediction and standard_range coincide, so this gate SHOULD FAIL: the hypothesis makes no prediction that differs from standard physics."
+  }
+}

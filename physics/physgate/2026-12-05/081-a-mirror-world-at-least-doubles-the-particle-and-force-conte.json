@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "T":            {"unit": "kelvin", "range": [2.7250, 2.7261]},
+    "Tm":           {"unit": "kelvin", "range": [0.027, 1.23]},
+    "x":            {"unit": "dimensionless", "range": [0.01, 0.45]},
+    "k_B":          {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "hbar":         {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":            {"unit": "meter/second", "range": [299792458, 299792458]},
+    "rho_gamma":    {"unit": "joule/meter**3", "range": [4.17e-14, 4.18e-14]},
+    "rho_gamma_m":  {"unit": "joule/meter**3", "range": [4.1e-22, 1.8e-15]},
+    "rho_nu_one":   {"unit": "joule/meter**3", "range": [9.4e-15, 9.6e-15]},
+    "rho_mirror":   {"unit": "joule/meter**3", "range": [7.0e-22, 3.1e-15]},
+    "DeltaNeff":    {"unit": "dimensionless", "range": [7.4e-8, 0.31]},
+    "N_SM":         {"unit": "dimensionless", "range": [3.0430, 3.0444]}
+  },
+  "equations": [
+    {"name": "mirror-to-ordinary photon temperature ratio (free parameter of the mirror model, x = T'/T)",
+     "lhs": "Tm", "rhs": "x*T"},
+    {"name": "ordinary CMB photon energy density (Stefan-Boltzmann, g=2)",
+     "lhs": "rho_gamma", "rhs": "(pi**2/15)*k_B**4*T**4/(hbar**3*c**3)"},
+    {"name": "mirror photon energy density: mirror twin of the photon, same g=2 (hypothesis: every ordinary particle has a twin)",
+     "lhs": "rho_gamma_m", "rhs": "(pi**2/15)*k_B**4*Tm**4/(hbar**3*c**3)"},
+    {"name": "mirror radiation = mirror photons + 3 mirror neutrino twins, each with T'_nu = (4/11)**(1/3) T' after mirror e+e- annihilation",
+     "lhs": "rho_mirror", "rhs": "rho_gamma_m*(1 + 3*(7/8)*(4/11)**(4/3))"},
+    {"name": "energy density of one ordinary neutrino species (standard instantaneous-decoupling normalisation of N_eff)",
+     "lhs": "rho_nu_one", "rhs": "(7/8)*(4/11)**(4/3)*rho_gamma"},
+    {"name": "extra effective neutrino number contributed by the mirror radiation (dark radiation)",
+     "lhs": "DeltaNeff", "rhs": "rho_mirror/rho_nu_one"}
+  ],
+  "derivations": [
+    {"claim": ["DeltaNeff", "x**4*((8/7)*(11/4)**(4/3) + 3)"],
+     "eliminate": ["rho_mirror", "rho_gamma_m", "rho_nu_one", "rho_gamma", "Tm"]}
+  ],
+  "prediction": {
+    "expr": "N_SM + x**4*((8/7)*(11/4)**(4/3) + 3)",
+    "unit": "dimensionless",
+    "standard_range": [3.0430, 3.0444],
+    "source": "Standard-Model N_eff with no dark radiation: 3.0440 +/- 0.0002, Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726; 3.0433-3.0440, Cielo, Escudero, Mangano, Pisanti, PRD 108 (2023) L121301, arXiv:2306.05460. Mirror-sector Delta N_eff ~ x^4 scaling and bound x <~ 0.2-0.45 from BBN/CMB: Berezhiani, Comelli, Villante, PLB 503 (2001) 362, arXiv:hep-ph/0008105; Planck 2018 VI, A&A 641 (2020) A6, arXiv:1807.06209 (N_eff = 2.99 +/- 0.17). The hypothesis puts no lower bound on x, so x is ranged down to 0.01; at small x the prediction converges on the standard value."
+  }
+}

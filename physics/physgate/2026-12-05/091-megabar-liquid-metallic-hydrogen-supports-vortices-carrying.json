@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "h":     {"unit": "kilogram*meter**2/second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "e":     {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176634e-19]},
+    "me":    {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "mp":    {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "ne":    {"unit": "1/meter**3", "range": [1.0e28, 1.6e30]},
+    "np":    {"unit": "1/meter**3", "range": [1.0e28, 1.6e30]},
+    "Phi0":  {"unit": "kilogram*meter**2/(second**2*ampere)", "range": [2.067833848e-15, 2.067833849e-15]},
+    "Phi_e": {"unit": "kilogram*meter**2/(second**2*ampere)", "range": [1.8e-15, 2.067833849e-15]}
+  },
+  "equations": [
+    {"name": "superconducting flux quantum (Cooper pair charge 2e)", "lhs": "Phi0", "rhs": "h/(2*e)"},
+    {"name": "two-component London model: flux of a vortex winding only the electron condensate phase (Babaev-Sudbo-Ashcroft)", "lhs": "Phi_e", "rhs": "Phi0*(ne/me)/(ne/me + np/mp)"}
+  ],
+  "derivations": [
+    {"claim": ["Phi_e/Phi0", "1/(1 + (np*me)/(ne*mp))"], "eliminate": ["Phi_e", "Phi0"]},
+    {"claim": ["Phi_e/Phi0", "(ne/me)/(ne/me + np/mp)"], "eliminate": ["Phi_e"]}
+  ],
+  "prediction": {
+    "expr": "1/(1 + (np*me)/(ne*mp))",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1.0],
+    "source": "If the hypothesis is false, protons do not condense and only electrons are superconducting. A vortex in which every electronic condensate phase winds once then carries exactly one flux quantum h/2e. Flux quantization was measured by Deaver & Fairbank, PRL 7, 43 (1961) and Doll & Nabauer, PRL 7, 51 (1961). The universality of h/2e across materials was shown to about 2e-16 by Tsai, Jain & Lukens, PRL 51, 316 (1983). The prediction comes from Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408, which gives a fraction of about mp/(mp+me) ≈ 0.99946 for equal densities. CODATA 2022 sets me, mp, h and e. Scope caveats: (1) the pair-density ranges are deliberately wide: up to a factor of 160 imbalance between the two condensates, with the upper end set by total number densities of about 4e29 to 1.6e30 m^-3 for rs ≈ 1.0 to 1.6 bohr at 0.4 to 1 TPa; (2) in a standard multiband electron superconductor, a vortex that winds only some electron bands can already carry a fraction of a flux quantum, so standard_range [1, 1] applies only to a vortex winding all the electron phases together; (3) the predicted interval, about [0.920, 0.9999966], is disjoint from [1, 1] by only about 3.4e-6 at its upper end."
+  }
+}

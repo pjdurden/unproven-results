@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":     {"unit": "kelvin", "range": [2.7250, 2.7260]},
+    "dT":     {"unit": "kelvin", "range": [3.3611e-3, 3.3631e-3]},
+    "vCMB":   {"unit": "meter/second", "range": [369600, 370040]},
+    "D":      {"unit": "dimensionless", "range": [0.0121, 0.0190]},
+    "x":      {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha":  {"unit": "dimensionless", "range": [1.20, 1.32]},
+    "K":      {"unit": "dimensionless", "range": [5.63, 6.06]},
+    "vMat":   {"unit": "meter/second", "range": [5.98e5, 1.013e6]},
+    "eps_lb": {"unit": "dimensionless", "range": [3.8e-4, 1.08e-3]}
+  },
+  "equations": [
+    {"name": "CMB kinematic temperature dipole (first order in v/c)", "lhs": "dT", "rhs": "T0*vCMB/c"},
+    {"name": "Ellis-Baldwin amplification factor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "Ellis-Baldwin number-count dipole from observer velocity relative to the matter frame", "lhs": "D", "rhs": "K*vMat/c"},
+    {"name": "Lower bound on the single-frame misfit floor eps = |vMat_vec - vCMB_vec|/(2c), by the reverse triangle inequality", "lhs": "eps_lb", "rhs": "(vMat - vCMB)/(2*c)"}
+  ],
+  "derivations": [
+    {"claim": ["vCMB", "c*dT/T0"], "eliminate": ["vCMB"]},
+    {"claim": ["vMat", "D*c/(2 + x*(1 + alpha))"], "eliminate": ["vMat", "K"]},
+    {"claim": ["eps_lb", "(D*c/(2 + x*(1 + alpha)) - c*dT/T0)/(2*c)"], "eliminate": ["eps_lb", "vMat", "K", "vCMB"]}
+  ],
+  "prediction": {
+    "expr": "D*c/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [340000, 400000],
+    "source": "Standard (cosmological principle holds): the matter rest frame coincides with the CMB frame, so the observer's speed relative to the matter frame equals v_CMB = 369.82 +/- 0.11 km/s (Planck Collaboration 2020, A&A 641, A1, 'Planck 2018 results. I'; dipole 3362.08 +/- 0.99 uK, T0 = 2.72548 +/- 0.00057 K from Fixsen 2009, ApJ 707, 916). The range is widened to +/-30 km/s to allow for residual LambdaCDM bulk flows on Gpc scales, which are of order 10 km/s or less. Prediction inputs: CatWISE2020 quasar count dipole D = 0.01554 with expected 0.0072 at 4.9 sigma, x = 1.7, alpha = 1.26 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). D range taken as about 2 sigma. Caveat: the evidence is contested; a DESI 2026 analysis (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant excess."
+  }
+}

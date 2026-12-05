@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "n":       {"unit": "dimensionless", "range": [1, 1]},
+    "Phi_max": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "Q_max":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "IIT identity (the hypothesis): the most experience a system can have equals the most integrated information it can have, in nats", "lhs": "Q_max", "rhs": "Phi_max"},
+    {"name": "Causal-marginalisation ceiling (a math theorem, true whether or not IIT holds): Phi <= n^2 ln 2 for n binary elements", "lhs": "Phi_max", "rhs": "n**2*log(2)"}
+  ],
+  "derivations": [
+    {"claim": ["Q_max", "n**2*log(2)"], "eliminate": ["Phi_max"]}
+  ],
+  "prediction": {
+    "expr": "n**2*log(2)",
+    "unit": "dimensionless",
+    "standard_range": [0, 1e300],
+    "source": "Standard physics has no observable called 'quantity of experience' and puts no limit on it. In the Lean file it is a free field of World, and the counterexample world wBig gives a 1-element system 2 nats, which is above 1^2 ln 2. So with the hypothesis false the allowed range is [0, +inf), written here as [0, 1e300] because the checker needs finite numbers. The bound Phi <= n^2 ln 2 does not depend on the hypothesis. It follows from the definitions of Phi in Albantakis et al. 2023, 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465, doi:10.1371/journal.pcbi.1011465. Standard physics has no account that fixes experiential quantities from physical ones: Chalmers 1995, 'Facing up to the problem of consciousness', J. Consciousness Studies 2(3):200-219. The predicted interval [0.693, 0.693] lies inside the standard range, so this gate should FAIL. The result makes no physical prediction that differs from standard physics, and nothing measurable tells the two apart."
+  }
+}

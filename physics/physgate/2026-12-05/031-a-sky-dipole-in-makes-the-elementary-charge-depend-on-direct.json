@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":           {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":        {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":        {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":      {"unit": "dimensionless", "range": [7.29732e-3, 7.29736e-3]},
+    "A":           {"unit": "dimensionless", "range": [0.6e-5, 1.6e-5]},
+    "alpha_plus":  {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_minus": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "e_plus":      {"unit": "coulomb", "range": [1.60215e-19, 1.60220e-19]},
+    "e_minus":     {"unit": "coulomb", "range": [1.60215e-19, 1.60220e-19]},
+    "K":           {"unit": "coulomb**2", "range": [5.1338e-38, 5.1341e-38]}
+  },
+  "equations": [
+    {"name": "dipole_toward_axis (hypothesis, n = d, cos(theta) = 1)", "lhs": "alpha_plus", "rhs": "alpha0*(1 + A)"},
+    {"name": "dipole_away_from_axis (hypothesis, n = -d, cos(theta) = -1)", "lhs": "alpha_minus", "rhs": "alpha0*(1 - A)"},
+    {"name": "fine_structure_definition_plus", "lhs": "alpha_plus", "rhs": "e_plus**2/(4*pi*eps0*hbar*c)"},
+    {"name": "fine_structure_definition_minus", "lhs": "alpha_minus", "rhs": "e_minus**2/(4*pi*eps0*hbar*c)"},
+    {"name": "antipodal_charge_square_sum", "lhs": "K", "rhs": "e_plus**2 + e_minus**2"}
+  ],
+  "derivations": [
+    {"claim": ["K", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["K", "e_plus", "e_minus", "alpha_plus", "alpha_minus"]},
+    {"claim": ["e_plus**2 - e_minus**2", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["K", "e_plus", "e_minus", "alpha_plus", "alpha_minus"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*eps0*hbar*c*alpha0*A",
+    "unit": "coulomb**2",
+    "standard_range": [0, 0],
+    "source": "In standard physics α is the same in every direction, so e(d)^2 - e(-d)^2 = 0 exactly. Since the 2019 SI redefinition, e = 1.602176634e-19 C is an exact constant: CODATA 2022, Mohr et al., Rev. Mod. Phys. 97, 025002 (2025), which also gives eps0 = 8.8541878188(14)e-12 F/m and alpha = 7.2973525643(11)e-3. The dipole amplitude A = (1.10 ± 0.25)e-5, here widened to about ±2σ, and the monopole offset in alpha0 come from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907."
+  }
+}

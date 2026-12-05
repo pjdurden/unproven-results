@@ -1,0 +1,5 @@
+prediction interval: [5.24564e-56, 6.39925e-51] 1/meter**2
+FAIL algebra: derivation 1 does not follow: Lambda = alpha/sqrt(V4)
+FAIL algebra: derivation 2 does not follow: Lambda = alpha*H0**2/(c**2*sqrt(f_V))
+FAIL prediction [5.24564e-56, 6.39925e-51] overlaps standard physics [1e-52, 1.35e-52]: not testable against it
+PHYS GATE FAILED

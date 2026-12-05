@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 2.9e-20]}
+  },
+  "equations": [
+    {"name": "compositeness size: a bound state of preons with binding/contact scale Lambda has spatial extent of order hbar*c/Lambda (Lean: radius ~ 1/Lambda, radius = 0 iff elementary)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["r*Lambda", "hbar*c"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are pointlike elementary fields with zero intrinsic radius, so standard physics allows only 0. See PDG, S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), review 'Searches for Quark and Lepton Compositeness'. Lambda ranges from 7 TeV, the early-LHC dimuon contact-interaction bound (PHENO2012, https://indico.cern.ch/event/156307/contributions/211030/attachments/170747/240648/PHENO2012.pdf), up to the Planck energy of 1.22e19 GeV (CODATA 2018). Caveat: the relation r ~ hbar*c/Lambda only fixes the order of magnitude. The Lean Result (a preon species counted at least 3 times) is combinatorial and gives no number. This prediction comes from the hypothesis's compositeness clause through the World.pointlike_iff field, not from Result. Current direct limits put r below about 1e-19 to 1e-20 m, so the low-Lambda end is already constrained."
+  }
+}

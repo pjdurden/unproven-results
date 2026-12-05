@@ -1,0 +1,3 @@
+prediction interval: [-1.67262e-27, 1.67262e-27] kilogram
+FAIL prediction [-1.67262e-27, 1.67262e-27] overlaps standard physics [9.1093837111e-31, 9.1093837167e-31]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 2.9e-20]},
+    "q_T":    {"unit": "coulomb", "range": [5.340588780e-20, 5.340588781e-20]},
+    "q_V":    {"unit": "coulomb", "range": [0, 0]},
+    "q_Tbar": {"unit": "coulomb", "range": [-5.340588781e-20, -5.340588780e-20]},
+    "q_Vbar": {"unit": "coulomb", "range": [0, 0]},
+    "Q_u":    {"unit": "coulomb", "range": [1.068117756e-19, 1.068117757e-19]},
+    "Q_d":    {"unit": "coulomb", "range": [-5.340588781e-20, -5.340588780e-20]},
+    "Q_e":    {"unit": "coulomb", "range": [-1.602176635e-19, -1.602176633e-19]},
+    "Q_nu":   {"unit": "coulomb", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "rishon T charge (hypothesis witness)", "lhs": "q_T", "rhs": "e/3"},
+    {"name": "rishon V charge (hypothesis witness)", "lhs": "q_V", "rhs": "0"},
+    {"name": "anti-T charge", "lhs": "q_Tbar", "rhs": "-q_T"},
+    {"name": "anti-V charge", "lhs": "q_Vbar", "rhs": "-q_V"},
+    {"name": "up quark = TTV, charge additive", "lhs": "Q_u", "rhs": "2*q_T + q_V"},
+    {"name": "down quark = Tbar Vbar Vbar, charge additive", "lhs": "Q_d", "rhs": "q_Tbar + 2*q_Vbar"},
+    {"name": "electron = Tbar Tbar Tbar, charge additive", "lhs": "Q_e", "rhs": "3*q_Tbar"},
+    {"name": "neutrino = Vbar Vbar Vbar, charge additive", "lhs": "Q_nu", "rhs": "3*q_Vbar"},
+    {"name": "composite size set by compositeness scale (hypothesis: nonzero radius)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["Q_u", "2*e/3"], "eliminate": ["q_T", "q_V"]},
+    {"claim": ["Q_d", "-e/3"], "eliminate": ["q_Tbar", "q_Vbar", "q_T", "q_V"]},
+    {"claim": ["Q_e", "-e"], "eliminate": ["q_Tbar", "q_T"]},
+    {"claim": ["Q_nu", "0"], "eliminate": ["q_Vbar", "q_V"]},
+    {"claim": ["r*Lambda", "hbar*c"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model: quarks and leptons are pointlike elementary fields (radius exactly 0, no contact interactions); see Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01 (and 2024 update), review 'Searches for Quark and Lepton Compositeness'. Lambda lower bound 7 TeV (1.1215e-6 J) from early LHC dimuon contact-interaction limits (CMS, PHENO 2012, https://indico.cern.ch/event/156307/contributions/211030/attachments/170747/240648/PHENO2012.pdf); current ATLAS 139 fb^-1 dilepton limits are stronger (Lambda > ~20-35 TeV, JHEP 11 (2020) 005), so 7 TeV is a conservative lower bound. Upper bound on Lambda is the Planck energy 1.9561e9 J (CODATA 2018), a modelling assumption that no compositeness scale lies above it; r then spans 1.6e-35 m (Planck length) to 2.8e-20 m. The Lean Result itself (a constituent-conserving rearrangement exists) is combinatorial and fixes no number, so the testable quantity here is the nonzero size the hypothesis requires (pointlike_iff: composite iff radius > 0)."
+  }
+}

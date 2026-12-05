@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [9.94e30, 1.99e32]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.0, 1.5]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [3.6e55, 1.5e58]},
+    "S_rad": {"unit": "joule/kelvin", "range": [3.6e55, 2.2e58]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the black hole at formation (M = 5 to 100 solar masses, stellar-collapse range)",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (information loss): the final radiation stays in the thermal mixed state. Its fine-grained von Neumann entropy equals its coarse-grained entropy, which is beta times S_BH. beta is between 1 and about 1.5 for emission of massless quanta into vacuum.",
+      "lhs": "S_rad",
+      "rhs": "beta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "4*pi*beta*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*beta*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Standard physics here means unitary evaporation. A pure collapsing state ends as pure radiation, so the fine-grained entropy of the radiation after complete evaporation is 0 (Page curve). Sources: D. N. Page, Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, A. Tajdini, Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. Range of beta: W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982); D. N. Page, Phys. Rev. D 13, 198 (1976). CAVEAT: the fine-grained entropy of the full radiation is not measurable with any foreseeable experiment, because it needs every Hawking quantum from a complete evaporation, and a stellar-mass black hole takes about 1e67 years or more to evaporate. So passing this gate shows the two scenarios differ in principle. It does not show the hypothesis can be tested, which matches its stated 'currently untestable' status."
+  }
+}
