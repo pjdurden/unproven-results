@@ -1,0 +1,3 @@
+prediction interval: [5.11099e-20, 5.1111e-19] meter
+FAIL algebra: derivation 1 does not follow: ell**2 = hbar*G*N/c**3
+PHYS GATE FAILED

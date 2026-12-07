@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "T":     {"unit": "second", "range": [4.34e17, 4.36e17]},
+    "tau":   {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "Gamma": {"unit": "1/(meter**3*second)", "range": [3.7e-616, 3.8e-608]},
+    "N":     {"unit": "dimensionless", "range": [3.0e-520, 4.0e-512]}
+  },
+  "equations": [
+    {"name": "lifetime_definition: one expected bubble in a past light-cone four-volume c^3*tau^4 (Lean: Gamma*tau^4 = 1 with c = 1)", "lhs": "Gamma*c**3*tau**4", "rhs": "1"},
+    {"name": "expected_bubbles_in_our_past_light_cone over the age of the universe T", "lhs": "N", "rhs": "Gamma*c**3*T**4"}
+  ],
+  "derivations": [
+    {"claim": ["N", "T**4/tau**4"], "eliminate": ["Gamma"]}
+  ],
+  "prediction": {
+    "expr": "4*log(T/tau, 10)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e300, 0.0],
+    "source": "Predicted quantity is log10 of the expected number of true-vacuum bubbles nucleated in our past light cone, log10(N) = 4*log10(T/tau), which comes out at about -519.5 to -511.4. T is the age of the universe, 13.787 +/- 0.020 Gyr (Planck 2018 VI, arXiv:1807.06209), converted with the Julian year of 31557600 s. tau = 1e138 to 1e140 yr is the hypothesis's own window (Andreassen, Frost, Schwartz, PRD 97, 056006 (2018), arXiv:1707.08124). If the hypothesis is false, standard physics allows these cases. (a) The electroweak vacuum is absolutely stable, so Gamma = 0, N = 0 and log10 N = -infinity. That is still allowed within about 3 sigma of the m_t and alpha_s uncertainties (Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536; PDG 2024 top-quark mass review). (b) New physics below the Planck scale changes Gamma in either direction. The only observational limit is that no bubble has reached us, so N <~ 1 and log10 N <= 0. So the honest standard range is (-infinity, 0], written here with -1e300 standing in for -infinity. It contains the predicted interval. The gate should therefore FAIL: no bubble count we could observe tells the hypothesis apart from standard physics. The real tests are indirect, through m_t, alpha_s and m_h. Note: Gamma and N are given only as symbol ranges and are not used in the prediction. Their values (~1e-612 1/(m^3 s) and ~1e-516) fall below IEEE double range, so the prediction is written in log form to stay finite under floating-point interval arithmetic."
+  }
+}

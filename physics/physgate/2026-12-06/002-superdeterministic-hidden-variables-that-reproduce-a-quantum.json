@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "V":    {"unit": "dimensionless", "range": [0.80, 1.0]},
+    "a":    {"unit": "dimensionless", "range": [-0.001, 0.001]},
+    "ap":   {"unit": "dimensionless", "range": [1.5698, 1.5718]},
+    "b":    {"unit": "dimensionless", "range": [0.7844, 0.7864]},
+    "bp":   {"unit": "dimensionless", "range": [-0.7864, -0.7844]},
+    "E_ab":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":    {"unit": "dimensionless", "range": [-2.8285, 2.8285]}
+  },
+  "equations": [
+    {"name": "superdeterminism reproduces quantum statistics (QuantumStatistics clause): Phi+ correlation, setting pair (a,b), with visibility V", "lhs": "E_ab", "rhs": "V*cos(a - b)"},
+    {"name": "quantum correlation, setting pair (a,b')", "lhs": "E_abp", "rhs": "V*cos(a - bp)"},
+    {"name": "quantum correlation, setting pair (a',b)", "lhs": "E_apb", "rhs": "V*cos(ap - b)"},
+    {"name": "quantum correlation, setting pair (a',b')", "lhs": "E_apbp", "rhs": "V*cos(ap - bp)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "E_ab + E_abp + E_apb - E_apbp"},
+    {"name": "Alice second setting, optimal CHSH geometry", "lhs": "ap", "rhs": "a + pi/2"},
+    {"name": "Bob first setting, optimal CHSH geometry", "lhs": "b", "rhs": "a + pi/4"},
+    {"name": "Bob second setting, optimal CHSH geometry", "lhs": "bp", "rhs": "a - pi/4"}
+  ],
+  "derivations": [
+    {"claim": ["S", "V*(cos(a - b) + cos(a - bp) + cos(ap - b) - cos(ap - bp))"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]},
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp", "ap", "b", "bp"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [-2.8285, 2.8285],
+    "source": "Standard QM bounds the CHSH value by the Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Loophole-free measurements agree with QM, e.g. S = 2.42 +/- 0.20 (Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949), which is why V is given the range [0.80, 1.0]. HONEST NOTE: the hypothesis includes the QuantumStatistics clause, so superdeterminism reproduces the quantum prediction exactly. The predicted interval [2.26, 2.83] is therefore INSIDE standard_range, and this gate should FAIL. The Lean result (a hidden variable that reproduces a quantum CHSH violation cannot be a function of the settings) limits how such models can be built. It does not predict a measurable departure from standard quantum mechanics, so no constant values can honestly produce disjoint intervals."
+  }
+}

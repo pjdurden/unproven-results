@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "m":  {"unit": "joule", "range": [2.0041e-8, 2.0077e-8]},
+    "M":  {"unit": "joule", "range": [1.602e-7, 1.6022e-5]},
+    "p2": {"unit": "joule**2", "range": [1.0e-12, 1.0e-4]},
+    "D":  {"unit": "1/joule**2", "range": [1.0e-20, 1.0e12]},
+    "Z":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "r":  {"unit": "dimensionless", "range": [-1.0e6, -1.0e-6]},
+    "A":  {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "canonical_light_pole_residue (light pole normalized to residue 1, as in the Lean World)", "lhs": "Z", "rhs": "1"},
+    {"name": "lee_wick_euclidean_propagator (light Higgs pole m plus heavy partner pole M with residue r, masses as rest energies)", "lhs": "D", "rhs": "Z/(p2 + m**2) + r/(p2 + M**2)"},
+    {"name": "uv_coefficient (lim p2*D as p2 -> infinity equals sum of residues)", "lhs": "A", "rhs": "Z + r"},
+    {"name": "uv_finiteness (hypothesis: p2*D -> 0, improved power counting)", "lhs": "A", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["r", "-Z"], "eliminate": ["A"]},
+    {"claim": ["r", "-1"], "eliminate": ["A", "Z"]},
+    {"claim": ["D", "(M**2 - m**2)/((p2 + m**2)*(p2 + M**2))"], "eliminate": ["A", "r", "Z"]}
+  ],
+  "prediction": {
+    "expr": "A - Z",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e300],
+    "source": "Kallen-Lehmann spectral representation: G. Kallen, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I (CUP 1995), Sec. 10.7, eqs. 10.7.16-10.7.20. In a Hilbert space with positive norm, every spectral weight is non-negative (rho(mu^2) >= 0, 0 <= Z <= 1). So the residue of any heavy pole in a scalar propagator, relative to the light pole, must be >= 0 and has no finite upper bound. The Lee-Wick partner residue r = -1 (Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845) is excluded by that range. Higgs mass 125.20 +/- 0.11 GeV is from PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001). The partner-mass range of 1-100 TeV is an assumption: no LHC observation sets the lower end, and naturalness sets the upper end."
+  }
+}

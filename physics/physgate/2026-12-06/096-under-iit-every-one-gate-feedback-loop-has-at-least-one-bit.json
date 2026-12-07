@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "P":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "m_on":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "m_off": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "Q":     {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "E":     {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "cut mechanism: the severed self-loop input is replaced by uniform noise, so it averages the mechanism over both inputs (cutMech, n=1)", "lhs": "Q", "rhs": "(m_on + m_off)/2"},
+    {"name": "intrinsic difference at the target state, where the intact cause/effect repertoire is P (deterministic, bijective one-gate dynamics)", "lhs": "Phi", "rhs": "P*log(P/Q)"},
+    {"name": "hypothesis (IIT): the quantity of experience equals Phi", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "(m_on + m_off)/2"], "eliminate": []},
+    {"claim": ["Phi", "P*log(2*P/(m_on + m_off))"], "eliminate": ["Q"]},
+    {"claim": ["E", "P*log(2*P/(m_on + m_off))"], "eliminate": ["Q", "Phi"]}
+  ],
+  "prediction": {
+    "expr": "P*log(2*P/(m_on + m_off))",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805, 0.6931471806],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0: Formulating the properties of phenomenal existence in physical terms', PLOS Comput. Biol. 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465. Phi is a function of the TPM alone, so a one-gate latch or NOT loop has Phi = ln 2 nats (one bit) whether or not IIT is true. The hypothesis does not change any measurable physical quantity. It only identifies experience with Phi, and standard physics has no observable for 'quantity of experience'. The honest standard range is therefore the same ln 2. The prediction interval overlaps it, so this gate SHOULD FAIL: the result makes no physics prediction that differs from standard physics."
+  }
+}

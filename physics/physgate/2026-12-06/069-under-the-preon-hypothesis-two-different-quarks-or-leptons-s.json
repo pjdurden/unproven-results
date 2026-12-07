@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.602176634e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.616e-35, 1.974e-20]}
+  },
+  "equations": [
+    {"name": "compositeness radius: a bound state of preons has spatial extent set by the inverse compositeness scale (World.radius ~ 1/Lambda, nonzero iff content has >= 2 constituents)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["r*Lambda", "hbar*c"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are elementary and pointlike: their radius is exactly 0 (the Lean elementaryWorld has radius 0 iff a single basic field). Experimental status: PDG 2024 (Navas et al., Phys. Rev. D 110, 030001), review 'Searches for Quark and Lepton Compositeness'; ATLAS dilepton contact-interaction limits Lambda > ~20-35 TeV (ATLAS Collaboration, JHEP 11 (2020) 005); LHC 2012 dimuon Lambda > ~7 TeV (PHENO2012, indico.cern.ch/event/156307). Lambda range used here: lower end 10 TeV (conservative, below current limits); upper end the Planck energy 1.9561e9 J (~1.22e19 GeV), where any compositeness scale must lie. CAVEAT: the hypothesis only predicts r > 0 and does not fix Lambda. Experiments only probe r up to about 1e-20 to 1e-19 m, so most of the predicted interval (down to 1.6e-35 m) cannot be told apart from 0 by experiment. The interval is disjoint from 0 in principle, but the hypothesis is not falsifiable over its whole range."
+  }
+}

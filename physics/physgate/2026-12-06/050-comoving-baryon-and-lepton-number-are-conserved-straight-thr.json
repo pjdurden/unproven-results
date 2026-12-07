@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "a_plus":  {"unit": "dimensionless", "range": [1e-30, 1.0]},
+    "a_minus": {"unit": "dimensionless", "range": [-1.0, -1e-30]},
+    "K0":      {"unit": "1/meter**3", "range": [0.247, 0.255]},
+    "Q_plus":  {"unit": "1/meter**3", "range": [0.247, 2.55e89]},
+    "Q_minus": {"unit": "1/meter**3", "range": [-2.55e89, -0.247]},
+    "K_plus":  {"unit": "1/meter**3", "range": [0.247, 0.255]},
+    "K_minus": {"unit": "1/meter**3", "range": [0.247, 0.255]},
+    "m_N":     {"unit": "kilogram", "range": [8.0e-19, 9.1e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis_odd_scale_factor (a(-tau) = -a(tau))", "lhs": "a_minus", "rhs": "-a_plus"},
+    {"name": "hypothesis_antimatter_mirror + CPT charge flip (Q(-tau) = -Q(tau))", "lhs": "Q_minus", "rhs": "-Q_plus"},
+    {"name": "comoving_charge_after_bang", "lhs": "K_plus", "rhs": "a_plus**3 * Q_plus"},
+    {"name": "comoving_charge_before_bang", "lhs": "K_minus", "rhs": "a_minus**3 * Q_minus"},
+    {"name": "conservation_after_bang (comoving baryon density, a0=1, Planck 2018 Omega_b h^2 = 0.02237 -> n_b0 ~ 0.251 m^-3)", "lhs": "K_plus", "rhs": "K0"}
+  ],
+  "derivations": [
+    {"claim": ["a_minus**3", "-a_plus**3"], "eliminate": ["a_minus"]},
+    {"claim": ["a_minus**3 * Q_minus", "a_plus**3 * Q_plus"], "eliminate": ["a_minus", "Q_minus"]},
+    {"claim": ["K_minus", "K0"], "eliminate": ["a_minus", "Q_minus", "K_minus", "K_plus", "Q_plus"]}
+  ],
+  "prediction": {
+    "expr": "m_N",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Boyle, Finn & Turok, PRL 121, 251301 (2018), arXiv:1803.08928, give the testable number of this hypothesis as a dark-matter right-handed neutrino of mass m_N ~ 4.8e8 GeV/c^2 = 8.56e-19 kg. The derived Result (comoving baryon and lepton number stay the same through the Bang) has no observable counterpart in standard LambdaCDM, which has no tau<0 branch. So the only number that can be compared is m_N. Standard physics, without the hypothesis, allows particle dark matter from ~1e-22 eV/c^2 (fuzzy-DM floor; Hu, Barkana & Gruzinov, PRL 85, 1158 (2000)) up to about the Planck mass (2.18e-8 kg; CODATA 2018). See PDG 2024 Review of Particle Physics, 'Dark Matter' review (Baudis & Profumo), Phys. Rev. D 110, 030001 (2024). The predicted interval lies inside this range, so the gate should FAIL the disjointness check: the predicted mass does not tell this hypothesis apart from standard physics."
+  }
+}

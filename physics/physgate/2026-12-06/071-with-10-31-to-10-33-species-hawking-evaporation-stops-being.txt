@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: Lambda**2 = hbar*c**5/(G*N)
+FAIL algebra: derivation 2 does not follow: M**2 = N*hbar*c/(64*pi**2*G)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "Gaa": {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "Gbb": {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "x":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "y":   {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "clause (ii): complex Gram rank <= 1, so det of Hermitian 2x2 Gram is 0, with G(a,b)=x+iy and G(b,a)=x-iy", "lhs": "Gaa*Gbb", "rhs": "x**2 + y**2"},
+    {"name": "clause (iii): real Gram (Re G) rank <= 1, so its det is 0, with Re G(a,b)=Re G(b,a)=x", "lhs": "Gaa*Gbb", "rhs": "x**2"}
+  ],
+  "derivations": [
+    {"claim": ["y**2", "0"], "eliminate": ["Gaa"]},
+    {"claim": ["x**2", "Gaa*Gbb"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "y/sqrt(Gaa*Gbb)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Cauchy-Schwarz bound |G(a,b)| <= sqrt(G(a,a)G(b,b)) for any positive semidefinite inner product. With the hypothesis false (e.g. the perturbative closed-universe Hilbert space, or the complex one-dimensional counterexample G(0,1) = -i in the Lean file), the normalized imaginary overlap Im G(a,b)/sqrt(G(a,a)G(b,b)) can take any value in [-1, 1]. Harlow, Usatyuk & Zhao, 'Quantum mechanics and observers for gravity in a closed universe', arXiv:2501.02359 (2025). HONEST NOTE: the hypothesis predicts 0, which lies inside the standard range, so this spec is expected to FAIL the disjointness check. The result is a purely mathematical constraint on nonperturbative overlaps of the closed universe, which no observer inside can access. The only physical consequence given in the source is an observer-relative error of order exp(-N), with N ~ 1e23 or more degrees of freedom. That is numerically 0 and can't be told apart from standard quantum mechanics. No measured SI constant enters, and no testable deviation exists (status: currently untestable)."
+  }
+}

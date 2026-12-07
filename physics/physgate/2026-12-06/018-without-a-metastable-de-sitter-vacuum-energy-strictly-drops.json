@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "lambda": {
+      "unit": "dimensionless",
+      "range": [0.0, 0.6]
+    },
+    "V": {
+      "unit": "joule/meter**3",
+      "range": [5.0e-10, 5.6e-10]
+    },
+    "K": {
+      "unit": "joule/meter**3",
+      "range": [0.0, 3.6e-11]
+    },
+    "w": {
+      "unit": "dimensionless",
+      "range": [-1.0, 1.0]
+    }
+  },
+  "equations": [
+    {
+      "name": "equation of state of a homogeneous scalar field: w = (K - V)/(K + V), with K = phidot^2/2 the kinetic energy density and V the potential energy density",
+      "lhs": "w * (K + V)",
+      "rhs": "K - V"
+    },
+    {
+      "name": "scalar-dominated attractor for slope lambda = Mpl*|grad V|/V (de Sitter conjecture: lambda >= c > 0): K/V = lambda^2/(6 - lambda^2)",
+      "lhs": "K * (6 - lambda**2)",
+      "rhs": "lambda**2 * V"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["w", "-1 + lambda**2/3"],
+      "eliminate": ["K"]
+    }
+  ],
+  "prediction": {
+    "expr": "-1 + lambda**2/3",
+    "unit": "dimensionless",
+    "standard_range": [-1.092, -0.964],
+    "source": "Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209, Sec. 7.4: constant w = -1.028 +/- 0.032 (Planck TT,TE,EE+lowE+lensing+SNe+BAO); 2-sigma range shown. Standard LambdaCDM (metastable dS vacuum allowed) gives w = -1 exactly, and that value lies inside this range. Range of V: rho_DE = Omega_Lambda*rho_crit*c^2 with Omega_Lambda = 0.685 +/- 0.007 and H0 = 67.4 +/- 0.5 km/s/Mpc (same paper). Upper bound lambda < 0.6: Agrawal, Obied, Steinhardt, Vafa, PLB 784 (2018) 271, arXiv:1806.09718. Lower bound 0: Obied et al., arXiv:1806.08362, only require c > 0 of order one and derive no numerical floor. The Lean Result is also purely qualitative: it forbids positive-energy local minima but allows any nonzero gradient. So honest interval arithmetic gives w in [-1, -0.88], which overlaps standard_range at w = -1, and this gate is expected to FAIL. The hypothesis does not by itself predict a number that excludes standard physics. Separation would need a stated lower bound on c, e.g. c >= 0.3 gives w >= -0.97, and that bound is an extra assumption."
+  }
+}

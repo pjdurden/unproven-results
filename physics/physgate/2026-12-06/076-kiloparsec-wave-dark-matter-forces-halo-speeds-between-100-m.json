@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "m":    {"unit": "kilogram", "range": [1.782661921e-58, 1.782661921e-56]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1, 299792458]}
+  },
+  "equations": [
+    {"name": "mass_from_eV (m c^2 = m_eV * eV)", "lhs": "m", "rhs": "m_eV*eV/c**2"},
+    {"name": "nonrelativistic de Broglie wavelength", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"}
+  ],
+  "derivations": [
+    {"claim": ["lam", "2*pi*hbar*c**2/(m_eV*eV*v)"], "eliminate": ["m"]},
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"], "eliminate": ["m", "v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [2.0e3, 1.5e6],
+    "source": "Observed velocity dispersions of dark-matter-dominated systems in standard LCDM span about 2-4 km/s in the faintest dwarf galaxies (e.g. Segue 1, sigma = 3.7 km/s; Simon et al. 2011, ApJ 733, 46, arXiv:1007.4198; review: Simon 2019, ARA&A 57, 375, arXiv:1901.05465) up to about 1000-1500 km/s in rich galaxy clusters (Girardi et al. 1993, ApJ 404, 38; Coma sigma ~ 1000 km/s). NOTE: the predicted interval [~1.2e2, ~1.2e6] m/s overlaps this range, so the gate should FAIL. The Lean Result is a self-consistency bound (halo particles are non-relativistic), not a prediction that differs from standard physics."
+  }
+}

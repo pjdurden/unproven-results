@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":    {"unit": "kelvin", "range": [2.72491, 2.72605]},
+    "dT":    {"unit": "kelvin", "range": [3.36109e-3, 3.36307e-3]},
+    "vCMB":  {"unit": "meter/second", "range": [3.6971e5, 3.6993e5]},
+    "vMat":  {"unit": "meter/second", "range": [7.0e5, 8.9e5]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "D":     {"unit": "dimensionless", "range": [0.0, 0.05]},
+    "R":     {"unit": "dimensionless", "range": [-0.05, 0.05]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic_dipole", "lhs": "dT/T0", "rhs": "vCMB/c"},
+    {"name": "ellis_baldwin_count_dipole", "lhs": "D", "rhs": "(2 + x*(1 + alpha))*vMat/c"},
+    {"name": "residual_dipole_def", "lhs": "R", "rhs": "D - (2 + x*(1 + alpha))*dT/T0"}
+  ],
+  "derivations": [
+    {"claim": ["R", "(2 + x*(1 + alpha))*(vMat - vCMB)/c"], "eliminate": ["D", "dT"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0055, 0.0090],
+    "source": "Standard (cosmological principle holds, vMat = vCMB): kinematic Ellis-Baldwin dipole D_kin = (2 + x(1+alpha)) vCMB/c with vCMB = 369.82 +/- 0.11 km/s (Planck 2018 results I, A&A 641, A1, 2020, arXiv:1807.06205), T0 = 2.72548 +/- 0.00057 K (Fixsen 2009, ApJ 707, 916), and quasar-sample x ~ 1.7, alpha ~ 1.26 giving D_kin ~ 0.0072 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). The range widens this by the x, alpha ranges used here plus about 1e-3 for the clustering/local-structure dipole (Tiwari & Nusser 2016, JCAP 03, 062). CAVEAT: the hypothesis does not fix vMat. Its range [700, 890] km/s comes from converting the Secrest et al. 2021 measured quasar dipole (D = 0.01554) back into a velocity. So this gate restates that measured excess and is not an independent prediction. The DESI 2026 analysis (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant excess over D_kin, which would put the true value inside standard_range."
+  }
+}

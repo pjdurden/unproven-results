@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "m_P":     {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "t_P":     {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "m0":      {"unit": "kilogram", "range": [2.176410e-2, 1.73e11]},
+    "t_evap":  {"unit": "second", "range": [8.67e-22, 4.357e17]},
+    "m_rem":   {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "f":       {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [3.565e-22, 1.0696e-21]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [3.565e-24, 1.0696e-21]},
+    "n_rem":   {"unit": "1/meter**3", "range": [1.63e-17, 4.92e-14]}
+  },
+  "equations": [
+    {"name": "hawking_evaporation_time", "lhs": "t_evap", "rhs": "5120*pi*t_P*(m0/m_P)**3"},
+    {"name": "remnant_mass_density", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "remnant_dark_matter_fraction", "lhs": "rho_rem", "rhs": "f*rho_DM"}
+  ],
+  "derivations": [
+    {"claim": ["n_rem", "f*rho_DM/m_rem"], "eliminate": ["rho_rem"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM/m_rem",
+    "unit": "1/meter**3",
+    "standard_range": [1.8e-42, 6.0e36],
+    "source": "Local number density of dark-matter constituents, n = rho_DM,local / m_DM. Local density 0.2-0.6 GeV/cm^3: J. I. Read, J. Phys. G 41, 063101 (2014), arXiv:1404.1938. With standard physics (no white-hole remnants), the dark-matter constituent mass is allowed from about 1e-22 eV (1.78e-58 kg; fuzzy DM, Hui, Ostriker, Tremaine & Witten, Phys. Rev. D 95, 043541 (2017), arXiv:1610.08297) up to the asteroid-mass PBH window, which can be all of the dark matter, at about 1e20 kg (Carr & Kuhnel, Annu. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838). Planck-mass non-remnant dark matter is also allowed (Garny, Sandora & Sloth, Phys. Rev. Lett. 116, 101302 (2016), arXiv:1511.03278). HONEST NOTE: the predicted interval [~1.6e-17, ~4.9e-14] m^-3 lies INSIDE this standard range, so this gate should FAIL. Particles of 1 to 10 Planck masses that interact only through gravity cannot be told apart from other allowed Planck-scale dark matter by this number."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "h":     {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_e":   {"unit": "kilogram", "range": [9.1093837110e-31, 9.1093837168e-31]},
+    "m_p":   {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "rho_e": {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "rho_p": {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "a":     {"unit": "1/(kilogram*meter**3)", "range": [1.0977e57, 1.0978e60]},
+    "b":     {"unit": "1/(kilogram*meter**3)", "range": [5.978e53, 5.979e56]},
+    "G":     {"unit": "1/(kilogram*meter**3)", "range": [5.0e53, 6.0e56]},
+    "Phi_0": {"unit": "weber", "range": [2.067833848e-15, 2.067833849e-15]},
+    "Phi_p": {"unit": "weber", "range": [1.0e-21, 1.0e-15]}
+  },
+  "equations": [
+    {"name": "electron phase stiffness (condensate density over mass)", "lhs": "a", "rhs": "rho_e/m_e"},
+    {"name": "proton phase stiffness (condensate density over mass)", "lhs": "b", "rhs": "rho_p/m_p"},
+    {"name": "neutral (superfluid) mode stiffness of two-component charged condensate (Lean neutralStiffness)", "lhs": "G", "rhs": "a*b/(a + b)"},
+    {"name": "superconducting flux quantum for charge-2e pairs", "lhs": "Phi_0", "rhs": "h/(2*e)"},
+    {"name": "flux of a vortex with 2*pi winding in the proton condensate only (Babaev 2002 fractional flux)", "lhs": "Phi_p", "rhs": "Phi_0*b/(a + b)"}
+  ],
+  "derivations": [
+    {"claim": ["a - G", "a**2/(a + b)"], "eliminate": ["G"]},
+    {"claim": ["b - G", "b**2/(a + b)"], "eliminate": ["G"]},
+    {"claim": ["Phi_p", "Phi_0*G/a"], "eliminate": ["Phi_p", "G"]},
+    {"claim": ["Phi_p", "h/(2*e*(1 + rho_e*m_p/(rho_p*m_e)))"], "eliminate": ["Phi_p", "Phi_0", "a", "b"]}
+  ],
+  "prediction": {
+    "expr": "h/(2*e*(1 + rho_e*m_p/(rho_p*m_e)))",
+    "unit": "weber",
+    "standard_range": [2.067833848e-15, 2.067833849e-15],
+    "source": "Single-component superconductors (hypothesis false: no proton condensate, only electron pairing) have the smallest vortex flux equal to the flux quantum h/(2e) = 2.067833848...e-15 Wb. See Deaver & Fairbank, Phys. Rev. Lett. 7, 43 (1961); Doll & Näbauer, Phys. Rev. Lett. 7, 51 (1961); CODATA 2022 (Tiesinga et al. / NIST, exact value since the 2019 SI). Fractional flux Phi_0*b/(a+b) for a two-component condensate: E. Babaev, Phys. Rev. Lett. 89, 067001 (2002); Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408. Condensate density range of 1e27 to 1e30 m^-3 brackets the total proton density of liquid metallic hydrogen at 1-5 Mbar (about 0.8-1.5 g/cm^3, i.e. about 5e29-9e29 m^-3) with unknown condensate fraction."
+  }
+}

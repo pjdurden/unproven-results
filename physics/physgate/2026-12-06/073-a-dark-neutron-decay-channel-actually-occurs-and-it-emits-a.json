@@ -1,0 +1,57 @@
+{
+  "symbols": {
+    "tau_bottle": {
+      "unit": "second",
+      "range": [877.2, 878.3],
+      "note": "Total-rate lifetime 1/Gamma_tot, measured by counting surviving UCN in a bottle. UCNtau (Gonzalez et al., PRL 127, 162501 (2021)) gives 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s; the range is about +/-2 sigma combined."
+    },
+    "Br": {
+      "unit": "dimensionless",
+      "range": [0.005, 0.015],
+      "note": "Dark branching fraction. The Lean hypothesis requires 1/200 <= Br < 3/200."
+    },
+    "Gamma_tot": {
+      "unit": "1/second",
+      "range": [1.1385e-3, 1.1401e-3],
+      "note": "Total free-neutron decay rate, equal to 1/tau_bottle."
+    },
+    "Gamma_dark": {
+      "unit": "1/second",
+      "range": [5.6e-6, 1.72e-5],
+      "note": "Summed rate of proton-free dark channels, equal to Br*Gamma_tot."
+    },
+    "Gamma_p": {
+      "unit": "1/second",
+      "range": [1.12e-3, 1.14e-3],
+      "note": "Rate of channels with a proton in the final state, which is what a beam experiment counts."
+    },
+    "tau_beam": {
+      "unit": "second",
+      "range": [881.0, 892.0],
+      "note": "Proton-counting lifetime, equal to 1/Gamma_p."
+    },
+    "dtau": {
+      "unit": "second",
+      "range": [4.0, 14.0],
+      "note": "Beam-minus-bottle lifetime difference."
+    }
+  },
+  "equations": [
+    {"name": "bottle_measures_total_rate", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis_dark_branching", "lhs": "Gamma_dark", "rhs": "Br*Gamma_tot"},
+    {"name": "proton_rate_is_nondark_rate", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam_measures_proton_rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "lifetime_gap_definition", "lhs": "dtau", "rhs": "tau_beam - tau_bottle"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - Br)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["dtau", "tau_bottle*Br/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*Br/(1 - Br)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "In the Standard Model every free-neutron decay emits a proton, except the two-body bound beta decay n -> H + antineutrino. That channel has branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009); Bahcall, Phys. Rev. 124, 495 (1961)). The H atom is neutral and is not counted as a proton in a beam experiment. So tau_beam - tau_bottle is about 4e-6 * 878 s = 3.5e-3 s, and the range is bounded generously by 0.01 s. See also Fornal & Grinstein, PRL 120, 191801 (2018), arXiv:1801.01124: if there is no exotic decay, the beam and bottle lifetimes are equal."
+  }
+}

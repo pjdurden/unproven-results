@@ -1,0 +1,5 @@
+prediction interval: [0.0, 0.0] 1/second
+FAIL units: neutral pion carries no charge: Dimension(charge, Q) vs Dimension(1)
+FAIL units: lightest positively charged species s (positron) has no open channel, so its total width is zero: Dimension(1/time) vs Dimension(1)
+FAIL prediction [0.0, 0.0] overlaps standard physics [0.0, 4.8e-37]: not testable against it
+PHYS GATE FAILED

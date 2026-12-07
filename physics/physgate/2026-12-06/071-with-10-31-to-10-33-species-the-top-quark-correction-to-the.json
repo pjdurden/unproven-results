@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "M_P":    {"unit": "joule", "range": [1.95606e9, 1.95610e9]},
+    "m_H":    {"unit": "joule", "range": [2.00272e-8, 2.00913e-8]},
+    "y_t":    {"unit": "dimensionless", "range": [0.93, 1.0]},
+    "Lambda": {"unit": "joule", "range": [6.1e-8, 6.3e-7]},
+    "dm2":    {"unit": "joule**2", "range": [1.2e-16, 1.5e-14]},
+    "R":      {"unit": "dimensionless", "range": [0.3, 37.0]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): cutoff^2 * N = Planck energy^2", "lhs": "Lambda**2 * N", "rhs": "M_P**2"},
+    {"name": "one-loop top-quark shift of Higgs mass^2, cut off at Lambda", "lhs": "dm2", "rhs": "3 * y_t**2 * Lambda**2 / (8 * pi**2)"},
+    {"name": "fine-tuning ratio: top-loop shift over Higgs mass^2", "lhs": "R", "rhs": "dm2 / m_H**2"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2", "M_P**2 / N"], "eliminate": []},
+    {"claim": ["dm2", "3 * y_t**2 * M_P**2 / (8 * pi**2 * N)"], "eliminate": ["Lambda"]},
+    {"claim": ["R", "3 * y_t**2 * M_P**2 / (8 * pi**2 * N * m_H**2)"], "eliminate": ["dm2", "Lambda"]}
+  ],
+  "prediction": {
+    "expr": "3 * y_t**2 * M_P**2 / (8 * pi**2 * N * m_H**2)",
+    "unit": "dimensionless",
+    "standard_range": [1e29, 1e33],
+    "source": "Without hidden species, N is between 1 (gravity alone) and about 1e2 to 1e3 (Standard Model degrees of freedom). Dvali's species bound, Lambda = M_P/sqrt(N) (G. Dvali, arXiv:0706.2050; G. Dvali & M. Redi, arXiv:0710.4344), then gives Lambda between about 4e17 and 1.22e19 GeV. That makes the top-loop shift 3 y_t^2 Lambda^2/(8 pi^2) between roughly 3e29 and 4e32 times m_H^2. Inputs: Planck energy M_P c^2 = 1.220890(14)e19 GeV = 1.956081e9 J (CODATA 2018). m_H = 125.20 +/- 0.11 GeV (PDG 2024, R.L. Workman et al./S. Navas et al., Phys. Rev. D 110, 030001), widened to 125.0 to 125.4 GeV. y_t between about 0.93 (MS-bar at m_t) and 1.0 (tree level, sqrt(2) m_t / v with m_t = 172.57 GeV, v = 246.22 GeV, PDG 2024). 1 GeV = 1.602176634e-10 J (exact SI)."
+  }
+}

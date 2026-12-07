@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "m_p":    {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "m_x":    {"unit": "kilogram", "range": [0.0, 1.67262192647e-27]},
+    "m_rest": {"unit": "kilogram", "range": [0.0, 1.67262192647e-27]},
+    "dm":     {"unit": "kilogram", "range": [1e-60, 1.67262192647e-27]},
+    "q_p":    {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_x":    {"unit": "coulomb", "range": [1.602176634e-19, 4.806529902e-19]},
+    "q_rest": {"unit": "coulomb", "range": [-3.204353268e-19, 0.0]}
+  },
+  "equations": [
+    {"name": "charge conservation in the baryon-violating channel p -> x + rest (Lean: charge_cons)", "lhs": "q_p", "rhs": "q_x + q_rest"},
+    {"name": "kinematic condition: the product masses plus a strictly positive released mass-energy dm = Q/c^2 add up to the proton mass (Lean: kinematic)", "lhs": "m_p", "rhs": "m_x + m_rest + dm"}
+  ],
+  "derivations": [
+    {"claim": ["q_x", "q_p - q_rest"], "eliminate": ["q_x"]},
+    {"claim": ["m_x", "m_p - m_rest - dm"], "eliminate": ["m_x"]}
+  ],
+  "prediction": {
+    "expr": "m_p - m_rest - dm",
+    "unit": "kilogram",
+    "standard_range": [9.1093837111e-31, 9.1093837167e-31],
+    "source": "CODATA 2022 recommended values (NIST, physics.nist.gov/cuu/Constants): electron/positron mass m_e = 9.1093837139(28)e-31 kg, proton mass m_p = 1.67262192595(52)e-27 kg. In standard physics, with baryon number conserved and the proton stable, the positron is a positively charged species lighter than the proton, so the lightest one has mass m_e. See also PDG Review of Particle Physics (Navarro et al., Phys. Rev. D 110, 030001 (2024)), which lists e+ at 0.51099895 MeV. Experimental proton-decay bound: Super-Kamiokande, tau/B(p -> e+ pi0) > 2.4e34 yr, arXiv:2010.16098.",
+    "note": "This spec is expected to FAIL the disjointness check. The Result (some positively charged species is lighter than the proton) also holds in standard physics, because the positron exists. The predicted interval for the lighter charged product's mass is about [<0, m_p], and it contains m_e. The derived result does not tell the hypothesis apart from standard physics. A discriminating prediction would need a finite proton lifetime, and the hypothesis does not fix one."
+  }
+}

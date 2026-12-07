@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "yr":    {"unit": "second", "range": [31557600.0, 31557600.0]},
+    "v_inf": {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "N":     {"unit": "dimensionless", "range": [138.0, 140.0]},
+    "Lam":   {"unit": "dimensionless", "range": [552.0, 560.0]}
+  },
+  "equations": [
+    {
+      "name": "lifetime definition Gamma*c^3*tau^4 = 1 written in log10 form to avoid float overflow and underflow (Gamma ~ 1e-612 m^-3 s^-1, tau ~ 3e146 s). N = log10(tau/yr), Lam = -log10(Gamma*c^3*yr^4).",
+      "lhs": "4*N",
+      "rhs": "Lam"
+    },
+    {
+      "name": "Result: the true-vacuum bubble wall's asymptotic mean speed lim R(t)/t equals c",
+      "lhs": "v_inf",
+      "rhs": "c"
+    }
+  ],
+  "derivations": [
+    {"claim": ["N", "Lam/4"], "eliminate": ["Lam"]},
+    {"claim": ["v_inf/c", "1"], "eliminate": ["v_inf"]}
+  ],
+  "prediction": {
+    "expr": "N",
+    "unit": "dimensionless",
+    "standard_range": [10.13, 1e308],
+    "source": "Prediction is log10 of the vacuum lifetime in years. If the hypothesis is false, the electroweak vacuum is absolutely stable, for example because new physics below the SM instability scale of about 1e10-1e11 GeV makes the Higgs quartic coupling positive. Then Gamma = 0 and tau = +infinity; 1e308 is the largest JSON float and stands in for +infinity. The only empirical floor is that no bubble has formed in our past light cone, so tau >~ the age of the universe, 13.787 +/- 0.020 Gyr, which gives log10(tau/yr) >= 10.13 (Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209). For context, the SM itself, given current top-mass and alpha_s uncertainties, gives tau = 10^(161 +160/-59) yr (Andreassen, Frost, Schwartz, PRD 97, 056006 (2018), arXiv:1707.08124; see also Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536). The predicted interval [138, 140] lies inside the allowed range, so the gate should fail. A lifetime of ~1e139 yr cannot be told apart from a stable vacuum by any observation. The Result R(t)/t -> c has no counterpart when the hypothesis is false, because then no bubble exists."
+  }
+}

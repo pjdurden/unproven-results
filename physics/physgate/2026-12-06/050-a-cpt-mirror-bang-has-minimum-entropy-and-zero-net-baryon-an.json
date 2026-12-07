@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "n_B0":    {"unit": "1/meter**3", "range": [0.25, 2.4e104]},
+    "n_Bbar0": {"unit": "1/meter**3", "range": [0.25, 2.4e104]},
+    "n_B":     {"unit": "1/meter**3", "range": [0.25, 2.4e104]},
+    "n_Bbar":  {"unit": "1/meter**3", "range": [0.25, 2.4e104]},
+    "n_Bm":    {"unit": "1/meter**3", "range": [0.25, 2.4e104]},
+    "n_Bbarm": {"unit": "1/meter**3", "range": [0.25, 2.4e104]},
+    "Q_plus":  {"unit": "1/meter**3", "range": [-2.4e104, 2.4e104]},
+    "Q_minus": {"unit": "1/meter**3", "range": [-2.4e104, 2.4e104]},
+    "Q0":      {"unit": "1/meter**3", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "CPT mirror (density clause) at tau=0: baryons at -0 equal antibaryons at +0", "lhs": "n_B0", "rhs": "n_Bbar0"},
+    {"name": "net baryon density at the Bang", "lhs": "Q0", "rhs": "n_B0 - n_Bbar0"},
+    {"name": "CPT mirror (density clause): baryon density at -tau equals antibaryon density at +tau", "lhs": "n_Bm", "rhs": "n_Bbar"},
+    {"name": "CPT mirror (density clause): antibaryon density at -tau equals baryon density at +tau", "lhs": "n_Bbarm", "rhs": "n_B"},
+    {"name": "net baryon density at +tau", "lhs": "Q_plus", "rhs": "n_B - n_Bbar"},
+    {"name": "net baryon density at -tau", "lhs": "Q_minus", "rhs": "n_Bm - n_Bbarm"}
+  ],
+  "derivations": [
+    {"claim": ["Q_minus", "-Q_plus"], "eliminate": ["Q_minus", "Q_plus", "n_Bm", "n_Bbarm"]},
+    {"claim": ["Q0", "0"], "eliminate": ["Q0", "n_B0"]}
+  ],
+  "prediction": {
+    "expr": "Q0 / n_Bbar0",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Standard FLRW + Standard Model does not constrain the primordial baryon asymmetry at the initial singularity: any fractional asymmetry (n_B - n_Bbar)/n_Bbar in [-1, 1] is an allowed initial condition, and standard inflation dilutes any pre-existing asymmetry to ~0 anyway (factor e^(-3N), N >~ 60), so standard physics also predicts an effectively zero initial asymmetry, with the observed eta_B = 6.1e-10 produced later by Sakharov-condition baryogenesis. Refs: E. W. Kolb & M. S. Turner, The Early Universe (Addison-Wesley, 1990), ch. 6 and ch. 8; A. D. Sakharov, JETP Lett. 5, 24 (1967); Planck Collaboration, A&A 641, A6 (2020), arXiv:1807.06209 (Omega_b h^2 = 0.0224 +/- 0.0001). Density range: lower end is today's mean baryon density (~0.25 m^-3, Planck 2018); upper end is one baryon per Planck volume (1/l_P^3 ~ 2.4e104 m^-3), because the density at tau=0 is formally divergent. HONEST NOTE: the predicted value 0 lies inside standard_range, so this gate is expected to FAIL. The Result (zero net B and L at the Bang, Bang is the entropy minimum) is a consistency property that standard inflationary cosmology also satisfies. It is not a discriminating prediction. The hypothesis's actual testable number, a right-handed-neutrino dark-matter mass of 4.8e8 GeV (Boyle-Finn-Turok, arXiv:1803.08928), is not derived in this Result. It would also fall inside the standard allowed DM mass window (~1e-22 eV to ~M_Planck)."
+  }
+}

@@ -1,0 +1,3 @@
+prediction interval: [138.0, 140.0] dimensionless
+FAIL prediction [138.0, 140.0] overlaps standard physics [10.13, 1e+308]: not testable against it
+PHYS GATE FAILED

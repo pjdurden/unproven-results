@@ -1,0 +1,4 @@
+prediction interval: [7.13097e-19, 9.9827e-19] kilogram
+FAIL algebra: derivation 1 does not follow: m_DM = E_BFT/c**2
+FAIL prediction [7.13097e-19, 9.9827e-19] overlaps standard physics [7.13e-34, 2.176434e-08]: not testable against it
+PHYS GATE FAILED

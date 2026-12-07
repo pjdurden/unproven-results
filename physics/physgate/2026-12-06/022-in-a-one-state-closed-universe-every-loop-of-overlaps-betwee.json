@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "psi_a": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "psi_b": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "psi_c": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_ab":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_ba":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_ac":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_cb":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_aa":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "G_bb":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "G_cc":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "S_obs": {"unit": "joule/kelvin", "range": [1.0e5, 1.0e6]},
+    "N_obs": {"unit": "dimensionless", "range": [7.0e27, 8.0e28]},
+    "eps":   {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "rank-1 real hypothesis: overlap a,b", "lhs": "G_ab", "rhs": "psi_a*psi_b"},
+    {"name": "rank-1 real hypothesis: overlap b,a (Hermitian, real)", "lhs": "G_ba", "rhs": "psi_b*psi_a"},
+    {"name": "rank-1 real hypothesis: overlap a,c", "lhs": "G_ac", "rhs": "psi_a*psi_c"},
+    {"name": "rank-1 real hypothesis: overlap c,b", "lhs": "G_cb", "rhs": "psi_c*psi_b"},
+    {"name": "norm of a", "lhs": "G_aa", "rhs": "psi_a**2"},
+    {"name": "norm of b", "lhs": "G_bb", "rhs": "psi_b**2"},
+    {"name": "norm of c", "lhs": "G_cc", "rhs": "psi_c**2"},
+    {"name": "observer degrees of freedom from thermodynamic entropy of a ~70 kg human observer", "lhs": "N_obs", "rhs": "S_obs/k_B"},
+    {"name": "HUZ: observer-relative effective description errs by ~exp(-N_obs)", "lhs": "eps", "rhs": "exp(-N_obs)"}
+  ],
+  "derivations": [
+    {"claim": ["G_ac*G_cb", "G_ab*G_cc"], "eliminate": ["G_ac", "G_cb", "G_ab", "G_cc"]},
+    {"claim": ["G_ac*G_cb*G_ba", "G_aa*G_cc*G_bb"], "eliminate": ["G_ac", "G_cb", "G_ba", "G_aa", "G_bb", "G_cc"]},
+    {"claim": ["eps", "exp(-S_obs/k_B)"], "eliminate": ["N_obs", "eps"]}
+  ],
+  "prediction": {
+    "expr": "exp(-S_obs/k_B)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard quantum mechanics (Born rule, unitary evolution) predicts zero intrinsic deviation of an observer's experienced statistics; the best experimental tests are Sorkin-parameter bounds |kappa| < ~1e-2 to 1e-3 (Sinha et al., Science 329, 418 (2010); Kauten et al., New J. Phys. 19, 033017 (2017)). k_B is exact SI (CODATA 2018). S_obs ~ 1e5-1e6 J/K is the entropy of ~70 kg of water-like matter (standard molar entropy ~70 J/(mol K), NIST). HONESTY NOTE: the Lean Result (zero Bargmann phase around every loop of closed-universe preparations) is about the closed-universe Hilbert space, not about anything an internal observer can measure. The only observer-level consequence in Harlow-Usatyuk-Zhao (arXiv:2501.02359) is a deviation of order exp(-N_obs), N_obs ~ 1e28. That deviation is about 10^(-3e27), so the prediction interval is numerically [0, 0] and is NOT disjoint from standard_range. This gate is expected to FAIL, which is correct: the hypothesis is currently untestable."
+  }
+}

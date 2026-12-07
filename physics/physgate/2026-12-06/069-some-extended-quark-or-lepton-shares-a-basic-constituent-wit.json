@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second",   "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second",   "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule",          "range": [3.2043e-6, 1.9561e9]},
+    "g2":     {"unit": "dimensionless",  "range": [12.566370614, 12.566370615]},
+    "r":      {"unit": "meter",          "range": [1.6e-35, 1.0e-20]},
+    "eta":    {"unit": "1/joule**2",     "range": [3.0e-18, 1.3e12]}
+  },
+  "equations": [
+    {"name": "compositeness radius: a bound state of >=2 preons has finite size set by the inverse compositeness scale (r = hbar*c/Lambda)", "lhs": "r", "rhs": "hbar*c/Lambda"},
+    {"name": "contact-interaction strength from a shared constituent b coupling two distinct flavours (Eichten-Lane-Peskin convention g^2 = 4*pi)", "lhs": "eta", "rhs": "g2/Lambda**2"}
+  ],
+  "derivations": [
+    {"claim": ["eta", "g2*r**2/(hbar*c)**2"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model: quarks and leptons are pointlike elementary fields (Lambda -> infinity, so the radius is 0 and the contact term is 0). See PDG, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01 (2024 update), 'Searches for Quark and Lepton Compositeness'; E. Eichten, K. Lane, M. Peskin, Phys. Rev. Lett. 50 (1983) 811. Lambda range under the hypothesis: lower end 20 TeV, the weakest helicity/interference limit in ATLAS, JHEP 11 (2020) 005 (139 fb^-1 dilepton contact-interaction search; strongest limit about 35.8 TeV). Upper end is the Planck energy, 1.9561e9 J (CODATA 2018). Caveat: the predicted interval [1.6e-35, 9.9e-21] m is disjoint from 0 only because the hypothesis needs a finite Lambda. Above about 1e-20 m (below about 20 TeV) the hypothesis is already excluded. Most of the interval lies far below what any experiment can resolve, so passing this gate does not make the prediction testable in practice."
+  }
+}

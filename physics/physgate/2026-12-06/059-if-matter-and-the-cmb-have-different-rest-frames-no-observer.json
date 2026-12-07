@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "D":     {"unit": "dimensionless", "range": [0.0125, 0.0190]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "vMat":  {"unit": "meter/second", "range": [5.0e5, 1.2e6]},
+    "vCMB":  {"unit": "meter/second", "range": [369710.0, 369930.0]},
+    "T0":    {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "dT":    {"unit": "kelvin", "range": [3.36109e-3, 3.36307e-3]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_count_dipole (matter rest frame, Ellis & Baldwin 1984)", "lhs": "D", "rhs": "(2 + x*(1 + alpha))*vMat/c"},
+    {"name": "cmb_kinematic_dipole (CMB rest frame, first order in v/c)", "lhs": "dT", "rhs": "T0*vCMB/c"}
+  ],
+  "derivations": [
+    {"claim": ["vMat", "c*D/(2 + x*(1 + alpha))"], "eliminate": ["vMat"]},
+    {"claim": ["vCMB", "c*dT/T0"], "eliminate": ["vCMB"]}
+  ],
+  "prediction": {
+    "expr": "c*D/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [3.4e5, 4.0e5],
+    "source": "If the cosmological principle holds, the matter rest frame matches the CMB frame, so vMat = vCMB = 369.82 +/- 0.11 km/s (Planck 2018 results I, A&A 641, A1 (2020), arXiv:1807.06205; T0 = 2.7255 K, Fixsen 2009, ApJ 707, 916). The range is widened by +/-30 km/s to allow for the residual clustering (local-structure) dipole that LCDM expects for z~1 sources (Ellis & Baldwin 1984, MNRAS 206, 377; Tiwari & Nusser 2016, JCAP 03, 062). Inputs on the hypothesis side: the CatWISE2020 quasar dipole D = 0.01554 with x = 1.7 and alpha = 1.26 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). The D range is widened to about +/-2 sigma. Caveat: these inputs are measured values, not derived from first principles, so the gate only shows that the Secrest et al. dipole, taken at face value, conflicts with the CMB frame. Later analyses dispute it, including the DESI 2026 study (arXiv:2510.23769, A&A 2026, aa56955-25), which finds no significant excess."
+  }
+}

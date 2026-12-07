@@ -1,0 +1,5 @@
+prediction interval: [8.0e-19, 9.1e-19] kilogram
+FAIL algebra: derivation 1 does not follow: a_minus**3 = -a_plus**3
+FAIL algebra: derivation 2 does not follow: a_minus**3 * Q_minus = a_plus**3 * Q_plus
+FAIL prediction [8.0e-19, 9.1e-19] overlaps standard physics [1.78e-58, 2.18e-08]: not testable against it
+PHYS GATE FAILED

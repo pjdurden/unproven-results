@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "E_P":    {"unit": "joule", "range": [1.9559e9, 1.9563e9]},
+    "Lambda": {"unit": "joule", "range": [6.1e-8, 6.3e-7]},
+    "T_H":    {"unit": "joule", "range": [6.1e-8, 6.3e-7]},
+    "M":      {"unit": "kilogram", "range": [2.7e6, 2.8e7]}
+  },
+  "equations": [
+    {"name": "planck_energy (observed Planck energy, E_P = M_P c^2)", "lhs": "E_P**2", "rhs": "hbar*c**5/G"},
+    {"name": "species_bound (Dvali: Lambda^2 N = M_P^2)", "lhs": "Lambda**2*N", "rhs": "E_P**2"},
+    {"name": "hawking_temperature (k_B T_H as energy, Schwarzschild BH of mass M)", "lhs": "T_H", "rhs": "hbar*c**3/(8*pi*G*M)"},
+    {"name": "semiclassical_breakdown (Hawking quanta reach the microscopic-BH threshold = cutoff)", "lhs": "T_H", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2", "hbar*c**5/(G*N)"], "eliminate": ["E_P"]},
+    {"claim": ["M**2", "N*hbar*c/(64*pi**2*G)"], "eliminate": ["T_H", "Lambda", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(N*hbar*c/G)/(8*pi)",
+    "unit": "kilogram",
+    "standard_range": [8e-10, 3e-8],
+    "source": "Without the hypothesis, the cutoff is the Planck energy divided by sqrt(N_SM), where N_SM is the Standard Model's ~10^2 degrees of freedom (Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344). Taking N from 1 to about 10^3 puts the breakdown mass at m_P*sqrt(N)/(8*pi), which is 8.7e-10 to 2.7e-8 kg, i.e. near the Planck mass m_P = 2.176434(24)e-8 kg (CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). The Hawking temperature is T = hbar c^3/(8 pi G M k_B) (Hawking, Commun. Math. Phys. 43, 199 (1975))."
+  }
+}

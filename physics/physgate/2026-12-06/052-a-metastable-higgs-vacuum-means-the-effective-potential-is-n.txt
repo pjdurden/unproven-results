@@ -1,0 +1,4 @@
+prediction interval: [-519.446, -511.438] dimensionless
+FAIL algebra: derivation 1 does not follow: N = T**4/tau**4
+FAIL prediction [-519.446, -511.438] overlaps standard physics [-1e+300, 0.0]: not testable against it
+PHYS GATE FAILED

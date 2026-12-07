@@ -1,0 +1,43 @@
+{
+  "notes": "Honest spec: the hypothesis (I3 != 0) gives no magnitude or sign for the third-order term. Its only quantitative content comes from experimental upper bounds, so the predicted interval for the Sorkin parameter kappa includes 0 and overlaps the standard-physics range. This gate SHOULD FAIL, because the claim is not yet a distinguishable numerical prediction. The derivation steps check the Result's algebra: with a quadratic (pairwise-kernel) rule, I3 equals exactly the irreducible term J, so J = 0 under the Born rule.",
+  "symbols": {
+    "P1":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P2":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P3":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P12":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P23":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P13":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P123":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K1":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K2":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K3":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "k12":   {"unit": "dimensionless", "range": [-2.0, 2.0]},
+    "k23":   {"unit": "dimensionless", "range": [-2.0, 2.0]},
+    "k13":   {"unit": "dimensionless", "range": [-2.0, 2.0]},
+    "J":     {"unit": "dimensionless", "range": [-0.02, 0.02]},
+    "D":     {"unit": "dimensionless", "range": [0.5, 2.0]},
+    "I3":    {"unit": "dimensionless", "range": [-0.02, 0.02]},
+    "kappa": {"unit": "dimensionless", "range": [-0.04, 0.04]}
+  },
+  "equations": [
+    {"name": "single slit 1 (kernel diagonal)", "lhs": "P1", "rhs": "K1"},
+    {"name": "single slit 2 (kernel diagonal)", "lhs": "P2", "rhs": "K2"},
+    {"name": "single slit 3 (kernel diagonal)", "lhs": "P3", "rhs": "K3"},
+    {"name": "slits 1,2 open: pairwise kernel (k12 = K(1,2)+K(2,1))", "lhs": "P12", "rhs": "K1 + K2 + k12"},
+    {"name": "slits 2,3 open: pairwise kernel", "lhs": "P23", "rhs": "K2 + K3 + k23"},
+    {"name": "slits 1,3 open: pairwise kernel", "lhs": "P13", "rhs": "K1 + K3 + k13"},
+    {"name": "all three open: pairwise kernel plus hypothetical irreducible third-order term J (J=0 is the Born rule)", "lhs": "P123", "rhs": "K1 + K2 + K3 + k12 + k23 + k13 + J"},
+    {"name": "Sorkin third-order interference term", "lhs": "I3", "rhs": "P123 - P12 - P23 - P13 + P1 + P2 + P3"},
+    {"name": "normalised Sorkin parameter (D = |I2_12| + |I2_23| + |I2_13|, Sinha et al. 2010 normalisation)", "lhs": "kappa", "rhs": "I3 / D"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "J"], "eliminate": ["P1", "P2", "P3", "P12", "P23", "P13", "P123"]},
+    {"claim": ["kappa", "J / D"], "eliminate": ["I3", "P1", "P2", "P3", "P12", "P23", "P13", "P123"]}
+  ],
+  "prediction": {
+    "expr": "J / D",
+    "unit": "dimensionless",
+    "standard_range": [-1e-3, 1e-3],
+    "source": "Born rule gives kappa = 0 exactly for ideal slits (R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). In standard QM, non-classical (looped) Feynman paths give a small nonzero apparent kappa, far below 1e-3 in standard optical three-slit geometries (R. Sawant, J. Samuel, A. Sinha, S. Sinha, U. Sinha, Phys. Rev. Lett. 113, 120406 (2014), arXiv:1308.2022). Experimental bounds that the hypothesis must respect: |kappa| < 1e-2 (U. Sinha et al., Science 329, 418 (2010), arXiv:1007.4193), later tightened to about 1e-3 or below (T. Kauten et al., New J. Phys. 19, 033017 (2017))."
+  }
+}

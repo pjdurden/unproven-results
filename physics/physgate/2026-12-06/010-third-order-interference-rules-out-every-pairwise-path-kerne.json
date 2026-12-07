@@ -1,0 +1,54 @@
+{
+  "symbols": {
+    "dA":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "dB":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "dC":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "xAB":   {"unit": "dimensionless", "range": [1e-7, 1e-3]},
+    "xBA":   {"unit": "dimensionless", "range": [1e-7, 1e-3]},
+    "xBC":   {"unit": "dimensionless", "range": [1e-7, 1e-3]},
+    "xCB":   {"unit": "dimensionless", "range": [1e-7, 1e-3]},
+    "xAC":   {"unit": "dimensionless", "range": [1e-7, 1e-3]},
+    "xCA":   {"unit": "dimensionless", "range": [1e-7, 1e-3]},
+    "PA":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "PB":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "PC":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "PAB":   {"unit": "dimensionless", "range": [2e-6, 4e-3]},
+    "PBC":   {"unit": "dimensionless", "range": [2e-6, 4e-3]},
+    "PAC":   {"unit": "dimensionless", "range": [2e-6, 4e-3]},
+    "PABC":  {"unit": "dimensionless", "range": [3e-6, 9e-3]},
+    "I2AB":  {"unit": "dimensionless", "range": [2e-7, 2e-3]},
+    "I2BC":  {"unit": "dimensionless", "range": [2e-7, 2e-3]},
+    "I2AC":  {"unit": "dimensionless", "range": [2e-7, 2e-3]},
+    "delta": {"unit": "dimensionless", "range": [6e-7, 6e-3]},
+    "I3":    {"unit": "dimensionless", "range": [-6e-5, 6e-5]},
+    "eps3":  {"unit": "dimensionless", "range": [-6e-5, 6e-5]},
+    "k3":    {"unit": "dimensionless", "range": [-1e-2, 1e-2]},
+    "kappa": {"unit": "dimensionless", "range": [-1e-2, 1e-2]}
+  },
+  "equations": [
+    {"name": "single slit A (pair kernel, diagonal block)", "lhs": "PA", "rhs": "dA"},
+    {"name": "single slit B (pair kernel, diagonal block)", "lhs": "PB", "rhs": "dB"},
+    {"name": "single slit C (pair kernel, diagonal block)", "lhs": "PC", "rhs": "dC"},
+    {"name": "slits A,B open: Q(A u B) = Q(A)+Q(B)+X(A,B)+X(B,A)", "lhs": "PAB", "rhs": "dA + dB + xAB + xBA"},
+    {"name": "slits B,C open", "lhs": "PBC", "rhs": "dB + dC + xBC + xCB"},
+    {"name": "slits A,C open", "lhs": "PAC", "rhs": "dA + dC + xAC + xCA"},
+    {"name": "all three open: pair kernel plus hypothesised irreducible term eps3", "lhs": "PABC", "rhs": "dA + dB + dC + xAB + xBA + xBC + xCB + xAC + xCA + eps3"},
+    {"name": "Sorkin third-order term", "lhs": "I3", "rhs": "PABC - PAB - PBC - PAC + PA + PB + PC"},
+    {"name": "second-order term AB", "lhs": "I2AB", "rhs": "PAB - PA - PB"},
+    {"name": "second-order term BC", "lhs": "I2BC", "rhs": "PBC - PB - PC"},
+    {"name": "second-order term AC", "lhs": "I2AC", "rhs": "PAC - PA - PC"},
+    {"name": "Sinha et al. normalisation at central maximum (all I2 > 0 there)", "lhs": "delta", "rhs": "I2AB + I2BC + I2AC"},
+    {"name": "hypothesis: irreducible term sized by Sorkin parameter k3", "lhs": "eps3", "rhs": "k3*delta"},
+    {"name": "measured Sorkin parameter", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "eps3"], "eliminate": ["PA", "PB", "PC", "PAB", "PBC", "PAC", "PABC"]},
+    {"claim": ["I3/delta", "k3"], "eliminate": ["PA", "PB", "PC", "PAB", "PBC", "PAC", "PABC", "I3", "I2AB", "I2BC", "I2AC", "delta", "eps3"]}
+  ],
+  "prediction": {
+    "expr": "k3",
+    "unit": "dimensionless",
+    "standard_range": [-0.05, 0.05],
+    "source": "Standard QM (Born rule) gives kappa = 0 exactly only in the idealized classical-path approximation. Including nonclassical (looped) Feynman paths, standard QM predicts a small geometry-dependent nonzero kappa: Sawant, Samuel, Sinha, Sinha & Sinha, PRL 113, 120406 (2014), arXiv:1308.2022; observed in Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016), arXiv:1610.03081. The envelope |kappa| <= 0.05 is my conservative order-of-magnitude bound across reported geometries, not a value taken from those papers. The hypothesis range for k3 uses the experimental bound |kappa| <~ 1e-2 (Sinha et al., Science 329, 418 (2010), arXiv:1007.4193). The hypothesis (Sorkin 1994, gr-qc/9401003) only says I3 != 0. It gives no sign and no size, so the honest k3 interval includes 0 and overlaps standard_range. This gate SHOULD FAIL: the result is a structural theorem (I3 != 0 rules out every pairwise kernel), not a quantitative prediction that the constants can separate from standard physics."
+  }
+}

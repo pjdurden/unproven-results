@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q_e":    {"unit": "coulomb", "range": [-1.602176634e-19, -1.602176634e-19]},
+    "n":      {"unit": "dimensionless", "range": [2, 1000]},
+    "q_mean": {"unit": "coulomb", "range": [-8.01088317e-20, -1.602176634e-22]}
+  },
+  "equations": [
+    {"name": "electron_charge (CODATA, exact in 2019 SI)", "lhs": "Q_e", "rhs": "-e"},
+    {"name": "charge_additivity: electron charge = (number of constituents) * (mean constituent charge); preon hypothesis gives n >= 2", "lhs": "Q_e", "rhs": "n*q_mean"}
+  ],
+  "derivations": [
+    {"claim": ["q_mean", "-e/n"], "eliminate": ["Q_e"]}
+  ],
+  "prediction": {
+    "expr": "-e/n",
+    "unit": "coulomb",
+    "standard_range": [-1.602176634e-19, -1.602176634e-19],
+    "source": "Standard Model: the electron is a single elementary (pointlike) field, so n = 1 and its only constituent carries its full charge -e. Value of e is exact: CODATA 2018 / BIPM SI Brochure 9th ed. (2019), e = 1.602176634e-19 C. Elementarity and the compositeness limits (contact scale Lambda > ~7 TeV for leptons) are from PDG Review of Particle Physics, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, 'Searches for Quark and Lepton Compositeness'."
+  }
+}

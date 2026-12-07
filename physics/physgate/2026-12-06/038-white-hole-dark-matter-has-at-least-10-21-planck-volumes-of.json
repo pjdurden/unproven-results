@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "mP":     {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "lP":     {"unit": "meter", "range": [1.616230e-35, 1.616280e-35]},
+    "tP":     {"unit": "second", "range": [5.391180e-44, 5.391310e-44]},
+    "tUniv":  {"unit": "second", "range": [4.345e17, 4.357e17]},
+    "rhoDM":  {"unit": "kilogram/meter**3", "range": [2.20e-27, 2.30e-27]},
+    "m0":     {"unit": "kilogram", "range": [2.1764e-2, 1.73e11]},
+    "tEvap":  {"unit": "second", "range": [8.0e-22, 4.36e17]},
+    "mu":     {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "M":      {"unit": "kilogram", "range": [2.1764e-8, 2.1765e-7]},
+    "V":      {"unit": "meter**3", "range": [4.2e-81, 1.7e-29]},
+    "rhoRem": {"unit": "kilogram/meter**3", "range": [2.2e-29, 2.3e-27]},
+    "nrem":   {"unit": "1/meter**3", "range": [1.0e-22, 1.1e-19]},
+    "Vevap":  {"unit": "dimensionless", "range": [4.0e-103, 2.0e-48]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation time (standard law; evaporated by today requires tEvap < tUniv, giving m0/mP < 7.95e18)", "lhs": "tEvap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "Hypothesis: remnant has Planck-scale mass, mP <= M <= 10 mP", "lhs": "M", "rhs": "mu*mP"},
+    {"name": "Hypothesis: huge interior volume, saturating V >= (m0/mP)^4 lP^3", "lhs": "V", "rhs": "(m0/mP)**4*lP**3"},
+    {"name": "Remnant mass density from number density", "lhs": "rhoRem", "rhs": "nrem*M"},
+    {"name": "Hypothesis: remnants are a fraction f >= 1% of observed dark matter", "lhs": "rhoRem", "rhs": "f*rhoDM"},
+    {"name": "Total hidden interior volume per unit ordinary volume", "lhs": "Vevap", "rhs": "nrem*V"}
+  ],
+  "derivations": [
+    {"claim": ["Vevap*mP/(lP**3*rhoDM)", "f*(m0/mP)**4/mu"], "eliminate": ["Vevap", "nrem", "V", "M", "rhoRem"]}
+  ],
+  "prediction": {
+    "expr": "f*(m0/mP)**4/mu",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Hawking, S. W., 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975): in standard semiclassical GR, evaporation ends with no remnant, so there is no hidden interior volume and Vevap*mP/(lP^3*rhoDM) = 0. A generous upper bound of 1 also covers conventional Planck-mass remnants with Planck-size interiors (V ~ lP^3, M ~ mP, fraction <= 1; see Chen, Ong & Yeom, Phys. Rept. 603, 1 (2015), arXiv:1412.8366). Planck constants: CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). rhoDM = Omega_c h^2 * 1.87834e-26 kg/m^3 with Omega_c h^2 = 0.120 +/- 0.001, and tUniv = 13.787 +/- 0.020 Gyr: Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209."
+  }
+}

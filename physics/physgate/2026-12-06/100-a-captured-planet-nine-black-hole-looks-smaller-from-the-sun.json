@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":     {"unit": "kilogram", "range": [2.986e24, 1.1946e26]},
+    "d_N":   {"unit": "meter", "range": [4.45e12, 4.54e12]},
+    "d":     {"unit": "meter", "range": [2.992e13, 1.796e14]},
+    "R":     {"unit": "meter", "range": [4.4e-3, 0.178]},
+    "theta": {"unit": "dimensionless", "range": [2.4e-17, 6.0e-15]}
+  },
+  "equations": [
+    {"name": "black hole: radius of the body is its Schwarzschild radius (upper limit allowed by IsBlackHole)", "lhs": "R", "rhs": "2*G*m/c**2"},
+    {"name": "angular radius seen from the Sun (small-angle)", "lhs": "theta", "rhs": "R/d"},
+    {"name": "Lean Result bound: m <= 20 M_E and d > d_N give theta below this", "lhs": "40*G*M_E/(c**2*d_N)", "rhs": "40*G*M_E/(c**2*d_N)"}
+  ],
+  "derivations": [
+    {"claim": ["theta", "2*G*m/(c**2*d)"], "eliminate": ["R"]}
+  ],
+  "prediction": {
+    "expr": "2*G*m/(c**2*d)",
+    "unit": "dimensionless",
+    "standard_range": [2.8e-8, 9.6e-7],
+    "source": "Hypothesis false means Planet Nine is an ordinary planet. Its mass and orbit come from Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103): m ~ 5-10 M_E, a ~ 400-800 AU, e ~ 0.2-0.5, so its present heliocentric distance is ~200-1200 AU. Its radius comes from Linder & Mordasini 2016, A&A 589, A134 (arXiv:1602.07465): ~2.9-3.7 R_E for 10 M_E. Widening that to cover 0.5-20 M_E rocky/ice bodies gives R ~ 0.8-4.5 R_E = 5.1e6-2.87e7 m. So R/d ranges from 5.1e6/1.796e14 = 2.8e-8 to 2.87e7/2.992e13 = 9.6e-7 rad."
+  }
+}

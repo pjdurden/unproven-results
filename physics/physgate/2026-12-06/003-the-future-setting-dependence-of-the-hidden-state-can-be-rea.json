@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "phi": {"unit": "radian", "range": [0.7853981633, 0.7853981634]},
+    "E1":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E2":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E3":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E4":  {"unit": "dimensionless", "range": [-1, 1]},
+    "S":   {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "Born-rule singlet correlation, settings a=0, b=phi (the hypothesis's 'agrees' field forces the hidden-state model to reproduce this)", "lhs": "E1", "rhs": "-cos(phi)"},
+    {"name": "Born-rule singlet correlation, settings a=0, b'=3*phi", "lhs": "E2", "rhs": "-cos(3*phi)"},
+    {"name": "Born-rule singlet correlation, settings a'=2*phi, b=phi", "lhs": "E3", "rhs": "-cos(phi)"},
+    {"name": "Born-rule singlet correlation, settings a'=2*phi, b'=3*phi", "lhs": "E4", "rhs": "-cos(phi)"},
+    {"name": "CHSH combination (sign chosen so S >= 0 at these settings)", "lhs": "S", "rhs": "-(E1 - E2 + E3 + E4)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "3*cos(phi) - cos(3*phi)"], "eliminate": ["E1", "E2", "E3", "E4"]}
+  ],
+  "prediction": {
+    "expr": "3*cos(phi) - cos(3*phi)",
+    "unit": "dimensionless",
+    "standard_range": [0, 2.8284271247461903],
+    "source": "Standard quantum mechanics bounds the CHSH value at |S| <= 2*sqrt(2) (Tsirelson bound): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Observed: S = 2.42 +/- 0.20, Hensen et al., Nature 526, 682 (2015). HONEST NOTE: the retrocausal hypothesis (Price, arXiv:1002.0906; and the Lean 'agrees' field) is built to reproduce Born-rule statistics exactly. Its prediction is S = 2*sqrt(2), which lies inside the standard range. These intervals overlap, so this gate should FAIL. The Lean Result is a measure-theoretic restatement of the hypothesis about unobservable hidden-state laws. It makes no new empirical prediction, and none can be honestly filled in here."
+  }
+}

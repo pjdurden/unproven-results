@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "e":       {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_p":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_pi0":   {"unit": "coulomb", "range": [0.0, 0.0]},
+    "Gamma_s": {"unit": "1/second", "range": [0.0, 0.0]},
+    "t":       {"unit": "second", "range": [0.0, 4.35e17]},
+    "S":       {"unit": "dimensionless", "range": [1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "proton charge is +e", "lhs": "q_p", "rhs": "e"},
+    {"name": "neutral pion carries no charge", "lhs": "q_pi0", "rhs": "0"},
+    {"name": "charge conservation in p -> e+ pi0 (the hypothesised baryon-violating channel)", "lhs": "q_p", "rhs": "q_e + q_pi0"},
+    {"name": "lightest positively charged species s (positron) has no open channel, so its total width is zero", "lhs": "Gamma_s", "rhs": "0"},
+    {"name": "survival probability of species s", "lhs": "S", "rhs": "exp(-Gamma_s*t)"}
+  ],
+  "derivations": [
+    {"claim": ["q_e", "e"], "eliminate": ["q_e", "q_p", "q_pi0"]},
+    {"claim": ["S", "1"], "eliminate": ["S", "Gamma_s"]}
+  ],
+  "prediction": {
+    "expr": "Gamma_s",
+    "unit": "1/second",
+    "standard_range": [0.0, 4.8e-37],
+    "source": "Borexino Collaboration, 'Test of Electric Charge Conservation with Borexino', Phys. Rev. Lett. 115, 231802 (2015), arXiv:1509.01223: electron lifetime tau(e -> gamma nu) > 6.6e28 yr (90% CL), i.e. Gamma_e < 1/(6.6e28 * 3.15576e7 s) = 4.8e-37 s^-1; see also PDG Review of Particle Physics (2024), electron listing. In standard physics (exact charge conservation, no baryon violation) the electron/positron is absolutely stable, so Gamma = 0 is inside this range. The predicted width (exactly 0) is therefore NOT disjoint from the standard range, and this gate is expected to FAIL: the Result (a stable light positive particle) is also what standard physics predicts, so it does not test the proton-decay hypothesis."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.020, 0.040]},
+    "eff":   {"unit": "dimensionless", "range": [0.001, 0.1]},
+    "M":     {"unit": "kilogram", "range": [1.6e30, 2.4e30]},
+    "mu":    {"unit": "kilogram", "range": [1e17, 1e23]},
+    "m":     {"unit": "kilogram", "range": [1e17, 2.4e30]},
+    "Lacc":  {"unit": "watt", "range": [6.2e17, 3.1e31]},
+    "acc":   {"unit": "kilogram/second", "range": [68, 3.5e17]},
+    "mdot":  {"unit": "kilogram/second", "range": [61, 3.5e17]},
+    "t_Sal": {"unit": "second", "range": [7.1e12, 1.6e15]},
+    "T":     {"unit": "second", "range": [1.1e14, 5.0e16]}
+  },
+  "equations": [
+    {"name": "eddington_limited_accretion_power (World.eddington, saturated)", "lhs": "Lacc", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "accretion_power (StellarData.Lacc)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "hole_growth (World.growth)", "lhs": "mdot", "rhs": "(1 - eff)*acc"},
+    {"name": "e_folding_time_of_hole_mass", "lhs": "t_Sal", "rhs": "m/mdot"},
+    {"name": "time_to_grow_from_seed_mu_to_star_mass_M (integral of dm/dt = m/t_Sal)", "lhs": "T", "rhs": "t_Sal*log(M/mu)"}
+  ],
+  "derivations": [
+    {"claim": ["t_Sal", "eff*kappa*c/(4*pi*G*(1 - eff))"], "eliminate": ["Lacc", "acc", "mdot"]},
+    {"claim": ["T", "eff*kappa*c*log(M/mu)/(4*pi*G*(1 - eff))"], "eliminate": ["t_Sal"]}
+  ],
+  "prediction": {
+    "expr": "eff*kappa*c*log(M/mu)/(4*pi*G*(1 - eff))",
+    "unit": "second",
+    "standard_range": [1.2e17, 1.0e18],
+    "source": "Main-sequence lifetimes of 0.8-1.2 Msun solar-metallicity stars, about 4-30 Gyr: Ekstroem et al. 2012, A&A 537, A146 (Geneva grids); Hansen, Kawaler & Trimble, Stellar Interiors, 2nd ed. (2004), t_MS ~ 10 Gyr (M/Msun)^-2.5. If there is no hole in the core, nothing consumes the star before its nuclear evolution ends. Caveat: the predicted quantity is the shortest time in which a captured primordial seed (asteroid-mass window, 1e17-1e23 kg; Carr & Kuehnel 2020, Annu. Rev. Nucl. Part. Sci. 70, 355) could grow to the star's mass at the Eddington limit. Real growth may be Bondi-limited and slower (Bellinger et al. 2023, arXiv:2312.07647), so T is a lower bound, not a guaranteed lifetime."
+  }
+}

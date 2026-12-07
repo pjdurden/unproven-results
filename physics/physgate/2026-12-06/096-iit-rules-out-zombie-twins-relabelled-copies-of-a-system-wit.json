@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "P": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire of the self-copying element in state ON (cause and effect both equal 1; lemmas C1, E1)", "lhs": "P", "rhs": "1"},
+    {"name": "cut repertoire: the severed self-loop is replaced by uniform noise over 2 input states, (1+0)/2 (lemmas cut_sl, C2, E2)", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic difference at the actual state, in nats; Phi is the min over cause and effect, which are equal here", "lhs": "phi", "rhs": "P*log(P/Q)"}
+  ],
+  "derivations": [
+    {"claim": ["phi", "log(2)"], "eliminate": ["phi", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "P*log(P/Q)",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599453, 0.6931471805599453],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLOS Comput. Biol. 19(10): e1011465 (2023). Phi is a mathematical functional of a system's transition probability matrix, so its value for this TPM (ln 2 nats) is the same whether or not the hypothesis holds. The hypothesis only links Phi to experience, which is not a physical observable. The Result (no zombie twins) is a statement about phenomenal facts and has no physical measurement that could tell it apart from standard physics. Empirical tests of IIT's neural predictions remain contested: Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642, 133-142 (2025), PMID 40307561. The prediction interval equals standard_range, so this gate should FAIL: the result has no physics signature that separates it from standard physics."
+  }
+}

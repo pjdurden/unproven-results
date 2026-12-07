@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "a":  {"unit": "dimensionless", "range": [-0.001, 0.001]},
+    "ap": {"unit": "dimensionless", "range": [1.5698, 1.5718]},
+    "b":  {"unit": "dimensionless", "range": [0.7844, 0.7864]},
+    "bp": {"unit": "dimensionless", "range": [2.3552, 2.3572]},
+    "E_ab":   {"unit": "dimensionless", "range": [-1, 1]},
+    "E_abp":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E_apb":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E_apbp": {"unit": "dimensionless", "range": [-1, 1]},
+    "S":      {"unit": "dimensionless", "range": [0, 4]}
+  },
+  "equations": [
+    {"name": "singlet correlation, settings a,b (retrocausal model is constructed to reproduce the Born rule: World.agrees)", "lhs": "E_ab", "rhs": "-cos(a - b)"},
+    {"name": "singlet correlation, settings a,b'", "lhs": "E_abp", "rhs": "-cos(a - bp)"},
+    {"name": "singlet correlation, settings a',b", "lhs": "E_apb", "rhs": "-cos(ap - b)"},
+    {"name": "singlet correlation, settings a',b'", "lhs": "E_apbp", "rhs": "-cos(ap - bp)"},
+    {"name": "CHSH combination (sign chosen so S > 0 at these settings)", "lhs": "S", "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp)"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp)",
+    "unit": "dimensionless",
+    "standard_range": [2.82, 2.8285],
+    "source": "Standard quantum mechanics for a spin singlet at CHSH-optimal settings (with +/-1 mrad setting error) gives S just below the Tsirelson bound 2*sqrt(2) = 2.828427: Clauser, Horne, Shimony & Holt, Phys. Rev. Lett. 23, 880 (1969); Tsirelson (Cirel'son), Lett. Math. Phys. 4, 93 (1980). HONESTY NOTE: Price's retrocausal model (arXiv:1002.0906) is built to agree with quantum predictions (in the Lean spec, World.agrees forces Born-rule statistics). It therefore predicts the same S. The proved Result is a statement about spacetime ordering, not a new measurable number. The prediction interval overlaps standard_range on purpose, and this gate is EXPECTED TO FAIL: no observable here distinguishes the hypothesis from standard physics."
+  }
+}

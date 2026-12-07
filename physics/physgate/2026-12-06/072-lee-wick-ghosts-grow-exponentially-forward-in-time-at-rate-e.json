@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "M":     {"unit": "joule", "range": [1.602176634e-7, 4.806529902e-6]},
+    "r":     {"unit": "dimensionless", "range": [1e-3, 0.3]},
+    "Gamma": {"unit": "joule", "range": [1.602176634e-10, 1.4419589706e-6]},
+    "tau":   {"unit": "second", "range": [1e-29, 1e-23]},
+    "lam":   {"unit": "1/second", "range": [1e23, 1e29]}
+  },
+  "equations": [
+    {"name": "partner width as a fraction of partner mass (Lee-Wick partner M = 1-30 TeV, Gamma/M = 1e-3 to 0.3)", "lhs": "Gamma", "rhs": "r*M"},
+    {"name": "growth rate of the mode exp(-i E0 t / hbar) when Im E0 = +Gamma/2 (|amp| = exp(Gamma t / (2 hbar)))", "lhs": "lam", "rhs": "Gamma/(2*hbar)"},
+    {"name": "e-folding time of the advanced precursor", "lhs": "tau", "rhs": "2*hbar/Gamma"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "2*hbar/(r*M)"], "eliminate": ["tau", "Gamma"]},
+    {"claim": ["tau", "1/lam"], "eliminate": ["tau", "lam", "Gamma"]}
+  ],
+  "prediction": {
+    "expr": "2*hbar/(r*M)",
+    "unit": "second",
+    "standard_range": [0.0, 0.0],
+    "source": "Microcausality of local relativistic QFT: field (anti)commutators vanish at spacelike separation and propagators are retarded, so there is no acausal precursor and the time advance is exactly 0. See R. F. Streater & A. S. Wightman, 'PCT, Spin and Statistics, and All That' (Benjamin, 1964), Ch. 3; S. Weinberg, 'The Quantum Theory of Fields' Vol. 1 (CUP, 1995), Sec. 5.1. Lee-Wick acausality scale tau ~ 2 hbar/Gamma: Grinstein, O'Connell & Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845. CAVEAT: the predicted tau is about 1e-28 to 1e-24 s, far below any time resolution a collider can reach (vertex resolution of about 10 um corresponds to about 3e-14 s). So the result differs from standard physics in principle but cannot be told apart from it in practice."
+  }
+}

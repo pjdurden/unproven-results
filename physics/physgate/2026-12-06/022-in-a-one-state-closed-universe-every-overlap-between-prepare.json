@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "alpha": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "beta":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "p":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "q":     {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "complex 2x2 Gram determinant vanishes (complex rank <= 1), real part: alpha=G_aa, beta=G_bb, G_ab=p+i*q", "lhs": "alpha*beta - p**2 - q**2", "rhs": "0"},
+    {"name": "real 2x2 Gram determinant vanishes (real rank <= 1, the reality clause)", "lhs": "alpha*beta - p**2", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["q**2", "0"], "eliminate": ["alpha"]},
+    {"claim": ["p**2", "alpha*beta"], "eliminate": []},
+    {"claim": ["(p**2 + q**2)/(alpha*beta)", "1"], "eliminate": ["alpha"]}
+  ],
+  "prediction": {
+    "expr": "(p**2 + q**2)/(alpha*beta)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "The prediction is the normalized transition probability |<a|b>|^2/(<a|a><b|b>) between two prepared closed-universe states. In standard quantum mechanics, where the hypothesis is false, Cauchy-Schwarz and the Born rule allow any value in [0,1] (Nielsen & Chuang, Quantum Computation and Quantum Information, 10th anniv. ed., CUP 2010, Sec. 2.1.4, Box 2.1). In the perturbative closed-universe Hilbert space, distinct preparations can be orthogonal, so the value can be 0 (Harlow, Usatyuk, Zhao, arXiv:2501.02359). Normalization: the inputs are fixed at alpha = beta = 1. Then p = +1, because the sign of the single real state is absorbed into a real rescaling, and q = 0. The hypothesis predicts exactly 1, which lies inside the standard range. So this spec is supposed to FAIL the disjointness check. No physical constant enters the result, and no observation of a closed universe's nonperturbative inner product exists or can be made, which is why the source calls the claim currently untestable. The observer-relative deviations, of order exp(-N_dof), are also indistinguishable from the standard-QM value 0 at any realistic N_dof."
+  }
+}

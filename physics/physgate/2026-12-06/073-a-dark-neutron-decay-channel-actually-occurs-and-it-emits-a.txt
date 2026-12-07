@@ -1,0 +1,4 @@
+prediction interval: [4.40804, 13.3751] second
+FAIL units: proton_rate_is_nondark_rate: Dimension(1/time) vs Dimension(1)
+FAIL units: lifetime_gap_definition: Dimension(time, T) vs Dimension(1)
+PHYS GATE FAILED

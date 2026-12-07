@@ -1,0 +1,7 @@
+prediction interval: [2.23133e-24, 1.81102e-8] kilogram/meter**3
+FAIL units: Mass per present volume radiated by evaporated holes (one remnant per parent hole): Dimension(mass/length**3) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: rho_rad = f_rem*rho_DM*(m0 - m_rem)/m_rem
+FAIL algebra: derivation 2 does not follow: rho_rad/(f_rem*rho_DM) = m0/m_rem - 1
+FAIL units: prediction is not in kilogram/meter**3
+FAIL prediction [2.23133e-24, 1.81102e-8] overlaps standard physics [0.0, 5.155e+96]: not testable against it
+PHYS GATE FAILED

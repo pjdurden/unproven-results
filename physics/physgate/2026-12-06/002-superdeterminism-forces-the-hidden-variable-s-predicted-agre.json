@@ -1,0 +1,48 @@
+{
+  "symbols": {
+    "S":   {"unit": "dimensionless", "range": [2.67, 2.79]},
+    "E00": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "q00": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "q01": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "q10": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "q11": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p00": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p01": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p10": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p11": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d00": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "d01": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "d10": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "d11": {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "CHSH combination of observed correlations (S range = Weihs et al. 1998, 2.73 +/- 0.02, widened to +/-3 sigma)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"},
+    {"name": "corr_rep (i,j): local determinism => E = 2*P(F=G | a=i,b=j) - 1", "lhs": "E00", "rhs": "2*q00 - 1"},
+    {"name": "corr_rep (i,j')", "lhs": "E01", "rhs": "2*q01 - 1"},
+    {"name": "corr_rep (i',j)", "lhs": "E10", "rhs": "2*q10 - 1"},
+    {"name": "corr_rep (i',j')", "lhs": "E11", "rhs": "2*q11 - 1"},
+    {"name": "shift definition (i,j): conditional agreement = unconditional + shift", "lhs": "q00", "rhs": "p00 + d00"},
+    {"name": "shift definition (i,j')", "lhs": "q01", "rhs": "p01 + d01"},
+    {"name": "shift definition (i',j)", "lhs": "q10", "rhs": "p10 + d10"},
+    {"name": "shift definition (i',j')", "lhs": "q11", "rhs": "p11 + d11"}
+  ],
+  "derivations": [
+    {
+      "claim": ["S", "2*(p00 + p01 + p10 - p11) - 2 + 2*(d00 + d01 + d10 - d11)"],
+      "eliminate": ["E00", "E01", "E10", "E11", "q00", "q01", "q10", "q11"]
+    },
+    {
+      "claim": ["(S - 2)/2 - (d00 + d01 + d10 - d11)", "(p00 + p01 + p10 - p11) - 2"],
+      "eliminate": ["E00", "E01", "E10", "E11", "q00", "q01", "q10", "q11"]
+    }
+  ],
+  "prediction": {
+    "expr": "(S - 2)/2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Lower bound on the total setting-induced shift sum |d00|+|d01|+|d10|+|d11| of the hidden variable's predicted agreement probability. Because 0 <= p00+p01+p10-p11 <= 2 (bell_agree), any CHSH violation requires a nonzero shift sum of at least (|S|-2)/2. When the hypothesis is false, measurement (setting) independence holds. Then every agreement event {F(i,lam)=G(j,lam)} is an event of the form {lam in s}, which is independent of (a,b), so every shift is exactly 0. See J.S. Bell, Physics 1, 195 (1964); M.J.W. Hall, Phys. Rev. Lett. 105, 250404 (2010), 'Local deterministic model of singlet state correlations based on relaxing measurement independence'. The observed S uses G. Weihs et al., Phys. Rev. Lett. 81, 5039 (1998), S = 2.73 +/- 0.02. Experiments with quasar-chosen settings (Rauch et al., arXiv:1808.05966) also report S > 2."
+  }
+}

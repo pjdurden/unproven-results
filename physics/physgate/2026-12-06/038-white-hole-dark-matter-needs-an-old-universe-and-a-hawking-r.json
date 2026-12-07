@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "m_P":    {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "t_P":    {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "t_univ": {"unit": "second", "range": [4.3445e17, 4.3571e17]},
+    "m0":     {"unit": "kilogram", "range": [2.17641e-2, 1.7314e11]},
+    "t_ev":   {"unit": "second", "range": [8.6716e-21, 4.3571e17]},
+    "m_rem":  {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.2314e-27, 2.2765e-27]},
+    "f_rem":  {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "n_rem":  {"unit": "1/meter**3", "range": [1.0252e-22, 1.0460e-19]},
+    "rho_rad":{"unit": "kilogram/meter**3", "range": [2.2314e-24, 1.8111e-8]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation time (standard law, as in the Lean World)", "lhs": "t_ev", "rhs": "5120*pi*t_P*(m0/m_P)**3"},
+    {"name": "Hypothesis: white-hole remnants are a fraction f_rem (>= 1%) of the dark-matter density", "lhs": "f_rem*rho_DM", "rhs": "n_rem*m_rem"},
+    {"name": "Mass per present volume radiated by evaporated holes (one remnant per parent hole)", "lhs": "rho_rad", "rhs": "n_rem*(m0 - m_rem)"}
+  ],
+  "derivations": [
+    {"claim": ["rho_rad", "f_rem*rho_DM*(m0 - m_rem)/m_rem"], "eliminate": ["n_rem"]},
+    {"claim": ["rho_rad/(f_rem*rho_DM)", "m0/m_rem - 1"], "eliminate": ["n_rem"]}
+  ],
+  "prediction": {
+    "expr": "f_rem*rho_DM*(m0/m_rem - 1)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0.0, 5.155e96],
+    "source": "Present-day comoving density of mass already radiated by evaporated primordial black holes, if the hypothesis is false (no remnants). The lower bound is 0, since standard LCDM needs no PBHs at all. Above that there is no real constraint for holes light enough to evaporate before BBN (M <~ 1e6 kg); see Carr, Kohri, Sendouda & Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Sec. 3 and Fig. 1. Early PBH domination followed by evaporation and reheating is allowed, so the only hard upper limit used here is the Planck density, c^5/(hbar G^2) = 5.155e96 kg/m^3. Other values: CODATA 2018 for m_P and t_P; Planck 2018 (arXiv:1807.06209) Omega_c h^2 = 0.1200 +/- 0.0012 for rho_DM; t_univ = 13.787 +/- 0.020 Gyr. The upper end of m0 is the mass that evaporates in exactly t_univ. Note: the predicted interval [~2.2e-24, ~1.8e-8] kg/m^3 lies inside standard_range, so this spec is expected to FAIL the disjointness check. That honestly matches the 'currently untestable' status: the radiation budget the hypothesis requires is allowed in standard physics."
+  }
+}

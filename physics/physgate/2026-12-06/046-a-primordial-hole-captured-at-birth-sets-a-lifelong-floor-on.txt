@@ -1,0 +1,6 @@
+FAIL units: time_to_grow_from_seed_mu_to_star_mass_M (integral of dm/dt = m/t_Sal): Dimension(time, T) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: t_Sal = eff*kappa*c/(4*pi*G*(1 - eff))
+FAIL algebra: derivation 2 does not follow: T = eff*kappa*c*log(M/mu)/(4*pi*G*(1 - eff))
+FAIL units: prediction is not in second
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

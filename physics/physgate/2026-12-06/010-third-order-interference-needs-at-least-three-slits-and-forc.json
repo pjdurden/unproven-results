@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "P_ABC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_A":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":    {"unit": "dimensionless", "range": [-3.0, 4.0]},
+    "I2_ABC":{"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_AC": {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_BC": {"unit": "dimensionless", "range": [-2.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term I3(A,B,C) at pixel o (hypothesis: nonzero)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "second-order term I2(A u B, C)", "lhs": "I2_ABC", "rhs": "P_ABC - P_AB - P_C"},
+    {"name": "second-order term I2(A, C)", "lhs": "I2_AC", "rhs": "P_AC - P_A - P_C"},
+    {"name": "second-order term I2(B, C)", "lhs": "I2_BC", "rhs": "P_BC - P_B - P_C"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "I2_ABC - I2_AC - I2_BC"], "eliminate": ["I3", "I2_ABC", "I2_AC", "I2_BC"]}
+  ],
+  "prediction": {
+    "expr": "P_ABC - P_AB - P_C",
+    "unit": "dimensionless",
+    "standard_range": [-2.0, 0.5],
+    "source": "Standard quantum mechanics (Born rule, hypothesis false): I2(X,Y) = P(X u Y) - P(X) - P(Y) = 2 Re(psi_X conj(psi_Y)), with P(X u Y) <= 1, so I2 is in [-2, 1/2] and is generically nonzero. Ordinary two-path interference is observed, while the Sorkin I3 parameter is bounded to about 1e-2 of I2: R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003; U. Sinha, C. Couteau, T. Jennewein, R. Laflamme, G. Weihs, Science 329, 418 (2010), arXiv:1007.4193. HONEST NOTE: the Result's observable (some nonzero I2) is also predicted by standard QM, so this prediction interval overlaps standard_range and the gate is expected to FAIL. The Result is a necessary consequence of the hypothesis, not a test that tells it apart from standard physics. Only a nonzero I3 at the ~1e-3 to 1e-2 level relative to I2 would do that, and the derivation does not fix its size."
+  }
+}

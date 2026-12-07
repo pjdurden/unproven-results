@@ -1,0 +1,3 @@
+prediction interval: [-8.01088e-20, -1.60218e-22] coulomb
+FAIL algebra: derivation 1 does not follow: q_mean = -e/n
+PHYS GATE FAILED

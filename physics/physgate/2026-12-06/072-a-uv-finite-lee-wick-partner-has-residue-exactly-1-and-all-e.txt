@@ -1,0 +1,5 @@
+prediction interval: [-1.0, -1.0] dimensionless
+FAIL algebra: derivation 1 does not follow: r = -Z
+FAIL algebra: derivation 2 does not follow: r = -1
+FAIL algebra: derivation 3 does not follow: D = (M**2 - m**2)/((p2 + m**2)*(p2 + M**2))
+PHYS GATE FAILED

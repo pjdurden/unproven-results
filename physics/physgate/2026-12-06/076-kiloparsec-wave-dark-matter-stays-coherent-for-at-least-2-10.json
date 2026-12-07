@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":    {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV":  {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":   {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":     {"unit": "meter/second", "range": [120, 1.21e6]},
+    "t_coh": {"unit": "second", "range": [2.5e12, 2.6e18]},
+    "T_osc": {"unit": "second", "range": [4.1e5, 4.2e7]},
+    "Q":     {"unit": "dimensionless", "range": [6.0e4, 6.3e12]}
+  },
+  "equations": [
+    {"name": "non-relativistic de Broglie wavelength, mass m = m_eV*eV/c^2 (hypothesis: m_eV in [1e-22,1e-20], lam in [0.1,10] kpc)",
+     "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"},
+    {"name": "coherence time = time to cross one de Broglie wavelength",
+     "lhs": "t_coh", "rhs": "lam/v"},
+    {"name": "Compton oscillation period of the field, 2*pi*hbar/(m c^2)",
+     "lhs": "T_osc", "rhs": "2*pi*hbar/(m_eV*eV)"},
+    {"name": "quality factor (number of field oscillations per coherence time)",
+     "lhs": "Q", "rhs": "t_coh/T_osc"}
+  ],
+  "derivations": [
+    {"claim": ["t_coh", "lam**2*m_eV*eV/(2*pi*hbar*c**2)"], "eliminate": ["t_coh", "v"]},
+    {"claim": ["Q", "c**2/v**2"], "eliminate": ["Q", "t_coh", "T_osc", "lam"]}
+  ],
+  "prediction": {
+    "expr": "lam**2*m_eV*eV/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [0, 1e6],
+    "source": "Standard (hypothesis false) case = cold dark matter whose lightest standard candidate is the QCD axion. The coherence time is tau = 2*pi*hbar*c^2/(m c^2 v^2), about 1e6 Compton periods, from Foster, Rodd & Safdi, PRD 97, 123006 (2018), arXiv:1711.10489. The QCD-axion mass is bounded below at about 5e-13 eV by requiring f_a <= M_Pl (m_a = 5.7 ueV * 1e12 GeV/f_a), from Di Luzio, Giannotti, Nardi & Visinelli, Phys. Rept. 870, 1 (2020), arXiv:2003.01100. The local halo speed is v0 = 220-238 km/s in the Standard Halo Model, from Evans, O'Hare & McCabe, PRD 99, 023012 (2019), arXiv:1810.11468. Taking m >= 5e-13 eV and v >= 5e4 m/s (well below v0) gives tau <= 3.2e5 s, so 1e6 s is a generous upper bound. WIMPs give far shorter times. Caveat: a non-standard ultralight boson just outside the hypothesis window (e.g. 2e-20 eV) could reach about 1e11-1e14 s. So this gate separates fuzzy dark matter from standard CDM/QCD-axion physics, not from every alternative ultralight-boson model."
+  }
+}

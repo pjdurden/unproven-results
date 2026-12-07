@@ -1,0 +1,6 @@
+prediction interval: [0.0, 0.0] dimensionless
+FAIL units: net baryon density at the Bang: Dimension(length**(-3)) vs Dimension(1)
+FAIL units: net baryon density at +tau: Dimension(length**(-3)) vs Dimension(1)
+FAIL units: net baryon density at -tau: Dimension(length**(-3)) vs Dimension(1)
+FAIL prediction [0.0, 0.0] overlaps standard physics [-1.0, 1.0]: not testable against it
+PHYS GATE FAILED

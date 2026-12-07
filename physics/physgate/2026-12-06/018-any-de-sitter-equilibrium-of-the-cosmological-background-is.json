@@ -1,0 +1,28 @@
+{
+  "note": "This spec should fail the gate, and that is the correct outcome. The Lean Result gives only one numerical relation: V(phi(t0)) = 3 Mpl^2 H(t0)^2, the Friedmann constraint with the fields at rest. That relation also holds in standard LambdaCDM. The part that is new (the equilibrium is a saddle or maximum, not a minimum) has no number attached. A prediction that differs from standard physics, such as w0 > -1 or a lower bound c on Mpl*|grad V|/V, needs a quantitative form of the conjecture with a specific value of c. Neither the Lean Hypothesis nor the Result contains one, so none is added here. The prediction below is the vacuum energy density forced by today's measured H0. Its interval overlaps standard_range, so the gate should report no distinguishing prediction.",
+  "symbols": {
+    "H": {"unit": "1/second", "range": [2.15e-18, 2.42e-18]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "u": {"unit": "kilogram/(meter*second**2)", "range": [7.0e-10, 1.0e-9]}
+  },
+  "equations": [
+    {
+      "name": "friedmann_fields_at_rest (3 Mpl^2 H^2 = V in SI, kinetic term zero)",
+      "lhs": "H**2",
+      "rhs": "8*pi*G*u/(3*c**2)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["u", "3*c**2*H**2/(8*pi*G)"],
+      "eliminate": ["u"]
+    }
+  ],
+  "prediction": {
+    "expr": "3*c**2*H**2/(8*pi*G)",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [7.47e-10, 9.37e-10],
+    "source": "Particle Data Group, Review of Particle Physics, Astrophysical Constants table: rho_c c^2 = 1.05375e-5 h^2 GeV/cm^3 = 1.6883e-9 h^2 J/m^3. The range uses h = 0.665 to 0.745, which covers Planck 2018 (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209, H0 = 67.4 +/- 0.5) and SH0ES (Riess et al., ApJL 934, L7 (2022), arXiv:2112.04510, H0 = 73.04 +/- 1.04). For a de Sitter equilibrium in LambdaCDM, the Friedmann equation gives the same u = 3 c^2 H^2/(8 pi G), so the swampland hypothesis does not change this number."
+  }
+}

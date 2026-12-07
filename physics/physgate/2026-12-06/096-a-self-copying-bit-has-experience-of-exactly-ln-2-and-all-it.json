@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P_on": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_on": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "m": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "phi": {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]}
+  },
+  "equations": [
+    {"name": "intact_repertoire_ON (C1/E1: self-copy element in ON state gives probability 1 to ON)", "lhs": "P_on", "rhs": "1"},
+    {"name": "single_admissible_cut (n=1, only cut is M={0}, one source element)", "lhs": "m", "rhs": "1"},
+    {"name": "cut_repertoire_ON (C2/E2: causal marginalisation over m noised binary inputs)", "lhs": "Q_on", "rhs": "P_on/2**m"},
+    {"name": "intrinsic_difference_at_ON (OFF term is 0*log(...)=0, so the max is attained at ON)", "lhs": "phi", "rhs": "P_on*log(P_on/Q_on)"}
+  ],
+  "derivations": [
+    {"claim": ["Q_on", "1/2"], "eliminate": ["P_on", "m"]},
+    {"claim": ["phi", "log(2)"], "eliminate": ["Q_on", "P_on", "m"]}
+  ],
+  "prediction": {
+    "expr": "P_on*log(P_on/Q_on)",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599452, 0.6931471805599454],
+    "source": "Phi is a quantity computed from the transition probability matrix. It comes out the same whether or not IIT is true: Albantakis L. et al. (2023), 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465, doi:10.1371/journal.pcbi.1011465, and Oizumi M., Albantakis L., Tononi G. (2014), PLoS Comput Biol 10(5):e1003588. For a deterministic self-copying bit, intact P(ON)=1 and cut Q(ON)=1/2 give Phi = ln 2 nats under any interpretation. Standard physics has no observable for 'quantity of experience', so if the hypothesis is false, Phi = ln 2 still holds as a mathematical fact. The hypothesis only adds the unmeasurable claim that experience equals Phi. HONEST NOTE: the prediction interval equals standard_range, so this gate should FAIL. Result 96 makes no physically testable prediction that differs from standard physics."
+  }
+}

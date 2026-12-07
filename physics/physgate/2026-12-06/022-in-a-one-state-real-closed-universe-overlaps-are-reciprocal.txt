@@ -1,0 +1,5 @@
+prediction interval: [0.0, 0.0] dimensionless
+FAIL algebra: derivation 1 does not follow: y**2 = 0
+FAIL algebra: derivation 2 does not follow: x**2 = Gaa*Gbb
+FAIL prediction [0.0, 0.0] overlaps standard physics [-1.0, 1.0]: not testable against it
+PHYS GATE FAILED

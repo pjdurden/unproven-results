@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "m":  {"unit": "kilogram", "range": [2.2299e-25, 2.2339e-25]},
+    "M":  {"unit": "kilogram", "range": [1.7827e-24, 1.7827e-22]},
+    "c":  {"unit": "meter/second", "range": [299792458, 299792458]},
+    "p2": {"unit": "kilogram**2*meter**2/second**2", "range": [1e-36, 1e-28]},
+    "r":  {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "D":  {"unit": "second**2/(kilogram**2*meter**2)", "range": [0, 3e32]},
+    "R":  {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "lee_wick_pair_propagator (light Higgs pole, residue +1, plus heavy partner pole, residue r; Euclidean, SI momentum^2)",
+     "lhs": "D", "rhs": "1/(p2 + m**2*c**2) + r/(p2 + M**2*c**2)"},
+    {"name": "subleading_uv_remainder (exact remainder after splitting off the leading p2 -> infinity term)",
+     "lhs": "R", "rhs": "m**2*c**2/(p2 + m**2*c**2) + r*M**2*c**2/(p2 + M**2*c**2)"},
+    {"name": "hypothesis_uv_finiteness (leading coefficient of p2*D, which is 1 + r, must vanish: the partner alone cancels the light pole)",
+     "lhs": "1 + r", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["p2*D", "1 + r - R"], "eliminate": ["D", "R"]},
+    {"claim": ["r", "-1"], "eliminate": ["r"]},
+    {"claim": ["p2*D", "-R"], "eliminate": ["D", "R", "r"]}
+  ],
+  "prediction": {
+    "expr": "r",
+    "unit": "dimensionless",
+    "standard_range": [0, 1],
+    "source": "Kallen-Lehmann spectral representation: with a positive-metric Hilbert space the spectral density is non-negative and the single-particle residue obeys 0 <= Z <= 1, so every pole in a physical propagator has a residue in [0, 1]. G. Kallen, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I (Cambridge, 1995), Sec. 10.7. Lee-Wick partner residue -1: Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845. Higgs mass 125.09-125.31 GeV/c^2 (ATLAS+CMS / PDG 2024); partner mass range 1-100 TeV/c^2 is an assumed range starting above the LHC's direct-search reach."
+  }
+}

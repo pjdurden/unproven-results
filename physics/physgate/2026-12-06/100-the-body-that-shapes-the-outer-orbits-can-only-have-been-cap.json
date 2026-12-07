@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "f":   {"unit": "dimensionless", "range": [0.5, 20]},
+    "M":   {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R_s": {"unit": "meter", "range": [4.0e-3, 0.2]}
+  },
+  "equations": [
+    {"name": "few_earth_masses (FewEarthMasses: M = f*M_E, f in [1/2, 20])", "lhs": "M", "rhs": "f*M_E"},
+    {"name": "black_hole_radius (IsBlackHole: radius <= 2GM/c^2, take the bound)", "lhs": "R_s", "rhs": "2*G*M/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["R_s", "2*G*f*M_E/c**2"], "eliminate": ["M"]}
+  ],
+  "prediction": {
+    "expr": "2*G*f*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.8e6, 3.83e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of 0.5-20 Earth masses, with radius between about 0.6 and 6 Earth radii (R_E = 6.371e6 m). Sources: Zeng, Sasselov & Jacobsen 2016, ApJ 819, 127 (lower bound, iron-rich rocky mass-radius relation); Lopez & Fortney 2014, ApJ 792, 1 (upper bound, sub-Neptunes with H/He envelopes); Linder & Mordasini 2016, A&A 589, A134 (Planet Nine specifically: about 2.9-3.7 R_E for 5-10 M_E); Batygin et al. 2019, Phys. Rep. 805, 1."
+  }
+}

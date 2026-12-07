@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "x":     {"unit": "dimensionless", "range": [1e-4, 1e4]},
+    "t_ref": {"unit": "second", "range": [3.15576e146, 3.15576e146]},
+    "tau":   {"unit": "second", "range": [3.15576e145, 3.15576e147]}
+  },
+  "equations": [
+    {"name": "lifetime_definition_Gamma_tau4_eq_1 (Gamma = x / t_ref**4, t_ref = 1e139 Julian yr; x range encodes the hypothesis tau in [1e138, 1e140] yr)", "lhs": "x*(tau/t_ref)**4", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "t_ref*x**(-1/4)"], "eliminate": ["x"]}
+  ],
+  "prediction": {
+    "expr": "t_ref*x**(-1/4)",
+    "unit": "second",
+    "standard_range": [4.35e17, 1.7e308],
+    "source": "If the hypothesis is false (absolutely stable vacuum, Gamma = 0), tau is infinite; the only empirical constraint is that the vacuum has survived for the age of the Universe, 13.787 +/- 0.020 Gyr = 4.35e17 s (Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209). The upper bound 1.7e308 s is the largest IEEE double and stands in for +infinity. The predicted interval [3.2e145, 3.2e147] s lies inside this range, so the prediction cannot be told apart from standard physics, and the gate should FAIL. The Result itself (V is not convex) is a mathematical statement, not a measurable number. The real experimental lever is the top-quark pole mass versus the stability bound M_t < 171.36 +/- 0.46 GeV (Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536). Note also that AFS 2017 (arXiv:1707.08124) quote tau = 10^(161 +160 -59) yr, not 10^139 yr. Gamma is scaled by t_ref because Gamma in s^-4 (about 1e-586) underflows double precision."
+  }
+}

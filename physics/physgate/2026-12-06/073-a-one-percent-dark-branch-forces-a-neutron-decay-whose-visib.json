@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [876.9, 879.0]},
+    "tau_beam": {"unit": "second", "range": [881.0, 893.0]},
+    "Br": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_total": {"unit": "1/second", "range": [1.1376e-3, 1.1404e-3]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1205e-3, 1.1348e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.711e-5]}
+  },
+  "equations": [
+    {"name": "total rate is proton channels plus dark channels", "lhs": "Gamma_total", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction", "lhs": "Br", "rhs": "Gamma_dark/Gamma_total"},
+    {"name": "bottle method counts surviving neutrons", "lhs": "tau_bottle", "rhs": "1/Gamma_total"},
+    {"name": "beam method counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "Gamma_total*(1 - Br)"], "eliminate": ["Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_p", "Gamma_dark", "Gamma_total"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*Br/(1 - Br)"], "eliminate": ["Gamma_p", "Gamma_dark", "Gamma_total"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle/(1 - Br)",
+    "unit": "second",
+    "standard_range": [876.9, 879.0],
+    "source": "Standard physics: every neutron decay emits a proton, so tau_beam = tau_bottle. Bottle lifetime from UCNtau, F. M. Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375: 877.75 +/- 0.28 (stat) +0.22/-0.16 (syst) s. PDG 2024 neutron mean life: 878.4 +/- 0.5 s (S. Navas et al., Phys. Rev. D 110, 030001 (2024)). The range covers both with margin. For comparison, the beam average is 888.0 +/- 2.0 s (Yue et al., PRL 111, 222501 (2013)), and the hypothesis predicts 881.3 to 892.4 s."
+  }
+}

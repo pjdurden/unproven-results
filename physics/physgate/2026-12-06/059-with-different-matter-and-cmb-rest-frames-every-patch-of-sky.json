@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":    {"unit": "kelvin", "range": [2.72491, 2.72605]},
+    "Tn":    {"unit": "kelvin", "range": [2.7210, 2.7300]},
+    "vCn":   {"unit": "meter/second", "range": [-369930.0, 369930.0]},
+    "vMn":   {"unit": "meter/second", "range": [-980000.0, 980000.0]},
+    "vMat":  {"unit": "meter/second", "range": [620000.0, 980000.0]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "nbar":  {"unit": "1/steradian", "range": [150000.0, 250000.0]},
+    "Nobs":  {"unit": "1/steradian", "range": [145000.0, 256000.0]},
+    "Npred": {"unit": "1/steradian", "range": [145000.0, 256000.0]},
+    "dN":    {"unit": "1/steradian", "range": [-7500.0, 7500.0]},
+    "D":     {"unit": "dimensionless", "range": [0.0, 0.03]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic (T along n; vCn = <vCMB, n>)", "lhs": "Tn", "rhs": "T0*(1 + vCn/c)"},
+    {"name": "counts_ellisBaldwin (vMn = <vMat, n>)", "lhs": "Nobs", "rhs": "nbar*(1 + (2 + x*(1 + alpha))*vMn/c)"},
+    {"name": "countsFromCMB", "lhs": "Npred", "rhs": "nbar*(1 + (2 + x*(1 + alpha))*(Tn/T0 - 1))"},
+    {"name": "residual counts", "lhs": "dN", "rhs": "Nobs - Npred"},
+    {"name": "Ellis-Baldwin count-dipole amplitude in matter frame", "lhs": "D", "rhs": "(2 + x*(1 + alpha))*vMat/c"}
+  ],
+  "derivations": [
+    {"claim": ["Npred", "nbar*(1 + (2 + x*(1 + alpha))*vCn/c)"], "eliminate": ["Tn"]},
+    {"claim": ["dN", "nbar*(2 + x*(1 + alpha))*(vMn - vCn)/c"], "eliminate": ["Nobs", "Npred", "Tn"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0056, 0.0088],
+    "source": "Standard (CP true, vMat = vCMB): D_kin = (2 + x(1+alpha)) vCMB/c with vCMB = 369.82 +/- 0.11 km/s (Planck 2018 I, A&A 641, A1, arXiv:1807.06205), x and alpha for CatWISE2020 quasars (x ~ 1.7, alpha ~ 1.26, giving D_kin ~ 0.0072: Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826), formula from Ellis & Baldwin 1984, MNRAS 206, 377. Interval arithmetic over x in [1.6,1.8] and alpha in [1.1,1.4] gives [0.0066, 0.0078]. Widened by about 1e-3 on each side for the LambdaCDM clustering dipole (Tiwari & Nusser 2016, JCAP 03, 062). CAVEAT: the hypothesis as formalized (vMat != vCMB) does not fix |vMat|. It allows vMat arbitrarily close to vCMB, so the Lean Result predicts no specific amplitude. The vMat range [620, 980] km/s is NOT derived. It is the matter-frame speed implied by the contested Secrest et al. 2021 dipole D = 0.01554 +/- ~0.0017 (about 2 sigma, divided by 2 + x(1+alpha) ~ 5.84). So passing this gate only restates that measurement. The DESI 2026 analysis (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant excess and would put vMat inside the standard range."
+  }
+}

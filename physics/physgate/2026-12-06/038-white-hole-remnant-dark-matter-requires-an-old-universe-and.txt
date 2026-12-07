@@ -1,0 +1,4 @@
+prediction interval: [1.63798e-17, 4.91452e-14] 1/meter**3
+FAIL algebra: derivation 1 does not follow: n_rem = f*rho_DM/m_rem
+FAIL prediction [1.63798e-17, 4.91452e-14] overlaps standard physics [1.8e-42, 6e+36]: not testable against it
+PHYS GATE FAILED

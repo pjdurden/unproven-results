@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.3, 878.2]},
+    "Br":         {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.1386e-3, 1.1399e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.71e-5]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.1215e-3, 1.1343e-3]},
+    "tau_beam":   {"unit": "second", "range": [881.7, 891.6]},
+    "Delta":      {"unit": "second", "range": [4.40, 13.38]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons: lifetime is the inverse total rate", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "hypothesis: dark branching fraction (equals the proton-free fraction, Lean protonFree_dark)", "lhs": "Gamma_dark", "rhs": "Br*Gamma_tot"},
+    {"name": "every decay is either proton-producing or dark", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam method counts emitted protons: lifetime is the inverse proton rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "beam minus bottle lifetime", "lhs": "Delta", "rhs": "tau_beam - tau_bottle"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - Br)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["Delta", "tau_bottle*Br/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*Br/(1 - Br)",
+    "unit": "second",
+    "standard_range": [0.0, 0.005],
+    "source": "In the Standard Model every free-neutron decay emits a free proton except bound-state beta decay n -> H + antineutrino, whose branching ratio is about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959). That gives tau_beam - tau_bottle <= 4e-6 * 878 s ~ 0.0035 s, padded here to [0, 0.005] s. tau_bottle is from UCNtau, Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375: 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s. Hypothesis: Fornal & Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124. For comparison, the measured beam value is 887.7 +/- 2.2 s (Yue et al., Phys. Rev. Lett. 111, 222501 (2013))."
+  }
+}

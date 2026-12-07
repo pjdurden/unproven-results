@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "E_BFT":  {"unit": "joule", "range": [6.409e-2, 8.972e-2]},
+    "E_DM":   {"unit": "joule", "range": [6.409e-2, 8.972e-2]},
+    "m_DM":   {"unit": "kilogram", "range": [7.13e-19, 9.99e-19]}
+  },
+  "equations": [
+    {"name": "BFT hypothesis: the CPT-symmetric gravitational production of the stable right-handed neutrino gives the observed Omega_c only for a rest energy of about 4.8e8 GeV (taken as 4.0e8 to 5.6e8 GeV, i.e. about +/-17% to cover the paper's order-of-magnitude production estimate and the Omega_c h^2 input; 1 GeV = 1.602176634e-10 J)", "lhs": "E_DM", "rhs": "E_BFT"},
+    {"name": "rest energy of the dark-matter particle", "lhs": "E_DM", "rhs": "m_DM*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_DM", "E_BFT/c**2"], "eliminate": ["E_DM"]}
+  ],
+  "prediction": {
+    "expr": "E_BFT/c**2",
+    "unit": "kilogram",
+    "standard_range": [7.13e-34, 2.176434e-8],
+    "source": "If the hypothesis is false, standard physics (LambdaCDM + SM + an unspecified fermionic DM particle) does not fix the DM particle mass. Lower bound: Tremaine & Gunn, PRL 42, 407 (1979), phase-space bound, made sharper by Boyarsky, Ruchayskiy & Iakubovskyi, JCAP 0903:005 (2009), arXiv:0808.3902, giving m > ~0.4 keV = 7.13e-34 kg for fermionic DM. Upper bound: the Planck mass, 2.176434e-8 kg (CODATA 2018). Non-thermal or gravitationally produced superheavy DM up to this scale is allowed (Chung, Kolb & Riotto, PRD 59, 023501 (1998), arXiv:hep-ph/9802238). Predicted value: Boyle, Finn & Turok, PRL 121, 251301 (2018), arXiv:1803.08928, m_nu_R ~ 4.8e8 GeV. NOTE: the prediction interval [7.13e-19, 9.98e-19] kg lies INSIDE standard_range, so this gate should FAIL the disjointness check. The DM mass is a choice standard physics leaves open, not a value it excludes. The Lean Result (entropy minimum at the Bang, unique zero of a) has no numerical prediction that differs from standard physics."
+  }
+}

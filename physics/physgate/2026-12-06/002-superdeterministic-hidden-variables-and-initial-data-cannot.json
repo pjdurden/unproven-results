@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":   {"unit": "dimensionless", "range": [0.6, 0.6]},
+    "s":   {"unit": "dimensionless", "range": [0.8, 0.8]},
+    "E00": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":   {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "Bob observable B_j = c*Z +/- s*X is a +/-1 observable (unit Bloch vector)", "lhs": "c**2 + s**2", "rhs": "1"},
+    {"name": "Born correlation E(Z, B0) on (|00>+|11>)/sqrt2 (Lean model: oA 0 = Z, oB 0)", "lhs": "E00", "rhs": "c"},
+    {"name": "Born correlation E(Z, B1) (Lean model: oA 0 = Z, oB 1)", "lhs": "E01", "rhs": "c"},
+    {"name": "Born correlation E(X, B0) (Lean model: oA 1 = X, oB 0)", "lhs": "E10", "rhs": "s"},
+    {"name": "Born correlation E(X, B1) (Lean model: oA 1 = X, oB 1)", "lhs": "E11", "rhs": "-s"},
+    {"name": "CHSH combination; superdeterminism reproduces these quantum statistics exactly (QuantumStatistics in Hypothesis)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*c + 2*s"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "2*c + 2*s",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). Measured cosmic Bell test values S = 2.65 to 2.75, within this range: D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. HONESTY NOTE: superdeterminism as formalized here (Hypothesis includes QuantumStatistics) reproduces quantum predictions by construction, and the Lean Result (lambda and init are not almost surely constant) is a measure-theoretic statement with no SI-dimensional observable. The predicted S = 2.8 lies inside the standard-physics range, so this gate should FAIL the disjointness check: the hypothesis makes no number that differs from standard quantum mechanics."
+  }
+}

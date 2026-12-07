@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: sigma = kappa*Omega_m*3*H0**2/(8*pi*G)
+FAIL algebra: derivation 2 does not follow: alpha = kappa*Omega_m*3*H0**2/(8*pi*G)*sqrt(beta*c**10*t0**4/(hbar**2*G**2))
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED
