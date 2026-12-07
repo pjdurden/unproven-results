@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "M_max": {"unit": "kilogram", "range": [1e20, 1e20]},
+    "tau_max": {"unit": "second", "range": [8.409e43, 8.414e43]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.23e-27, 2.28e-27]},
+    "P": {"unit": "watt/meter**3", "range": [7.9e-55, 8.2e-55]}
+  },
+  "equations": [
+    {
+      "name": "Hawking lifetime of the heaviest hole in the window (1e23 g = 1e20 kg), same 5120*pi*G^2*M^3/(hbar*c^4) form as the Lean model",
+      "lhs": "tau_max",
+      "rhs": "5120*pi*G**2*M_max**3/(hbar*c**4)"
+    },
+    {
+      "name": "Guaranteed minimum Hawking power density if all DM is PBHs with M <= M_max: each hole loses mass at rate M/(3*tau(M)), and tau(M) <= tau_max",
+      "lhs": "P",
+      "rhs": "rho_DM*c**2/(3*tau_max)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["P/rho_DM", "hbar*c**6/(15360*pi*G**2*M_max**3)"],
+      "eliminate": ["P", "tau_max"]
+    }
+  ],
+  "prediction": {
+    "expr": "hbar*c**6/(15360*pi*G**2*M_max**3)",
+    "unit": "watt/kilogram",
+    "standard_range": [0, 3.6e-10],
+    "source": "Quantity: the minimum Hawking power per unit dark-matter mass, ~3.56e-28 W/kg (= 3.6e-24 erg/s/g). When the hypothesis is false, standard physics allows any value from 0 up to about 3.6e-10 W/kg. The low end, 0, is pure particle dark matter (LCDM, Planck 2018 VI, arXiv:1807.06209, Omega_c h^2 = 0.120 +/- 0.001, which also sets the rho_DM range). The high end is where gamma-ray and e+e- evaporation limits stop excluding PBHs: about 1e17 g (1e14 kg) with f_PBH up to ~1, which gives c^2/(3*tau(1e14 kg)) ~ 3.6e-10 W/kg. Below that mass the allowed fraction f falls faster than 1/M^2, so the power ceiling sits at that edge. See Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, and Carr & Kuhnel, Ann. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838. The 1e17 to 1e23 g window is unconstrained, and 'hypothesis false' includes any f_PBH < 1 in that window, so this standard range is honest and contains the prediction. The gate is expected to FAIL the disjointness check: at present the Hawking power bound does not distinguish the hypothesis from standard physics."
+  }
+}

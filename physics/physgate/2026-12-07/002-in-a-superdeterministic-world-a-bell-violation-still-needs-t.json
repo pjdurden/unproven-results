@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "theta": {"unit": "radian", "range": [0.92729, 0.9273]},
+    "a0":    {"unit": "radian", "range": [0.0, 0.0]},
+    "a1":    {"unit": "radian", "range": [1.5707963267948966, 1.5707963267948966]},
+    "b0":    {"unit": "radian", "range": [0.92729, 0.9273]},
+    "b1":    {"unit": "radian", "range": [-0.9273, -0.92729]},
+    "E00":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":     {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "Alice setting 0 (O_A = Z)", "lhs": "a0", "rhs": "0"},
+    {"name": "Alice setting 1 (O_A = X)", "lhs": "a1", "rhs": "pi/2"},
+    {"name": "Bob setting 0 (O_B = (3Z+4X)/5, theta = atan(4/3))", "lhs": "b0", "rhs": "theta"},
+    {"name": "Bob setting 1 (O_B = (3Z-4X)/5)", "lhs": "b1", "rhs": "-theta"},
+    {"name": "QuantumStatistics: Phi+ correlation, x-z plane observables", "lhs": "E00", "rhs": "cos(a0 - b0)"},
+    {"name": "QuantumStatistics: Phi+ correlation", "lhs": "E01", "rhs": "cos(a0 - b1)"},
+    {"name": "QuantumStatistics: Phi+ correlation", "lhs": "E10", "rhs": "cos(a1 - b0)"},
+    {"name": "QuantumStatistics: Phi+ correlation", "lhs": "E11", "rhs": "cos(a1 - b1)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*(cos(theta) + sin(theta))"], "eliminate": ["E00", "E01", "E10", "E11", "a0", "a1", "b0", "b1"]}
+  ],
+  "prediction": {
+    "expr": "2*(cos(theta) + sin(theta))",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics without superdeterminism: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980), doi:10.1007/BF00417500. Loophole-free observed violation S = 2.42 +/- 0.20: B. Hensen et al., Nature 526, 682 (2015), doi:10.1038/nature15759. NOTE: the hypothesis requires QuantumStatistics, so for these settings it predicts S = 2.8 (wtN model: E = 0.6, 0.6, 0.8, -0.8), exactly what standard QM predicts. The Lean Result (CHSH > 2 needs O(i') != +/-O(i)) is a theorem of QM itself. The prediction interval [2.79999, 2.80001] therefore sits inside standard_range, and this gate SHOULD FAIL: the result gives no number that tells superdeterminism apart from standard physics."
+  }
+}

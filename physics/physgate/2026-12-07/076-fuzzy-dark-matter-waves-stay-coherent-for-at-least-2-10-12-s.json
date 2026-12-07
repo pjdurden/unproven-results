@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":     {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "massEV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lambda": {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":      {"unit": "meter/second", "range": [120.0, 1.21e6]},
+    "tau":    {"unit": "second", "range": [2.5e12, 2.6e18]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength of the halo particle, m = massEV*eV/c**2 (Lean deBroglie)", "lhs": "lambda", "rhs": "2*pi*hbar*c**2/(massEV*eV*v)"},
+    {"name": "coherence time = time to cross one de Broglie wavelength (Lean coherenceTime)", "lhs": "tau", "rhs": "lambda/v"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "massEV*eV*lambda**2/(2*pi*hbar*c**2)"], "eliminate": ["tau", "v"]}
+  ],
+  "prediction": {
+    "expr": "massEV*eV*lambda**2/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [1e-45, 8.3e11],
+    "source": "Uses the same formula tau = 2*pi*hbar/(m v^2) = h c^2/(m_eV eV v^2) (Hui, Ostriker, Tremaine, Witten, PRD 95, 043541 (2017), arXiv:1610.08297; Foster, Rodd, Safdi, PRD 97, 123006 (2018), arXiv:1711.10489). If the hypothesis is false, dark matter is any candidate allowed by observation. The Lyman-alpha forest requires m >= 2e-20 eV for ultralight bosons that make up all of dark matter (Rogers & Peiris, PRL 126, 071302 (2021), arXiv:2007.12705). Local halo speeds are >= 1.5e5 m/s (SHM++ v0 = 233 km/s, sigma = v0/sqrt(2) ~ 165 km/s; Evans, O'Hare, McCabe, PRD 99, 023012 (2019), arXiv:1810.11468). Upper end: h c^2/(2e-20 eV * (1.5e5 m/s)^2) = 8.26e11 s, rounded up to 8.3e11 s. The lower end (~1e-45 s) is for the heaviest particle candidates, up to about the Planck mass. Caveats: (1) The hypothesis-side interval does not fix the halo speed to its local value. v drops out because lambda is constrained directly to 0.1 to 10 kpc. (2) This range assumes the boson is all of dark matter. If an ultralight boson of 1e-22 to 1e-20 eV is only a subdominant fraction (also 'hypothesis false', since fraction != 1), it would have coherence times inside the predicted interval. So separation holds only against the all-dark-matter alternatives."
+  }
+}

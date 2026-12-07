@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e11, 1e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6741e-11, 6.6745e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.3, 1.65]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1e15, 1e18]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1e15, 1e18]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the initial Schwarzschild black hole (known physics)",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis: evaporation is non-unitary, so the fine-grained (von Neumann) entropy of the final radiation equals its coarse-grained thermal entropy, beta*S_BH, with beta = 4/3 to ~1.5 for Hawking emission into massless fields (Zurek 1982; Page 1976/1983)",
+      "lhs": "S_rad",
+      "rhs": "beta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "beta*4*pi*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    },
+    {
+      "claim": ["S_rad/k_B", "4*pi*beta*G*M**2/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "S_rad/k_B",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Unitary evolution (hypothesis false): a black hole formed from matter in a pure state evaporates into radiation that is also in a pure state, so the fine-grained entropy of the complete radiation is exactly 0. This is the end point of the Page curve. D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. The hypothesis-true value uses the Bekenstein-Hawking entropy S = k_B c^3 A/(4 G hbar) (J. D. Bekenstein, Phys. Rev. D 7, 2333 (1973); S. W. Hawking, Commun. Math. Phys. 43, 199 (1975)) and the radiation-to-hole entropy ratio beta: W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982) gives 4/3; D. N. Page, Phys. Rev. D 13, 198 (1976) gives about 1.48 for photons and gravitons. Constants: CODATA 2018 (G = 6.67430(15)e-11; hbar, c and k_B are exact in the 2019 SI). Caveat: this is a fine-grained entropy of the full radiation state, which no current experiment can measure. The gap between ~1e38 and 0 is real, but the test is untestable in practice. The mass window 1e11 to 1e12 kg covers primordial black holes that would be finishing evaporation today."
+  }
+}

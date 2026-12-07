@@ -1,0 +1,3 @@
+FAIL algebra: derivation 1 does not follow: spacing**2 = f**2*(3*Omega_m*H0**2*hbar/(8*pi*c**3))**2/(kappa*t0**4)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

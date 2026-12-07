@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":      {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "kpc":     {"unit": "meter", "range": [3.0856775814913e19, 3.0856775814914e19]},
+    "m_eV":    {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam_kpc": {"unit": "dimensionless", "range": [0.1, 10]},
+    "lam":     {"unit": "meter", "range": [3.0856775814913e18, 3.0856775814914e20]},
+    "v":       {"unit": "meter/second", "range": [100, 2997924.58]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength of a non-relativistic particle with m = m_eV*eV/c^2 (known physics)", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"},
+    {"name": "hypothesis: wavelength is on the kiloparsec scale, lam = lam_kpc * kpc with lam_kpc in [0.1, 10]", "lhs": "lam", "rhs": "lam_kpc*kpc"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam_kpc*kpc)"], "eliminate": ["lam", "v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam_kpc*kpc)",
+    "unit": "meter/second",
+    "standard_range": [1.0e3, 1.5e6],
+    "source": "Observed dark-matter halo velocity dispersions, which are set by the halo mass and not by the DM particle mass. Low end: ultra-faint Milky Way dwarfs have sigma of about 2-4 km/s (Simon et al. 2011, ApJ 733, 46, Segue 1 sigma = 3.7 km/s; Kirby et al. 2013, ApJ 770, 16, Segue 2 sigma < 2.2 km/s; Wolf et al. 2010, MNRAS 406, 1220). High end: rich clusters reach about 1000-1500 km/s (Coma sigma of about 1000 km/s, Colless & Dunn 1996, ApJ 458, 435). HONESTY NOTE: the predicted interval of about [1.2e2, 1.2e6] m/s overlaps this range, so this gate should FAIL. The Result is a non-relativistic self-consistency bound, not a prediction that can tell fuzzy dark matter apart from standard CDM."
+  }
+}

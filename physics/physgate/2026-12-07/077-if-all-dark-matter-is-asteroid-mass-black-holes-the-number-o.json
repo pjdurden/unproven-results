@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [3.565e-22, 1.0696e-21]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "pi":   {"unit": "dimensionless", "range": [3.14159265, 3.14159266]},
+    "n":    {"unit": "1/meter**3", "range": [3.5e-42, 1.1e-35]},
+    "tau":  {"unit": "second", "range": [8.4e25, 8.5e43]},
+    "R":    {"unit": "kilogram/(meter**3*second)", "range": [1e-66, 5e-48]}
+  },
+  "equations": [
+    {"name": "hypothesis: all local dark matter is PBHs of mass M in the 1e17-1e23 g (1e14-1e20 kg) window, so number density = mass density / hole mass", "lhs": "n", "rhs": "rho/M"},
+    {"name": "Hawking evaporation lifetime (photon-only, as in the Lean model)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "population Hawking mass-loss rate: each hole loses M/(3 tau), summed over n = rho/M holes", "lhs": "R", "rhs": "rho/(3*tau)"}
+  ],
+  "derivations": [
+    {"claim": ["R", "n*M/(3*tau)"], "eliminate": ["rho"]},
+    {"claim": ["R", "rho*hbar*c**4/(15360*pi*G**2*M**3)"], "eliminate": ["tau"]},
+    {"claim": ["n", "rho/M"], "eliminate": ["tau", "R"]}
+  ],
+  "prediction": {
+    "expr": "rho/M",
+    "unit": "1/meter**3",
+    "standard_range": [0, 1e-100],
+    "source": "Standard LambdaCDM with particle dark matter and the Planck-normalized, nearly scale-invariant Gaussian primordial spectrum (A_s ~ 2.1e-9; Planck 2018 VI, arXiv:1807.06209). For that spectrum the PBH formation fraction is beta ~ exp(-delta_c^2/(2 sigma^2)) with delta_c ~ 0.45 and sigma^2 ~ 1e-9, i.e. exp(-1e8), which is effectively zero. That gives a local PBH number density in the 1e14-1e20 kg window far below 1e-100 m^-3 (Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84 (2021) 116902, arXiv:2002.12778, Sec. 2). Local DM density 0.2-0.6 GeV/cm^3 is from Read, J. Phys. G 41 (2014) 063101, arXiv:1404.1938. CAVEAT: 'hypothesis false' also covers non-standard inflation in which PBHs make up only a fraction f<1 of the DM. In that case n can be anywhere in [0, rho/M), which overlaps the prediction. Disjointness holds only against standard Gaussian-spectrum cosmology, not against every model where the hypothesis is false."
+  }
+}

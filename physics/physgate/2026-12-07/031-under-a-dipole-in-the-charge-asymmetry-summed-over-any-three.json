@@ -1,0 +1,48 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":   {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878128e-12, 8.8541878202e-12]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525e-3, 7.2973526e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "x1":     {"unit": "dimensionless", "range": [-1, 1]},
+    "x2":     {"unit": "dimensionless", "range": [-1, 1]},
+    "x3":     {"unit": "dimensionless", "range": [-1, 1]},
+    "qp1":    {"unit": "ampere**2*second**2", "range": [2.0e-38, 3.2e-38]},
+    "qm1":    {"unit": "ampere**2*second**2", "range": [2.0e-38, 3.2e-38]},
+    "qp2":    {"unit": "ampere**2*second**2", "range": [2.0e-38, 3.2e-38]},
+    "qm2":    {"unit": "ampere**2*second**2", "range": [2.0e-38, 3.2e-38]},
+    "qp3":    {"unit": "ampere**2*second**2", "range": [2.0e-38, 3.2e-38]},
+    "qm3":    {"unit": "ampere**2*second**2", "range": [2.0e-38, 3.2e-38]},
+    "a1":     {"unit": "dimensionless", "range": [-1, 1]},
+    "a2":     {"unit": "dimensionless", "range": [-1, 1]},
+    "a3":     {"unit": "dimensionless", "range": [-1, 1]},
+    "K":      {"unit": "dimensionless", "range": [0, 3]}
+  },
+  "equations": [
+    {"name": "charge_sq_plus_e1 (alpha=e^2/(4 pi eps0 hbar c), dipole alpha(n)=alpha0(1+A n.d), x1=e1.d)", "lhs": "qp1", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 + A*x1)"},
+    {"name": "charge_sq_minus_e1 (antipode, (-e1).d = -x1)", "lhs": "qm1", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 - A*x1)"},
+    {"name": "charge_sq_plus_e2", "lhs": "qp2", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 + A*x2)"},
+    {"name": "charge_sq_minus_e2", "lhs": "qm2", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 - A*x2)"},
+    {"name": "charge_sq_plus_e3", "lhs": "qp3", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 + A*x3)"},
+    {"name": "charge_sq_minus_e3", "lhs": "qm3", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 - A*x3)"},
+    {"name": "asymmetry_e1", "lhs": "a1", "rhs": "(qp1 - qm1)/(qp1 + qm1)"},
+    {"name": "asymmetry_e2", "lhs": "a2", "rhs": "(qp2 - qm2)/(qp2 + qm2)"},
+    {"name": "asymmetry_e3", "lhs": "a3", "rhs": "(qp3 - qm3)/(qp3 + qm3)"},
+    {"name": "orthonormal_frame_direction_cosines (sum_i (e_i.d)^2 = d.d = 1)", "lhs": "x1**2 + x2**2 + x3**2", "rhs": "1"},
+    {"name": "total_asymmetry", "lhs": "K", "rhs": "a1**2 + a2**2 + a3**2"}
+  ],
+  "derivations": [
+    {"claim": ["a1", "A*x1"], "eliminate": ["qp1", "qm1"]},
+    {"claim": ["a2", "A*x2"], "eliminate": ["qp2", "qm2"]},
+    {"claim": ["a3", "A*x3"], "eliminate": ["qp3", "qm3"]},
+    {"claim": ["K", "A**2*(x1**2 + x2**2 + x3**2)"], "eliminate": ["a1", "a2", "a3", "qp1", "qm1", "qp2", "qm2", "qp3", "qm3"]},
+    {"claim": ["K", "A**2"], "eliminate": ["a1", "a2", "a3", "qp1", "qm1", "qp2", "qm2", "qp3", "qm3", "x3"]}
+  ],
+  "prediction": {
+    "expr": "A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, alpha (and so e^2 = 4*pi*eps0*hbar*c*alpha) does not depend on direction, so e(n)=e(-n), every antipodal asymmetry is 0, and K = 0 exactly. This is Local Position Invariance in the Einstein equivalence principle: C. M. Will, 'The Confrontation between General Relativity and Experiment', Living Rev. Relativ. 17, 4 (2014), Sec. 2.1 and 2.4.3, arXiv:1403.7377. The predicted range for A comes from J. K. Webb et al., 'Indications of a spatial variation of the fine structure constant', Phys. Rev. Lett. 107, 191101 (2011), arXiv:1008.3907: A = 0.97 (+0.22/-0.20) x 1e-5 at 1 sigma, which gives K = A^2 of about 5.9e-11 to 1.4e-10. Caveat: the dipole has not been independently confirmed. Later VLT/UVES and ESPRESSO analyses (e.g. Murphy et al., A&A 658, A123 (2022), arXiv:2112.05819) see no variation at the roughly 1e-6 level in individual systems. Real data therefore bounds K only to about 1e-11 or less, not to exactly 0, so in practice the gap between the two ranges depends on that measurement resolution."
+  }
+}

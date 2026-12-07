@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.55]},
+    "m":    {"unit": "kilogram/second", "range": [1e-15, 1e8]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e-15, 1e8]},
+    "L":    {"unit": "watt", "range": [5.0e1, 1.0e25]}
+  },
+  "equations": [
+    {"name": "annihilation_luminosity_of_antistar (L_gamma = 2 f Mdot c^2; ordinary matter accreted annihilates an equal mass of antimatter, fraction f emitted as gamma rays via pi0 decay)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "accretion_floor_saturated (worst case of the floor m <= Mdot, taken at equality for the minimum-luminosity source)", "lhs": "Mdot", "rhs": "m"}
+  ],
+  "derivations": [
+    {"claim": ["L", "2*f*m*c**2"], "eliminate": ["Mdot"]}
+  ],
+  "prediction": {
+    "expr": "2*f*m*c**2",
+    "unit": "watt",
+    "standard_range": [0, 1e30],
+    "source": "Without antistars, Milky Way point sources still emit gamma rays by standard processes, so a source's measured gamma-ray luminosity is not zero. Quiet-Sun disk emission from cosmic-ray interactions is about 1e10 W (Abdo et al. 2011, ApJ 734, 116; Linden et al. 2018, PRL 121, 131103). Fermi-LAT pulsars and novae reach about 1e28 to 1e29 W (Smith et al. 2023, Third Fermi-LAT Pulsar Catalog, ApJ 958, 191; Ackermann et al. 2014, Science 345, 554). All of these are in the 4FGL-DR3 catalog (Abdollahi et al. 2022, ApJS 260, 53). Standard physics therefore allows Galactic gamma-ray point-source luminosities from 0 up to about 1e30 W. The predicted interval (about 54 W to 1e25 W, using f of about 0.3 to 0.55 from pi0-decay branching and Bondi-Hoyle accretion onto stars in the ISM, Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016) lies inside this range. The gate should fail: annihilation luminosity cannot be told apart from ordinary gamma emission by luminosity alone. A distinguishing test needs spectral shape (the pi0 bump peaking near 70 MeV with no cutoff typical of pulsars) or antihelium cosmic rays (AMS-02), not this bound."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "rho_DM":   {"unit": "kilogram/meter**3", "range": [2.20e-27, 2.30e-27]},
+    "m_P":      {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "t_P":      {"unit": "second", "range": [5.39118e-44, 5.39131e-44]},
+    "f":        {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "k_m":      {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "rho_rem":  {"unit": "kilogram/meter**3", "range": [2.20e-29, 2.30e-27]},
+    "m_rem":    {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "N":        {"unit": "1/meter**3", "range": [1.01e-22, 1.06e-19]},
+    "m0_min":   {"unit": "kilogram", "range": [2.17641e-2, 2.17646e-2]},
+    "t_ev_min": {"unit": "second", "range": [8.671e-22, 8.673e-22]}
+  },
+  "equations": [
+    {"name": "remnant_density_is_count_times_mass (all evaporated holes leave one remnant each)", "lhs": "rho_rem", "rhs": "N*m_rem"},
+    {"name": "hypothesis_planck_mass_remnant (m_P <= m_rem <= 10 m_P, k_m in [1,10])", "lhs": "m_rem", "rhs": "k_m*m_P"},
+    {"name": "hypothesis_remnant_share_of_DM (1% <= f <= 100%)", "lhs": "rho_rem", "rhs": "f*rho_DM"},
+    {"name": "lightest_macroscopic_hole (10^6 Planck masses)", "lhs": "m0_min", "rhs": "10**6*m_P"},
+    {"name": "hawking_evaporation_time", "lhs": "t_ev_min", "rhs": "5120*pi*t_P*(m0_min/m_P)**3"}
+  ],
+  "derivations": [
+    {"claim": ["N", "f*rho_DM/(k_m*m_P)"], "eliminate": ["rho_rem", "m_rem", "N"]},
+    {"claim": ["rho_DM/(1000*m_P*N)", "k_m/(1000*f)"], "eliminate": ["rho_rem", "m_rem", "N"]},
+    {"claim": ["t_ev_min", "5120*pi*t_P*10**18"], "eliminate": ["t_ev_min", "m0_min"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM/(k_m*m_P)",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 1.0e-5],
+    "source": "If the hypothesis is false, evaporated holes leave nothing. Their present comoving number density N is then constrained only from above, and N = 0 is allowed. Holes that started at 10^6 m_P (about 22 kg) up to about 1e9 g finish evaporating before BBN. For that mass range the BBN, CMB and gamma-ray limits on the initial fraction beta' do not apply (Carr, Kohri, Sendouda & Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297, Fig. 9 and Sec. VII; updated in Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Fig. 1). The only remaining cap is beta <= 1 at formation. That gives n/s <= rho/(m s) ~ 2e-15 at T ~ 3e13 GeV for m ~ 2.2e4 g. With s0 = 2.89e9 m^-3 (Planck 2018, A&A 641, A6), this gives N <~ 6e-6 m^-3, rounded up to 1e-5. Planck 2018 Omega_c h^2 = 0.120 +/- 0.001 sets rho_DM. CODATA 2018 sets m_P and t_P. The predicted interval [~1.0e-22, ~1.06e-19] m^-3 lies inside the standard range, so this quantity does not tell the hypothesis apart from standard physics, and the gate is expected to fail."
+  }
+}

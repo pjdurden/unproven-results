@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "sigma": {"unit": "kilogram/second**2", "range": [4.1e51, 4.1e75]},
+    "deps":  {"unit": "kilogram/(meter*second**2)", "range": [2.08e77, 2.08e109]},
+    "R":     {"unit": "meter", "range": [1.0, 1.4e26]},
+    "R0":    {"unit": "meter", "range": [1.0e-34, 1.0e-24]},
+    "t":     {"unit": "second", "range": [0.0, 4.7e17]},
+    "v":     {"unit": "meter/second", "range": [0.0, 299792458.0]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "gamma": {"unit": "dimensionless", "range": [1.0, 1.0e308]}
+  },
+  "equations": [
+    {"name": "thin-wall critical bubble radius (Coleman 1977): R0 = 3 sigma / Delta-epsilon", "lhs": "R0", "rhs": "3*sigma/deps"},
+    {"name": "uniformly accelerated wall worldline (hyperbola) after nucleation at rest", "lhs": "R**2", "rhs": "R0**2 + c**2*t**2"},
+    {"name": "wall speed dR/dt along the hyperbola", "lhs": "v", "rhs": "c**2*t/R"},
+    {"name": "Lorentz factor of the wall", "lhs": "gamma", "rhs": "1/sqrt(1 - v**2/c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["gamma", "R*deps/(3*sigma)"], "eliminate": ["gamma", "v", "t", "R0"]}
+  ],
+  "prediction": {
+    "expr": "R*deps/(3*sigma)",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1.0e308],
+    "source": "Special relativity together with standard vacuum-decay theory: S. Coleman, 'Fate of the false vacuum: Semiclassical theory', Phys. Rev. D 15, 2929 (1977); S. Coleman and F. De Luccia, 'Gravitational effects on and of vacuum decay', Phys. Rev. D 21, 3305 (1980). In standard physics the only bound on a wall's Lorentz factor is gamma >= 1, with no upper limit. A nucleated thin-wall bubble has gamma = R/R0 whether or not the Standard Model vacuum is metastable (Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124). The predicted interval [~1.7e1, ~2.4e83] therefore lies inside the standard range, so this gate should FAIL: the Result is ordinary Coleman kinematics and does not set the hypothesis apart from standard physics. Ranges: sigma ~ Lambda^3/(hbar c)^2 and deps ~ Lambda^4/(hbar c)^3 for Lambda between 1e10 and 1e18 GeV (the SM instability-to-bounce scales); R runs from 1 m to the Hubble radius. Caveat: the SM bounce is a near-scale-invariant Fubini instanton, not a thin-wall bubble, so the thin-wall R0 is only an order-of-magnitude stand-in."
+  }
+}

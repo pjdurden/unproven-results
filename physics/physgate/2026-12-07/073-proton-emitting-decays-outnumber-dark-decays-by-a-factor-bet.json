@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "B":          {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.0]},
+    "T":          {"unit": "1/second", "range": [1.1376e-3, 1.1403e-3]},
+    "D":          {"unit": "1/second", "range": [5.68e-6, 1.711e-5]},
+    "P":          {"unit": "1/second", "range": [1.1205e-3, 1.1347e-3]},
+    "tau_beam":   {"unit": "second", "range": [881.0, 892.5]}
+  },
+  "equations": [
+    {"name": "sum rule (every allowed channel emits a proton or is a dark decay)", "lhs": "T", "rhs": "P + D"},
+    {"name": "hypothesis: dark branching fraction", "lhs": "D", "rhs": "B*T"},
+    {"name": "bottle method counts surviving neutrons (total rate)", "lhs": "tau_bottle", "rhs": "1/T"},
+    {"name": "beam method counts emitted protons (proton rate)", "lhs": "tau_beam", "rhs": "1/P"}
+  ],
+  "derivations": [
+    {"claim": ["P/D", "(1 - B)/B"], "eliminate": ["P", "D", "T"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*B/(1 - B)"], "eliminate": ["P", "D", "T", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*B/(1 - B)",
+    "unit": "second",
+    "standard_range": [0.0, 0.005],
+    "source": "In the Standard Model every free-neutron decay yields a proton except the two-body bound-state decay n -> H + antineutrino, branching ratio about 4e-6 (Faber, Ivanov et al., Phys. Rev. C 80, 035503 (2009); Nemenov, Sov. J. Nucl. Phys. 31, 115 (1980)). The radiative mode n -> p e antineutrino gamma still emits a proton. So standard physics gives tau_beam - tau_bottle = tau_bottle*b_H/(1-b_H), about 0.0035 s for tau_bottle about 878 s, which is at most 0.005 s. Bottle lifetime input: tau = 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s, UCNtau, Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021); the range is widened to [877.0, 879.0] s to cover other bottle results (PDG 2024 Review of Particle Physics, n mean life)."
+  }
+}

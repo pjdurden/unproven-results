@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "mu":    {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "r":     {"unit": "meter", "range": [4.43e-3, 0.178]},
+    "d":     {"unit": "meter", "range": [4.45e12, 1.8e14]},
+    "theta": {"unit": "dimensionless", "range": [2.4e-17, 4.0e-14]}
+  },
+  "equations": [
+    {"name": "few Earth masses (hypothesis: 0.5 to 20 M_E)", "lhs": "m", "rhs": "mu*M_E"},
+    {"name": "black hole: body radius equals its Schwarzschild radius (the upper limit IsBlackHole allows)", "lhs": "r", "rhs": "2*G*m/c**2"},
+    {"name": "angular radius seen from the Sun (small-angle)", "lhs": "theta", "rhs": "r/d"}
+  ],
+  "derivations": [
+    {"claim": ["r", "2*G*mu*M_E/c**2"], "eliminate": ["m", "r"]},
+    {"claim": ["theta", "2*G*mu*M_E/(c**2*d)"], "eliminate": ["m", "r", "theta"]}
+  ],
+  "prediction": {
+    "expr": "2*G*mu*M_E/(c**2*d)",
+    "unit": "dimensionless",
+    "standard_range": [5e-8, 9e-7],
+    "source": "Hypothesis false means Planet Nine is an ordinary planet. Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103) give m ~ 5-10 M_E, a ~ 400-800 AU and e ~ 0.2-0.5, so the heliocentric distance is 200-1200 AU (2.99e13-1.80e14 m). Linder & Mordasini 2016, A&A 589, A134 (arXiv:1602.07465) give an ice-giant radius of ~3-4 R_E for that mass; a rocky super-Earth would be ~1.5 R_E (Zeng et al. 2019, PNAS 116, 9723). Angular radius R/d therefore runs from 1.5*6.371e6/1.80e14 = 5.3e-8 rad to 4*6.371e6/2.99e13 = 8.5e-7 rad."
+  }
+}

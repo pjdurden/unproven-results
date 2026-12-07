@@ -1,0 +1,3 @@
+prediction interval: [5.929e-11, 1.4161e-10] dimensionless
+FAIL algebra: derivation 5 does not follow: K = A**2
+PHYS GATE FAILED

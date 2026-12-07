@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":   {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "s":     {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "sigma": {"unit": "meter**2", "range": [2.6122e-72, 2.6124e-70]},
+    "k":     {"unit": "dimensionless", "range": [2.0, 2.0]},
+    "delta": {"unit": "dimensionless", "range": [-0.45, 0.05]},
+    "d_S":   {"unit": "dimensionless", "range": [1.55, 2.05]},
+    "R":     {"unit": "dimensionless", "range": [0.49, 0.59]},
+    "A":     {"unit": "dimensionless", "range": [0.98, 1.17]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "planck_regime_diffusion_scale", "lhs": "sigma", "rhs": "s*l_P**2"},
+    {"name": "hypothesis_uv_spectral_dimension", "lhs": "d_S", "rhs": "2 + delta"},
+    {"name": "return_probability_ratio_P(k*sigma)/P(sigma)", "lhs": "R", "rhs": "k**(-d_S/2)"},
+    {"name": "log_area_ratio_k*sigma*P(k*sigma)/(sigma*P(sigma))", "lhs": "A", "rhs": "k*R"}
+  ],
+  "derivations": [
+    {"claim": ["A", "k**(-delta/2)"], "eliminate": ["R", "d_S"]},
+    {"claim": ["R", "k**(-1 - delta/2)"], "eliminate": ["d_S"]}
+  ],
+  "prediction": {
+    "expr": "k**(-1 - delta/2)",
+    "unit": "dimensionless",
+    "standard_range": [0.2499, 0.2501],
+    "source": "Standard physics: smooth classical 4D spacetime down to the Planck length. The heat-kernel trace there is P(sigma) = (4*pi*sigma)**(-2) * (1 + a_1*sigma*R_curv + ...) (D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138, eqs. 4.26-4.28). So P(2*sigma)/P(sigma) = 2**(-2) = 0.25. Curvature corrections are O(sigma*R_curv) ~ l_P**2*R_curv, far below 1e-4 for any observed curvature. Hypothesis side: d_S = 1.80 +/- 0.25 from CDT (Ambjorn, Jurkiewicz, Loll, PRL 95 (2005) 171301, arXiv:hep-th/0505113) and exactly 2 from asymptotic safety (Lauscher & Reuter, JHEP 0510 (2005) 050) and Horava-Lifshitz gravity (Horava, PRL 102 (2009) 161301). That is why delta is in [-0.45, 0.05]."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "Lacc":  {"unit": "kilogram*meter**2/second**3", "range": [3.828e24, 3.828e26]},
+    "eff":   {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [1.0e8, 4.3e11]},
+    "mEdd":  {"unit": "kilogram", "range": [3.0e23, 3.1e26]}
+  },
+  "equations": [
+    {"name": "accretion_power (Lacc = eff * acc * c^2, Lean StellarData.Lacc)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "eddington_mass (rearranged Lean axiom eddington, kappa*Lacc/(4 pi G c) <= m)", "lhs": "mEdd", "rhs": "kappa*Lacc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["mEdd", "kappa*eff*acc*c/(4*pi*G)"], "eliminate": ["Lacc"]}
+  ],
+  "prediction": {
+    "expr": "kappa*Lacc/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [0, 0],
+    "source": "Standard stellar structure and evolution (hypothesis false): an ordinary-looking main-sequence star has no central compact object, so Lacc = 0 and the hole's Eddington lower-bound mass is 0 (Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed., Springer 2012, ch. 1-2 and 20-22). Ranges for the hypothesis side: CODATA 2018 for G and c; kappa runs from the electron-scattering floor 0.2(1+X) cm^2/g to solar-core radiative opacities of about 2 cm^2/g (Bahcall et al. 2005, ApJ 621, L85); Lacc runs from 1% to 100% of the IAU 2015 nominal solar luminosity 3.828e26 W, the regime where a hole partly powers a sunlike star (Bellinger et al. 2023, arXiv:2312.07647); eff runs from inefficient accretion up to the extreme-Kerr value 0.42."
+  }
+}

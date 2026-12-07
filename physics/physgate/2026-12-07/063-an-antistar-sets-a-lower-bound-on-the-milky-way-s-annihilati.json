@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M":    {"unit": "kilogram", "range": [1.989e29, 3.978e30]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.67e-23, 1.67e-20]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]},
+    "f":    {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "Mdot": {"unit": "kilogram/second", "range": [30, 2.0e10]},
+    "L":    {"unit": "watt", "range": [5.0e17, 4.0e27]}
+  },
+  "equations": [
+    {
+      "name": "Bondi-Hoyle accretion of interstellar gas onto the star (v = effective speed sqrt(v_rel^2 + c_s^2); M from 0.1 to 2 solar masses; rho from n_H = 0.01 to 10 cm^-3; v from 10 to 100 km/s)",
+      "lhs": "Mdot",
+      "rhs": "4*pi*G**2*M**2*rho/v**3"
+    },
+    {
+      "name": "Hypothesis plus annihilation law from the Lean model: accreted matter annihilates with an equal mass of the antistar, and a fraction f of the energy comes out as gamma rays",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1.0e12],
+    "source": "If the hypothesis is false (no antistar), a star produces no matter-antimatter annihilation luminosity, so L = 0. The only hadronic gamma-ray output a normal star has is from cosmic rays hitting its atmosphere. Fermi-LAT measured this for the quiescent Sun as a disk flux of (4.6 +/- 0.2)e-7 photons cm^-2 s^-1 above 100 MeV, which is roughly 1e10 to 1e11 W: Abdo et al. 2011, ApJ 734, 116, 'Fermi-LAT Observations of Two Gamma-Ray Emission Components from the Quiet Sun' (arXiv:1104.2093). The upper bound of 1e12 W allows a margin of more than 10x over the solar value for ordinary stars. For the antistar accretion setup, see Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073)."
+  }
+}

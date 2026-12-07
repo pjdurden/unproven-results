@@ -1,0 +1,5 @@
+prediction interval: [2.22993e-24, 1.81234e-8] kilogram/meter**3
+FAIL units: radiated mass per present volume, unredshifted: Dimension(mass/length**3) vs Dimension(1)
+FAIL units: prediction is not in kilogram/meter**3
+FAIL prediction [2.22993e-24, 1.81234e-8] overlaps standard physics [0.0, 1e-07]: not testable against it
+PHYS GATE FAILED

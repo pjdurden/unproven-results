@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.0e11, 5.0e11]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.3, 1.7]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1.0e8, 1.0e10]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1.0e8, 2.0e10]}
+  },
+  "equations": [
+    {
+      "name": "bekenstein_hawking_entropy",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "hypothesis_nonunitary_evaporation: a pure infalling state ends as thermal radiation whose fine-grained entropy equals its coarse-grained entropy, beta*S_BH (Zurek/Page ratio of emitted to lost entropy)",
+      "lhs": "S_rad",
+      "rhs": "beta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "4*pi*beta*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*beta*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0.0, 0.0],
+    "source": "Under unitary evolution, a pure infalling state evolves to a pure final state, so the radiation's von Neumann entropy after complete evaporation is exactly 0 (the end of the Page curve): D. N. Page, Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. Hypothesis value: Hawking, Phys. Rev. D 14, 2460 (1976); Bekenstein-Hawking S = k_B c^3 A/(4 G hbar); beta ~ 4/3 for blackbody emission into vacuum (W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982)), ~1.48 for the photon+graviton spectrum (D. N. Page, Phys. Rev. Lett. 50, 1013 (1983)). M range = primordial black holes evaporating within the age of the universe. CODATA 2018 constants. Note: this fine-grained entropy cannot be measured in practice, so the result stays untestable even though the two predictions differ."
+  }
+}

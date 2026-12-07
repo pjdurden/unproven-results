@@ -1,0 +1,45 @@
+{
+  "symbols": {
+    "Gaa": {"unit": "dimensionless", "range": [0.01, 100.0]},
+    "Gbb": {"unit": "dimensionless", "range": [0.01, 100.0]},
+    "x":   {"unit": "dimensionless", "range": [0.01, 100.0]},
+    "y":   {"unit": "dimensionless", "range": [-100.0, 100.0]},
+    "r":   {"unit": "dimensionless", "range": [0.0, 10.0]},
+    "phi": {"unit": "radian", "range": [0.0, 6.283185307179586]},
+    "N":   {"unit": "dimensionless", "range": [0.0, 1.0e6]},
+    "V":   {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "hypothesis_ii_complex_gram_det_zero (rank<=1; Hermitian so G_ab*G_ba = x^2+y^2)",
+      "lhs": "Gaa*Gbb",
+      "rhs": "x**2 + y**2"
+    },
+    {
+      "name": "hypothesis_iii_real_gram_det_zero (realified rank<=1; Re G_ba = Re G_ab = x)",
+      "lhs": "Gaa*Gbb",
+      "rhs": "x**2"
+    },
+    {
+      "name": "standard_QM_superposition_norm |a>+r e^{i phi}|b>, G_ab = x - i y",
+      "lhs": "N",
+      "rhs": "Gaa + r**2*Gbb + 2*r*(x*cos(phi) + y*sin(phi))"
+    },
+    {
+      "name": "fringe_visibility_definition |G_ab|/sqrt(G_aa G_bb)",
+      "lhs": "V",
+      "rhs": "sqrt(x**2 + y**2)/sqrt(Gaa*Gbb)"
+    }
+  ],
+  "derivations": [
+    {"claim": ["y", "0"], "eliminate": ["Gaa", "y"]},
+    {"claim": ["N", "x**2/Gbb + r**2*Gbb + 2*r*x*cos(phi)"], "eliminate": ["Gaa", "y", "N"]},
+    {"claim": ["V", "1"], "eliminate": ["Gaa", "y", "V"]}
+  ],
+  "prediction": {
+    "expr": "1",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Two-beam fringe visibility V = |<a|b>|/sqrt(<a|a><b|b>) is bounded by Cauchy-Schwarz to 0 <= V <= 1 in standard QM/optics, and V = 1 is routinely achieved (e.g. single-photon Mach-Zehnder): M. Born & E. Wolf, Principles of Optics, 7th ed., Cambridge Univ. Press (1999), Sec. 10.3 (|gamma_12| <= 1); L. Mandel & E. Wolf, Optical Coherence and Quantum Optics, Cambridge Univ. Press (1995), Sec. 4.3. NOTE: the predicted V = 1 lies inside the standard range, so this spec should FAIL the disjointness gate. The hypothesis only constrains whole-closed-universe states prepared by the gravitational path integral, which no lab interferometer can prepare (Harlow-Usatyuk-Zhao, arXiv:2501.02359, say observer-relative physics matches standard QM up to errors exponentially small in the observer's degrees of freedom). No honest dimensionful or dimensionless observable gives an interval disjoint from standard physics, which fits the hypothesis's status of 'currently untestable'."
+  }
+}

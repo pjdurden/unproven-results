@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":  {"unit": "kilogram", "range": [1.0e37, 1.0e42]},
+    "Md": {"unit": "kilogram", "range": [0.0, 1.0e41]},
+    "f":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "V":  {"unit": "meter/second", "range": [2.0e4, 4.0e5]}
+  },
+  "equations": [
+    {"name": "deep-MOND asymptotic orbit, v^4 = a0*G*(Mb+Md) in the limit r -> infinity (q -> 1)", "lhs": "V**4", "rhs": "a0*G*(M + Md)"},
+    {"name": "dark-matter cap Md <= Mb/10, written as Md = f*M with 0 <= f <= 0.1", "lhs": "Md", "rhs": "f*M"}
+  ],
+  "derivations": [
+    {"claim": ["V**4/(G*M)", "a0*(1 + f)"], "eliminate": ["V", "Md"]}
+  ],
+  "prediction": {
+    "expr": "a0*(1 + f)",
+    "unit": "meter/second**2",
+    "standard_range": [3.0e-11, 5.0e-10],
+    "source": "Baryonic Tully-Fisher normalization V^4/(G*M_b). Observed: McGaugh 2012, AJ 143, 40 (A = 47 +/- 6 Msun km^-4 s^4, so V^4/(G M) is about 1.2-1.6e-10 m/s^2) and Lelli, McGaugh & Schombert 2016, ApJL 816, L14 (SPARC, small scatter). Under standard physics (Newton plus a CDM halo), the normalization is not fixed by any law. It is set by halo and baryon physics, and LCDM galaxy-formation models reproduce the observed relation to within a factor of a few: Santos-Santos et al. 2016, MNRAS 455, 476; Di Cintio & Lelli 2016, MNRAS 456, L127. The range [3e-11, 5e-10] m/s^2 is my honest order-of-magnitude span for those LCDM models. It is not a quoted bound. Plain Newton plus an arbitrary dark halo allows any positive value. This range contains the MOND interval [1.0e-10, 1.65e-10], so the gate should fail: the BTFR normalization does not separate MOND from LCDM. What could separate them is the small scatter and the absence of residual correlations, not the normalization."
+  }
+}

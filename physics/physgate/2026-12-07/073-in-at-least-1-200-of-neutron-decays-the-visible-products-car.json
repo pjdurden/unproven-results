@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.2, 878.9]},
+    "B": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1377e-3, 1.1400e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.711e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1206e-3, 1.1344e-3]},
+    "tau_beam": {"unit": "second", "range": [881.5, 892.4]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons, so it measures the total decay rate", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: a fraction B of all neutron decays goes to dark final states without a proton", "lhs": "Gamma_dark", "rhs": "B*Gamma_tot"},
+    {"name": "rate of decays with a proton is total minus dark (only beta and dark channels are open)", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam method counts emitted protons, so it measures the proton-producing rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - B)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["tau_beam - tau_bottle", "B*tau_bottle/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle/(1 - B)",
+    "unit": "second",
+    "standard_range": [877.2, 878.9],
+    "source": "If the hypothesis is false, every neutron decay produces a proton, so the beam lifetime equals the bottle lifetime (the total lifetime). Range covers the bottle measurements: UCNtau, F. M. Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375, tau_n = 877.75 +/- 0.28 (stat) +0.22/-0.16 (syst) s; Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024), tau_n = 878.4 +/- 0.5 s. For comparison, the best beam result is A. T. Yue et al., Phys. Rev. Lett. 111, 222501 (2013), arXiv:1309.2623, tau_beam = 887.7 +/- 1.2 (stat) +/- 1.9 (syst) s, which falls inside the predicted interval [881.6, 892.3] s; hypothesis from B. Fornal and B. Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

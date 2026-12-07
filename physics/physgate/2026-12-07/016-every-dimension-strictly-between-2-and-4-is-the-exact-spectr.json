@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "sigma": {"unit": "meter**2", "range": [2.6e-70, 1.0e-66]},
+    "P":     {"unit": "meter**-4", "range": [1.0e129, 1.0e138]},
+    "Pp":    {"unit": "meter**-6", "range": [-1.0e207, -1.0e195]},
+    "dS":    {"unit": "dimensionless", "range": [2.0, 4.0]},
+    "d":     {"unit": "dimensionless", "range": [3.0, 3.0]},
+    "gp":    {"unit": "meter**-2", "range": [-1.0e70, 1.0e70]}
+  },
+  "equations": [
+    {"name": "spectral_dimension_definition (d_S = -2 sigma P'/P, Carlip arXiv:1705.05417)", "lhs": "dS", "rhs": "-2*sigma*Pp/P"},
+    {"name": "auxiliary_g_derivative (g = -log P - (d/2) log sigma, chain rule)", "lhs": "gp", "rhs": "-Pp/P - d/(2*sigma)"}
+  ],
+  "derivations": [
+    {"claim": ["gp", "(dS - d)/(2*sigma)"], "eliminate": ["gp", "Pp"]},
+    {"claim": ["dS - d", "2*sigma*gp"], "eliminate": ["gp", "Pp"]}
+  ],
+  "prediction": {
+    "expr": "d",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "Standard physics (hypothesis false): classical 4D spacetime has heat-kernel return probability P = (4*pi*sigma)^-2, so d_S = 4 at every diffusion scale (Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417, Sec. 2). Four-dimensional behaviour has been tested down to about 52 micrometres in inverse-square-law tests of gravity (Lee et al., PRL 124, 101101 (2020)) and to about 1e-19 m in collider physics. CAVEAT: the Result only says d_S = 3 at SOME finite sigma > 0. It gives no location for the crossing. The sigma, P and Pp ranges above assume that the crossing lies between the Planck area (l_P^2 = 2.61e-70 m^2) and (100 l_P)^2, with P taken near (4*pi*sigma)^-2. That assumption comes from neither the Lean result nor any measurement. So 'disjoint from 4' is a statement of principle, not a measurable prediction: at accessible scales both the hypothesis and standard physics give d_S ≈ 4."
+  }
+}

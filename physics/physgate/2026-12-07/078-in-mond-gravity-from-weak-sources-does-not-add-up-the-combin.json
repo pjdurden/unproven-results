@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M1":  {"unit": "kilogram", "range": [1.9e30, 2.1e30]},
+    "M2":  {"unit": "kilogram", "range": [1.9e30, 2.1e30]},
+    "r1":  {"unit": "meter", "range": [0.98e16, 1.02e16]},
+    "r2":  {"unit": "meter", "range": [0.98e16, 1.02e16]},
+    "gN1": {"unit": "meter/second**2", "range": [1.21e-12, 1.46e-12]},
+    "gN2": {"unit": "meter/second**2", "range": [1.21e-12, 1.46e-12]},
+    "q":   {"unit": "dimensionless", "range": [0.8, 1.25]},
+    "g1":  {"unit": "meter/second**2", "range": [1.1e-11, 1.5e-11]},
+    "g2":  {"unit": "meter/second**2", "range": [1.1e-11, 1.5e-11]},
+    "g12": {"unit": "meter/second**2", "range": [1.5e-11, 2.1e-11]},
+    "R":   {"unit": "dimensionless", "range": [0.6, 0.85]}
+  },
+  "equations": [
+    {"name": "Newtonian field of source 1 at test point", "lhs": "gN1", "rhs": "G*M1/r1**2"},
+    {"name": "Newtonian field of source 2 at test point (collinear with source 1)", "lhs": "gN2", "rhs": "G*M2/r2**2"},
+    {"name": "field ratio", "lhs": "q", "rhs": "gN2/gN1"},
+    {"name": "deep-MOND response to source 1 alone (gN << a0)", "lhs": "g1", "rhs": "sqrt(a0*gN1)"},
+    {"name": "deep-MOND response to source 2 alone (gN << a0)", "lhs": "g2", "rhs": "sqrt(a0*gN2)"},
+    {"name": "deep-MOND response to both sources (law acts on summed Newtonian field)", "lhs": "g12", "rhs": "sqrt(a0*(gN1 + gN2))"},
+    {"name": "superposition ratio: combined true acceleration / sum of separate true accelerations", "lhs": "R", "rhs": "g12/(g1 + g2)"}
+  ],
+  "derivations": [
+    {"claim": ["R", "sqrt(gN1 + gN2)/(sqrt(gN1) + sqrt(gN2))"], "eliminate": ["g12", "g1", "g2"]},
+    {"claim": ["R", "sqrt(1 + q)/(1 + sqrt(q))"], "eliminate": ["g12", "g1", "g2", "gN2"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(1 + q)/(1 + sqrt(q))",
+    "unit": "dimensionless",
+    "standard_range": [0.999999, 1.000001],
+    "source": "Newtonian gravity (with any amount of dark matter) obeys the linear Poisson equation, so fields superpose exactly and R = 1. The nonlinear corrections in weak-field GR are of order beta-1 times GM/(r c^2) (about 1e-12 here), with |beta-1| < 8e-5. See C. M. Will, 'The Confrontation between General Relativity and Experiment', Living Rev. Relativ. 17, 4 (2014), arXiv:1403.7377, Sec. 3 (PPN formalism) and Table 4. The window of plus or minus 1e-6 is far wider than that."
+  }
+}

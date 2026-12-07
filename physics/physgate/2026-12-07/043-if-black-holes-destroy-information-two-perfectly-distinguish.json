@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.98840e30, 1.98842e30]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.30, 1.50]},
+    "A":     {"unit": "meter**2", "range": [3.4e8, 3.6e8]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1.4e54, 1.5e54]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1.8e54, 2.3e54]}
+  },
+  "equations": [
+    {"name": "Schwarzschild horizon area, A = 4*pi*r_s**2 with r_s = 2*G*M/c**2",
+     "lhs": "A", "rhs": "16*pi*G**2*M**2/c**4"},
+    {"name": "Bekenstein-Hawking entropy of the initial black hole",
+     "lhs": "S_BH", "rhs": "k_B*c**3*A/(4*G*hbar)"},
+    {"name": "Hypothesis (Hawking 1976, non-unitary evaporation): the final radiation is exactly thermal and mixed, so its fine-grained von Neumann entropy equals its thermal entropy. That is beta times the black hole entropy it carries away (beta = 4/3 for pure blackbody emission, Zurek 1982; about 1.48 with greybody factors and Standard Model massless species, Page 1976/1983)",
+     "lhs": "S_rad", "rhs": "beta*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_BH", "4*pi*G*M**2*k_B/(hbar*c)"], "eliminate": ["A"]},
+    {"claim": ["S_rad", "beta*4*pi*G*M**2*k_B/(hbar*c)"], "eliminate": ["A", "S_BH"]}
+  ],
+  "prediction": {
+    "expr": "beta*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics here means unitary quantum evolution, the hypothesis being false. Under unitarity, a black hole formed from a pure state evaporates into radiation whose fine-grained (von Neumann) entropy returns to exactly 0 once evaporation is complete: the Page curve. See D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083, and the island/replica-wormhole derivation in Almheiri, Hartman, Maldacena, Shaghoulian, Tajdini, Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. The hypothesis side follows S. W. Hawking, Phys. Rev. D 14, 2460 (1976), and Unruh and Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140. The beta range comes from W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982) and D. N. Page, Phys. Rev. D 13, 198 (1976). CAVEAT: the fine-grained entropy of the full radiation state cannot be measured, so the two predictions are disjoint on paper but this is not an experimental test. The Lean Result (nonzero overlap Tr(rho_phi rho_chi) for orthogonal inputs) is the dimensionless counterpart: it is exactly 0 under unitarity and has no model-independent numerical lower bound."
+  }
+}

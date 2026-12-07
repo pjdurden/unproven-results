@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "lgT":     {"unit": "dimensionless", "range": [10.13886, 10.14012]},
+    "lgtau":   {"unit": "dimensionless", "range": [138.0, 140.0]},
+    "lgGamma": {"unit": "dimensionless", "range": [-560.0, -552.0]},
+    "lgN":     {"unit": "dimensionless", "range": [-519.4446, -511.4395]}
+  },
+  "equations": [
+    {"name": "lifetime_definition_log10 (Gamma*tau^4 = 1 with Gamma in yr^-4 and tau in yr, so lgGamma = log10(Gamma*yr^4) and lgtau = log10(tau/yr))", "lhs": "lgGamma", "rhs": "-4*lgtau"},
+    {"name": "expected_bubbles_in_past_four_volume_log10 (N = Gamma*T^4 with T = age of universe in yr, lgT = log10(T/yr))", "lhs": "lgN", "rhs": "lgGamma + 4*lgT"}
+  ],
+  "derivations": [
+    {"claim": ["lgN", "4*(lgT - lgtau)"], "eliminate": ["lgGamma"]}
+  ],
+  "prediction": {
+    "expr": "4*(lgT - lgtau)",
+    "unit": "dimensionless",
+    "standard_range": [-1243.4446, -367.4395],
+    "source": "Predicted quantity: log10 of the expected number of true-vacuum bubbles in a past four-volume T^4, where T is the age of the universe. It is computed in log10 because the linear values (~1e-515) underflow IEEE doubles, and interval arithmetic would then wrongly round them to 0. T = 13.787 +/- 0.020 Gyr (Planck 2018 VI, arXiv:1807.06209, Table 2), so lgT is in [10.13886, 10.14012]. Hypothesis window: tau between 1e138 and 1e140 yr. Standard range: the Standard Model lifetime with its quoted uncertainty, tau = 10^(161 +160 -59) yr, so tau is between 1e102 and 1e321 yr (Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124). This gives lgN = 4*(lgT - log10 tau) in [-1243.44, -367.44]. Honest caveat: the hypothesis window lies inside this standard band, so the gate should FAIL on disjointness. The other way the hypothesis can be false is an absolutely stable vacuum (Gamma = 0, so lgN = -infinity), and no finite interval can represent that. The only observational constraint, that we exist, is N below about 1 (lgN <= 0), which contains the prediction. Nothing currently observable separates this prediction from standard physics."
+  }
+}

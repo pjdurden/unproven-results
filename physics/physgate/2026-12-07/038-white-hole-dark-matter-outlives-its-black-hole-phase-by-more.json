@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "m_P":    {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "l_P":    {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "t_P":    {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "t_U":    {"unit": "second", "range": [4.350e17, 4.358e17]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.198e-27, 2.310e-27]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "m_0":    {"unit": "kilogram", "range": [2.176e-2, 1.72e11]},
+    "x":      {"unit": "dimensionless", "range": [1.0e6, 7.9e18]},
+    "m_rem":  {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "n_rem":  {"unit": "1/meter**3", "range": [1.0e-38, 1.1e-19]},
+    "V_rem":  {"unit": "meter**3", "range": [4.2e-81, 1.7e-29]},
+    "rho_rem":{"unit": "kilogram/meter**3", "range": [2.198e-29, 2.310e-27]},
+    "V_dens": {"unit": "dimensionless", "range": [1.0e-103, 1.0e-47]},
+    "t_evap": {"unit": "second", "range": [8.67e-22, 4.358e17]},
+    "tau_rem":{"unit": "second", "range": [5.39e-20, 2.1e32]}
+  },
+  "equations": [
+    {"name": "mass ratio of parent primordial hole (macroscopic: x >= 1e6; evaporated by today: 5120*pi*t_P*x**3 < t_U gives x < 7.9e18)", "lhs": "x", "rhs": "m_0/m_P"},
+    {"name": "Hawking evaporation time (standard)", "lhs": "t_evap", "rhs": "5120*pi*t_P*x**3"},
+    {"name": "Rovelli-Vidotto white-hole lifetime, minimal m^4 scaling (hypothesis)", "lhs": "tau_rem", "rhs": "t_P*x**4"},
+    {"name": "Rovelli-Vidotto interior volume, minimal m^4 scaling (hypothesis)", "lhs": "V_rem", "rhs": "x**4*l_P**3"},
+    {"name": "remnant mass density from number density and Planck-scale remnant mass m_P <= m_rem <= 10 m_P (hypothesis)", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "remnants are a fraction f >= 1% of observed dark matter (hypothesis)", "lhs": "rho_rem", "rhs": "f*rho_DM"},
+    {"name": "interior volume per unit ordinary volume", "lhs": "V_dens", "rhs": "n_rem*V_rem"}
+  ],
+  "derivations": [
+    {"claim": ["tau_rem/t_evap", "x/(5120*pi)"], "eliminate": ["tau_rem", "t_evap"]},
+    {"claim": ["tau_rem/t_evap", "m_0/(5120*pi*m_P)"], "eliminate": ["tau_rem", "t_evap", "x"]},
+    {"claim": ["n_rem", "f*rho_DM/m_rem"], "eliminate": ["n_rem", "rho_rem"]},
+    {"claim": ["V_dens", "f*rho_DM*x**4*l_P**3/m_rem"], "eliminate": ["V_dens", "n_rem", "V_rem", "rho_rem"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM*x**4*l_P**3/m_rem",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard semiclassical physics: black holes evaporate completely by Hawking radiation and leave no remnant, so evaporated primordial holes carry zero hidden interior volume today. S. W. Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199-220 (1975); evaporation-time normalization t = 5120*pi*G^2 M^3/(hbar c^4) as in D. N. Page, Phys. Rev. D 13, 198 (1976). Constants: CODATA 2018 (Planck mass/length/time); rho_DM from Planck 2018 Omega_c h^2 = 0.120 +/- 0.001 times rho_crit/h^2 = 1.87834e-26 kg/m^3 (Planck Collaboration, A&A 641, A6 (2020), arXiv:1807.06209); t_U = 13.787 +/- 0.020 Gyr (same source). Hypothesis: Rovelli & Vidotto, arXiv:1805.03872."
+  }
+}

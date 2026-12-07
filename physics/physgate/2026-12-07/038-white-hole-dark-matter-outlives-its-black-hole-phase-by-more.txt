@@ -1,0 +1,4 @@
+prediction interval: [4.26376e-103, 1.74552e-48] dimensionless
+FAIL algebra: derivation 2 does not follow: tau_rem/t_evap = m_0/(5120*pi*m_P)
+FAIL algebra: derivation 3 does not follow: n_rem = f*rho_DM/m_rem
+PHYS GATE FAILED

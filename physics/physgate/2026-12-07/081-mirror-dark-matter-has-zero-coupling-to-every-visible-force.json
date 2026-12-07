@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "pi":   {"unit": "dimensionless", "range": [3.14159265358979, 3.14159265358980]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "e":    {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "eps0": {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "m_e":  {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_H":  {"unit": "kilogram", "range": [1.67353e-27, 1.67358e-27]},
+    "e_m":  {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "m_em": {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_Hm": {"unit": "kilogram", "range": [1.67353e-27, 1.67358e-27]},
+    "a0m":  {"unit": "meter", "range": [5.2917721e-11, 5.2917722e-11]},
+    "sigma":{"unit": "meter**2", "range": [8.7970e-21, 8.7976e-21]}
+  },
+  "equations": [
+    {"name": "mirror_charge_equals_ordinary (twin carries same coupling under mirror EM)", "lhs": "e_m", "rhs": "e"},
+    {"name": "mirror_electron_mass_equals_ordinary (equal-mass twin)", "lhs": "m_em", "rhs": "m_e"},
+    {"name": "mirror_hydrogen_mass_equals_ordinary (equal-mass twin)", "lhs": "m_Hm", "rhs": "m_H"},
+    {"name": "mirror_bohr_radius (same QED in mirror sector)", "lhs": "a0m", "rhs": "4*pi*eps0*hbar**2/(m_em*e_m**2)"},
+    {"name": "geometric_atomic_cross_section_of_mirror_hydrogen", "lhs": "sigma", "rhs": "pi*a0m**2"}
+  ],
+  "derivations": [
+    {
+      "claim": ["sigma/m_Hm", "pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_H"],
+      "eliminate": ["sigma", "a0m", "e_m", "m_em", "m_Hm"]
+    }
+  ],
+  "prediction": {
+    "expr": "pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_H",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0.0, 0.125],
+    "source": "Standard collisionless CDM has a self-interaction cross-section per mass sigma/m of about 0. The observational ceiling is sigma/m < 1.25 cm^2/g = 0.125 m^2/kg (Bullet Cluster 1E 0657-56), from Randall, Markevitch, Clowe, Gonzalez & Bradac, ApJ 679 (2008) 1173, arXiv:0704.0261. The prediction is the geometric self-scattering cross-section per mass of mirror hydrogen, pi*a0^2/m_H, about 5.26e6 m^2/kg. Caveat: in galactic halos mirror matter would mostly be ionized plasma, where Coulomb (Rutherford) scattering gives an even larger, velocity-dependent cross-section. The atomic value is a conservative lower estimate. Mirror-DM models (Foot, arXiv:1401.3965) avoid this bound only through dissipative halo dynamics, not through a small cross-section."
+  }
+}

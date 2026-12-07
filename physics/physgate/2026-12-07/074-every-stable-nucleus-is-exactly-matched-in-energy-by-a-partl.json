@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "E_Fe":   {"unit": "joule",         "range": [1.49068e-10, 1.49069e-10]},
+    "E0":     {"unit": "joule",         "range": [1.4964e-10, 1.7624e-10]},
+    "E_S":    {"unit": "joule",         "range": [1.33e-10, 1.4900e-10]},
+    "t":      {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "ys":     {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "ys_mix": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "break_even_linear_mixing", "lhs": "E_Fe", "rhs": "E0 + t*(E_S - E0)"},
+    {"name": "strangeness_of_mixture", "lhs": "ys_mix", "rhs": "t*ys"}
+  ],
+  "derivations": [
+    {"claim": ["t", "(E0 - E_Fe)/(E0 - E_S)"], "eliminate": ["t"]},
+    {"claim": ["ys_mix", "ys*(E0 - E_Fe)/(E0 - E_S)"], "eliminate": ["t", "ys_mix"]}
+  ],
+  "prediction": {
+    "expr": "E_S",
+    "unit": "joule",
+    "standard_range": [1.49068e-10, 3.0e-10],
+    "source": "If the hypothesis is false, no bulk matter has a lower energy per baryon than 56Fe, so E_S >= m(56Fe atom)c^2/56 = 55.934936 u x 931.49410242 MeV/u / 56 = 930.412 MeV = 1.49068e-10 J. Atomic mass from AME2020: M. Wang et al., Chin. Phys. C 45, 030003 (2021); u-to-MeV conversion from CODATA 2018. The upper bound of about 1.87 GeV per baryon is a loose cap that covers unstable strange-quark-matter energies in MIT bag-model studies (E. Farhi & R. L. Jaffe, Phys. Rev. D 30, 2379 (1984)). Under the hypothesis, E_S ranges from 830 to 930 MeV per baryon (1.33e-10 to 1.490e-10 J), the stable-strange-matter window of Farhi & Jaffe (1984) for B^(1/4) of about 145 to 160 MeV. E0 is non-strange (u,d) quark matter at iron's flavour content: at least 934 MeV, above iron by the Bodmer-Witten premise, and at most 1100 MeV (bag model). The break-even equation assumes energy is linear in the mixing fraction t. The Lean Result only proves that such a t exists, by the intermediate value theorem, so the linear form is a modelling choice used to give t an explicit value."
+  }
+}

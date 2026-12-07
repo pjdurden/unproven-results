@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "M_sun": {"unit": "kilogram", "range": [1.98840e30, 1.98856e30]},
+    "f":     {"unit": "dimensionless", "range": [0.5, 20]},
+    "M":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R_s":   {"unit": "meter", "range": [4.4e-3, 0.178]},
+    "r":     {"unit": "meter", "range": [4.5e12, 1.5e14]},
+    "v":     {"unit": "meter/second", "range": [1.0e2, 6.0e3]},
+    "mu":    {"unit": "meter**3/second**2", "range": [1.3271e20, 1.3273e20]},
+    "E":     {"unit": "meter**2/second**2", "range": [-3.0e7, 1.8e7]}
+  },
+  "equations": [
+    {"name": "mass in Earth masses (FewEarthMasses: 1/2 <= f <= 20)", "lhs": "M", "rhs": "f*M_E"},
+    {"name": "Schwarzschild radius (IsBlackHole: radius <= R_s)", "lhs": "R_s", "rhs": "2*G*M/c**2"},
+    {"name": "two-body gravitational parameter, mu = G(M_sun + m_j)", "lhs": "mu", "rhs": "G*(M_sun + M)"},
+    {"name": "specific Kepler energy whose sign change defines capture", "lhs": "E", "rhs": "v**2/2 - mu/r"}
+  ],
+  "derivations": [
+    {"claim": ["R_s", "2*G*f*M_E/c**2"], "eliminate": ["M"]},
+    {"claim": ["E", "v**2/2 - G*(M_sun + f*M_E)/r"], "eliminate": ["mu", "M"]}
+  ],
+  "prediction": {
+    "expr": "2*G*f*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 4.5e7],
+    "source": "If the hypothesis is false, a 0.5-20 Earth-mass body beyond Neptune is an ordinary planet. Its radius then follows the empirical planetary mass-radius relation: about 0.6-0.8 Earth radii for a 0.5 Earth-mass rocky or iron-rich world, and up to about 6 Earth radii for a 20 Earth-mass Neptune-like world. That gives roughly 3e6 m to 4.5e7 m. Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614), 'Probabilistic Forecasting of the Masses and Radii of Other Worlds'. For Planet Nine specifically, Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103), estimate a radius of about 2-4 Earth radii."
+  }
+}

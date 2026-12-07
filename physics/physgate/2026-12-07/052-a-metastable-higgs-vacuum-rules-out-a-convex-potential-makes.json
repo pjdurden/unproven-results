@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "T":   {"unit": "second", "range": [4.3509e17, 4.3636e17]},
+    "tau": {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "q":   {"unit": "dimensionless", "range": [1.0e-520, 1.0e-511]},
+    "L":   {"unit": "dimensionless", "range": [-519.5, -511.4]}
+  },
+  "equations": [
+    {"name": "decay_exponent_from_lifetime (Gamma*c^3*tau^4 = 1, so Gamma*c^3*T^4 = (T/tau)^4; survival P = exp(-q))", "lhs": "q", "rhs": "(T/tau)**4"},
+    {"name": "log10_of_decay_exponent", "lhs": "L", "rhs": "4*log(T/tau)/log(10)"}
+  ],
+  "derivations": [
+    {"claim": ["q*tau**4", "T**4"], "eliminate": ["q"]}
+  ],
+  "prediction": {
+    "expr": "4*log(T/tau)/log(10)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e300, 0.0],
+    "source": "Predicted quantity: log10 of the expected number of true-vacuum bubbles in a past-light-cone four-volume of size T^4, where T is the age of the universe (13.787 +/- 0.020 Gyr, Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209; 1 Julian yr = 3.15576e7 s) and tau is in [1e138, 1e140] yr (Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124). If the hypothesis is false, the vacuum may be absolutely stable (Gamma = 0, so L -> -infinity; stability is allowed within about 2-3 sigma of the top-mass and alpha_s uncertainties, see Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536), or new physics may set some other Gamma. The only empirical constraint is that we survived, which gives q <~ 1, i.e. L <= 0. So standard physics allows L in (-infinity, 0], written here as [-1e300, 0]. The predicted interval [-519.4, -511.4] lies inside this range rather than apart from it, so the gate is expected to FAIL: vacuum-decay survival odds cannot be observed and cannot tell the hypothesis apart from standard physics. The real test is indirect, through precise measurements of the top-quark pole mass and alpha_s."
+  }
+}

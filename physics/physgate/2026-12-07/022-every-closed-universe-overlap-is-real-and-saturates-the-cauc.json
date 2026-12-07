@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "Gaa":   {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "Gbb":   {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGab": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "complex Gram rank <= 1 on the family [a,b], with Hermiticity G_ba = conj(G_ab) and real diagonal (hypothesis clause ii + G_psd)",
+      "lhs": "Gaa*Gbb",
+      "rhs": "ReGab**2 + ImGab**2"
+    },
+    {
+      "name": "real Gram rank <= 1 on the family [a,b], with Re G_ba = Re G_ab (hypothesis clause iii)",
+      "lhs": "Gaa*Gbb",
+      "rhs": "ReGab**2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["ImGab", "0"], "eliminate": ["Gaa", "ImGab"]},
+    {"claim": ["ReGab**2", "Gaa*Gbb"], "eliminate": ["Gaa", "ImGab"]}
+  ],
+  "prediction": {
+    "expr": "ImGab/sqrt(Gaa*Gbb)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Cauchy-Schwarz inequality |<a|b>| <= ||a|| ||b|| for any Hilbert-space inner product (Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press 1980, Sec. II.1). If the hypothesis is false, e.g. perturbative QFT on a closed background (Harlow, Usatyuk, Zhao, arXiv:2501.02359, Sec. 2), the normalized overlap of two prepared states can be any complex number in the unit disk, so its imaginary part can be anywhere in [-1, 1]. HONESTY NOTE: the hypothesis predicts exactly 0, and 0 lies inside [-1, 1]. The intervals are NOT disjoint, so this gate SHOULD FAIL. The Result is a mathematical identity about the nonperturbative inner product. It does not give a measurable number that standard physics excludes, and the source itself says the claim is currently untestable."
+  }
+}

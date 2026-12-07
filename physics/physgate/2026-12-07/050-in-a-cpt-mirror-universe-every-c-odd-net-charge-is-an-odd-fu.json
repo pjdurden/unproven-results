@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "n_B":  {"unit": "1/meter**3", "range": [0.249, 0.254]},
+    "s":    {"unit": "1/meter**3", "range": [2.889e9, 2.893e9]},
+    "n_Bm": {"unit": "1/meter**3", "range": [-0.254, -0.249]},
+    "s_m":  {"unit": "1/meter**3", "range": [2.889e9, 2.893e9]}
+  },
+  "equations": [
+    {"name": "C-odd reflection of net baryon density (hypothesis density clause + baryon_conj): n_B(-tau) = -n_B(tau)", "lhs": "n_Bm", "rhs": "-n_B"},
+    {"name": "mirror-even entropy density (hypothesis entropy clause): s(-tau) = s(tau)", "lhs": "s_m", "rhs": "s"}
+  ],
+  "derivations": [
+    {"claim": ["n_Bm/s_m", "-(n_B/s)"], "eliminate": ["n_Bm", "s_m"]}
+  ],
+  "prediction": {
+    "expr": "n_Bm/s_m",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Our-branch inputs: Planck 2018 VI (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209) gives Omega_b h^2 = 0.02237 +/- 0.00015, so n_B,0 ~ 0.2515 m^-3. With T_CMB = 2.7255 +/- 0.0006 K (Fixsen, ApJ 707, 916 (2009)), the entropy density is s_0 ~ 2.891e9 m^-3 (in units of k_B), so n_B/s ~ 8.7e-11. The predicted quantity is the baryon-to-entropy ratio of the pre-Bang (tau<0) branch. Standard LCDM plus inflation (Kolb & Turner, The Early Universe, 1990) has no tau<0 CPT branch, so it puts no constraint on this ratio. The standard_range is therefore the full physically allowed interval |n_B/s| <= O(1), not a measured band. The prediction (about -8.7e-11) lies inside it, so the gate should FAIL, and that is the honest result: this Result is a structural symmetry of an unobservable branch, not a testable deviation from standard physics. The testable claim of Boyle-Finn-Turok (a 4.8e8 GeV right-handed-neutrino dark matter mass) is not derived by this Lean Result."
+  }
+}

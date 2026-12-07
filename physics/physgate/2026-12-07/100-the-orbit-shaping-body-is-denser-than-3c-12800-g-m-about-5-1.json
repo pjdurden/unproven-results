@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":   {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "r":   {"unit": "meter", "range": [0.17735, 0.17745]},
+    "rho": {"unit": "kilogram/meter**3", "range": [5.09e27, 5.13e27]}
+  },
+  "equations": [
+    {"name": "black hole bound, saturated (Schwarzschild radius: r = 2Gm/c^2)", "lhs": "r", "rhs": "2*G*m/c**2"},
+    {"name": "few-Earth-masses upper bound, saturated (m = 20 Earth masses)", "lhs": "m", "rhs": "20*M_E"},
+    {"name": "mean density of the body (mass over ball volume)", "lhs": "rho", "rhs": "m/(4*pi*r**3/3)"}
+  ],
+  "derivations": [
+    {"claim": ["rho", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["r", "m"]}
+  ],
+  "prediction": {
+    "expr": "3*c**6/(12800*pi*G**3*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [10, 1e19],
+    "source": "If the hypothesis is false, the body is an ordinary planet: Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103) put Planet Nine at 5-10 Earth masses, so its bulk density is about 1e3-1e4 kg/m^3. The range used here is much wider. It runs from a very puffy mini-Neptune (~10 kg/m^3) up to the densest non-collapsed matter, the central density of the heaviest neutron stars, a few times 1e18 kg/m^3 (Lattimer & Prakash 2016, Phys. Rep. 621, 127, arXiv:1512.07820). Standard stellar collapse cannot make a black hole of a few Earth masses, because the smallest astrophysical black holes are about 3 solar masses. Constants: CODATA 2018, with G = 6.67430(15)e-11 and c exact; Earth's mass is the IAU 2015 nominal GM divided by G, 5.9722(6)e24 kg."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "phi": {"unit": "radian", "range": [0.78539816, 0.78539817]},
+    "E1":  {"unit": "dimensionless", "range": [0.70710677, 0.70710679]},
+    "E3":  {"unit": "dimensionless", "range": [-0.70710679, -0.70710677]},
+    "S":   {"unit": "dimensionless", "range": [2.82842711, 2.82842714]}
+  },
+  "equations": [
+    {"name": "singlet correlation at relative angle phi (Born rule, which the retrocausal World must reproduce via `agrees`)", "lhs": "E1", "rhs": "cos(phi)"},
+    {"name": "singlet correlation at relative angle 3*phi", "lhs": "E3", "rhs": "cos(3*phi)"},
+    {"name": "CHSH combination for settings a=0, a'=pi/2, b=pi/4, b'=3pi/4 (each pair sits at relative angle phi except one at 3*phi)", "lhs": "S", "rhs": "3*E1 - E3"}
+  ],
+  "derivations": [
+    {"claim": ["S", "3*cos(phi) - cos(3*phi)"], "eliminate": ["E1", "E3"]}
+  ],
+  "prediction": {
+    "expr": "S",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284272],
+    "source": "Standard quantum mechanics allows CHSH values up to the Tsirelson bound 2*sqrt(2) (B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980)); experiments agree, e.g. Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20. The retrocausal model in this spec (Price, arXiv:1002.0906; review: Wharton & Argaman, Rev. Mod. Phys. 92, 021002 (2020)) is built to reproduce the Born statistics, which the Lean `World.agrees` field enforces. Its observable prediction is therefore the quantum value 2*sqrt(2), and that value lies INSIDE standard_range. The Lean Result is a measure-theoretic statement about the unobservable hidden-state law (rational-threshold separability), so it carries no SI-valued observable that departs from standard physics. This spec is meant to FAIL the disjointness gate. That failure is the honest outcome: the hypothesis is untestable."
+  }
+}

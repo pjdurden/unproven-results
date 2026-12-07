@@ -1,0 +1,4 @@
+prediction interval: [4.40854, 13.3843] second
+FAIL algebra: derivation 1 does not follow: Gamma_p = (1 - Br)/tau_bottle
+FAIL algebra: derivation 2 does not follow: tau_beam = tau_bottle/(1 - Br)
+PHYS GATE FAILED

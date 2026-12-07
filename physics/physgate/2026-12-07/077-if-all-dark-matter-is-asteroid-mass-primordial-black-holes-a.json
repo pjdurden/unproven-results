@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "t_U":   {"unit": "second", "range": [4.344e17, 4.357e17]},
+    "tau":   {"unit": "second", "range": [8.4e25, 8.5e43]},
+    "r_s":   {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "N":     {"unit": "dimensionless", "range": [1.9e8, 2.0e26]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation lifetime (photon-only blackbody estimate, as in the Lean model)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "Schwarzschild radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "lifetime in units of the present age of the universe", "lhs": "N", "rhs": "tau/t_U"}
+  ],
+  "derivations": [
+    {"claim": ["N", "5120*pi*G**2*M**3/(hbar*c**4*t_U)"], "eliminate": ["tau"]},
+    {"claim": ["r_s*tau", "10240*pi*G**3*M**4/(hbar*c**6)"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [6.0e24, 8.5e43],
+    "source": "Hawking, Commun. Math. Phys. 43, 199 (1975); Page, Phys. Rev. D 13, 198 (1976). For a black hole of 1e14 to 1e20 kg, standard GR plus QFT gives a Hawking lifetime of about 6e-18*M^3 s (Page, with greybody factors for photons, neutrinos and gravitons) up to 8.4e-17*M^3 s (pure blackbody), M in kg. This is the same formula the hypothesis uses, so it holds whether or not PBHs are the dark matter. The predicted interval [~8.41e25, ~8.42e43] s therefore overlaps standard_range, and this spec is expected to FAIL the disjointness gate. The Result (sub-micron size, lifetime of at least 1e8 t_U) restates standard Hawking/Schwarzschild physics over the assumed mass window. It is not an observable that tells the hypothesis apart from standard physics. Constants: CODATA 2018 (G, c, hbar); t_U = 13.787 +/- 0.020 Gyr from Planck 2018, A&A 641, A6."
+  }
+}

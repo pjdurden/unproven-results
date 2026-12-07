@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "M":  {"unit": "kilogram", "range": [1.5907e29, 1.98841e32]},
+    "mb": {"unit": "kilogram", "range": [1.6605e-27, 1.6736e-27]},
+    "B":  {"unit": "dimensionless", "range": [-1.2e59, -9.5e55]},
+    "D":  {"unit": "dimensionless", "range": [1.9e56, 2.4e59]}
+  },
+  "equations": [
+    {"name": "antistar baryon number: an antistar of mass M is made of antibaryons with a mean mass per baryon mb (between the atomic mass unit and the hydrogen atom mass), so B = -M/mb", "lhs": "B", "rhs": "-M/mb"},
+    {"name": "Lean Result summand for one antistar: |B| - B = -2B when B < 0", "lhs": "D", "rhs": "-2*B"}
+  ],
+  "derivations": [
+    {"claim": ["D", "2*M/mb"], "eliminate": ["D", "B"]}
+  ],
+  "prediction": {
+    "expr": "2*M/mb",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, no Milky Way star is made of antibaryons. Every B_s >= 0, so sum(|B_s| - B_s) = 0 exactly: in an all-matter galaxy, gross and net baryon counts are equal. Uniform-sign baryon asymmetry: Cohen, De Rujula & Glashow, 'A Matter-Antimatter Universe?', ApJ 495, 539 (1998), arXiv:astro-ph/9707087; Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209 (Omega_b h^2 = 0.0224). The hypothesis gives gap >= 2*M/mb ~ 1.9e56 or more for a single star of at least 0.08 M_sun (0.08 to 100 M_sun, M_sun = 1.98841e30 kg). Observational constraint on antistars: Dupourque, Tibaldo & von Ballmoos, PRD 103, 083016 (2021), arXiv:2103.10073. Caveat: the gap itself cannot be observed directly. Bounds on it come only through the annihilation gamma-ray luminosity L = 2 f Mdot c^2 from accretion."
+  }
+}

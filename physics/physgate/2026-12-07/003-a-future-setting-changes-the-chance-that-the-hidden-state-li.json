@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "phi": {"unit": "radian", "range": [0.7850, 0.7858]},
+    "E1":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E2":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E3":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E4":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":   {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "singlet correlation, settings (a,b), relative angle phi (retrocausal model reproduces Born rule by construction: World.agrees)", "lhs": "E1", "rhs": "-cos(phi)"},
+    {"name": "singlet correlation, settings (a,b'), relative angle 3*phi", "lhs": "E2", "rhs": "-cos(3*phi)"},
+    {"name": "singlet correlation, settings (a',b), relative angle phi", "lhs": "E3", "rhs": "-cos(phi)"},
+    {"name": "singlet correlation, settings (a',b'), relative angle phi", "lhs": "E4", "rhs": "-cos(phi)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "-(E1 - E2 + E3 + E4)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "3*cos(phi) - cos(3*phi)"], "eliminate": ["E1", "E2", "E3", "E4"]}
+  ],
+  "prediction": {
+    "expr": "3*cos(phi) - cos(3*phi)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, Lett. Math. Phys. 4, 93-100 (1980), doi:10.1007/BF00417500; observed loophole-free S = 2.42 +/- 0.20: Hensen et al., Nature 526, 682-686 (2015), doi:10.1038/nature15759. NOTE: the retrocausal hypothesis (Price & Wharton, arXiv:1002.0906) is built so that observed statistics equal the Born rule (World.agrees in the Lean model), so its CHSH value is the quantum value ~2*sqrt(2) and lies INSIDE standard_range. The interval is not disjoint and the gate should FAIL. The derived Result (a future setting shifts P(hidden < q) on a positive-probability class of pasts) concerns the hidden state, which cannot be observed, so it gives no observable number that differs from standard QM."
+  }
+}

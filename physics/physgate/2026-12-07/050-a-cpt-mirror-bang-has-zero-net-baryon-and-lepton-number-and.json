@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "m_N":   {"unit": "kilogram", "range": [8.38e-19, 8.74e-19]},
+    "E_N":   {"unit": "joule", "range": [7.5302e-2, 7.8507e-2]},
+    "n_GeV": {"unit": "dimensionless", "range": [4.7e8, 4.9e8]},
+    "GeV":   {"unit": "joule", "range": [1.602176634e-10, 1.602176634e-10]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "BFT 2018 CPT-symmetric-universe prediction: the rest energy of the right-handed-neutrino dark matter, 4.8e8 GeV, with a +/-0.1e8 GeV rounding allowance because the paper quotes no error bar", "lhs": "E_N", "rhs": "n_GeV*GeV"},
+    {"name": "mass-energy relation", "lhs": "E_N", "rhs": "m_N*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_N", "n_GeV*GeV/c**2"], "eliminate": ["E_N", "m_N"]}
+  ],
+  "prediction": {
+    "expr": "n_GeV*GeV/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Standard physics allows particle dark-matter masses from about 1e-22 eV (fuzzy-DM lower bound, set by Lyman-alpha and dwarf-galaxy limits) up to about the Planck mass, 1.22e19 GeV = 2.18e-8 kg (superheavy or WIMPzilla dark matter). See G. Bertone and T. M. P. Tait, 'A new era in the search for dark matter', Nature 562, 51-56 (2018), Fig. 1, and the Particle Data Group, Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), 'Dark Matter' review. The prediction, 4.8e8 GeV = 8.6e-19 kg, lies inside this range, so this gate is expected to FAIL honestly. The hypothesis fixes a specific mass, but standard physics does not exclude that value. The prediction is from L. Boyle, K. Finn and N. Turok, Phys. Rev. Lett. 121, 251301 (2018), arXiv:1803.08928."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":  {"unit": "kilogram", "range": [1.0e37, 1.0e42]},
+    "T":  {"unit": "kilogram", "range": [1.0e37, 1.1e42]},
+    "f":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "V":  {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "r":  {"unit": "meter", "range": [3.0e19, 3.0e21]}
+  },
+  "equations": [
+    {"name": "deep_MOND_circular_orbit (hypothesis, x << a0 limit of law(x) ~ sqrt(a0*x))", "lhs": "V**2/r", "rhs": "sqrt(a0*G*T/r**2)"},
+    {"name": "enclosed_mass_with_at_most_10pct_dark_matter (hypothesis)", "lhs": "T", "rhs": "M*(1 + f)"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "a0*G*T"], "eliminate": ["V"]},
+    {"claim": ["V**4/(G*M)", "a0*(1 + f)"], "eliminate": ["V", "T"]}
+  ],
+  "prediction": {
+    "expr": "a0*(1 + f)",
+    "unit": "meter/second**2",
+    "standard_range": [1.0e-11, 1.0e-9],
+    "source": "Standard Newtonian gravity plus CDM halos does not fix V_flat^4/(G M_b). It depends on the baryon fraction and halo concentration, and LCDM hydrodynamical simulations reproduce the observed baryonic Tully-Fisher relation with normalization ~1.2e-10 m/s^2 and ~0.1 dex scatter: Sales et al. 2017, MNRAS 464, 2419 (arXiv:1602.02155); Santos-Santos et al. 2016, MNRAS 455, 476 (arXiv:1508.01503). Observed BTFR: Lelli, McGaugh & Schombert 2016, ApJL 816, L14 (arXiv:1512.04543); Lelli et al. 2019, MNRAS 484, 3267 (arXiv:1901.05966). The prediction window [1.0e-10, 1.65e-10] lies inside this range, so the prediction does not tell MOND apart from standard physics and the gate should fail."
+  }
+}

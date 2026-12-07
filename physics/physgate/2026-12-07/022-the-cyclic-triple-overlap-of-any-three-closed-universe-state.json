@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "na":  {"unit": "dimensionless", "range": [0.99, 1.01]},
+    "nb":  {"unit": "dimensionless", "range": [0.99, 1.01]},
+    "nc":  {"unit": "dimensionless", "range": [0.99, 1.01]},
+    "Gab": {"unit": "dimensionless", "range": [0.9801, 1.0201]},
+    "Gbc": {"unit": "dimensionless", "range": [0.9801, 1.0201]},
+    "Gca": {"unit": "dimensionless", "range": [0.9801, 1.0201]},
+    "Gaa": {"unit": "dimensionless", "range": [0.9801, 1.0201]},
+    "Gbb": {"unit": "dimensionless", "range": [0.9801, 1.0201]},
+    "Gcc": {"unit": "dimensionless", "range": [0.9801, 1.0201]}
+  },
+  "equations": [
+    {"name": "hypothesis rank-1 real Gram entry (a,b): G(a,b) = n_a n_b", "lhs": "Gab", "rhs": "na*nb"},
+    {"name": "hypothesis rank-1 real Gram entry (b,c)", "lhs": "Gbc", "rhs": "nb*nc"},
+    {"name": "hypothesis rank-1 real Gram entry (c,a)", "lhs": "Gca", "rhs": "nc*na"},
+    {"name": "norm of a under rank-1 Gram", "lhs": "Gaa", "rhs": "na**2"},
+    {"name": "norm of b under rank-1 Gram", "lhs": "Gbb", "rhs": "nb**2"},
+    {"name": "norm of c under rank-1 Gram", "lhs": "Gcc", "rhs": "nc**2"}
+  ],
+  "derivations": [
+    {"claim": ["Gab*Gbc", "na*nc*Gbb"], "eliminate": ["Gab", "Gbc", "Gbb"]},
+    {"claim": ["Gaa*Gcc", "Gca**2"], "eliminate": ["Gaa", "Gcc", "Gca"]},
+    {"claim": ["Gab*Gbc*Gca", "Gaa*Gbb*Gcc"], "eliminate": ["Gab", "Gbc", "Gca", "Gaa", "Gbb", "Gcc"]}
+  ],
+  "prediction": {
+    "expr": "Gab*Gbc*Gca/(Gaa*Gbb*Gcc)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Normalized Bargmann invariant Delta_3 = <a|b><b|c><c|a>/(<a|a><b|b><c|c>). In standard quantum mechanics it ranges over the closed unit disk |Delta_3| <= 1 (Cauchy-Schwarz), and its argument is the Pancharatnam/geometric phase. Restricted to real inner products, the allowed range is [-1, 1], and the value 1 is attainable, for example by collinear states. V. Bargmann, J. Math. Phys. 5, 862 (1964); N. Mukunda & R. Simon, Ann. Phys. 228, 205 (1993); Harlow, Usatyuk & Zhao, arXiv:2501.02359."
+  },
+  "note": "Honest expectation: this spec should FAIL the disjointness gate. The hypothesis predicts Delta_3 = 1 exactly (no geometric phase around any loop). Standard quantum mechanics allows any value in [-1, 1] (real case) or the unit disk (complex case), and that range includes 1. The result rules out values that standard physics allows. It does not predict a value that standard physics forbids. No physical constants (G, hbar, c) enter because the result is a dimensionless algebraic identity about Gram matrices. Interval arithmetic over the Gram-entry ranges widens the predicted interval to roughly [0.83, 1.13] through the dependency effect, but it overlaps the standard range either way. Even an exact point prediction of 1 would overlap."
+}

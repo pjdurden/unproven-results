@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "S":      {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "E00":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "alpha0": {"unit": "radian", "range": [0.0, 0.0]},
+    "alpha1": {"unit": "radian", "range": [1.5707963267948966, 1.5707963267948966]},
+    "beta0":  {"unit": "radian", "range": [0.92, 0.935]},
+    "beta1":  {"unit": "radian", "range": [-0.935, -0.92]}
+  },
+  "equations": [
+    {"name": "CHSH combination (Lean: BellViolation with i=0,i'=1,j=0,j'=1)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"},
+    {"name": "Born correlation for psi=(|00>+|11>)/sqrt2, real observables in x-z plane (Lean: QuantumStatistics, reproduced by the superdeterministic model)", "lhs": "E00", "rhs": "cos(alpha0 - beta0)"},
+    {"name": "Born correlation A0,B1", "lhs": "E01", "rhs": "cos(alpha0 - beta1)"},
+    {"name": "Born correlation A1,B0", "lhs": "E10", "rhs": "cos(alpha1 - beta0)"},
+    {"name": "Born correlation A1,B1", "lhs": "E11", "rhs": "cos(alpha1 - beta1)"},
+    {"name": "Alice setting 0 = Pauli Z (Lean oA 0)", "lhs": "alpha0", "rhs": "0"},
+    {"name": "Alice setting 1 = Pauli X (Lean oA 1)", "lhs": "alpha1", "rhs": "pi/2"},
+    {"name": "Bob settings symmetric about Z (Lean oB: (3Z +/- 4X)/5, beta0 = atan(4/3))", "lhs": "beta1", "rhs": "-beta0"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*cos(beta0) + 2*sin(beta0)"], "eliminate": ["E00", "E01", "E10", "E11", "alpha0", "alpha1", "beta1"]}
+  ],
+  "prediction": {
+    "expr": "2*cos(beta0) + 2*sin(beta0)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). HONESTY NOTE: in the Lean Hypothesis, QuantumStatistics is part of the definition of superdeterminism, so the observable CHSH value is the quantum one by construction (the Lean model gives S = 14/5 = 2.8 at beta0 = atan(4/3)). The interval for the prediction, about [2.78, 2.82], lies INSIDE the standard quantum range, so this gate is expected to FAIL. That failure is correct: the Result (every setting source is correlated with the hidden variable lambda) concerns the unobservable lambda and gives no numerical departure from standard physics. Cosmic Bell tests (Handsteiner et al., PRL 118, 060401 (2017); Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966) measure quantum-consistent S and push the conspiracy back to about 7.8 Gyr, but by the Result they cannot exclude it."
+  }
+}

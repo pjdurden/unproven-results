@@ -1,0 +1,7 @@
+prediction interval: [0.0, 0.0] kilogram*meter**2/second
+FAIL units: variance_x definition: Dimension(length**2) vs Dimension(1)
+FAIL units: variance_p definition: Dimension(length**2*mass**2/time**2) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: sigx**2 = 0
+FAIL algebra: derivation 2 does not follow: sigp**2 = 0
+FAIL algebra: derivation 3 does not follow: sigx**2*sigp**2 = 0
+PHYS GATE FAILED

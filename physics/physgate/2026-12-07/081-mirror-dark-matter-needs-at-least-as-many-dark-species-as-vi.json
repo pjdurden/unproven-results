@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "m_p": {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_mirror": {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_DM": {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]}
+  },
+  "equations": [
+    {"name": "hypothesis: mirror twin has exactly the mass of its ordinary partner (mass (sigma p) = mass p), applied to the proton", "lhs": "m_mirror", "rhs": "m_p"},
+    {"name": "Result clause 3: every dark species carrying abundance has a visible mass; the dominant carrier is mirror hydrogen (mirror proton mass)", "lhs": "m_DM", "rhs": "m_mirror"}
+  ],
+  "derivations": [
+    {"claim": ["m_DM", "m_p"], "eliminate": ["m_mirror"]}
+  ],
+  "prediction": {
+    "expr": "m_p",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.0e31],
+    "source": "Without the mirror hypothesis, the dark-matter particle mass is constrained only to the span from about 1e-22 eV (fuzzy/ultralight DM, about 1.78e-58 kg) up to about 10 solar masses (compact objects and primordial black holes, about 2e31 kg). See the Particle Data Group, R.L. Workman et al. (PDG), Prog. Theor. Exp. Phys. 2022, 083C01 and 2024 update, Review 'Dark Matter' (L. Baudis, S. Profumo), Fig. 26.1 mass-range summary. A proton-scale mass of 1.6726e-27 kg is inside this range, so the prediction is NOT disjoint from standard physics and the gate should fail. The Result is combinatorial (species and force counts, visible-mass spectrum) and does not fix a number that standard physics forbids."
+  }
+}

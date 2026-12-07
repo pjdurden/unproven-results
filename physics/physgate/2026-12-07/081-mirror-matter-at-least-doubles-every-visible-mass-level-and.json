@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "N_vis":    {"unit": "dimensionless", "range": [3, 3]},
+    "N_mir":    {"unit": "dimensionless", "range": [3, 3]},
+    "N_tot":    {"unit": "dimensionless", "range": [6, 6]},
+    "m_n":      {"unit": "kilogram", "range": [1.67492749971e-27, 1.67492750141e-27]},
+    "m_nprime": {"unit": "kilogram", "range": [1.67492749971e-27, 1.67492750141e-27]}
+  },
+  "equations": [
+    {"name": "total gauge factors = visible + hidden (Lean: forces = ordinaryForces plus the rest)", "lhs": "N_tot", "rhs": "N_vis + N_mir"},
+    {"name": "mirror hypothesis: tau sends each visible force one-to-one to a distinct hidden force (minimal mirror sector, no extra hidden forces)", "lhs": "N_mir", "rhs": "N_vis"},
+    {"name": "mirror hypothesis: the twin sigma(n) has the same mass as the neutron", "lhs": "m_nprime", "rhs": "m_n"}
+  ],
+  "derivations": [
+    {"claim": ["N_tot", "2*N_vis"], "eliminate": ["N_mir"]},
+    {"claim": ["m_nprime - m_n", "0"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "N_vis + N_mir",
+    "unit": "dimensionless",
+    "standard_range": [3, 3],
+    "source": "Standard Model gauge group SU(3)_c x SU(2)_L x U(1)_Y has exactly 3 simple/abelian gauge factors (strong, weak isospin, hypercharge): R.L. Workman et al. / S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Review 'Standard Model and Related Topics'. Neutron mass range: CODATA 2022, m_n = 1.67492750056(85)e-27 kg, ±1 sigma. Mirror model: Z. Berezhiani, arXiv:hep-ph/0508233; R. Foot, arXiv:0706.2694 (G_SM x G_SM', 6 factors). Caveat: the [3,3] standard range holds only for the minimal Standard Model. Physics beyond the Standard Model without mirror matter can also have hidden gauge factors, so this count is a structural signature of the hypothesis, not something an experiment can measure directly."
+  }
+}

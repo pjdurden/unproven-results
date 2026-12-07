@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67418e-11, 6.67448e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m":      {"unit": "kilogram", "range": [1.0e26, 1.33e26]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.1, 0.2]},
+    "lam":    {"unit": "dimensionless", "range": [0.8, 1.0]},
+    "L":      {"unit": "watt", "range": [3.445e26, 4.211e26]},
+    "L_Edd":  {"unit": "watt", "range": [1.25e26, 3.35e26]},
+    "L_acc":  {"unit": "watt", "range": [1.0e26, 3.35e26]},
+    "L_nuc":  {"unit": "watt", "range": [0, 4.211e26]},
+    "L_grav": {"unit": "watt", "range": [-1.0e24, 1.0e24]}
+  },
+  "equations": [
+    {"name": "Eddington luminosity of the core hole (Lean axiom `eddington`, bound saturated by a factor lam)", "lhs": "L_Edd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "Hawking-star accretion power: near-Eddington accretion inside a dense stellar core", "lhs": "L_acc", "rhs": "lam*L_Edd"},
+    {"name": "Energy balance (Lean axiom `energy`), hole in core", "lhs": "L", "rhs": "L_nuc + L_grav + L_acc"}
+  ],
+  "derivations": [
+    {"claim": ["L_acc", "lam*4*pi*G*c*m/kappa"], "eliminate": ["L_Edd"]},
+    {"claim": ["(L_nuc + L_grav)/L", "1 - lam*4*pi*G*c*m/(kappa*L)"], "eliminate": ["L_Edd", "L_acc", "L_nuc"]}
+  ],
+  "prediction": {
+    "expr": "1 - lam*4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [0.80, 1.25],
+    "source": "If the hypothesis is false, a main-sequence star has (L_nuc + L_grav)/L = 1, because L_grav is of order 1e-4 L or less. The observed band comes from the Sun: Bergström, Gonzalez-Garcia, Maltoni, Peña-Garay, Serenelli & Song, 'Updated determination of the solar neutrino fluxes from solar neutrino data', JHEP 03 (2016) 132, arXiv:1601.00972. That paper finds L_sun(neutrino-inferred)/L_sun = 1.04 (+0.07, -0.08) at 1 sigma; the band here is roughly 3 sigma. For the Hawking-star scenario see Bellinger, Caplan et al., ApJ 959 (2023) 113, arXiv:2312.07647. Inputs: CODATA 2018 G; c exact; Sun-like star at 0.9 to 1.1 L_sun (IAU 2015 B3, L_sun = 3.828e26 W); solar-core opacity of 1 to 2 cm^2/g; hole of about 5e-5 to 7e-5 M_sun accreting at 0.8 to 1.0 of its Eddington rate."
+  }
+}

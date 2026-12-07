@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m":     {"unit": "kilogram", "range": [1e14, 1e16]},
+    "m1":    {"unit": "kilogram", "range": [1e14, 1e16]},
+    "m2":    {"unit": "kilogram", "range": [1e14, 1e16]},
+    "rs":    {"unit": "meter", "range": [1.48e-13, 1.49e-11]},
+    "rs1":   {"unit": "meter", "range": [1.48e-13, 1.49e-11]},
+    "rs2":   {"unit": "meter", "range": [1.48e-13, 1.49e-11]},
+    "rho":   {"unit": "kilogram/meter**3", "range": [1.50e5, 1.62e5]},
+    "cs":    {"unit": "meter/second", "range": [5.0e5, 5.2e5]},
+    "lam":   {"unit": "dimensionless", "range": [0.25, 1.12]},
+    "eff":   {"unit": "dimensionless", "range": [1e-3, 0.1]},
+    "mdot":  {"unit": "kilogram/second", "range": [1.4e-4, 8.2e0]},
+    "Lacc":  {"unit": "kilogram*meter**2/second**3", "range": [1.3e10, 7.4e16]}
+  },
+  "equations": [
+    {"name": "schwarzschild radius of the captured primordial hole", "lhs": "rs", "rhs": "2*G*m/c**2"},
+    {"name": "Schwarzschild radius at t1 (collapse onset)", "lhs": "rs1", "rhs": "2*G*m1/c**2"},
+    {"name": "Schwarzschild radius at t2 (capture time, before birth)", "lhs": "rs2", "rhs": "2*G*m2/c**2"},
+    {"name": "Bondi accretion rate from the stellar core gas (sub-Eddington for m <= 1e16 kg)", "lhs": "mdot", "rhs": "4*pi*lam*G**2*m**2*rho/cs**3"},
+    {"name": "accretion power (Lean: Lacc = eff * acc * c^2)", "lhs": "Lacc", "rhs": "eff*mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["rs2 - rs1", "2*G*(m2 - m1)/c**2"], "eliminate": ["rs1", "rs2"]},
+    {"claim": ["Lacc", "eff*4*pi*lam*G**2*m**2*rho*c**2/cs**3"], "eliminate": ["mdot"]}
+  ],
+  "prediction": {
+    "expr": "eff*4*pi*lam*G**2*m**2*rho*c**2/cs**3",
+    "unit": "kilogram*meter**2/second**3",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false there is no hole in the core, so standard stellar structure has only nuclear and gravothermal energy sources (eps = eps_nuc + eps_grav, no accretion term): Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed. (Springer 2012), Ch. 4. The accretion power is then exactly 0 W. Inputs: Bondi rate, Bondi (1952) MNRAS 112, 195, with lam from 0.25 (gamma=5/3) to 1.12 (isothermal); solar central density and sound speed from the standard solar model, Bahcall, Pinsonneault & Basu (2001) ApJ 555, 990 and Christensen-Dalsgaard et al. (1996) Science 272, 1286; hole masses 1e14-1e16 kg from the lower asteroid-mass PBH window, Carr & Kuhnel (2020) Ann. Rev. Nucl. Part. Sci. 70, 355; Hawking stars: Bellinger et al. (2023) arXiv:2312.07647; G from CODATA 2022. Caveat: 1e10 to 7e16 W is only about 3e-17 to 2e-10 of the solar luminosity, so the gap from 0 W cannot be seen in luminosity. Any test has to come from the stellar populations the authors point to (evolution, asteroseismology), not from measuring Lacc directly. The Result's geometric inequality (core edge closing faster than the horizon grows) gives no separate number."
+  }
+}

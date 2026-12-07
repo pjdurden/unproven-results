@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "mu_x": {"unit": "meter", "range": [-1.0, 1.0]},
+    "mu_p": {"unit": "kilogram*meter/second", "range": [-1.0, 1.0]},
+    "ex2":  {"unit": "meter**2", "range": [0.0, 1.0]},
+    "ep2":  {"unit": "kilogram**2*meter**2/second**2", "range": [0.0, 1.0]},
+    "sigx": {"unit": "meter", "range": [0.0, 0.0]},
+    "sigp": {"unit": "kilogram*meter/second", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "hypothesis_eigen_x: actual state is an eigenstate of pointer position, so <x^2> = mu_x^2", "lhs": "ex2", "rhs": "mu_x**2"},
+    {"name": "hypothesis_eigen_p: actual state is an eigenstate of pointer momentum, so <p^2> = mu_p^2", "lhs": "ep2", "rhs": "mu_p**2"},
+    {"name": "variance_x definition", "lhs": "sigx**2", "rhs": "ex2 - mu_x**2"},
+    {"name": "variance_p definition", "lhs": "sigp**2", "rhs": "ep2 - mu_p**2"}
+  ],
+  "derivations": [
+    {"claim": ["sigx**2", "0"], "eliminate": ["ex2"]},
+    {"claim": ["sigp**2", "0"], "eliminate": ["ep2"]},
+    {"claim": ["sigx**2*sigp**2", "0"], "eliminate": ["ex2", "ep2"]}
+  ],
+  "prediction": {
+    "expr": "sigx*sigp",
+    "unit": "kilogram*meter**2/second",
+    "standard_range": [5.272859085e-35, 1.0e300],
+    "source": "Kennard uncertainty bound sigma_x*sigma_p >= hbar/2 for every quantum state: E. H. Kennard, Z. Phys. 44, 326 (1927); H. P. Robertson, Phys. Rev. 34, 163 (1929); hbar = 1.054571817e-34 J s (exact, CODATA 2018, https://physics.nist.gov/cgi-bin/cuu/Value?hbar). The upper limit is a placeholder because standard physics sets no maximum. CAVEAT: this is the spread in the actual (ontic) state, which cannot be measured directly. 't Hooft (arXiv:1405.1548) holds that the ensemble statistics we observe still follow the Born rule, so a laboratory measurement of sigma_x*sigma_p would not tell the two apart. Also, the finite-dimensional Lean model cannot represent canonical x and p, since [x,p]=i*hbar has no finite-dimensional solution."
+  }
+}

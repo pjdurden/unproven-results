@@ -1,0 +1,30 @@
+ValueError: Error from parse_expr with transformed code: 'lambda '
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pjsump/.local/lib/python3.10/site-packages/sympy/core/sympify.py", line 495, in sympify
+    expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
+  File "/home/pjsump/.local/lib/python3.10/site-packages/sympy/parsing/sympy_parser.py", line 1087, in parse_expr
+    raise e from ValueError(f"Error from parse_expr with transformed code: {code!r}")
+  File "/home/pjsump/.local/lib/python3.10/site-packages/sympy/parsing/sympy_parser.py", line 1078, in parse_expr
+    rv = eval_expr(code, local_dict, global_dict)
+  File "/home/pjsump/.local/lib/python3.10/site-packages/sympy/parsing/sympy_parser.py", line 906, in eval_expr
+    expr = eval(
+  File "<string>", line 1
+    lambda 
+SyntaxError: invalid syntax
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pjsump/.claude/unproven-results/physgate.py", line 125, in <module>
+    errors, val = check(spec)
+  File "/home/pjsump/.claude/unproven-results/physgate.py", line 68, in check
+    lhs, rhs = P(e["lhs"]), P(e["rhs"])
+  File "/home/pjsump/.claude/unproven-results/physgate.py", line 64, in <lambda>
+    P = lambda s: sp.sympify(s, locals=loc)
+  File "/home/pjsump/.local/lib/python3.10/site-packages/sympy/core/sympify.py", line 497, in sympify
+    raise SympifyError('could not parse %r' % a, exc)
+sympy.core.sympify.SympifyError: Sympify of expression 'could not parse 'lambda'' failed, because of exception being raised:
+SyntaxError: invalid syntax (<string>, line 1)

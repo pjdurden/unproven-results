@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "S":     {"unit": "dimensionless", "range": [-2.8285, -2.2]},
+    "V":     {"unit": "dimensionless", "range": [0.90, 1.0]},
+    "Eab":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Eabp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Eapb":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Eapbp": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "a":     {"unit": "radian", "range": [-0.01, 0.01]},
+    "ap":    {"unit": "radian", "range": [1.5608, 1.5808]},
+    "b":     {"unit": "radian", "range": [0.7754, 0.7954]},
+    "bp":    {"unit": "radian", "range": [2.3462, 2.3662]}
+  },
+  "equations": [
+    {"name": "singlet correlation, settings a,b (retrocausal model reproduces QM by construction: World.agrees)", "lhs": "Eab", "rhs": "-V*cos(a - b)"},
+    {"name": "singlet correlation, settings a,b'", "lhs": "Eabp", "rhs": "-V*cos(a - bp)"},
+    {"name": "singlet correlation, settings a',b", "lhs": "Eapb", "rhs": "-V*cos(ap - b)"},
+    {"name": "singlet correlation, settings a',b'", "lhs": "Eapbp", "rhs": "-V*cos(ap - bp)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "Eab - Eabp + Eapb + Eapbp"}
+  ],
+  "derivations": [
+    {
+      "claim": ["S", "-V*cos(a - b) + V*cos(a - bp) - V*cos(ap - b) - V*cos(ap - bp)"],
+      "eliminate": ["Eab", "Eabp", "Eapb", "Eapbp"]
+    }
+  ],
+  "prediction": {
+    "expr": "V*cos(a - b) - V*cos(a - bp) + V*cos(ap - b) + V*cos(ap - bp)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247, 2.8284271247],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980); measured loophole-free S = 2.42 +/- 0.20: B. Hensen et al., Nature 526, 682-686 (2015). NOTE: Price-style retrocausal models (arXiv:1002.0906) are built to reproduce quantum statistics exactly (the Lean World.agrees field enforces the Born rule), so the predicted |S| (about 2.55 to 2.83 over these ranges) lies inside the standard range. This spec is expected to FAIL the disjointness check. That is the honest result: the hypothesis makes no number that differs from standard physics, and the Lean Result (the past cannot fix the hidden state) is about unobservable hidden variables, not measurable outcomes."
+  }
+}
