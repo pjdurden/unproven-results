@@ -1,0 +1,4 @@
+prediction interval: [2.01074e-14, 2.01157e-10] second
+FAIL algebra: derivation 1 does not follow: Lambda**4 = E_P**4 / N**2
+FAIL algebra: derivation 2 does not follow: tau = hbar * E_P**4 / (N**2 * m_p**5)
+PHYS GATE FAILED

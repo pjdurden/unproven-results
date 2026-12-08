@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878115e-12, 8.8541878141e-12]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525682e-3, 7.2973525704e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.6e-5, 1.6e-5]},
+    "x":      {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K":      {"unit": "coulomb**2", "range": [3.5176e-36, 3.5178e-36]},
+    "ed2":    {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "emd2":   {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "en2":    {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "emn2":   {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]}
+  },
+  "equations": [
+    {"name": "charge_prefactor K = 4 pi eps0 hbar c (known physics, alpha = e^2/(4 pi eps0 hbar c))", "lhs": "K", "rhs": "4*pi*eps0*hbar*c"},
+    {"name": "e^2 along dipole axis d: alpha(d) = alpha0 (1 + A)", "lhs": "ed2", "rhs": "K*alpha0*(1 + A)"},
+    {"name": "e^2 along antipode -d: alpha(-d) = alpha0 (1 - A)", "lhs": "emd2", "rhs": "K*alpha0*(1 - A)"},
+    {"name": "e^2 along generic unit n, x = n.d (hypothesis: dipole in alpha)", "lhs": "en2", "rhs": "K*alpha0*(1 + A*x)"},
+    {"name": "e^2 along antipode -n, (-n).d = -x", "lhs": "emn2", "rhs": "K*alpha0*(1 - A*x)"}
+  ],
+  "derivations": [
+    {"claim": ["en2 + emn2", "2*K*alpha0"], "eliminate": ["en2", "emn2"]},
+    {"claim": ["ed2 + emd2", "2*K*alpha0"], "eliminate": ["ed2", "emd2"]},
+    {"claim": ["en2 + emn2", "ed2 + emd2"], "eliminate": ["en2", "emn2", "ed2", "emd2"]},
+    {"claim": ["ed2 - emd2", "2*K*alpha0*A"], "eliminate": ["ed2", "emd2"]},
+    {"claim": ["(ed2 - emd2)/(ed2 + emd2)", "A"], "eliminate": ["ed2", "emd2"]},
+    {"claim": ["sqrt(ed2/emd2) - 1", "sqrt((1 + A)/(1 - A)) - 1"], "eliminate": ["ed2", "emd2"]}
+  ],
+  "prediction": {
+    "expr": "sqrt((1 + A)/(1 - A)) - 1",
+    "unit": "dimensionless",
+    "standard_range": [-3e-10, 3e-10],
+    "source": "Predicted quantity: fractional difference e(d)/e(-d) - 1 in the elementary charge inferred from quasar absorbers at opposite ends of the dipole axis. For small A it is about A. The A range [0.6e-5, 1.6e-5] is the 2-sigma interval of the Webb et al. dipole amplitude A = (1.10 +/- 0.25)e-5 (J.K. Webb et al., Phys. Rev. Lett. 107, 191101 (2011), arXiv:1008.3907). Standard physics, with the hypothesis false, has alpha universal under local position invariance and the Einstein equivalence principle (J.-P. Uzan, Living Rev. Relativ. 14, 2 (2011)). The predicted difference is therefore exactly 0. The band of +/-3e-10 allows for two independent determinations, each with the CODATA 2018 relative standard uncertainty of alpha, 1.5e-10 (E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). Caveat: current quasar spectroscopy reaches only about 1e-6 per system (M.T. Murphy et al., A&A 658, A123 (2022), ESPRESSO). So in practice the test rests on whether a nonzero signal of order 1e-5 survives control of systematics, not on the 3e-10 band."
+  }
+}

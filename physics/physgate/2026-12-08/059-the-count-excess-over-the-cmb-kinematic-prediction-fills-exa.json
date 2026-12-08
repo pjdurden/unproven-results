@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0": {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "T_dip": {"unit": "kelvin", "range": [3.3611e-3, 3.3631e-3]},
+    "vCMB": {"unit": "meter/second", "range": [369710, 369930]},
+    "vMat": {"unit": "meter/second", "range": [650000, 950000]},
+    "x": {"unit": "dimensionless", "range": [1.65, 1.80]},
+    "alpha": {"unit": "dimensionless", "range": [1.20, 1.32]},
+    "D": {"unit": "dimensionless", "range": [0.0122, 0.0196]},
+    "R": {"unit": "dimensionless", "range": [0.0045, 0.0127]}
+  },
+  "equations": [
+    {"name": "CMB kinematic temperature dipole (first order in v/c)", "lhs": "T_dip", "rhs": "T0*vCMB/c"},
+    {"name": "Ellis-Baldwin number-count dipole, observer velocity vMat relative to the matter rest frame", "lhs": "D", "rhs": "(2 + x*(1 + alpha))*vMat/c"},
+    {"name": "Residual: observed count dipole minus the count dipole predicted from the CMB map (kinPred), projected on the common dipole axis", "lhs": "R", "rhs": "D - (2 + x*(1 + alpha))*T_dip/T0"}
+  ],
+  "derivations": [
+    {"claim": ["(2 + x*(1 + alpha))*T_dip/T0", "(2 + x*(1 + alpha))*vCMB/c"], "eliminate": ["T_dip"]},
+    {"claim": ["R", "(2 + x*(1 + alpha))*(vMat - vCMB)/c"], "eliminate": ["R", "D", "T_dip"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0060, 0.0090],
+    "source": "Standard (hypothesis false, vMat = vCMB): kinematic Ellis-Baldwin dipole D_kin = (2 + x(1+alpha)) vCMB/c. The CMB velocity is 369.82 +/- 0.11 km/s (Planck 2018 I, A&A 641, A1, arXiv:1807.06205; T0 = 2.72548 +/- 0.00057 K, Fixsen 2009, ApJ 707, 916). CatWISE2020 quasar x ~ 1.7 and alpha ~ 1.26 give an expected D_kin of about 0.0072 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). The range is widened to 0.006-0.009 to allow for x/alpha systematics and a subdominant LCDM clustering dipole. Hypothesis range for vMat (650-950 km/s, about 2x vCMB) is implied by the observed CatWISE dipole D = 0.01554 (Secrest et al. 2021; ~5 sigma with radio, Secrest et al. 2022, ApJL 937, L31). The evidence is contested: a DESI 2026 study finds no significant deviation (A&A 2026, aa56955-25; arXiv:2510.23769)."
+  }
+}

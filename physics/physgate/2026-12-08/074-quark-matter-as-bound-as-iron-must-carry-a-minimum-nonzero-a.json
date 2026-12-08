@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "ms": {"unit": "joule", "range": [1.441958971e-11, 2.403264951e-11]},
+    "mu": {"unit": "joule", "range": [4.325876912e-11, 5.287182892e-11]},
+    "yu": {"unit": "dimensionless", "range": [0.0, 3.0]},
+    "yd": {"unit": "dimensionless", "range": [0.0, 3.0]},
+    "ys": {"unit": "dimensionless", "range": [0.0, 2.0]}
+  },
+  "equations": [
+    {"name": "baryon number: three quarks per baryon (Lean Neutral: yu+yd+ys=3)", "lhs": "yu + yd + ys", "rhs": "3"},
+    {"name": "charge neutrality with electrons neglected (ye ~ ms**4/mu**4 << 1 in bulk SQM, Farhi-Jaffe 1984): 2yu - yd - ys = 3ye ~ 0", "lhs": "2*yu - yd - ys", "rhs": "0"},
+    {"name": "beta equilibrium mu_s = mu_d = mu, free Fermi gas n ~ p_F**3 with p_F,s**2 = mu**2 - ms**2 (ms, mu as rest/chemical energies): n_s/n_d", "lhs": "ys", "rhs": "yd*(1 - ms**2/mu**2)**(3/2)"}
+  ],
+  "derivations": [
+    {"claim": ["yu", "1"], "eliminate": ["yd", "ys"]},
+    {"claim": ["ys", "2*(1 - ms**2/mu**2)**(3/2)/(1 + (1 - ms**2/mu**2)**(3/2))"], "eliminate": ["yu", "yd", "ys"]},
+    {"claim": ["ys", "2/(1 + (1 - ms**2/mu**2)**(-3/2))"], "eliminate": ["yu", "yd", "ys"]}
+  ],
+  "prediction": {
+    "expr": "2/(1 + (1 - ms**2/mu**2)**(-3/2))",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Predicted quantity: strange quarks per baryon (ys) in the zero-pressure, beta-equilibrated bulk ground state of baryonic matter. Hypothesis true (Bodmer-Witten): this ground state is strange quark matter, so ys = 2r/(1+r) with r = (1 - ms^2/mu^2)^(3/2). That is the free-quark MIT bag model of E. Farhi & R. L. Jaffe, Phys. Rev. D 30, 2379 (1984), and E. Witten, Phys. Rev. D 30, 272 (1984), taken at alpha_s = 0 with ye neglected. ms range 90-150 MeV covers PDG m_s(2 GeV) = 93.5 +/- 0.8 MeV run down to the ~300 MeV scale. mu range 270-330 MeV comes from P = 0 with B^(1/4) = 145-165 MeV. Hypothesis false (standard physics): the ground state of baryonic matter is the most-bound nuclei 62Ni/56Fe/58Fe (AME2020: M. Wang et al., Chinese Phys. C 45, 030003 (2021)). These have zero net strangeness. Every strange baryon decays weakly, e.g. the Lambda with tau = 2.6e-10 s (Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024)), so stable bulk matter has ys = 0 exactly. Caveat: the predicted number depends on the model (bag model, no QCD corrections, no pairing/CFL; CFL would give ys = 1). The Lean Result only proves that ys > 0 and does not fix its value."
+  }
+}

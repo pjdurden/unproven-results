@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "mu":   {"unit": "joule*second", "range": [-5.272859085e-35, 5.272859085e-35]},
+    "nu":   {"unit": "joule*second", "range": [-5.272859085e-35, 5.272859085e-35]},
+    "m_A":  {"unit": "joule*second", "range": [-5.272859085e-35, 5.272859085e-35]},
+    "m_B":  {"unit": "joule*second", "range": [-5.272859085e-35, 5.272859085e-35]},
+    "C_AB": {"unit": "joule**2*second**2", "range": [-2.7804e-69, 2.7804e-69]},
+    "Q":    {"unit": "joule**2*second**2", "range": [0, 2.7804e-69]}
+  },
+  "equations": [
+    {"name": "known physics: eigenvalues of a spin-1/2 component S_x are +/- hbar/2", "lhs": "mu**2", "rhs": "hbar**2/4"},
+    {"name": "hypothesis (Result, step 5): actual state is an S_x eigenstate, so <S_x(s)> equals its eigenvalue", "lhs": "m_A", "rhs": "mu"},
+    {"name": "hypothesis (Result, step 5): <S_l(t)> equals its eigenvalue in the actual state", "lhs": "m_B", "rhs": "nu"},
+    {"name": "hypothesis (Result, steps 5-7): two-time correlator is the product of eigenvalues", "lhs": "C_AB", "rhs": "mu*nu"},
+    {"name": "definition: squared mean of the pointer S_x in the actual state", "lhs": "Q", "rhs": "m_A**2"}
+  ],
+  "derivations": [
+    {"claim": ["C_AB - m_A*m_B", "0"], "eliminate": ["C_AB", "m_A", "m_B"]},
+    {"claim": ["Q", "hbar**2/4"], "eliminate": ["m_A", "mu"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2/4",
+    "unit": "joule**2*second**2",
+    "standard_range": [0, 5.54e-71],
+    "source": "Sakurai & Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge Univ. Press, 2020), Sec. 1.4 and Sec. 3.4: for a spin-1/2 state with polarization vector P, |P| <= 1 and <S_x> = (hbar/2) P_x, so <S_x>^2 <= (hbar^2/4)(1 - P_z^2). With an independently verified preparation P_z >= 0.99 along +z, this gives <S_x>^2 <= 5.53e-71 J^2 s^2 (and exactly 0 for an ideal |+z> state). hbar is exact by the 2019 SI definition (CODATA 2018). CAVEAT: the Result is about the expectation value in the single actual ontic state of the universe, which no experiment measures directly. Laboratory <S_x> is an average over many runs, and 't Hooft's model is designed to reproduce the Born-rule statistics of those ensembles. So passing this gate is arithmetic about the Lean model, not a currently feasible experimental discriminant."
+  }
+}

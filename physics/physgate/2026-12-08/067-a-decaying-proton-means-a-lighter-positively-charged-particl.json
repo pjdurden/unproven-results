@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "m_p": {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "m_c": {"unit": "kilogram", "range": [0.0, 1.67262192647e-27]},
+    "m_o": {"unit": "kilogram", "range": [0.0, 1.67262192647e-27]},
+    "Q":   {"unit": "joule", "range": [0.0, 1.5032776181e-10]},
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]}
+  },
+  "equations": [
+    {
+      "name": "energy conservation in proton decay p -> c + others (proton at rest); Q >= 0 is the kinetic energy released, so the decay is kinematically allowed",
+      "lhs": "m_p*c**2",
+      "rhs": "(m_c + m_o)*c**2 + Q"
+    }
+  ],
+  "derivations": [
+    {"claim": ["m_c", "m_p - m_o - Q/c**2"], "eliminate": ["m_c"]}
+  ],
+  "prediction": {
+    "expr": "m_c",
+    "unit": "kilogram",
+    "standard_range": [9.1093837084e-31, 9.1093837194e-31],
+    "source": "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025); https://physics.nist.gov/cuu/Constants/): electron/positron mass m_e = 9.1093837139(28)e-31 kg; proton mass m_p = 1.67262192595(52)e-27 kg. In standard physics with baryon number conserved, the lightest positively charged particle is the positron, so its mass is m_e < m_p. NOTE: this means the Result (a positively charged species lighter than the proton exists) also holds when the hypothesis is false. The predicted interval [0, m_p] contains m_e, so the gate should FAIL. That is the correct outcome: this Result is not a test that tells proton decay apart from standard physics. A test that could tell them apart is the partial lifetime tau/B(p -> e+ pi0) > 2.4e34 yr (Super-K, arXiv:2010.16098). The hypothesis puts no upper bound on that lifetime, so it cannot give a disjoint interval either."
+  }
+}

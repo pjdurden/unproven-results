@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "d_S":   {"unit": "dimensionless", "range": [3.0, 3.0]},
+    "d":     {"unit": "dimensionless", "range": [3.0, 3.0]},
+    "gD":    {"unit": "dimensionless", "range": [-1.5, -1.5]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "ell_P": {"unit": "meter", "range": [1.6162e-35, 1.6164e-35]}
+  },
+  "equations": [
+    {"name": "spectral dimension as log-scale derivative: d_S(e^t) = -2 * d log P / dt (specDim_exp)", "lhs": "d_S", "rhs": "-2*gD"},
+    {"name": "Darboux step: the log-derivative takes the value -d/2 at some scale t (hypothesis d_S->2 at sigma->0+, plus d_S->4 at sigma->oo)", "lhs": "gD", "rhs": "-d/2"},
+    {"name": "Planck length, the scale where the hypothesis puts the crossover (not fixed by the Result itself)", "lhs": "ell_P", "rhs": "sqrt(hbar*G/c**3)"}
+  ],
+  "derivations": [
+    {"claim": ["d_S", "d"], "eliminate": ["gD"]}
+  ],
+  "prediction": {
+    "expr": "-2*gD",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "Standard physics with the hypothesis false: classical 4D spacetime (GR / flat Minkowski) has heat-kernel return probability P(sigma) ∝ sigma^(-2) at every scale, so d_S = 4 identically (D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138; the classical value 4 is also the baseline in J. Ambjørn, J. Jurkiewicz, R. Loll, 'Spectral dimension of the universe is scale dependent', Phys. Rev. Lett. 95 (2005) 171301, arXiv:hep-th/0505113). Caveat: the scale where d_S = 3 would be near ell_P ≈ 1.616e-35 m, far below anything that can be probed (LHC reaches ~1e-19 m), so the intervals being disjoint does not make this testable."
+  }
+}

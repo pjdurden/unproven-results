@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P_intact": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_cut":    {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi":      {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599454]},
+    "E_q":      {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599454]}
+  },
+  "equations": [
+    {"name": "intact repertoire: crossed-wire loop in state (a,b) gives its actual prior/next state (b,a) probability 1", "lhs": "P_intact", "rhs": "1"},
+    {"name": "cut repertoire: either admissible cut ({0} or {1}) noises the target's only input, so the actual state gets probability 1/2", "lhs": "Q_cut", "rhs": "1/2"},
+    {"name": "integrated information (nats): intrinsic difference P*log(P/Q) at the actual state, min over the two symmetric cuts", "lhs": "Phi", "rhs": "P_intact*log(P_intact/Q_cut)"},
+    {"name": "IIT hypothesis (Tononi 2004): quantity of experience equals Phi", "lhs": "E_q", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P_intact", "Q_cut"]},
+    {"claim": ["E_q", "log(2)"], "eliminate": ["Phi", "P_intact", "Q_cut"]}
+  ],
+  "prediction": {
+    "expr": "E_q",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e300],
+    "source": "Standard physics does not constrain this quantity, so the range is deliberately unbounded. The prediction is the quantity of experience, in nats, of a two-element crossed-wire loop, and the same value for its mirrored state (b,a). Standard physics (QM, thermodynamics, information theory) has no observable or law that fixes it, or even shows it is nonzero. That is the hard problem: Chalmers, D. J. (1995), 'Facing Up to the Problem of Consciousness', Journal of Consciousness Studies 2(3):200-219. The number Phi = ln 2 itself is pure information theory on the TPM, and it holds whether IIT is true or false: Oizumi, Albantakis & Tononi (2014), PLoS Comput Biol 10(5):e1003588; Albantakis et al. (2023), 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465. So the hypothesis adds no physical number that standard physics rules out. The prediction interval [ln2, ln2] sits inside standard_range, and this gate should FAIL on disjointness. The result (equal quality for mirror states, E_q >= ln 2) is a claim about phenomenal facts with no physical observable. It is not a physics prediction that can be tested against standard physics."
+  }
+}

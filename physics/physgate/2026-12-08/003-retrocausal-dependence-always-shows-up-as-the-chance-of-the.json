@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "theta_a":  {"unit": "radian", "range": [-0.001, 0.001]},
+    "theta_a2": {"unit": "radian", "range": [1.5697963, 1.5717963]},
+    "theta_b":  {"unit": "radian", "range": [0.7843982, 0.7863982]},
+    "theta_b2": {"unit": "radian", "range": [2.3551945, 2.3571945]},
+    "E_ab":     {"unit": "dimensionless", "range": [-1, 1]},
+    "E_ab2":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E_a2b":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E_a2b2":   {"unit": "dimensionless", "range": [-1, 1]},
+    "S":        {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "singlet correlation (Born rule; World.agrees forces the retrocausal model to reproduce it), settings a,b",   "lhs": "E_ab",   "rhs": "-cos(theta_a - theta_b)"},
+    {"name": "singlet correlation, settings a,b'",  "lhs": "E_ab2",  "rhs": "-cos(theta_a - theta_b2)"},
+    {"name": "singlet correlation, settings a',b",  "lhs": "E_a2b",  "rhs": "-cos(theta_a2 - theta_b)"},
+    {"name": "singlet correlation, settings a',b'", "lhs": "E_a2b2", "rhs": "-cos(theta_a2 - theta_b2)"},
+    {"name": "CHSH combination (sign chosen so the optimum is positive)", "lhs": "S", "rhs": "-(E_ab - E_ab2 + E_a2b + E_a2b2)"}
+  ],
+  "derivations": [
+    {
+      "claim": ["S", "cos(theta_a - theta_b) - cos(theta_a - theta_b2) + cos(theta_a2 - theta_b) + cos(theta_a2 - theta_b2)"],
+      "eliminate": ["E_ab", "E_ab2", "E_a2b", "E_a2b2"]
+    }
+  ],
+  "prediction": {
+    "expr": "cos(theta_a - theta_b) - cos(theta_a - theta_b2) + cos(theta_a2 - theta_b) + cos(theta_a2 - theta_b2)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Experimental confirmation: Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20. HONESTY NOTE: in this formalization the retrocausal World must satisfy `agrees`, so its observable statistics are exactly the Born statistics. The Lean Result (rational-window detectability of setting-dependence of the hidden-state law) concerns the unobservable hidden variable and yields no number that differs from standard QM. The best available prediction (the CHSH value at optimal settings, ~2*sqrt(2)) therefore lies inside standard_range, and this gate SHOULD FAIL. That matches the literature status: no distinguishing test is agreed (Price, arXiv:1002.0906)."
+  }
+}

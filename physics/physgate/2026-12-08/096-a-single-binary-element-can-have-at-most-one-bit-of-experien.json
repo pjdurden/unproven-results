@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "Q":     {"unit": "dimensionless", "range": [0.0, 0.6931471805599453]},
+    "Phi":   {"unit": "dimensionless", "range": [0.0, 0.6931471805599453]},
+    "p_a":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p_b":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "q_cut": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "IIT identity (hypothesis): quantity of experience equals Phi, in nats", "lhs": "Q", "rhs": "Phi"},
+    {"name": "full cut of a one-element system: the ON-probability is averaged over the actual input (p_a) and the other input (p_b)", "lhs": "q_cut", "rhs": "(p_a + p_b)/2"}
+  ],
+  "derivations": [
+    {"claim": ["p_a", "2*q_cut - p_b"], "eliminate": []},
+    {"claim": ["Q", "Phi"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "Q",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.6931471805599453],
+    "source": "If the hypothesis is false, standard physics does not limit any 'quantity of experience' at all. The only physical quantity here is Phi itself. For a one-element binary system, Phi is at most ln 2 nats whether or not IIT is true. Under the full cut, P(y) <= 2 Q(y), so P*log(P/Q) <= ln 2 (Albantakis et al. 2023, 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465). See also Cover & Thomas, Elements of Information Theory, 2nd ed. (2006), Thm 2.6.4, which bounds a binary variable's information by log 2. The predicted interval equals the standard range, so the result is not a prediction physics can test, and this gate should FAIL."
+  }
+}

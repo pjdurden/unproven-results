@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67428e-11, 6.67432e-11]},
+    "a0":    {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M_i":   {"unit": "kilogram", "range": [2.0e37, 2.0e42]},
+    "M_j":   {"unit": "kilogram", "range": [2.0e37, 2.0e42]},
+    "eta_i": {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "eta_j": {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "V_i":   {"unit": "meter/second", "range": [1.0e4, 4.0e5]},
+    "V_j":   {"unit": "meter/second", "range": [1.0e4, 4.0e5]}
+  },
+  "equations": [
+    {
+      "name": "deep-MOND flat speed of galaxy i (baryons M_i plus dark fraction eta_i <= 0.1, one universal a0)",
+      "lhs": "V_i**4",
+      "rhs": "a0*G*M_i*(1 + eta_i)"
+    },
+    {
+      "name": "deep-MOND flat speed of galaxy j (same a0)",
+      "lhs": "V_j**4",
+      "rhs": "a0*G*M_j*(1 + eta_j)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["V_i**4*M_j/(V_j**4*M_i)", "(1 + eta_i)/(1 + eta_j)"],
+      "eliminate": ["V_i", "V_j"]
+    }
+  ],
+  "prediction": {
+    "expr": "(1 + eta_i)/(1 + eta_j)",
+    "unit": "dimensionless",
+    "standard_range": [0.23, 4.4],
+    "source": "Pairwise ratio (V_i^4/M_i)/(V_j^4/M_j) allowed when MOND is false (Newtonian gravity plus LambdaCDM halos). LambdaCDM galaxy models with abundance-matched halos give an intrinsic BTFR scatter of roughly 0.1 to 0.2 dex in log M_b at fixed V_flat: Desmond 2017, MNRAS 464, 4160, arXiv:1607.01800. For comparison, the observed SPARC scatter is small, about 0.1 dex total with intrinsic scatter consistent with zero: Lelli, McGaugh, Schombert & Pawlowski 2019, MNRAS 484, 3267, arXiv:1901.05966. Taking sigma ~ 0.15 dex per galaxy gives a pairwise sigma of about 0.21 dex, and +/-3 sigma is about +/-0.64 dex, so a factor of about 0.23 to 4.4. Plain Newtonian dynamics with arbitrary halos sets no bound at all (see the Lean world wDM). NOTE: this range contains 1. The MOND interval [1/1.1, 1.1] lies entirely inside it, so the gate should FAIL. A small BTFR spread is allowed under standard physics too, so it does not tell MOND apart from dark matter. Only a measured spread larger than 1.1, or a reliable measurement that LambdaCDM scatter must exceed 0.02 dex, would do that."
+  }
+}

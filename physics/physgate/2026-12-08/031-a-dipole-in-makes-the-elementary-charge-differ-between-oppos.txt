@@ -1,0 +1,3 @@
+prediction interval: [6.00002e-6, 1.60001e-5] dimensionless
+FAIL algebra: derivation 6 does not follow: sqrt(ed2/emd2) - 1 = sqrt((1 + A)/(1 - A)) - 1
+PHYS GATE FAILED

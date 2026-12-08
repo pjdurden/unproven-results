@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "m":     {"unit": "kilogram", "range": [9.1093837139e-31, 9.1093837139e-31]},
+    "t":     {"unit": "second", "range": [1e-15, 1e-9]},
+    "kappa": {"unit": "dimensionless", "range": [0, 0]},
+    "K":     {"unit": "meter**2", "range": [0, 0]}
+  },
+  "equations": [
+    {
+      "name": "free_particle_position_commutator: |[x(0), x(t)]| for a free particle of mass m read as a pointer record at ticks 0 and t; kappa = 1 in standard QM",
+      "lhs": "K",
+      "rhs": "kappa*hbar*t/m"
+    },
+    {
+      "name": "cellular_automaton_hypothesis: all pointer observables are diagonal in the ontological basis at all ticks, so Heisenberg-picture pointer records commute (Result: A_k(t) A_l(s) = A_l(s) A_k(t)), giving kappa = 0",
+      "lhs": "kappa",
+      "rhs": "0"
+    }
+  ],
+  "derivations": [
+    {"claim": ["K", "0"], "eliminate": ["kappa"]}
+  ],
+  "prediction": {
+    "expr": "kappa*hbar*t/m",
+    "unit": "meter**2",
+    "standard_range": [1.1576e-19, 1.1577e-13],
+    "source": "Standard QM: free-particle Heisenberg picture x(t) = x(0) + p(0) t/m gives [x(0), x(t)] = i*hbar*t/m (J.J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 2nd ed., Cambridge Univ. Press 2017, Sec. 2.2, eq. 2.2.37 and following). Values: hbar is exact, and m_e = 9.1093837139e-31 kg (CODATA 2022, Rev. Mod. Phys. 97, 025002 (2025)). The range is hbar*t/m_e for t in [1 fs, 1 ns]. CAVEAT: this assumes free-electron position at two times counts as a pointer observable. 't Hooft (arXiv:1405.1548) does not require that, and in standard QM decohered macroscopic records already commute in practice. So this separation tests the formal Result, not an experimentally distinguishable consequence. The hypothesis remains untestable as stated."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":       {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":          {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":          {"unit": "meter/second", "range": [299792458, 299792458]},
+    "l_P":        {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "sigma_P":    {"unit": "meter**2", "range": [2.61222e-70, 2.61234e-70]},
+    "sigma_star": {"unit": "meter**2", "range": [2.61222e-70, 2.61234e-70]},
+    "c_t":        {"unit": "dimensionless", "range": [3, 3]},
+    "dS_star":    {"unit": "dimensionless", "range": [3, 3]}
+  },
+  "equations": [
+    {"name": "Planck length (CODATA 2018: hbar exact, c exact, G = 6.67430(15)e-11)", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "Planck diffusion scale (diffusion time sigma carries units of length^2)", "lhs": "sigma_P", "rhs": "l_P**2"},
+    {"name": "Hypothesis world w1 with dimensional units: P = 1/(s(1+s)), s = sigma/sigma_P, so d_S = 4 - 2/(1+s): flows 2 (UV) -> 4 (IR)", "lhs": "dS_star", "rhs": "4 - 2/(1 + sigma_star/sigma_P)"},
+    {"name": "Result: crossover scale sigma_star where d_S equals target c_t in (2,4) (here c_t = 3)", "lhs": "dS_star", "rhs": "c_t"}
+  ],
+  "derivations": [
+    {"claim": ["sigma_star", "hbar*G*(c_t - 2)/(c**3*(4 - c_t))"], "eliminate": ["dS_star", "sigma_P", "sigma_star", "l_P"]},
+    {"claim": ["dS_star", "4 - 2/(1 + sigma_star/sigma_P)"], "eliminate": ["dS_star"]}
+  ],
+  "prediction": {
+    "expr": "dS_star",
+    "unit": "dimensionless",
+    "standard_range": [4, 4],
+    "source": "Standard physics (GR + QFT on a smooth 4D Lorentzian manifold): heat-kernel return probability P(sigma) ∝ sigma^(-2) at all scales, so spectral dimension d_S = 4 exactly at every diffusion scale including sigma ~ l_P^2 (D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rep. 388 (2003) 279, arXiv:hep-th/0306138; S. Carlip, 'Dimension and dimensional reduction in quantum gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417). For comparison, the hypothesis-side UV value from CDT is d_S = 1.80 ± 0.25 (Ambjørn, Jurkiewicz, Loll, PRL 95 (2005) 171301). Honesty caveat: the crossover scale sigma* ~ l_P^2 ≈ 2.6e-70 m^2 is about 30 orders of magnitude below anything directly probed (colliders reach ~1e-19 m), so the separation between 3 and 4 is real in principle but currently untestable; also the scale sigma* = sigma_P(c-2)/(4-c) comes from the specific interpolating model w1, not from the Result, which only guarantees that some finite sigma* exists."
+  }
+}

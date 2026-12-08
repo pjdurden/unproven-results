@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "K_AA":  {"unit": "dimensionless", "range": [0.10, 0.11]},
+    "K_BB":  {"unit": "dimensionless", "range": [0.10, 0.11]},
+    "K_CC":  {"unit": "dimensionless", "range": [0.10, 0.11]},
+    "K_AB":  {"unit": "dimensionless", "range": [0.18, 0.20]},
+    "K_BC":  {"unit": "dimensionless", "range": [0.18, 0.20]},
+    "K_AC":  {"unit": "dimensionless", "range": [0.18, 0.20]},
+    "h":     {"unit": "dimensionless", "range": [0.02, 0.03]},
+    "P_A":   {"unit": "dimensionless", "range": [0.10, 0.11]},
+    "P_B":   {"unit": "dimensionless", "range": [0.10, 0.11]},
+    "P_C":   {"unit": "dimensionless", "range": [0.10, 0.11]},
+    "P_AB":  {"unit": "dimensionless", "range": [0.38, 0.42]},
+    "P_BC":  {"unit": "dimensionless", "range": [0.38, 0.42]},
+    "P_AC":  {"unit": "dimensionless", "range": [0.38, 0.42]},
+    "P_ABC": {"unit": "dimensionless", "range": [0.86, 0.96]},
+    "I3":    {"unit": "dimensionless", "range": [0.02, 0.03]},
+    "kappa": {"unit": "dimensionless", "range": [0.033, 0.056]}
+  },
+  "equations": [
+    {"name": "single slit A (pair-sum kernel, diagonal term)", "lhs": "P_A", "rhs": "K_AA"},
+    {"name": "single slit B (pair-sum kernel, diagonal term)", "lhs": "P_B", "rhs": "K_BB"},
+    {"name": "single slit C (pair-sum kernel, diagonal term)", "lhs": "P_C", "rhs": "K_CC"},
+    {"name": "slits A,B open: diagonal terms + cross term K_AB = K(A,B)+K(B,A) = I2(A,B)", "lhs": "P_AB", "rhs": "K_AA + K_BB + K_AB"},
+    {"name": "slits B,C open: diagonal terms + cross term", "lhs": "P_BC", "rhs": "K_BB + K_CC + K_BC"},
+    {"name": "slits A,C open: diagonal terms + cross term", "lhs": "P_AC", "rhs": "K_AA + K_CC + K_AC"},
+    {"name": "hypothesis: all three open = pair-sum terms + irreducible third-order term h", "lhs": "P_ABC", "rhs": "K_AA + K_BB + K_CC + K_AB + K_BC + K_AC + h"},
+    {"name": "Sorkin third-order interference term I3", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Sorkin parameter kappa = I3 / (|I2(A,B)|+|I2(B,C)|+|I2(A,C)|), detector at constructive point so all I2 > 0", "lhs": "kappa", "rhs": "I3 / (K_AB + K_BC + K_AC)"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "h"], "eliminate": ["P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC"]},
+    {"claim": ["kappa", "h / (K_AB + K_BC + K_AC)"], "eliminate": ["I3", "P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC"]}
+  ],
+  "prediction": {
+    "expr": "h / (K_AB + K_BC + K_AC)",
+    "unit": "dimensionless",
+    "standard_range": [-0.02, 0.02],
+    "source": "Born rule (hypothesis false): pure pair-sum kernel gives kappa = 0 exactly (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). An apparent nonzero kappa still comes from looped ('nonclassical') paths when the slit-blocking assumption fails: Sawant, Samuel, Sinha, Sinha & Sinha, PRL 113, 120406 (2014) and Sinha, Vijay, Sinha, PRA 91, 052119 (2015) give |kappa| up to about 1e-3 for typical geometries; Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016) measured enhanced kappa of order 1e-2 using near-field/plasmonic coupling. So [-0.02, 0.02] is a generous envelope. HONESTY NOTE: the hypothesis sets no magnitude for h. The range chosen here (kappa about 0.033-0.056, i.e. above the looped-path envelope so the gate can tell them apart) is ALREADY EXCLUDED by experiment: Sinha et al., Science 329, 418 (2010), arXiv:1007.4193, bound |kappa| below about 1e-2, and later 5-path/molecule tests (Kauten et al., NJP 19, 033017 (2017); Cotter et al., Sci. Adv. 3, e1602478 (2017)) are tighter. Any surviving genuine third-order term must sit inside the standard envelope, where this gate cannot separate it from Born-rule looped-path effects."
+  }
+}

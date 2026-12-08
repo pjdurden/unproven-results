@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e11, 1e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "r":     {"unit": "dimensionless", "range": [1.333, 1.65]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1e15, 1e19]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1e15, 1e19]}
+  },
+  "equations": [
+    {"name": "Bekenstein-Hawking entropy of the initial black hole (Schwarzschild, A = 16*pi*G**2*M**2/c**4)", "lhs": "S_BH", "rhs": "4*pi*G*M**2*k_B/(hbar*c)"},
+    {"name": "Hypothesis (information loss): the final radiation keeps the thermal (coarse-grained) entropy of Hawking emission as its fine-grained von Neumann entropy. r is the Page/Zurek ratio of emitted radiation entropy to S_BH: 4/3 for ideal adiabatic blackbody emission (Zurek 1982), about 1.48 for photons+gravitons and up to about 1.62 with light neutrinos (Page 1976)", "lhs": "S_rad", "rhs": "r*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_rad", "r*4*pi*G*M**2*k_B/(hbar*c)"], "eliminate": ["S_BH"]}
+  ],
+  "prediction": {
+    "expr": "r*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0.0, 0.0],
+    "source": "Under unitary evolution (hypothesis false), a black hole formed from matter in a pure state evaporates into radiation in a pure state. The fine-grained (von Neumann) entropy of the radiation therefore returns to exactly 0 at the end of evaporation (the Page curve): D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. The ratio r under the hypothesis comes from D. N. Page, Phys. Rev. D 13, 198 (1976) and W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982). The mass range is primordial black holes with initial mass about 5e11 kg that would be finishing evaporation now: B. J. Carr, K. Kohri, Y. Sendouda, J. Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297. Caveat: the fine-grained entropy of all the radiation from one hole cannot be measured with current or foreseeable technology, so the gap is real in principle but untestable in practice."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "G":        {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "rho_c":    {"unit": "joule/meter**3", "range": [7.55e-10, 7.78e-10]},
+    "Omega_DM": {"unit": "dimensionless", "range": [0.257, 0.271]},
+    "Omega_r":  {"unit": "dimensionless", "range": [9.0e-5, 9.3e-5]},
+    "K_r":      {"unit": "dimensionless", "range": [0.37, 0.40]},
+    "beta":     {"unit": "dimensionless", "range": [4.03e-3, 8.06e-3]},
+    "rho_r":    {"unit": "joule/meter**3", "range": [2.5e-14, 2.9e-14]},
+    "ap":       {"unit": "1/second", "range": [1.2e-20, 1.4e-20]},
+    "rho_DM":   {"unit": "joule/meter**3", "range": [1.94e-10, 2.11e-10]},
+    "n_DM":     {"unit": "1/meter**3", "range": [2.5e-9, 5.5e-9]},
+    "m":        {"unit": "kilogram", "range": [4.0e-19, 9.0e-19]}
+  },
+  "equations": [
+    {"name": "friedmann_radiation_conformal_time (a = ap*tau near the Bang, a=1 today)", "lhs": "ap**2", "rhs": "8*pi*G*rho_r/(3*c**2)"},
+    {"name": "early_radiation_density_comoving (K_r = (g*/g*0)(g*s0/g*s)^(4/3), SM g*=106.75 gives 0.386)", "lhs": "rho_r", "rhs": "K_r*Omega_r*rho_c"},
+    {"name": "gravitational_production_at_CPT_symmetric_bang (Landau-Zener |beta_k|^2=exp(-pi k^2 hbar/(m c^2 ap)), beta = g/(2 pi)^3, g in {1,2})", "lhs": "n_DM", "rhs": "beta*(m*c**2*ap/hbar)**(3/2)/c**3"},
+    {"name": "dm_energy_density_today", "lhs": "rho_DM", "rhs": "m*c**2*n_DM"},
+    {"name": "observed_dm_abundance", "lhs": "rho_DM", "rhs": "Omega_DM*rho_c"}
+  ],
+  "derivations": [
+    {"claim": ["m**(5/2)", "Omega_DM*rho_c*hbar**(3/2)/(beta*c**2*ap**(3/2))"], "eliminate": ["n_DM", "rho_DM"]},
+    {"claim": ["m", "(Omega_DM*rho_c*hbar**(3/2)/(beta*c**2))**(2/5)*(8*pi*G*K_r*Omega_r*rho_c/(3*c**2))**(-3/10)"], "eliminate": ["n_DM", "rho_DM", "ap", "rho_r"]}
+  ],
+  "prediction": {
+    "expr": "(Omega_DM*rho_c*hbar**(3/2)/(beta*c**2))**(2/5)*(8*pi*G*K_r*Omega_r*rho_c/(3*c**2))**(-3/10)",
+    "unit": "kilogram",
+    "standard_range": [1.8e-34, 2.2e-8],
+    "source": "Mass of a stable right-handed-neutrino (fermionic) dark matter particle. Hypothesis-specific value: Boyle, Finn & Turok, PRL 121, 251301 (2018), arXiv:1803.08928, m ~ 4.8e8 GeV ~ 8.6e-19 kg. The order-one coefficient here gives ~3-4e8 GeV, which matches the paper's value up to O(1) factors. Standard physics without CPT symmetry allows any fermionic DM mass from the Tremaine-Gunn / phase-space lower bound (~0.1 keV ~ 1.8e-34 kg; Tremaine & Gunn, PRL 42, 407 (1979); Boyarsky, Ruchayskiy & Iakubovskyi, JCAP 0903:005 (2009), arXiv:0808.3902) up to about the Planck mass (2.18e-8 kg) for non-thermally produced relics (Chung, Kolb & Riotto, PRD 59, 023501 (1998), arXiv:hep-ph/9802238). See also the review by Cirelli, Strumia & Zupan, arXiv:2406.01705. The predicted interval lies INSIDE this range, so the gate should honestly FAIL: m ~ 4.8e8 GeV is not something standard physics rules out. The Lean Result (a<0 and entropy antitone before the Bang, baryon and lepton totals cancelling) is about the unobservable tau<0 branch and gives no quantity that can be measured."
+  }
+}

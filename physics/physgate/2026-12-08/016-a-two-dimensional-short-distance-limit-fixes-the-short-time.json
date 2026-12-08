@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "d_UV":    {"unit": "dimensionless", "range": [2.0, 2.0]},
+    "alpha":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "hbar":    {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "sigma_P": {"unit": "meter**2", "range": [2.6110e-70, 2.6135e-70]}
+  },
+  "equations": [
+    {
+      "name": "Planck diffusion scale: the heat-kernel diffusion time sigma has units of length^2, and the short-distance regime is sigma << l_P^2 = hbar*G/c^3",
+      "lhs": "sigma_P",
+      "rhs": "hbar*G/c**3"
+    },
+    {
+      "name": "Short-time return-probability exponent: P(sigma) ~ sigma^(-alpha) as sigma -> 0+, with alpha = d_S(0+)/2 (Result: the critical exponent of sigma^a * P is d_UV/2)",
+      "lhs": "alpha",
+      "rhs": "d_UV/2"
+    },
+    {
+      "name": "Spectral dimension from the log-slope of the return probability: d_S = -2 dlogP/dlogsigma = 2*alpha in the UV limit",
+      "lhs": "d_UV",
+      "rhs": "2*alpha"
+    }
+  ],
+  "derivations": [
+    {"claim": ["sigma_P", "hbar*G/c**3"], "eliminate": ["sigma_P"]},
+    {"claim": ["alpha", "d_UV/2"], "eliminate": ["alpha"]},
+    {"claim": ["2*alpha", "d_UV"], "eliminate": ["d_UV"]}
+  ],
+  "prediction": {
+    "expr": "d_UV/2",
+    "unit": "dimensionless",
+    "standard_range": [2.0, 2.0],
+    "source": "Standard physics (smooth 4-dimensional spacetime at all scales, hypothesis false): the heat-kernel trace on a 4-manifold has leading short-time behaviour K(sigma) ~ (4*pi*sigma)^(-n/2) with n = 4, so the return-probability exponent is exactly n/2 = 2 (spectral dimension 4). D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279-360, arXiv:hep-th/0306138, Eq. (4.26) leading term. The hypothesis (d_S -> 2, Carlip arXiv:1705.05417) instead gives exponent 1."
+  }
+}

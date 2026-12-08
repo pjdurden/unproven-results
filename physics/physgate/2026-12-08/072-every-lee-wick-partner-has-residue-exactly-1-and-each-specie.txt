@@ -1,0 +1,5 @@
+prediction interval: [-1.0, -1.0] dimensionless
+FAIL algebra: derivation 2 does not follow: r = -1
+FAIL algebra: derivation 3 does not follow: S = -1
+FAIL algebra: derivation 4 does not follow: 1 + S = 0
+PHYS GATE FAILED

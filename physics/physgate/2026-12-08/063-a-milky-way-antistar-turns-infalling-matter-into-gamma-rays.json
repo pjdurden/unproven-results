@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "L_gamma": {"unit": "watt", "range": [1.0e16, 4.0e27]},
+    "Mdot": {"unit": "kilogram/second", "range": [0.4, 4.0e10]},
+    "f": {"unit": "dimensionless", "range": [0.25, 0.55]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M": {"unit": "kilogram", "range": [1.989e29, 1.989e30]},
+    "rho": {"unit": "kilogram/meter**3", "range": [5.0e-24, 1.7e-19]},
+    "v": {"unit": "meter/second", "range": [1.0e4, 3.0e5]}
+  },
+  "equations": [
+    {
+      "name": "annihilation luminosity of an antistar (hypothesis + Lean model: L = 2 f Mdot c^2)",
+      "lhs": "L_gamma",
+      "rhs": "2*f*Mdot*c**2"
+    },
+    {
+      "name": "Bondi-Hoyle accretion of interstellar matter onto a star of mass M moving at effective speed v = sqrt(v_rel^2 + c_s^2) through gas of density rho",
+      "lhs": "Mdot",
+      "rhs": "4*pi*G**2*M**2*rho/v**3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L_gamma", "8*pi*f*c**2*G**2*M**2*rho/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*c**2*G**2*M**2*rho/v**3",
+    "unit": "watt",
+    "standard_range": [0.0, 1.0e12],
+    "source": "If the hypothesis is false, a quiescent 0.1-1 solar-mass main-sequence star has no annihilation term. Its steady gamma-ray output (>100 MeV) comes from cosmic rays hitting the stellar atmosphere. For the Sun this is measured at a disk flux of about 4.6e-7 ph cm^-2 s^-1 above 100 MeV (Abdo et al. 2011, ApJ 734, 116, 'Fermi-LAT Observations of Two Gamma-Ray Emission Components from the Quiescent Sun'; Linden et al. 2018, PRL 121, 131103). At 1 AU that is an energy flux of about 2e-13 W/m^2, so L of about 6e10 W. The upper bound of 1e12 W gives more than an order of magnitude of headroom for stars in a stronger cosmic-ray environment than the Sun. Transient flares are left out because the prediction is a steady, time-averaged luminosity. Ranges for the antistar side: rho runs from the hot ionized medium (n ~ 0.003 cm^-3) to cold clouds (n ~ 100 cm^-3), v from 10 to 300 km/s, and f is the fraction of p-pbar annihilation energy that ends up as gamma rays, mostly via pi0 decay (about 0.25-0.55). This follows the accretion-plus-annihilation treatment in Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073)."
+  }
+}

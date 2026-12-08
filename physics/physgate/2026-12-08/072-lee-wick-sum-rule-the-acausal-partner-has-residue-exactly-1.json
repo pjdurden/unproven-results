@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "m":        {"unit": "joule", "range": [2.00272e-8, 2.00913e-8]},
+    "M":        {"unit": "joule", "range": [6.40871e-8, 1.602177e-5]},
+    "p2":       {"unit": "joule**2", "range": [1.0e-16, 1.0e-6]},
+    "r":        {"unit": "dimensionless", "range": [-10.0, 10.0]},
+    "D":        {"unit": "1/joule**2", "range": [-1.0e40, 1.0e40]},
+    "uv_coeff": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "euclidean_propagator_light_plus_partner (light residue normalised to 1, partner residue r)", "lhs": "D", "rhs": "1/(p2 + m**2) + r/(p2 + M**2)"},
+    {"name": "uv_coefficient: lim_{p2->inf} p2*D, the coefficient of the 1/p2 tail", "lhs": "uv_coeff", "rhs": "1 + r"}
+  ],
+  "derivations": [
+    {"claim": ["p2*D", "1 + r - m**2/(p2 + m**2) - r*M**2/(p2 + M**2)"], "eliminate": ["D"]},
+    {"claim": ["r", "uv_coeff - 1"], "eliminate": ["uv_coeff"]}
+  ],
+  "prediction": {
+    "expr": "uv_coeff - 1",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e300],
+    "source": "Kallen-Lehmann spectral positivity: in a unitary QFT with positive-norm state space the spectral density is non-negative, so every pole residue beyond the light one is >= 0 (residue ratio (1-Z)/Z, with 0<Z<=1, is unbounded above, so 1e300 stands in for +infinity). G. Kallen, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I, Sec. 10.7 (CUP 1995). Symbol ranges: m = Higgs mass 125.0-125.4 GeV (PDG 2024, R.L. Workman et al./S. Navas et al., Phys. Rev. D 110, 030001); M = Lee-Wick partner mass taken from 0.4 TeV (electroweak-precision lower bound, Carone & Lebed, Phys. Lett. B 668, 221 (2008), arXiv:0806.4555) up to 100 TeV; uv_coeff = 0 is the hypothesis's UV-finiteness condition p2*D -> 0 (Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845)."
+  }
+}

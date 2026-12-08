@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.9561e9]},
+    "q":      {"unit": "kilogram*meter/second", "range": [3.741e-15, 6.525]},
+    "r":      {"unit": "meter", "range": [1.616e-35, 2.819e-20]}
+  },
+  "equations": [
+    {"name": "momentum transfer at which constituent structure appears (compositeness scale Lambda)", "lhs": "q", "rhs": "Lambda/c"},
+    {"name": "spatial extent of a composite fermion resolved at momentum transfer q (Result: 0 < radius f)", "lhs": "r", "rhs": "hbar/q"}
+  ],
+  "derivations": [
+    {"claim": ["r", "hbar*c/Lambda"], "eliminate": ["r", "q"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are elementary point particles, so their radius is exactly 0. No compositeness has been seen: Particle Data Group, R. L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, and S. Navas et al., Phys. Rev. D 110, 030001 (2024), review 'Searches for Quark and Lepton Compositeness'. The lower end of Lambda is 7 TeV = 1.1215e-6 J, from the early LHC dimuon contact-interaction limit cited with the hypothesis. Current ATLAS and CMS limits reach about 20-35 TeV depending on helicity, so 7 TeV is conservative. The hypothesis does not fix Lambda, so the upper end is set honestly at the Planck energy, 1.22e19 GeV = 1.9561e9 J. The predicted radius therefore runs from about 1.6e-35 m to 2.8e-20 m. This is nonzero, but most of the range is far below any resolution experiments can reach."
+  }
+}

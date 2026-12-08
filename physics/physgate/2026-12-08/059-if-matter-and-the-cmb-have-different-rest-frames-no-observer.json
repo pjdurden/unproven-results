@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":     {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "dT":     {"unit": "kelvin", "range": [3.36109e-3, 3.36307e-3]},
+    "vCMB":   {"unit": "meter/second", "range": [369490, 370150]},
+    "vMat":   {"unit": "meter/second", "range": [620000, 970000]},
+    "x":      {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha":  {"unit": "dimensionless", "range": [1.20, 1.32]},
+    "A":      {"unit": "dimensionless", "range": [5.63, 6.06]},
+    "D_mat":  {"unit": "dimensionless", "range": [0.0116, 0.0197]},
+    "delta":  {"unit": "dimensionless", "range": [4.1e-4, 1.01e-3]}
+  },
+  "equations": [
+    {"name": "CMB kinematic dipole amplitude (first order in v/c)", "lhs": "dT", "rhs": "T0*vCMB/c"},
+    {"name": "Ellis-Baldwin amplification factor", "lhs": "A", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "Ellis-Baldwin number-count dipole in the matter frame (hypothesis: vMat != vCMB)", "lhs": "D_mat", "rhs": "A*vMat/c"},
+    {"name": "Residual floor delta = |vMat - vCMB|/(2c), collinear lower bound (Secrest dipole within ~28 deg of CMB dipole)", "lhs": "delta", "rhs": "(vMat - vCMB)/(2*c)"}
+  ],
+  "derivations": [
+    {"claim": ["D_mat", "(2 + x*(1 + alpha))*vMat/c"], "eliminate": ["A"]},
+    {"claim": ["D_mat - (2 + x*(1 + alpha))*vCMB/c", "2*(2 + x*(1 + alpha))*delta"], "eliminate": ["D_mat", "A", "delta"]},
+    {"claim": ["vCMB", "c*dT/T0"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0060, 0.0090],
+    "source": "If the hypothesis is false, vMat = vCMB, so D = [2 + x(1+alpha)] vCMB/c (Ellis & Baldwin 1984, MNRAS 206, 377). vCMB = 369.82 +/- 0.11 km/s from the Planck 2018 CMB dipole (Planck Collaboration 2020, A&A 641, A1, arXiv:1807.06205), and T0 = 2.7255 K (Fixsen 2009, ApJ 707, 916). CatWISE2020 quasars have x ~ 1.7 and alpha ~ 1.26, which gives an expected kinematic dipole D_kin ~ 0.0072 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). The range is widened by about 1e-3 on each side for the clustering dipole and for x and alpha systematics. The DESI 2026 analysis (A&A, aa56955-25; arXiv:2510.23769) finds no significant departure from this. vMat range: the Secrest et al. 2021 measured D = 0.0155 (+/-2 sigma, about 0.0121-0.0189) converted with A ~ 5.84."
+  }
+}

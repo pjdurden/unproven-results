@@ -1,0 +1,46 @@
+{
+  "symbols": {
+    "m_e":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":    {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878e-12, 8.8541879e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m_em":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_pm":   {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "e_m":    {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "eps0_m": {"unit": "farad/meter", "range": [8.8541878e-12, 8.8541879e-12]},
+    "a0m":    {"unit": "meter", "range": [5.2917e-11, 5.2918e-11]},
+    "mHm":    {"unit": "kilogram", "range": [1.6735e-27, 1.6736e-27]},
+    "k":      {"unit": "dimensionless", "range": [0.1, 100.0]},
+    "sigma":  {"unit": "meter**2", "range": [8.7e-22, 8.8e-19]}
+  },
+  "equations": [
+    {"name": "twin_electron_mass (hypothesis: mass(sigma p) = mass p)", "lhs": "m_em", "rhs": "m_e"},
+    {"name": "twin_proton_mass (hypothesis: mass(sigma p) = mass p)", "lhs": "m_pm", "rhs": "m_p"},
+    {"name": "twin_charge (hypothesis: charge(sigma p, tau f) = charge(p, f))", "lhs": "e_m", "rhs": "e"},
+    {"name": "mirror_em_coupling (mirror force tau f has the same strength as f)", "lhs": "eps0_m", "rhs": "eps0"},
+    {"name": "mirror_bohr_radius (atomic physics in the mirror sector, infinite-nuclear-mass approximation)", "lhs": "a0m", "rhs": "4*pi*eps0_m*hbar**2/(m_em*e_m**2)"},
+    {"name": "mirror_hydrogen_mass (13.6 eV binding energy neglected, relative size 1e-8)", "lhs": "mHm", "rhs": "m_pm + m_em"},
+    {"name": "mirror_self_scattering_cross_section (atomic-scale cross section; k spans neutral H-H elastic scattering up to ionized-plasma Coulomb scattering at halo velocities)", "lhs": "sigma", "rhs": "k*pi*a0m**2"}
+  ],
+  "derivations": [
+    {
+      "claim": ["a0m", "4*pi*eps0*hbar**2/(m_e*e**2)"],
+      "eliminate": ["m_em", "e_m", "eps0_m"]
+    },
+    {
+      "claim": ["mHm", "m_p + m_e"],
+      "eliminate": ["m_pm", "m_em"]
+    },
+    {
+      "claim": ["sigma/mHm", "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/(m_p + m_e)"],
+      "eliminate": ["sigma", "a0m", "mHm", "m_em", "m_pm", "e_m", "eps0_m"]
+    }
+  ],
+  "prediction": {
+    "expr": "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/(m_p + m_e)",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0.0, 0.125],
+    "source": "If the hypothesis is false, dark matter is collisionless CDM (sigma/m = 0) or self-interacting DM bounded by the Bullet Cluster: sigma/m < 1.25 cm^2/g = 0.125 m^2/kg (68% CL). Randall, Markevitch, Clowe, Gonzalez & Bradac, ApJ 679 (2008) 1173, arXiv:0704.0261. The mirror self-interaction comes from the hypothesis via twin masses and charges (Foot, Int. J. Mod. Phys. A 29 (2014) 1430013, arXiv:1401.3965; Berezhiani, arXiv:hep-ph/0508233)."
+  }
+}

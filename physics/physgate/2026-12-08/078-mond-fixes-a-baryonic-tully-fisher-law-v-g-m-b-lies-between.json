@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":   {"unit": "kilogram", "range": [2.0e37, 2.0e42]},
+    "eps": {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "T":   {"unit": "kilogram", "range": [2.0e37, 2.2e42]},
+    "r":   {"unit": "meter", "range": [3.0e19, 3.0e22]},
+    "V":   {"unit": "meter/second", "range": [1.0e4, 4.0e5]}
+  },
+  "equations": [
+    {"name": "little_dark_matter_total_mass", "lhs": "T", "rhs": "M*(1 + eps)"},
+    {"name": "deep_MOND_circular_orbit_asymptotic", "lhs": "V**2/r", "rhs": "sqrt(a0*G*T/r**2)"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "a0*G*T"], "eliminate": ["V"]},
+    {"claim": ["V**4/(G*M)", "a0*(1 + eps)"], "eliminate": ["V", "T"]}
+  ],
+  "prediction": {
+    "expr": "a0*(1 + eps)",
+    "unit": "meter/second**2",
+    "standard_range": [1.0e-10, 2.0e-10],
+    "source": "Observed baryonic Tully-Fisher normalization V_f^4/(G M_b): McGaugh 2012, AJ 143, 40 (A = 47 +/- 6 Msun km^-4 s^4, i.e. G*A)^-1 ~ 1.6e-10 m/s^2); Lelli, McGaugh & Schombert 2016, ApJL 816, L14 (SPARC BTFR). Lambda-CDM with Newtonian gravity and dark halos reproduces this normalization within roughly a factor of 2: Sales et al. 2017, MNRAS 464, 2419; Di Cintio & Lelli 2016, MNRAS 456, L127. NOTE: the honest standard_range overlaps the predicted interval [1.0e-10, 1.65e-10]. Standard physics constrains no V^4/(G M_b) ratio from first principles, and simulations tuned to observations land on the same value. So this gate should FAIL on disjointness: the BTFR window cannot tell MOND apart from Lambda-CDM."
+  }
+}

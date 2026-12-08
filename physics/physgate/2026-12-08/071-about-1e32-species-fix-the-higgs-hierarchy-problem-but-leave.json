@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "M_P":    {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "E_bh":   {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "dm2":    {"unit": "joule**2", "range": [1.45e-16, 1.46e-14]},
+    "rho":    {"unit": "joule/meter**3", "range": [2.9e45, 3.0e49]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): Lambda^2 N = (M_P c^2)^2", "lhs": "Lambda**2*N", "rhs": "(M_P*c**2)**2"},
+    {"name": "microscopic black holes form at the cutoff", "lhs": "E_bh", "rhs": "Lambda"},
+    {"name": "one-loop top shift of Higgs mass^2 (y_t=1), in energy^2", "lhs": "dm2", "rhs": "3*Lambda**2/(8*pi**2)"},
+    {"name": "one-loop vacuum energy density cut off at Lambda", "lhs": "rho", "rhs": "Lambda**4/(16*pi**2*(hbar*c)**3)"}
+  ],
+  "derivations": [
+    {"claim": ["E_bh", "M_P*c**2/sqrt(N)"], "eliminate": ["Lambda"]},
+    {"claim": ["dm2", "3*(M_P*c**2)**2/(8*pi**2*N)"], "eliminate": ["Lambda"]},
+    {"claim": ["rho", "(M_P*c**2)**4/(16*pi**2*N**2*(hbar*c)**3)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "M_P*c**2/sqrt(N)",
+    "unit": "joule",
+    "standard_range": [1.9e7, 1.957e9],
+    "source": "Standard physics (hypothesis false): the gravitational cutoff is the Planck energy M_P c^2 = 1.22e19 GeV = 1.956e9 J (CODATA 2018, M_P = 2.176434(24)e-8 kg, NIST). Lowering it with only the roughly 1e2 Standard Model species via the same species bound gives at least M_P c^2/sqrt(1e4) = 1.22e17 GeV = 1.96e7 J. The bound is from G. Dvali, 'Black Holes and Large N Species Solution to the Hierarchy Problem', arXiv:0706.2050; species counting is from G. Dvali & M. Redi, arXiv:0710.4344. The hypothesis instead predicts 386 GeV to 3.86 TeV (6.19e-8 to 6.19e-7 J). Caveat: the whole predicted window is already below collider limits. CMS sets M_BH > 9.7 TeV (arXiv:1805.06013) and ATLAS sets > 9.4 TeV (arXiv:2110.02166), so N ~ 1e32 with Lambda = E_bh is experimentally disfavoured."
+  }
+}

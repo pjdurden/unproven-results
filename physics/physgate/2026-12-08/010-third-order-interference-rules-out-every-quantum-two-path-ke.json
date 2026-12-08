@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "P_A":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":      {"unit": "dimensionless", "range": [-3.0, 4.0]},
+    "delta":   {"unit": "dimensionless", "range": [1e-3, 3.0]},
+    "kappa":   {"unit": "dimensionless", "range": [-1e-2, 1e-2]},
+    "kappa_h": {"unit": "dimensionless", "range": [1e-30, 1e-2]},
+    "d_aa":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d_bb":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d_cc":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "r_ab":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "r_bc":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "r_ac":    {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term I3 (definition, Lean I3)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Sorkin parameter: I3 normalised by the summed magnitude of the pairwise I2 terms (delta > 0)", "lhs": "kappa", "rhs": "I3/delta"},
+    {"name": "Hypothesis: nonzero irreducible third-order interference of relative size kappa_h", "lhs": "I3", "rhs": "kappa_h*delta"}
+  ],
+  "derivations": [
+    {"claim": ["kappa", "kappa_h"], "eliminate": ["kappa", "I3", "P_ABC"]},
+    {"claim": ["(d_aa + d_bb + d_cc + 2*r_ab + 2*r_bc + 2*r_ac) - (d_aa + d_bb + 2*r_ab) - (d_bb + d_cc + 2*r_bc) - (d_aa + d_cc + 2*r_ac) + d_aa + d_bb + d_cc", "0"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "kappa_h",
+    "unit": "dimensionless",
+    "standard_range": [-0.02, 0.02],
+    "source": "The Born rule with ideal single-path (kernel) amplitudes gives kappa = 0 exactly (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003; cross_I3 above). Standard QM still allows a nonzero, setup-dependent kappa from non-classical looped Feynman paths: Sawant et al., PRL 113, 120406 (2014), arXiv:1308.2022; Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016), arXiv:1610.00787, who measured looped-path kappa around 1e-2 in an engineered near-field three-slit setup. The range here is set at that order of magnitude. The experimental bound on Born-rule violation is |kappa| <~ 1e-2 (Sinha et al., Science 329, 418 (2010), arXiv:1007.4193), and the hypothesis fixes no size or sign for kappa_h. So kappa_h is honestly given as (0, 1e-2], with the arbitrary lower end 1e-30 standing in for 'nonzero'. This interval overlaps standard_range, so the gate is expected to FAIL. The Lean Result is a structural no-go theorem: if I3 is nonzero, no two-path kernel model exists. It is not a numerical prediction that can be told apart from standard physics with current constants or bounds."
+  }
+}

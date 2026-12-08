@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "alpha_p": {"unit": "joule", "range": [-1e-18, -1e-30]},
+    "beta_p":  {"unit": "joule*meter**3", "range": [1e-60, 1e-48]},
+    "n_s":     {"unit": "meter**-3", "range": [1e28, 2e30]},
+    "n_p":     {"unit": "meter**-3", "range": [2.7e29, 1.7e30]},
+    "f_s":     {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "r_s":     {"unit": "dimensionless", "range": [1.0, 1.8]},
+    "a_0":     {"unit": "meter", "range": [5.29177210543e-11, 5.29177210545e-11]}
+  },
+  "equations": [
+    {"name": "proton GL equilibrium superfluid density (condDensity = -alpha/beta)", "lhs": "n_s", "rhs": "-alpha_p/beta_p"},
+    {"name": "proton superfluid fraction of total proton density (assumption: T <= Tc/2, so f_s >= 1/2)", "lhs": "n_s", "rhs": "f_s*n_p"},
+    {"name": "proton number density from Wigner-Seitz radius (one proton per electron)", "lhs": "n_p", "rhs": "3/(4*pi*(r_s*a_0)**3)"}
+  ],
+  "derivations": [
+    {"claim": ["-alpha_p/beta_p", "f_s*3/(4*pi*(r_s*a_0)**3)"], "eliminate": ["n_s", "n_p", "alpha_p"]},
+    {"claim": ["alpha_p*n_s + beta_p/2*n_s**2", "-alpha_p**2/(2*beta_p)"], "eliminate": ["n_s", "n_p", "f_s"]}
+  ],
+  "prediction": {
+    "expr": "f_s*3/(4*pi*(r_s*a_0)**3)",
+    "unit": "meter**-3",
+    "standard_range": [0, 0],
+    "source": "Standard physics: no proton superfluid (condensate) density in any established phase of dense hydrogen, so the proton superfluid density is 0. See J. M. McMahon, M. A. Morales, C. Pierleoni, D. M. Ceperley, Rev. Mod. Phys. 84, 1607 (2012), which treats the proton quantum-liquid ground state as hypothetical. The two-component condensate is from E. Babaev, A. Sudbo, N. W. Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408. The r_s range 1.0-1.8 covers the metallic and liquid-metallic regime at 1e11 Pa and above (McMahon et al. 2012). a_0 is CODATA 2022. f_s >= 0.5 is an added assumption (T at most about Tc/2) and is NOT derived from the hypothesis. Near Tc, f_s goes to 0 and the prediction is no longer disjoint from standard physics."
+  }
+}

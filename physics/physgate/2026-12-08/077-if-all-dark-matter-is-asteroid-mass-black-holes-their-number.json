@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.1e-21]},
+    "M":      {"unit": "kilogram", "range": [1.0e14, 1.0e20]},
+    "n":      {"unit": "1/meter**3", "range": [5.3e-42, 1.1e-35]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "t_H":    {"unit": "second", "range": [8.4e25, 8.5e43]}
+  },
+  "equations": [
+    {"name": "hypothesis: all local dark matter is PBHs of individual mass M in the 1e14-1e20 kg window (number density = mass density / mass per hole)", "lhs": "n", "rhs": "rho_DM/M"},
+    {"name": "Hawking evaporation lifetime (known physics; t_H >> 4.35e17 s over the whole window, so the holes survive today)", "lhs": "t_H", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"}
+  ],
+  "derivations": [
+    {"claim": ["n*M", "rho_DM"], "eliminate": []},
+    {"claim": ["t_H*hbar*c**4", "5120*pi*G**2*M**3"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "rho_DM/M",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 1.1e-35],
+    "source": "If the hypothesis is false, standard physics allows any PBH fraction f_PBH between 0 and 1 in the 1e17-1e23 g window. That window is still unconstrained, so the asteroid-mass PBH number density can be anything from 0 up to rho_DM/M_min. See Carr, Kohri, Sendouda & Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Fig. 10; and Green & Kavanagh, J. Phys. G 48, 043001 (2021), arXiv:2007.10722. The local DM density of 0.3-0.6 GeV/cm^3 comes from de Salas & Widmark, Rep. Prog. Phys. 84, 104901 (2021), arXiv:2012.11477. NOTE: the predicted interval [5.3e-42, 1.1e-35] m^-3 is contained in this range rather than disjoint from it, so the gate is expected to FAIL. The result just restates the hypothesis and does not separate it from standard physics."
+  }
+}

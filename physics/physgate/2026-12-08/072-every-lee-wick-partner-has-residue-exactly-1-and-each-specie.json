@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m":      {"unit": "kilogram", "range": [2.229e-25, 2.234e-25]},
+    "M":      {"unit": "kilogram", "range": [1.7827e-24, 1.7827e-22]},
+    "p2":     {"unit": "kilogram**2*meter**2/second**2", "range": [1e-30, 1e-6]},
+    "D":      {"unit": "second**2/(kilogram**2*meter**2)", "range": [0, 3e32]},
+    "r":      {"unit": "dimensionless", "range": [-1, -1]},
+    "S":      {"unit": "dimensionless", "range": [-1, -1]},
+    "A":      {"unit": "dimensionless", "range": [0, 0]},
+    "A_full": {"unit": "dimensionless", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "pair_propagator_euclidean (light Higgs-like pole, residue +1, plus Lee-Wick partner pole of residue r)",
+     "lhs": "D", "rhs": "1/(p2 + m**2*c**2) + r/(p2 + M**2*c**2)"},
+    {"name": "pair_uv_coefficient (limit of p2*D as p2 -> infinity, from tend_frac)",
+     "lhs": "A", "rhs": "1 + r"},
+    {"name": "hypothesis_pair_uv_finite (PairUVFinite: p2*D -> 0)",
+     "lhs": "A", "rhs": "0"},
+    {"name": "full_uv_coefficient (limit of p2*D_full, S = sum of residues of all extra poles, from tend_sum)",
+     "lhs": "A_full", "rhs": "1 + S"},
+    {"name": "hypothesis_full_uv_finite (UVFinite: p2*D_full -> 0)",
+     "lhs": "A_full", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["p2*D", "1 + r - m**2*c**2/(p2 + m**2*c**2) - r*M**2*c**2/(p2 + M**2*c**2)"], "eliminate": ["D"]},
+    {"claim": ["r", "-1"], "eliminate": ["A"]},
+    {"claim": ["S", "-1"], "eliminate": ["A_full"]},
+    {"claim": ["1 + S", "0"], "eliminate": ["A_full"]}
+  ],
+  "prediction": {
+    "expr": "A - 1",
+    "unit": "dimensionless",
+    "standard_range": [0, 1],
+    "source": "Kallen-Lehmann spectral representation: in a unitary QFT with positive-definite state space the spectral density is non-negative, so the residue Z of any single-particle pole of a canonically normalised field satisfies 0 <= Z <= 1 (no negative-residue pole). G. Kallen, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I (CUP 1995), Sec. 10.7; Peskin & Schroeder, An Introduction to QFT (1995), Sec. 7.1, Eq. 7.9. Lee-Wick residue -1: Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845."
+  }
+}

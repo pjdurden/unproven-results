@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "m_DM":  {"unit": "kilogram", "range": [1.67353e-27, 1.67354e-27]},
+    "m_Hm":  {"unit": "kilogram", "range": [1.67353e-27, 1.67354e-27]},
+    "m_pm":  {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "m_em":  {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "B_Hm":  {"unit": "kilogram", "range": [2.4241e-35, 2.4242e-35]},
+    "m_p":   {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "m_e":   {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "B_H":   {"unit": "kilogram", "range": [2.4241e-35, 2.4242e-35]}
+  },
+  "equations": [
+    {"name": "dominant populated dark species is mirror hydrogen (Result: dark mass = some visible mass; Foot's mirror DM is mostly mirror H/He)", "lhs": "m_DM", "rhs": "m_Hm"},
+    {"name": "mirror hydrogen mass = mirror proton + mirror electron - mirror binding energy/c^2", "lhs": "m_Hm", "rhs": "m_pm + m_em - B_Hm"},
+    {"name": "hypothesis: mirror proton has its partner's mass", "lhs": "m_pm", "rhs": "m_p"},
+    {"name": "hypothesis: mirror electron has its partner's mass", "lhs": "m_em", "rhs": "m_e"},
+    {"name": "mirror QED has the same coupling and masses, so the binding energy is equal (13.598 eV/c^2)", "lhs": "B_Hm", "rhs": "B_H"}
+  ],
+  "derivations": [
+    {"claim": ["m_Hm", "m_p + m_e - B_H"], "eliminate": ["m_pm", "m_em", "B_Hm"]},
+    {"claim": ["m_DM", "m_p + m_e - B_H"], "eliminate": ["m_Hm", "m_pm", "m_em", "B_Hm"]}
+  ],
+  "prediction": {
+    "expr": "m_p + m_e - B_H",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Particle Data Group, R.L. Workman et al. / S. Navas et al., Phys. Rev. D 110, 030001 (2024), Review 'Dark Matter' (Baudis & Profumo): particle dark matter allowed from ~1e-22 eV (fuzzy DM, Lyman-alpha/dwarf bounds) up to ~the Planck mass (~1.2e19 GeV), i.e. 1.78e-58 kg to 2.18e-8 kg. Constants: CODATA 2022 (m_p = 1.67262192595(52)e-27 kg, m_e = 9.1093837139(28)e-31 kg); H ionization energy 13.598 eV. NOTE: the predicted mass (about 1.6735e-27 kg, about 0.939 GeV) lies INSIDE the range standard physics allows. The disjointness check is expected to FAIL. The Result restricts the dark mass spectrum to visible masses, but no honest standard-physics range excludes those masses."
+  }
+}

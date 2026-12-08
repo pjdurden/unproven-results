@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "m_p":   {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_e":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_pi0": {"unit": "kilogram", "range": [2.40617e-28, 2.40619e-28]},
+    "m_x":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Q":     {"unit": "joule", "range": [1.2861e-10, 1.2863e-10]}
+  },
+  "equations": [
+    {"name": "kinematic energy release of p -> e+ pi0 (Q > 0 is the Lean 'kinematic' condition)", "lhs": "Q", "rhs": "(m_p - m_e - m_pi0)*c**2"},
+    {"name": "lightest positively charged product of the open proton channel is the stable carrier x (Result steps 3-5)", "lhs": "m_x", "rhs": "m_e"}
+  ],
+  "derivations": [
+    {"claim": ["m_x", "m_p - m_pi0 - Q/c**2"], "eliminate": ["m_e"]}
+  ],
+  "prediction": {
+    "expr": "m_x",
+    "unit": "kilogram",
+    "standard_range": [9.1093837e-31, 9.1093838e-31],
+    "source": "CODATA 2018 recommended values (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)): m_e = 9.1093837015(28)e-31 kg; the positron, a stable positively charged particle lighter than the proton, exists in standard physics (PDG 2024, Navas et al., Phys. Rev. D 110, 030001: e+ lifetime > 6.6e28 yr by CPT with the electron bound). Pion mass 134.9768(5) MeV and proton mass from the same sources; proton-decay bound tau/B(p -> e+ pi0) > 2.4e34 yr from Super-Kamiokande, arXiv:2010.16098.",
+    "note": "HONEST EXPECTED OUTCOME: GATE FAILS. The Result (a stable positive particle lighter than the proton exists) is already true in standard physics. The positron fills that role, so the predicted interval for m_x equals the standard interval. This derived result gives no number that tells proton decay apart from baryon-number conservation. A discriminating prediction would need the decay width itself (Gamma_p > 0 versus Gamma_p = 0). The hypothesis puts no positive lower bound on Gamma_p, and Super-K only bounds it from above, so any disjoint interval would have to be invented."
+  }
+}

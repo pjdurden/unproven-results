@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P_on": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_on": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]},
+    "E_qty": {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]}
+  },
+  "equations": [
+    {"name": "intact effect repertoire of the self-copying bit, currently ON: P(next = ON | ON) = 1 (lemma E1; C1 gives the same value for the cause repertoire)", "lhs": "P_on", "rhs": "1"},
+    {"name": "repertoire after cutting the self-loop (input replaced by uniform noise): Q(ON) = 1/2 (lemmas E2, C2)", "lhs": "Q_on", "rhs": "1/2"},
+    {"name": "intrinsic difference at the maximizing state; OFF contributes 0 because P(OFF) = 0, and the only admissible cut is M = univ, so Phi equals this value (bigPhi_eq)", "lhs": "Phi", "rhs": "P_on*log(P_on/Q_on)"},
+    {"name": "HYPOTHESIS (IIT): the quantity of experience equals Phi", "lhs": "E_qty", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P_on", "Q_on"]},
+    {"claim": ["E_qty", "log(2)"], "eliminate": ["Phi", "P_on", "Q_on"]}
+  ],
+  "prediction": {
+    "expr": "P_on*log(P_on/Q_on)",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599452, 0.6931471805599454],
+    "source": "The predicted number is Phi of a one-element self-loop in nats. It is a mathematical function of the transition probability matrix and does not depend on whether IIT is true. Without the hypothesis, the same intrinsic-difference calculation gives ln 2 = 0.693147... nats (1 bit). See Albantakis et al., 'Integrated information theory (IIT) 4.0', PLOS Comput Biol 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465, and Shannon, Bell Syst. Tech. J. 27:379 (1948) for the bit/nat conversion. Standard physics defines no measurable 'quantity of experience', so no physical measurement could tell IIT apart from its negation here. The two intervals coincide, so this gate should FAIL: the result is unfalsifiable as stated, not a physical prediction."
+  }
+}

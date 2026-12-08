@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "P_ABC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_A":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":      {"unit": "dimensionless", "range": [-0.01, 0.01]},
+    "J_ABC":   {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "J_AC":    {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "J_BC":    {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "delta":   {"unit": "dimensionless", "range": [0.001, 3.0]},
+    "kappa":   {"unit": "dimensionless", "range": [-0.01, 0.01]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term I3(A,B,C;o) (hypothesis: nonzero)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "second-order term I2(A∪B, C; o)", "lhs": "J_ABC", "rhs": "P_ABC - P_AB - P_C"},
+    {"name": "second-order term I2(A, C; o)", "lhs": "J_AC", "rhs": "P_AC - P_A - P_C"},
+    {"name": "second-order term I2(B, C; o)", "lhs": "J_BC", "rhs": "P_BC - P_B - P_C"},
+    {"name": "Sinha et al. normalized Sorkin parameter (delta = sum of |pairwise I2| at o)", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "J_ABC - J_AC - J_BC"], "eliminate": ["I3", "J_ABC", "J_AC", "J_BC", "kappa"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-0.01, 0.01],
+    "source": "Born rule with ideal slits gives kappa = 0 exactly (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Standard QM still gives small nonzero kappa from looped/nonclassical paths (Sawant et al., PRL 113, 120406 (2014); Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016)), and three-slit photon data agree with standard physics at |kappa| < 1e-2 (Sinha et al., Science 329, 418 (2010), arXiv:1007.4193). NOTE: the hypothesis says only that I3 != 0. It gives no magnitude, and the experimental bound caps any hidden effect at |kappa| < ~1e-2. So the predicted interval overlaps standard_range and this spec SHOULD FAIL the disjointness check. The Result (I3 != 0 implies some I2 != 0) is a structural algebraic identity, checked under 'derivations', and does not give a number that differs from standard physics."
+  }
+}

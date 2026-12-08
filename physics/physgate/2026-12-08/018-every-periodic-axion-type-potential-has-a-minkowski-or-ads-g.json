@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "H0":      {"unit": "1/second", "range": [2.1519e-18, 2.2167e-18]},
+    "Omega_L": {"unit": "dimensionless", "range": [0.670, 0.699]},
+    "rho_c":   {"unit": "joule/meter**3", "range": [7.4e-10, 8.0e-10]},
+    "rho_DE":  {"unit": "joule/meter**3", "range": [4.9e-10, 5.6e-10]},
+    "V_min":   {"unit": "joule/meter**3", "range": [-1.0e-9, 0.0]}
+  },
+  "equations": [
+    {"name": "Friedmann critical energy density (flat FRW, today)", "lhs": "H0**2", "rhs": "8*pi*G*rho_c/(3*c**2)"},
+    {"name": "Dark-energy density as a fraction of critical", "lhs": "rho_DE", "rhs": "Omega_L*rho_c"}
+  ],
+  "derivations": [
+    {"claim": ["rho_DE", "3*H0**2*Omega_L*c**2/(8*pi*G)"], "eliminate": ["rho_c"]}
+  ],
+  "prediction": {
+    "expr": "V_min",
+    "unit": "joule/meter**3",
+    "standard_range": [4.9e-10, 5.6e-10],
+    "source": "Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209, Table 2 (TT,TE,EE+lowE+lensing): H0 = 67.4 +/- 0.5 km/s/Mpc, Omega_Lambda = 0.6847 +/- 0.0073; G from CODATA 2022 (6.67430(15)e-11). In LCDM (hypothesis false) the vacuum energy is a constant cosmological constant, so the asymptotic (late-time ground-state) vacuum energy density equals today's rho_DE = 3 H0^2 Omega_L c^2/(8 pi G), about 5.25e-10 J/m^3; the range is roughly 2 sigma in H0 and Omega_L. Under the hypothesis with a periodic (axion) potential, the Result fixes the global-minimum energy at V_min <= 0. The lower bound of -1e-9 J/m^3 is a modelling choice (AdS depth comparable to the observed dark-energy scale) and is not derived. Caveat: V_min is the far-future asymptotic vacuum energy, not a quantity anyone can measure today. The ranges are disjoint by construction of the Result, so passing this gate does not show the prediction is observationally testable. Evolving-dark-energy fits (DESI DR2, arXiv:2503.14738) are not part of the standard range because they are themselves the signature the hypothesis predicts."
+  }
+}

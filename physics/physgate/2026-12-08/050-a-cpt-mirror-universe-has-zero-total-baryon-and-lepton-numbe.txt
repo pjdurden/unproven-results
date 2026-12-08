@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: m**(5/2) = Omega_DM*rho_c*hbar**(3/2)/(beta*c**2*ap**(3/2))
+FAIL algebra: derivation 2 does not follow: m = (Omega_DM*rho_c*hbar**(3/2)/(beta*c**2))**(2/5)*(8*pi*G*K_r*Omega_r*rho_c/(3*c**2))**(-3/10)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

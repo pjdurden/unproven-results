@@ -1,0 +1,2 @@
+prediction interval: [525676.0, 5.25676e+8] meter**2/kilogram
+PHYS GATE OK

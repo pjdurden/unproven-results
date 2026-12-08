@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "dt":       {"unit": "second", "range": [2.5e-6, 3.0e-6]},
+    "dx":       {"unit": "meter", "range": [0, 700]},
+    "v":        {"unit": "meter/second", "range": [0, 1.5e8]},
+    "gamma":    {"unit": "dimensionless", "range": [1.0, 1.1548]},
+    "dt_prime": {"unit": "second", "range": [8.9e-7, 4.9e-6]}
+  },
+  "equations": [
+    {"name": "lorentz_factor", "lhs": "gamma", "rhs": "1/sqrt(1 - v**2/c**2)"},
+    {"name": "boosted_time_gap_hidden_to_measurement", "lhs": "dt_prime", "rhs": "gamma*(dt - v*dx/c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["dt_prime", "(dt - v*dx/c**2)/sqrt(1 - v**2/c**2)"], "eliminate": ["gamma"]}
+  ],
+  "prediction": {
+    "expr": "(dt - v*dx/c**2)/sqrt(1 - v**2/c**2)",
+    "unit": "second",
+    "standard_range": [8.9e-7, 4.9e-6],
+    "source": "Special relativity: the time order of timelike-separated events is invariant under subluminal boosts, so dt' >= sqrt(dt^2 - dx^2/c^2) > 0 (A. Einstein, Ann. Phys. 17, 891 (1905); Taylor & Wheeler, Spacetime Physics, 2nd ed., 1992, ch. 3). The ranges are lab Bell-test scales: source-to-detector baseline of a few hundred metres, as in Hensen et al., Nature 526, 682 (2015), with boosts up to 0.5c. Lower bound sqrt((2.5e-6)^2 - (700/c)^2) = 8.9e-7 s; upper bound gamma_max*(dt_max + v_max*dx_max/c^2) = 4.9e-6 s. Retrocausality (Price 2010, arXiv:1002.0906) is built to reproduce quantum statistics, and the Lean Result only restates this Lorentz-invariant light-cone ordering. The predicted interval therefore lies inside standard_range, and the gate SHOULD FAIL: the result makes no prediction that differs from standard physics."
+  }
+}

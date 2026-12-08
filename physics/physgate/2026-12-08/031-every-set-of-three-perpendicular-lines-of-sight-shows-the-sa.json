@@ -1,0 +1,47 @@
+{
+  "symbols": {
+    "alpha0":   {"unit": "dimensionless", "range": [7.29725e-3, 7.29746e-3]},
+    "A":        {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "c0":       {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c1":       {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c2":       {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "alpha_p0": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_m0": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_p1": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_m1": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_p2": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_m2": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "gap0":     {"unit": "dimensionless", "range": [-2.06e-7, 2.06e-7]},
+    "gap1":     {"unit": "dimensionless", "range": [-2.06e-7, 2.06e-7]},
+    "gap2":     {"unit": "dimensionless", "range": [-2.06e-7, 2.06e-7]},
+    "K":        {"unit": "dimensionless", "range": [6.9e-15, 4.24e-14]}
+  },
+  "equations": [
+    {"name": "dipole_plus_e0",  "lhs": "alpha_p0", "rhs": "alpha0*(1 + A*c0)"},
+    {"name": "dipole_minus_e0", "lhs": "alpha_m0", "rhs": "alpha0*(1 - A*c0)"},
+    {"name": "dipole_plus_e1",  "lhs": "alpha_p1", "rhs": "alpha0*(1 + A*c1)"},
+    {"name": "dipole_minus_e1", "lhs": "alpha_m1", "rhs": "alpha0*(1 - A*c1)"},
+    {"name": "dipole_plus_e2",  "lhs": "alpha_p2", "rhs": "alpha0*(1 + A*c2)"},
+    {"name": "dipole_minus_e2", "lhs": "alpha_m2", "rhs": "alpha0*(1 - A*c2)"},
+    {"name": "antipodal_gap_e0", "lhs": "gap0", "rhs": "alpha_p0 - alpha_m0"},
+    {"name": "antipodal_gap_e1", "lhs": "gap1", "rhs": "alpha_p1 - alpha_m1"},
+    {"name": "antipodal_gap_e2", "lhs": "gap2", "rhs": "alpha_p2 - alpha_m2"},
+    {"name": "parseval3_unit_axis", "lhs": "c0**2 + c1**2 + c2**2", "rhs": "1"},
+    {"name": "triad_sum", "lhs": "K", "rhs": "gap0**2 + gap1**2 + gap2**2"}
+  ],
+  "derivations": [
+    {"claim": ["gap0", "2*alpha0*A*c0"], "eliminate": ["gap0", "alpha_p0", "alpha_m0"]},
+    {"claim": ["gap1", "2*alpha0*A*c1"], "eliminate": ["gap1", "alpha_p1", "alpha_m1"]},
+    {"claim": ["gap2", "2*alpha0*A*c2"], "eliminate": ["gap2", "alpha_p2", "alpha_m2"]},
+    {"claim": ["K", "4*alpha0**2*A**2*(c0**2 + c1**2 + c2**2)"],
+     "eliminate": ["K", "gap0", "gap1", "gap2", "alpha_p0", "alpha_m0", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2"]},
+    {"claim": ["K", "4*alpha0**2*A**2"],
+     "eliminate": ["K", "gap0", "gap1", "gap2", "alpha_p0", "alpha_m0", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "c2"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (local position invariance, spatial isotropy) makes alpha the same in every direction, so alpha(n) = alpha(-n) and K = 0 exactly. See J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. alpha0 range: CODATA 2022 alpha = 7.2973525643(11)e-3, widened by about 1.4e-5 relative to allow for the sky-mean and monopole offset. A range: the 2-sigma interval of the dipole amplitude A = 0.97 (+0.22/-0.20)e-5 from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. Caveat: the dipole is contested. Wavelength-calibration systematics (Whitmore & Murphy, MNRAS 447, 446 (2015), arXiv:1409.4467) and later ESPRESSO/UVES results find no variation at the 1e-6 level. So the predicted K of about 1e-14 is excluded from the standard value only by the hypothesis that A is nonzero; current data do not show that K is nonzero."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "Q_e":    {"unit": "coulomb",       "range": [-1.602176634e-19, -1.602176634e-19]},
+    "n":      {"unit": "dimensionless", "range": [2, 1000000]},
+    "q_mean": {"unit": "coulomb",       "range": [-8.01088317e-20, -1.602176634e-25]}
+  },
+  "equations": [
+    {"name": "charge_additivity_over_n_constituents (electron, hypothesis: n >= 2)", "lhs": "Q_e", "rhs": "n*q_mean"}
+  ],
+  "derivations": [
+    {"claim": ["q_mean", "Q_e/n"], "eliminate": ["q_mean"]}
+  ],
+  "prediction": {
+    "expr": "Q_e/n",
+    "unit": "coulomb",
+    "standard_range": [-1.602176634e-19, -1.602176634e-19],
+    "source": "BIPM, The International System of Units (SI Brochure, 9th ed., 2019): e = 1.602176634e-19 C exactly. In the Standard Model the electron is a single elementary field (n = 1), so its mean constituent charge is Q_e/1 = -e (PDG 2024, R.L. Workman et al., Review 'Searches for Quark and Lepton Compositeness': no compositeness observed, contact-interaction scales Lambda > ~10-30 TeV). Under the preon hypothesis n >= 2 gives mean constituent charge >= -e/2, so some constituent has q >= -e/2, which is the Lean Result for f = electron. The upper bound n <= 1e6 is an arbitrary modelling cutoff, not a physical limit; the interval stays disjoint for any finite n >= 2. Constituent charges are not directly measurable, so this separation is in principle only and is not an experimental discriminator."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "E_N": {"unit": "joule", "range": [7.6103e-2, 7.7706e-2]},
+    "m_N": {"unit": "kilogram", "range": [8.4676e-19, 8.6460e-19]}
+  },
+  "equations": [
+    {
+      "name": "rest energy of the CPT-symmetric right-handed-neutrino dark matter candidate (BFT 2018: m_N = 4.8e8 GeV, quoted to 2 s.f., so E_N in [4.75e8, 4.85e8] GeV x 1.602176634e-10 J/GeV)",
+      "lhs": "E_N",
+      "rhs": "m_N*c**2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["m_N", "E_N/c**2"], "eliminate": ["m_N"]}
+  ],
+  "prediction": {
+    "expr": "E_N/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Standard physics without the hypothesis allows a particle dark-matter mass from the fuzzy/ultralight bound of about 1e-22 eV (Hui, Ostriker, Tremaine & Witten, Phys. Rev. D 95, 043541 (2017)) up to the Planck mass of about 1.22e19 GeV = 2.18e-8 kg (Planckian-interacting DM: Garny, Sandora & Sloth, Phys. Rev. Lett. 116, 101302 (2016)); see also the PDG Review of Particle Physics, 'Dark Matter' (Baudis & Profumo), Phys. Rev. D 110, 030001 (2024). Conversion used: 1 eV/c^2 = 1.78266192e-36 kg. Prediction from Boyle, Finn & Turok, Phys. Rev. Lett. 121, 251301 (2018), arXiv:1803.08928. HONESTY NOTE: the predicted interval [8.47e-19, 8.65e-19] kg lies inside the standard range, so this gate should FAIL. The 4.8e8 GeV mass is not excluded by standard physics; what tells the hypothesis apart is the extra prediction (relic abundance tied to mass, lightest active neutrino massless, r = 0), not the mass alone. Also, the Lean Result (net C-odd charge = 0 at the Bang, entropy minimum at the Bang) is qualitative and gives no number different from standard cosmology."
+  }
+}

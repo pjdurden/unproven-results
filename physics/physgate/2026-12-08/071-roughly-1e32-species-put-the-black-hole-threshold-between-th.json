@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "E_P":    {"unit": "joule", "range": [1.95600e9, 1.95616e9]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "E_bh":   {"unit": "joule", "range": [6.18e-8, 6.19e-7]}
+  },
+  "equations": [
+    {"name": "Planck energy (non-reduced, M_P c^2 = 1.22089e19 GeV)", "lhs": "E_P", "rhs": "sqrt(hbar*c**5/G)"},
+    {"name": "Dvali species bound Lambda^2 N = M_P^2, positive root (hypothesis input: N ~ 1e32)", "lhs": "Lambda", "rhs": "E_P/sqrt(N)"},
+    {"name": "microscopic black holes form at the quantum-gravity cutoff", "lhs": "E_bh", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2*N", "E_P**2"], "eliminate": ["Lambda"]},
+    {"claim": ["E_bh", "sqrt(hbar*c**5/G)/sqrt(N)"], "eliminate": ["E_bh", "Lambda", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c**5/G)/sqrt(N)",
+    "unit": "joule",
+    "standard_range": [1.6e7, 2.0e9],
+    "source": "Without the hypothesis, only the known species couple to gravity: the Standard Model has about 1e2 degrees of freedom, and even generous GUT/BSM spectra give N up to about 1e4. Applying the species bound (Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344) to these N gives a quantum-gravity / black-hole-formation scale between M_P/sqrt(1e4) ~ 1.2e17 GeV (taken here as 1e17 GeV = 1.6e7 J) and M_P c^2 = 1.22089e19 GeV = 1.956e9 J. Upper edge rounded to 2.0e9 J. Planck mass from CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)): G = 6.67430(15)e-11 m^3 kg^-1 s^-2, hbar and c exact. Experiment: no black holes seen at the LHC (CMS, JHEP 11 (2018) 042, arXiv:1805.06013) gives minimum black-hole masses of roughly 9-10 TeV, about 1.5e-6 J. That constrains the hypothesis but does not set the standard range."
+  }
+}

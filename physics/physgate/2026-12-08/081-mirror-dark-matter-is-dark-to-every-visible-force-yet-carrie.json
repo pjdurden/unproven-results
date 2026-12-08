@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "T": {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "Tm": {"unit": "kelvin", "range": [0.2725, 1.363]},
+    "x": {"unit": "dimensionless", "range": [0.0999, 0.5003]},
+    "Neff_SM": {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "Nm": {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "dN": {"unit": "dimensionless", "range": [0.0007, 0.47]},
+    "Neff": {"unit": "dimensionless", "range": [3.0445, 3.52]}
+  },
+  "equations": [
+    {"name": "mirror_to_ordinary_photon_temperature_ratio", "lhs": "x", "rhs": "Tm/T"},
+    {"name": "mirror_parity_mirror_neutrinos_decouple_like_ordinary_ones", "lhs": "Nm", "rhs": "Neff_SM"},
+    {"name": "extra_radiation_from_mirror_photons_and_mirror_neutrinos", "lhs": "dN", "rhs": "(8/7)*(11/4)**(4/3)*x**4*(1 + (7/8)*(4/11)**(4/3)*Nm)"},
+    {"name": "total_effective_number_of_relativistic_species", "lhs": "Neff", "rhs": "Neff_SM + dN"}
+  ],
+  "derivations": [
+    {"claim": ["dN", "(Tm/T)**4*((8/7)*(11/4)**(4/3) + Neff_SM)"], "eliminate": ["x", "Nm"]},
+    {"claim": ["Neff", "Neff_SM + (Tm/T)**4*((8/7)*(11/4)**(4/3) + Neff_SM)"], "eliminate": ["x", "Nm", "dN"]}
+  ],
+  "prediction": {
+    "expr": "Neff_SM + (Tm/T)**4*((8/7)*(11/4)**(4/3) + Neff_SM)",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard Model N_eff = 3.0440 +/- 0.0002: Bennett, Buldgen, de Salas, Drewes, Gariazzo, Pastor, Wong, JCAP 04 (2021) 073, arXiv:2012.02726 (consistent with Akita & Yamaguchi, JCAP 08 (2020) 012, arXiv:2005.07047). CMB temperature T = 2.72548 +/- 0.00057 K: Fixsen, ApJ 707 (2009) 916, arXiv:0911.1955. Mirror-sector temperature ratio x = T'/T in [0.1, 0.5]: the upper bound comes from BBN/CMB limits on mirror radiation (Berezhiani, Comelli, Villante, Phys. Lett. B 503 (2001) 362, arXiv:hep-ph/0008105; Ciarcelluti, Int. J. Mod. Phys. D 19 (2010) 2151, arXiv:1102.5530). The lower bound 0.1 is an assumed modelling choice, not a physical limit. The mirror hypothesis allows any x > 0, so the prediction is disjoint from standard physics only for x >= 0.1. Current measurements (Planck 2018: N_eff = 2.99 +/- 0.17) cannot yet resolve the low end of this range."
+  }
+}

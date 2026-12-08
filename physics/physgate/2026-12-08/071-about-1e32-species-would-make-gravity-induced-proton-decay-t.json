@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "E_P":    {"unit": "joule", "range": [1.9560e9, 1.9562e9]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m_p":    {"unit": "joule", "range": [1.503277e-10, 1.503278e-10]},
+    "tau":    {"unit": "second", "range": [2.0e-14, 2.02e-10]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): gravity cutoff energy Lambda shared among N species, E_P = Planck energy sqrt(hbar c^5/G) = 1.22089e19 GeV", "lhs": "Lambda**2 * N", "rhs": "E_P**2"},
+    {"name": "dimension-6 baryon-violating operators suppressed by Lambda: tau = hbar Lambda^4 / (m_p c^2)^5", "lhs": "tau", "rhs": "hbar * Lambda**4 / m_p**5"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**4", "E_P**4 / N**2"], "eliminate": []},
+    {"claim": ["tau", "hbar * E_P**4 / (N**2 * m_p**5)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "hbar * E_P**4 / (N**2 * m_p**5)",
+    "unit": "second",
+    "standard_range": [7.5e41, 1e300],
+    "source": "Super-Kamiokande Collaboration, A. Takenaka et al., 'Search for proton decay via p→e+π0 and p→μ+π0 with an enlarged fiducial volume in Super-Kamiokande I-IV', Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098: τ/B(p→e+π0) > 2.4e34 yr = 7.6e41 s (90% CL). The Standard Model conserves baryon number perturbatively, so the proton is effectively stable; the upper end 1e300 s stands in for 'no decay'. With N = 1, the same Planck-suppressed estimate gives about 2e52 s, which lies inside this range. Constants: CODATA 2018 (hbar exact; m_p c^2 = 938.27209 MeV; Planck energy 1.220890e19 GeV)."
+  }
+}

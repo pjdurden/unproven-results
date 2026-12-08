@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67445e-11]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb":   {"unit": "kilogram", "range": [2.0e38, 2.0e42]},
+    "Md":   {"unit": "kilogram", "range": [0.0, 2.0e41]},
+    "Mtot": {"unit": "kilogram", "range": [2.0e38, 2.2e42]},
+    "V":    {"unit": "meter/second", "range": [1.0e4, 4.0e5]},
+    "f":    {"unit": "dimensionless", "range": [0.0, 0.1]}
+  },
+  "equations": [
+    {"name": "asymptotic flat speed from the deep-MOND limit (v^2/r = sqrt(a0*G*Mtot)/r as r -> infinity)", "lhs": "V", "rhs": "(G*Mtot*a0)**(1/4)"},
+    {"name": "total enclosed mass at large radius = baryons + dark", "lhs": "Mtot", "rhs": "Mb + Md"},
+    {"name": "hypothesis: dark mass is a fraction f (0 <= f <= 0.1) of baryonic mass", "lhs": "Md", "rhs": "f*Mb"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "G*a0*Mb*(1 + f)"], "eliminate": ["V", "Mtot", "Md"]},
+    {"claim": ["Mtot/Mb", "1 + f"], "eliminate": ["V", "Mtot", "Md"]}
+  ],
+  "prediction": {
+    "expr": "1 + f",
+    "unit": "dimensionless",
+    "standard_range": [6.0, 1.0e4],
+    "source": "Quantity: the ratio of total to baryonic mass that sets a galaxy's asymptotic flat rotation speed. Under the hypothesis this is V^4/(G a0 Mb) = 1 + f, which lies in [1, 1.1]. In LambdaCDM with Newtonian gravity it is the halo (virial) mass divided by baryonic mass. The lower bound comes from the cosmic ratio Omega_m/Omega_b = (Omega_c h^2 + Omega_b h^2)/(Omega_b h^2) = (0.1200 + 0.02237)/0.02237 ≈ 6.4 (Planck 2018 VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209). It is rounded down to 6.0 to allow for parameter uncertainty. Galaxies hold fewer baryons than the cosmic fraction, so their ratio is at or above this: McGaugh, Schombert, de Blok & Zagursky, ApJL 708, L14 (2010), arXiv:0911.2700. Abundance matching gives halo-to-stellar mass ratios of about 30 to more than 1000 (Behroozi, Wechsler & Conroy, ApJ 770, 57 (2013), arXiv:1207.6105), so 1e4 is a generous upper bound covering faint dwarfs. Caveat: inside the last measured radius of an observed rotation curve, LambdaCDM can give dynamical-to-baryonic ratios of about 1 to 3. This range applies to the total, asymptotic (virial) mass, which is what the hypothesis's r -> infinity limit fixes."
+  }
+}

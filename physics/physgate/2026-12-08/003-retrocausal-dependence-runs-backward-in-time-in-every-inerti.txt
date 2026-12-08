@@ -1,0 +1,5 @@
+prediction interval: [1.33172e-6, 3.4649e-6] second
+FAIL units: boosted_time_gap_hidden_to_measurement: Dimension(time, T) vs Dimension(1)
+FAIL units: prediction is not in second
+FAIL prediction [1.33172e-6, 3.4649e-6] overlaps standard physics [8.9e-07, 4.9e-06]: not testable against it
+PHYS GATE FAILED

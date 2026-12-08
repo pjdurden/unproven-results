@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "pi":    {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589793]},
+    "K":     {"unit": "kilogram/(meter*second**2)", "range": [0, 0]},
+    "V_min": {"unit": "kilogram/(meter*second**2)", "range": [-1e-9, 0]},
+    "H_vac": {"unit": "1/second", "range": [0, 3e-18]}
+  },
+  "equations": [
+    {"name": "friedmann_SI (flat FRW, scalar field energy density = kinetic K + potential V)", "lhs": "H_vac**2", "rhs": "8*pi*G*(K + V_min)/(3*c**2)"},
+    {"name": "frozen_field (phi(t)=phi(0) for all t, so kinetic energy density vanishes)", "lhs": "K", "rhs": "0*V_min"}
+  ],
+  "derivations": [
+    {"claim": ["H_vac**2", "8*pi*G*V_min/(3*c**2)"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*G*V_min/(3*c**2)",
+    "unit": "1/second**2",
+    "standard_range": [3.1e-36, 4.1e-36],
+    "source": "Standard LambdaCDM (hypothesis false: dark energy may be a stable positive vacuum energy, i.e. a cosmological constant) gives a vacuum-driven expansion rate squared H_Lambda^2 = H0^2 * Omega_Lambda > 0. Range covers H0 = 67.0-74.0 km/s/Mpc, which spans the Hubble tension (Planck 2018 VI: 67.4 +/- 0.5, arXiv:1807.06209; SH0ES: Riess et al. 2022, 73.04 +/- 1.04, arXiv:2112.04510), and Omega_Lambda = 0.67-0.70 (Planck 2018 VI: 0.6847 +/- 0.0073; DESI DR2 BAO, arXiv:2503.14738). 1 km/s/Mpc = 3.2408e-20 s^-1, so the range is [(2.171e-18)^2*0.67, (2.398e-18)^2*0.70] = [3.16e-36, 4.03e-36] s^-2. Under the hypothesis, a stable vacuum has V_min <= 0, so the predicted H^2 is <= 0. The Lean result then forces it to equal 0."
+  }
+}

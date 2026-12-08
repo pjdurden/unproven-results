@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "v_CMB":  {"unit": "meter/second", "range": [369710, 369930]},
+    "v_Mat":  {"unit": "meter/second", "range": [574000, 1063000]},
+    "x":      {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha":  {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "D_obs":  {"unit": "dimensionless", "range": [0.0121, 0.0190]},
+    "D_kin":  {"unit": "dimensionless", "range": [0.0066, 0.0078]},
+    "R":      {"unit": "dimensionless", "range": [0.0043, 0.0124]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_matter_dipole: count dipole amplitude set by observer velocity relative to the matter frame (hypothesis: v_Mat != v_CMB; magnitude taken from the CatWISE quasar dipole D = 0.01554, 2-sigma band, Secrest et al. 2021)",
+     "lhs": "D_obs", "rhs": "(2 + x*(1 + alpha))*v_Mat/c"},
+    {"name": "cmb_kinematic_prediction: count dipole expected if counts are purely kinematic with the CMB-dipole velocity (Planck 2018: v = 369.82 +/- 0.11 km/s)",
+     "lhs": "D_kin", "rhs": "(2 + x*(1 + alpha))*v_CMB/c"},
+    {"name": "residual_dipole: component of the count residual counts - N_pred along the CMB dipole axis (a lower bound on the full residual amplitude n_bar*(2+x(1+alpha))*|v_Mat - v_CMB|/c divided by n_bar)",
+     "lhs": "R", "rhs": "D_obs - D_kin"}
+  ],
+  "derivations": [
+    {"claim": ["R", "(2 + x*(1 + alpha))*(v_Mat - v_CMB)/c"], "eliminate": ["D_obs", "D_kin"]},
+    {"claim": ["R", "D_obs - (2 + x*(1 + alpha))*v_CMB/c"], "eliminate": ["D_kin"]}
+  ],
+  "prediction": {
+    "expr": "D_obs - (2 + x*(1 + alpha))*v_CMB/c",
+    "unit": "dimensionless",
+    "standard_range": [-0.0034, 0.0034],
+    "source": "Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826): CatWISE2020 quasars (~1.36M sources, x ~ 1.7, alpha ~ 1.26) give an expected kinematic dipole of 0.0072 from the Planck CMB velocity. The measured dipole is 0.01554, and the kinematic-only null is rejected at 4.9 sigma. That implies a null scatter of about 0.0017 (approximately (0.01554-0.0072)/4.9) from shot noise plus clustering. The standard-physics range is +/- 2 sigma of that scatter around zero residual. CMB velocity is from Planck 2018 I (arXiv:1807.06205). Contested: the DESI 2026 dipole analysis (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant deviation from the kinematic expectation."
+  }
+}

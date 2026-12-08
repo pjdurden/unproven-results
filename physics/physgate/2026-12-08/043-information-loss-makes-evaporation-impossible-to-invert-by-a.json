@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.0e31, 2.0e32]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "f":     {"unit": "dimensionless", "range": [1.0, 1.7]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [3.6e55, 1.5e58]},
+    "S_rad": {"unit": "joule/kelvin", "range": [3.6e55, 2.6e58]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the initial Schwarzschild hole, S_BH = k_B c^3 A / (4 G hbar) with A = 16 pi G^2 M^2 / c^4",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (information loss): after complete evaporation the fine-grained (von Neumann) entropy of the radiation equals its thermal entropy, which is a factor f >= 1 times the initial S_BH (generalized second law, Zurek 1982; f ~ 1.48 for photons and gravitons, Page 1976). Under unitary evolution it would be 0 for a pure initial state.",
+      "lhs": "S_rad",
+      "rhs": "f*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "f*4*pi*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "f*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Unitary evaporation (hypothesis false): a black hole formed from a pure state leaves radiation whose fine-grained entropy follows the Page curve back to exactly 0 after complete evaporation. D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. Hypothesis-side values: Page, Phys. Rev. D 13, 198 (1976) (f ~ 1.48); W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982) (f >= 1); hypothesis from Unruh & Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140. CAVEAT: the predicted quantity is the fine-grained entropy of the radiation from stellar-mass holes (5-100 solar masses). These evaporate on timescales of ~1e67 yr or longer, and the entropy is a global quantum-state property that no current or foreseeable experiment can measure. The two intervals are disjoint in principle, not in any practical test. This matches the hypothesis's 'currently untestable' status. The Lean Result (no positive inverse of evap) is purely mathematical and has no numerical prediction of its own."
+  }
+}
