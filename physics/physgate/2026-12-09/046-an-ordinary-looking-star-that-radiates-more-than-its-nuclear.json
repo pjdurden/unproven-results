@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 10.0]},
+    "m":     {"unit": "kilogram", "range": [2e19, 2e27]},
+    "eff":   {"unit": "dimensionless", "range": [0.001, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [1e2, 4e10]},
+    "Lnuc":  {"unit": "watt", "range": [3.0e26, 4.0e26]},
+    "Lgrav": {"unit": "watt", "range": [-4e23, 4e23]},
+    "Lacc":  {"unit": "watt", "range": [9e15, 1.6e27]},
+    "LEdd":  {"unit": "watt", "range": [1e10, 2e31]},
+    "L":     {"unit": "watt", "range": [2.9e26, 2.0e27]}
+  },
+  "equations": [
+    {"name": "accretion power (Lacc = eff*acc*c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "energy balance with in-core hole", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "Eddington luminosity of the hole (upper bound on Lacc)", "lhs": "LEdd", "rhs": "4*pi*G*c*m/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["L - Lnuc - Lgrav", "eff*acc*c**2"], "eliminate": ["Lacc", "L"]},
+    {"claim": ["(L - Lnuc - Lgrav)/L", "eff*acc*c**2/(Lnuc + Lgrav + eff*acc*c**2)"], "eliminate": ["Lacc", "L"]}
+  ],
+  "prediction": {
+    "expr": "eff*acc*c**2/(Lnuc + Lgrav + eff*acc*c**2)",
+    "unit": "dimensionless",
+    "standard_range": [-0.11, 0.04],
+    "source": "Standard stellar structure has L = Lnuc + Lgrav exactly, so the fractional excess (L - Lnuc - Lgrav)/L is 0. The observational check is the Sun, where nuclear power is inferred from solar neutrinos and compared with the photon luminosity: L(neutrino-inferred)/L(photon) = 1.04 +0.07/-0.08 (Bergstrom, Gonzalez-Garcia, Maltoni, Pena-Garay, Serenelli & Song, JHEP 03 (2016) 132, arXiv:1601.00972). That gives an excess fraction in [-0.11, 0.04] at 1 sigma. It agrees with the Borexino Collaboration, Nature 562, 505 (2018), which reports a neutrino-inferred L = 3.89 +0.35/-0.42 e26 W against a photon L = 3.846e26 W. Expect the gate to fail: if the hypothesis is true, the excess fraction Lacc/L can be any value in (0, 1). In Bellinger et al. 2023 (arXiv:2312.07647), it stays tiny for most of the star's life and becomes order 1 only near the end. So the predicted interval (about 1e-11 to 0.8 over these ranges) overlaps the standard range, and these honest ranges give no disjoint prediction."
+  }
+}

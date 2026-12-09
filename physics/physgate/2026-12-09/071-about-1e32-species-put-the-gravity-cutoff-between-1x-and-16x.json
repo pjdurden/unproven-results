@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_P":    {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "joule", "range": [6.0e-8, 6.3e-7]},
+    "E_bh":   {"unit": "joule", "range": [6.0e-8, 6.3e-7]}
+  },
+  "equations": [
+    {"name": "planck_mass_definition", "lhs": "M_P**2", "rhs": "hbar*c/G"},
+    {"name": "species_bound (Dvali)", "lhs": "Lambda**2 * N", "rhs": "M_P**2 * c**4"},
+    {"name": "black_hole_threshold_at_cutoff", "lhs": "E_bh", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2 * N", "hbar*c**5/G"], "eliminate": ["M_P"]},
+    {"claim": ["E_bh**2 * N", "hbar*c**5/G"], "eliminate": ["Lambda", "M_P"]},
+    {"claim": ["E_bh", "sqrt(hbar*c**5/(G*N))"], "eliminate": ["Lambda", "M_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c**5/(G*N))",
+    "unit": "joule",
+    "standard_range": [6.1e7, 1.96e9],
+    "source": "Standard physics (no large hidden sector): the number of gravitationally coupled species is the Standard Model count, N of order 1e2 (taken generously as 1 <= N <= 1e3; PDG Review of Particle Physics 2024, Phys. Rev. D 110, 030001). The species bound Lambda = M_P c^2 / sqrt(N) (Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344) with the CODATA 2018 Planck energy sqrt(hbar c^5/G) = 1.95608e9 J (1.22089e19 GeV) then gives 6.19e7 J <= Lambda <= 1.956e9 J (about 3.9e17 to 1.22e19 GeV), so quantum gravity sets in near the Planck scale. The hypothesis (1e31 <= N <= 1e33) instead predicts about 6.19e-8 to 6.19e-7 J (about 386 to 3861 GeV)."
+  }
+}

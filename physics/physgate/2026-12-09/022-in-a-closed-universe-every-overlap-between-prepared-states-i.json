@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "Gaa":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGab": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "complex Gram rank <= 1 (hypothesis ii) with Hermiticity G(b,a)=conj G(a,b): det M = Gaa*Gbb - |Gab|^2 = 0",
+      "lhs": "Gaa*Gbb - (ReGab**2 + ImGab**2)",
+      "rhs": "0"
+    },
+    {
+      "name": "real Gram rank <= 1 (hypothesis iii) with Hermiticity Re G(b,a)=Re G(a,b): det Re M = Gaa*Gbb - ReGab**2 = 0",
+      "lhs": "Gaa*Gbb - ReGab**2",
+      "rhs": "0"
+    }
+  ],
+  "derivations": [
+    {"claim": ["ImGab", "0"], "eliminate": ["Gaa", "ImGab"]}
+  ],
+  "prediction": {
+    "expr": "ImGab/sqrt(Gaa*Gbb)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Standard QM / quantum gravity with no one-dimensional real Hilbert space: overlaps come from a Hermitian positive semidefinite inner product, so the normalized imaginary overlap Im<a|b>/sqrt(<a|a><b|b>) can take any value in [-1,1] (Cauchy-Schwarz). See J.J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge UP, 2020), Sec. 1.2-1.3. Hypothesis source: D. Harlow, M. Usatyuk, Y. Zhao, 'Quantum mechanics and observers for gravity in a closed universe', arXiv:2501.02359 (2025). HONESTY NOTE: no physical SI constants enter. Gaa=Gbb=1 is a normalization convention, not a measured value. The hypothesis predicts exactly 0, and 0 lies inside the standard range, so the prediction interval is NOT disjoint from standard_range. This gate is expected to FAIL: the result is a structural consequence, not an experimentally distinguishing prediction, which matches the hypothesis's 'currently untestable' status."
+  }
+}

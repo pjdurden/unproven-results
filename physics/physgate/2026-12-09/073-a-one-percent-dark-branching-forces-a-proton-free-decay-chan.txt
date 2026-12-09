@@ -1,0 +1,3 @@
+prediction interval: [4.40804, 13.3751] second
+FAIL units: dark decays emit no proton; the rest are proton-producing beta decays: Dimension(1/time) vs Dimension(1)
+PHYS GATE FAILED

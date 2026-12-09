@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "me":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "mp":   {"unit": "kilogram", "range": [1.6726219230e-27, 1.6726219265e-27]},
+    "n":    {"unit": "1/meter**3", "range": [3.9e29, 7.3e29]},
+    "fe":   {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "fp":   {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "ne":   {"unit": "1/meter**3", "range": [3.9e27, 7.3e29]},
+    "np":   {"unit": "1/meter**3", "range": [3.9e27, 7.3e29]},
+    "ae":   {"unit": "kilogram*meter/second**2", "range": [4.7e-11, 9.0e-9]},
+    "ap":   {"unit": "kilogram*meter/second**2", "range": [2.5e-14, 4.9e-12]},
+    "K":    {"unit": "kilogram*meter/second**2", "range": [2.5e-16, 4.9e-12]}
+  },
+  "equations": [
+    {"name": "electron condensate density (fraction fe of the electron density n)", "lhs": "ne", "rhs": "fe*n"},
+    {"name": "proton condensate density (fraction fp of the proton density n, charge neutrality)", "lhs": "np", "rhs": "fp*n"},
+    {"name": "electron London weight / phase stiffness in SI", "lhs": "ae", "rhs": "hbar**2*ne/me"},
+    {"name": "proton London weight / phase stiffness in SI", "lhs": "ap", "rhs": "hbar**2*np/mp"},
+    {"name": "gauge-neutral stiffness = harmonic combination (Result, neutralStiffness)", "lhs": "K", "rhs": "ae*ap/(ae + ap)"}
+  ],
+  "derivations": [
+    {"claim": ["K", "hbar**2*ne*np/(ne*mp + np*me)"], "eliminate": ["ae", "ap"]},
+    {"claim": ["K", "hbar**2*fe*fp*n/(fe*mp + fp*me)"], "eliminate": ["ae", "ap", "ne", "np"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2*fe*fp*n/(fe*mp + fp*me)",
+    "unit": "kilogram*meter/second**2",
+    "standard_range": [0.0, 0.0],
+    "source": "If the hypothesis is false, protons do not form a condensate (fp = 0). Standard dense-hydrogen physics has at most a conventional BCS electron superconductor with a crystalline or normal-liquid proton subsystem: N. W. Ashcroft, Phys. Rev. Lett. 21, 1748 (1968); McMahon, Morales, Pierleoni & Ceperley, Rev. Mod. Phys. 84, 1607 (2012). Then the only phase mode is the charged one, which a vector potential screens (Meissner effect), so the gauge-neutral superflow stiffness K = ae*ap/(ae+ap) is exactly 0. See Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408. The density range n = 3.9e29 to 7.3e29 m^-3 corresponds to r_s of about 1.6 to 1.3 for atomic metallic hydrogen at roughly 4 to 5 Mbar (McMahon et al. 2012). The condensate fractions fe and fp are bounded below by an assumed 1%."
+  }
+}

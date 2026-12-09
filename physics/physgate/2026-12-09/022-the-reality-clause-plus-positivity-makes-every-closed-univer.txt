@@ -1,0 +1,4 @@
+prediction interval: [0.0, 0.0] dimensionless
+FAIL algebra: derivation 1 does not follow: ImG**2 = -s
+FAIL prediction [0.0, 0.0] overlaps standard physics [-1.0, 1.0]: not testable against it
+PHYS GATE FAILED

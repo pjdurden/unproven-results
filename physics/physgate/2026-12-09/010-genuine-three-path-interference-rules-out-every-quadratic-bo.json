@@ -1,0 +1,52 @@
+{
+  "symbols": {
+    "P_A":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC":  {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "I3":     {"unit": "dimensionless", "range": [1e-05, 1e-02]},
+    "kappa":  {"unit": "dimensionless", "range": [1e-05, 2e-02]},
+    "K_AA":   {"unit": "dimensionless", "range": [0.0, 0.111111112]},
+    "K_BB":   {"unit": "dimensionless", "range": [0.0, 0.111111112]},
+    "K_CC":   {"unit": "dimensionless", "range": [0.0, 0.111111112]},
+    "K_AB":   {"unit": "dimensionless", "range": [-0.111111112, 0.111111112]},
+    "K_BA":   {"unit": "dimensionless", "range": [-0.111111112, 0.111111112]},
+    "K_BC":   {"unit": "dimensionless", "range": [-0.111111112, 0.111111112]},
+    "K_CB":   {"unit": "dimensionless", "range": [-0.111111112, 0.111111112]},
+    "K_AC":   {"unit": "dimensionless", "range": [-0.111111112, 0.111111112]},
+    "K_CA":   {"unit": "dimensionless", "range": [-0.111111112, 0.111111112]},
+    "Q_A":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_B":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_C":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_BC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_ABC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3_Q":   {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term of the observed world (hypothesis: I3 != 0)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Sorkin parameter normalised to the three-slit-open probability", "lhs": "kappa", "rhs": "I3/P_ABC"},
+    {"name": "quadratic (Born-type) measure, slit A", "lhs": "Q_A", "rhs": "K_AA"},
+    {"name": "quadratic measure, slit B", "lhs": "Q_B", "rhs": "K_BB"},
+    {"name": "quadratic measure, slit C", "lhs": "Q_C", "rhs": "K_CC"},
+    {"name": "quadratic measure, slits A,B", "lhs": "Q_AB", "rhs": "K_AA + K_BB + K_AB + K_BA"},
+    {"name": "quadratic measure, slits B,C", "lhs": "Q_BC", "rhs": "K_BB + K_CC + K_BC + K_CB"},
+    {"name": "quadratic measure, slits A,C", "lhs": "Q_AC", "rhs": "K_AA + K_CC + K_AC + K_CA"},
+    {"name": "quadratic measure, slits A,B,C", "lhs": "Q_ABC", "rhs": "K_AA + K_BB + K_CC + K_AB + K_BA + K_BC + K_CB + K_AC + K_CA"},
+    {"name": "Sorkin third-order term of the quadratic measure", "lhs": "I3_Q", "rhs": "Q_ABC - Q_AB - Q_BC - Q_AC + Q_A + Q_B + Q_C"}
+  ],
+  "derivations": [
+    {"claim": ["I3_Q", "0"], "eliminate": ["I3_Q", "Q_ABC", "Q_AB", "Q_BC", "Q_AC", "Q_A", "Q_B", "Q_C"]},
+    {"claim": ["kappa*P_ABC", "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"], "eliminate": ["kappa", "I3"]}
+  ],
+  "prediction": {
+    "expr": "I3/P_ABC",
+    "unit": "dimensionless",
+    "standard_range": [-0.03, 0.03],
+    "source": "Standard quantum mechanics with the Born rule gives I3 = 0 only in the idealised path-sum. Real three-slit setups also have non-classical (looped) paths, and these produce an apparent Sorkin parameter of up to a few times 1e-2, depending on geometry and wavelength: Sawant, Samuel, Sinha, Sinha & Sinha, Phys. Rev. Lett. 113, 120406 (2014); Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). Experimental bounds are Sinha et al., Science 329, 418 (2010), |kappa| <~ 1e-2, and Kauten et al., New J. Phys. 19, 033017 (2017). NOTE: the hypothesis only requires I3 != 0 and fixes no magnitude. The I3 range [1e-5, 1e-2] is an arbitrary positive branch capped by the Sinha 2010 bound, so the prediction interval overlaps standard_range and this gate is expected to FAIL. The hypothesis does not yet give a number that differs from standard physics."
+  }
+}

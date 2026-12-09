@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "t0":   {"unit": "second", "range": [4.33e17, 4.37e17]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "f":    {"unit": "dimensionless", "range": [0.01, 3.0]},
+    "V4":   {"unit": "meter**4", "range": [1e104, 1e108]},
+    "lP":   {"unit": "meter", "range": [1.616254e-35, 1.616257e-35]},
+    "N":    {"unit": "dimensionless", "range": [1e241, 1e244]},
+    "R":    {"unit": "dimensionless", "range": [1e119, 1e122]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "lP", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "causal_past_4volume (FRW, O(1) geometric factor f; Minkowski cone gives f = pi/3, FRW expansion reduces it)", "lhs": "V4", "rhs": "f*c**4*t0**4"},
+    {"name": "spacetime_atom_count (unit-density Poisson sprinkling in Planck units: mean count = V in Planck 4-volumes)", "lhs": "N", "rhs": "V4/lP**4"},
+    {"name": "everpresent_lambda_threshold (Result: with positive probability |rho_L|/rho_M >= sqrt(V)/10)", "lhs": "R", "rhs": "sqrt(N)/10"}
+  ],
+  "derivations": [
+    {"claim": ["N", "f*c**10*t0**4/(hbar**2*G**2)"], "eliminate": ["V4", "lP"]},
+    {"claim": ["R", "sqrt(f)*c**5*t0**2/(10*hbar*G)"], "eliminate": ["N", "V4", "lP"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(f)*c**5*t0**2/(10*hbar*G)",
+    "unit": "dimensionless",
+    "standard_range": [1.5, 3.0],
+    "source": "Planck 2018 results VI, Cosmological parameters (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209), Table 2: Omega_Lambda = 0.6847 +/- 0.0073, Omega_m = 0.3153 +/- 0.0073, so in LCDM (constant Lambda, hypothesis false) the present dark-energy-to-matter density ratio is fixed at about 2.17. The range [1.5, 3.0] is widened to cover evolving-dark-energy fits such as DESI DR2 w0waCDM (arXiv:2503.14738). Caveat: the predicted quantity is the dark-energy/matter ratio that the hypothesis allows with positive probability at every epoch (rare histories in which the causal past is empty). It is not the typical or observed value, which the hypothesis also puts at O(1). Being disjoint from standard_range therefore shows that the model admits catastrophic outcomes LCDM excludes. It is not a direct observational contradiction."
+  }
+}

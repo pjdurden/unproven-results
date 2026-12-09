@@ -1,0 +1,5 @@
+FAIL algebra: derivation 1 does not follow: M = hbar*c**3/(2*G*Lambda)
+FAIL algebra: derivation 2 does not follow: T = Lambda/(4*pi*k_B)
+FAIL algebra: derivation 3 does not follow: T = sqrt(hbar*c**5/G)/(4*pi*k_B*sqrt(N))
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

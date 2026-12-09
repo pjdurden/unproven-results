@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "vCMB":  {"unit": "meter/second", "range": [369490.0, 370150.0]},
+    "vMat":  {"unit": "meter/second", "range": [621000.0, 975000.0]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "K":     {"unit": "dimensionless", "range": [5.36, 6.32]},
+    "D_mat": {"unit": "dimensionless", "range": [0.0110, 0.0206]},
+    "D_kin": {"unit": "dimensionless", "range": [0.0066, 0.0079]},
+    "D_res": {"unit": "dimensionless", "range": [0.0031, 0.0140]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_factor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "count_dipole_matter_frame (Ellis-Baldwin, observer moving at vMat relative to the matter rest frame)", "lhs": "D_mat", "rhs": "K*vMat/c"},
+    {"name": "count_dipole_expected_from_CMB_kinematics", "lhs": "D_kin", "rhs": "K*vCMB/c"},
+    {"name": "residual_dipole_amplitude (vMat and vCMB collinear, as observed to within ~10-20 deg)", "lhs": "D_res", "rhs": "D_mat - D_kin"}
+  ],
+  "derivations": [
+    {"claim": ["D_mat", "(2 + x*(1 + alpha))*vMat/c"], "eliminate": ["K"]},
+    {"claim": ["D_kin", "(2 + x*(1 + alpha))*vCMB/c"], "eliminate": ["K"]},
+    {"claim": ["D_res", "(2 + x*(1 + alpha))*(vMat - vCMB)/c"], "eliminate": ["K", "D_mat", "D_kin"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0066, 0.0079],
+    "source": "Standard (hypothesis false: vMat = vCMB): kinematic count dipole D_kin = [2 + x(1+alpha)] vCMB/c. vCMB = 369.82 +/- 0.11 km/s (3 sigma used) from Planck Collaboration 2020, A&A 641, A1 (Planck 2018 results I). x ~ 1.7 and alpha ~ 1.26 for CatWISE2020 quasars, giving expected D_kin ~ 0.0072, from Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826). The range is widened for x in [1.6, 1.8] and alpha in [1.1, 1.4]. Hypothesis-side vMat range [621, 975] km/s is the observed CatWISE dipole D = 0.01554 (+/- ~2 sigma, sigma ~ 0.0017 from the reported 4.9 sigma tension) divided by K = 5.84, also from Secrest et al. 2021. This is contested data: arXiv:2510.23769 and DESI (A&A 2026, aa56955-25) report no significant excess."
+  }
+}

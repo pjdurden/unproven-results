@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "m_P":      {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "rho_DM":   {"unit": "kilogram/meter**3", "range": [2.235e-27, 2.273e-27]},
+    "f":        {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "k":        {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "r":        {"unit": "dimensionless", "range": [1.0e6, 7.95e18]},
+    "rho_rem":  {"unit": "kilogram/meter**3", "range": [2.235e-29, 2.273e-27]},
+    "m_rem":    {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "n_rem":    {"unit": "1/meter**3", "range": [1.02e-22, 1.05e-19]},
+    "m0":       {"unit": "kilogram", "range": [2.176410e-2, 1.731e11]},
+    "rho_init": {"unit": "kilogram/meter**3", "range": [2.23e-24, 1.81e-8]}
+  },
+  "equations": [
+    {"name": "remnant share of dark matter (hypothesis: f >= 1%)", "lhs": "rho_rem", "rhs": "f*rho_DM"},
+    {"name": "remnant density = number density x remnant mass", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "Planck-scale remnant mass (hypothesis: 1 <= k <= 10)", "lhs": "m_rem", "rhs": "k*m_P"},
+    {"name": "macroscopic formation mass (m0/m_P >= 1e6; upper end from t_evap = 5120 pi t_P r^3 < t_univ = 4.35e17 s)", "lhs": "m0", "rhs": "r*m_P"},
+    {"name": "one remnant per evaporated hole: initial mass density at today's number density", "lhs": "rho_init", "rhs": "n_rem*m0"}
+  ],
+  "derivations": [
+    {"claim": ["n_rem", "f*rho_DM/(k*m_P)"], "eliminate": ["rho_rem", "m_rem"]},
+    {"claim": ["rho_init", "f*rho_DM*r/k"], "eliminate": ["rho_rem", "m_rem", "n_rem", "m0"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM*r/k",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0.0, 1.0e-7],
+    "source": "Carr, Kohri, Sendouda & Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Sec. 3 and Fig. 1: PBHs lighter than about 1e9 g, which evaporate before BBN, have no constraints that don't depend on relics. They can even briefly dominate the early universe if they reheat it above a few MeV. So standard physics allows anything from zero to rho ~ s0*T_ev ~ 1e-7 kg/m^3 (s0 = 2.9e9 m^-3). rho_DM = Omega_c h^2 * rho_crit/h^2 = (0.120 +/- 0.001) * 1.87834e-26 kg/m^3, Planck 2018 VI, arXiv:1807.06209. m_P = 2.176434(24)e-8 kg, t_P = 5.391247e-44 s (CODATA 2018). t_univ = 13.787 Gyr (Planck 2018). The predicted interval [~2.2e-24, ~1.8e-8] lies entirely inside the standard range, so this gate should FAIL. That matches the stated status: currently untestable."
+  }
+}

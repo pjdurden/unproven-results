@@ -1,0 +1,3 @@
+prediction interval: [5.68505e-6, 1.71038e-5] 1/second
+FAIL units: proton-emitting rate is the non-dark remainder: Dimension(1/time) vs Dimension(1)
+PHYS GATE FAILED

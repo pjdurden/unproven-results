@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "V":    {"unit": "meter/second", "range": [5.0e4, 3.5e5]},
+    "r":    {"unit": "meter", "range": [3.0e20, 3.0e21]},
+    "Mb":   {"unit": "kilogram", "range": [1.989e39, 5.967e41]},
+    "Md":   {"unit": "kilogram", "range": [0.0, 5.967e40]},
+    "Mtot": {"unit": "kilogram", "range": [1.989e39, 6.564e41]},
+    "f":    {"unit": "dimensionless", "range": [0.0, 0.1]}
+  },
+  "equations": [
+    {"name": "deep-MOND circular orbit at large r, squared: (v^2/r)^2 = a0 * G*Mtot/r^2", "lhs": "V**4/r**2", "rhs": "a0*G*Mtot/r**2"},
+    {"name": "enclosed mass is baryons plus dark matter", "lhs": "Mtot", "rhs": "Mb + Md"},
+    {"name": "dark mass fraction allowed by the hypothesis cap (Md <= Mb/10, so 0 <= f <= 0.1)", "lhs": "Md", "rhs": "f*Mb"}
+  ],
+  "derivations": [
+    {"claim": ["Mtot", "V**4/(a0*G)"], "eliminate": ["Mtot", "Md", "Mb"]},
+    {"claim": ["Md", "V**4/(a0*G) - Mb"], "eliminate": ["Mtot", "Md", "Mb"]},
+    {"claim": ["Mtot/Mb", "1 + f"], "eliminate": ["Mtot", "Md", "Mb"]}
+  ],
+  "prediction": {
+    "expr": "1 + f",
+    "unit": "dimensionless",
+    "standard_range": [5.0, 300.0],
+    "source": "Ratio of true gravitating mass to baryonic mass in the outer, flat-rotation-curve region of an isolated disk galaxy. Under the hypothesis it is at most 1.1. In standard LambdaCDM it is at least about the cosmic ratio Omega_m/Omega_b = (Omega_c h^2 + Omega_b h^2)/Omega_b h^2 = (0.1200+0.02237)/0.02237 ≈ 6.4, from Planck Collaboration 2020, A&A 641, A6 (arXiv:1807.06209), Table 2. Rotationally supported galaxies are measured to be baryon-poor relative to that cosmic value, with detected baryon fractions of about 0.4 down to below 0.01 of the cosmic value, giving halo-to-baryon ratios of roughly 16 to over 300: McGaugh, Schombert, de Blok & Zagursky 2010, ApJ 708, L14 (arXiv:0911.2700). The lower bound of 5 is set a little under the cosmic ratio to leave margin. Tidally stripped, dark-matter-deficient systems such as NGC1052-DF2 are not isolated flat-curve disks and are outside this range's scope."
+  }
+}

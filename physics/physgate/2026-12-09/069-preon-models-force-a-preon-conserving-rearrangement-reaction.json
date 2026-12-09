@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.12152e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 2.9e-20]},
+    "eta":    {"unit": "1/joule**2", "range": [3.2e-18, 1.0e13]}
+  },
+  "equations": [
+    {"name": "compositeness radius: a fermion with constituents has a spatial size set by the inverse binding/contact scale (Lean: radius > 0 iff card(content) >= 2)", "lhs": "r", "rhs": "hbar*c/Lambda"},
+    {"name": "contact-interaction strength of the preon-rearrangement (four-fermion) operator, Eichten-Lane-Peskin normalization g^2 = 4*pi", "lhs": "eta", "rhs": "4*pi/Lambda**2"}
+  ],
+  "derivations": [
+    {"claim": ["eta", "4*pi*r**2/(hbar*c)**2"], "eliminate": ["Lambda"]},
+    {"claim": ["r", "hbar*c*sqrt(eta/(4*pi))"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model: quarks and leptons are elementary pointlike fields, so the compositeness scale is infinite and the radius is exactly 0 (no contact term). See R.L. Workman et al. (Particle Data Group), Prog. Theor. Exp. Phys. 2022, 083C01, review 'Searches for Quark and Lepton Compositeness'; E. Eichten, K. Lane, M. Peskin, Phys. Rev. Lett. 50, 811 (1983) for the g^2=4*pi contact normalization. Lambda range: lower end 7 TeV = 1.12152e-6 J (LHC dimuon contact-interaction limit, CMS/ATLAS 2011-2012, PHENO2012 talk cited in hypothesis); upper end Planck energy 1.2209e19 GeV = 1.9561e9 J, which is a modelling assumption that compositeness is sub-Planckian. Current data cannot distinguish this prediction from 0: measured bounds are only r_e, r_q below roughly 1e-19 to 1e-20 m."
+  }
+}

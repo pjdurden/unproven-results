@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "G":          {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "H0":         {"unit": "1/second", "range": [2.13e-18, 2.42e-18]},
+    "Omega_m":    {"unit": "dimensionless", "range": [0.28, 0.34]},
+    "Omega_r":    {"unit": "dimensionless", "range": [7.0e-5, 1.0e-4]},
+    "z":          {"unit": "dimensionless", "range": [1089.0, 1091.0]},
+    "kappa":      {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "V":          {"unit": "dimensionless", "range": [1.0e223, 1.0e227]},
+    "rho_c0":     {"unit": "kilogram/meter**3", "range": [8.0e-27, 1.1e-26]},
+    "rho_amb":    {"unit": "kilogram/meter**3", "range": [3.0e-18, 7.0e-18]},
+    "alpha":      {"unit": "kilogram/meter**3", "range": [1.0e92, 1.0e98]},
+    "L":          {"unit": "kilogram/meter**3", "range": [1.0e92, 1.0e98]},
+    "delta_rhoL": {"unit": "kilogram/meter**3", "range": [3.0e-19, 7.0e-17]}
+  },
+  "equations": [
+    {"name": "critical density today (Friedmann)", "lhs": "rho_c0", "rhs": "3*H0**2/(8*pi*G)"},
+    {"name": "ambient (matter + radiation) density at recombination, FRW scaling", "lhs": "rho_amb", "rhs": "rho_c0*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)"},
+    {"name": "hypothesis clause (2): rms |alpha|/sqrt(V) within factor 10 of ambient density, written as kappa*rho_amb with kappa in [0.1,10]", "lhs": "alpha", "rhs": "kappa*rho_amb*sqrt(V)"},
+    {"name": "result: floor L = |alpha| (sigma = sign(alpha))", "lhs": "L", "rhs": "alpha"},
+    {"name": "Poisson rms of alpha*(N-V)/V, sd(N)=sqrt(V): rms dark-energy density = floor/sqrt(V)", "lhs": "delta_rhoL", "rhs": "L/sqrt(V)"}
+  ],
+  "derivations": [
+    {
+      "claim": ["delta_rhoL", "kappa*3*H0**2/(8*pi*G)*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)"],
+      "eliminate": ["rho_c0", "rho_amb", "alpha", "L", "delta_rhoL"]
+    }
+  ],
+  "prediction": {
+    "expr": "kappa*3*H0**2/(8*pi*G)*(Omega_m*(1+z)**3 + Omega_r*(1+z)**4)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0.0, 1.0e-26],
+    "source": "Typical size of the dark-energy density at recombination (z ~ 1090). Standard LCDM: rho_Lambda is constant and equals Omega_Lambda*3H0^2/(8 pi G) ~ 5.8e-27 kg/m^3 (Omega_Lambda = 0.6847 +/- 0.0073, H0 = 67.36 +/- 0.54 km/s/Mpc; Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209). For evolving dark energy w0waCDM fits (DESI DR2, Abdul-Karim et al. 2025, arXiv:2503.14738), the density at z ~ 1090 is even lower than today. The upper bound 1e-26 kg/m^3 covers both, plus the SH0ES-scale H0 range."
+  }
+}

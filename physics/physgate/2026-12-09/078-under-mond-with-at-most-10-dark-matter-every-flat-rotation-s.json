@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb": {"unit": "kilogram", "range": [2.983e30, 4.972e30]},
+    "Md": {"unit": "kilogram", "range": [0.0, 4.972e29]},
+    "f":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "v":  {"unit": "meter/second", "range": [370.0, 490.0]}
+  },
+  "equations": [
+    {"name": "deep_mond_asymptotic_orbit (v^4/q^2 = a0*G*(Mb+Md) with q -> 1, Result step 4-5)", "lhs": "v**4", "rhs": "a0*G*(Mb + Md)"},
+    {"name": "dark_matter_fraction (0 <= Md <= Mb/10 from Hypothesis)", "lhs": "Md", "rhs": "f*Mb"}
+  ],
+  "derivations": [
+    {"claim": ["v**4", "a0*G*Mb*(1 + f)"], "eliminate": ["Md"]}
+  ],
+  "prediction": {
+    "expr": "(a0*G*Mb*(1 + f))**(1/4)",
+    "unit": "meter/second",
+    "standard_range": [210.0, 334.0],
+    "source": "Isolated binary, total baryonic mass 1.5-2.5 M_sun (M_sun = 1.98841e30 kg, from IAU 2015 Resolution B3 GM_sun = 1.3271244e20 m^3 s^-2 and CODATA 2018 G = 6.67430(15)e-11), on a circular orbit at separation 2e4-3e4 AU (1 AU = 1.495978707e11 m, IAU 2012 B2), where the Newtonian acceleration is ~1.5e-11 to 7e-11 m/s^2, below a0. Standard physics (Newton/GR; the 1PN correction is ~1e-12 here and dark matter is negligible on binary scales) gives the Keplerian circular speed v = sqrt(G M / r), between 210.6 and 333.0 m/s across those ranges. Newtonian wide-binary expectation as in Banik et al. 2024, MNRAS 527, 4573 (arXiv:2311.03436). Caveat: the MOND interval assumes an isolated system with no external field, like the Lean World. For Solar-neighbourhood Gaia binaries, the Milky Way field (~1.9e-10 m/s^2 > a0) brings in the MOND external-field effect, which suppresses the boost. So this disjointness only holds for an isolated system, not for real local wide binaries."
+  }
+}

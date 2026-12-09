@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "eff":   {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [1.0e7, 8.6e11]},
+    "L_acc": {"unit": "kilogram*meter**2/second**3", "range": [3.828e23, 7.656e26]},
+    "m_E":   {"unit": "kilogram", "range": [3.0e22, 6.1e26]}
+  },
+  "equations": [
+    {"name": "accretion luminosity (Lacc = eff * acc * c^2)", "lhs": "L_acc", "rhs": "eff*acc*c**2"},
+    {"name": "Eddington mass of the accretion power (eddMass)", "lhs": "m_E", "rhs": "kappa*L_acc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["m_E", "kappa*eff*acc*c**2/(4*pi*G*c)"], "eliminate": ["L_acc"]},
+    {"claim": ["m_E*4*pi*G*c", "kappa*L_acc"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "kappa*L_acc/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [3.9e30, 1.0e33],
+    "source": "Predicted quantity is the smallest mass of the core black hole left at the end of the stellar phase. Here it is m >= kappa*L_acc/(4 pi G c) and m < M_star for a sunlike star. L_acc runs from 1e-3 to 2 L_sun (L_sun = 3.828e26 W, IAU 2015 Resolution B3). kappa runs from the electron-scattering value 0.2(1+X) cm^2/g, about 0.02-0.04 m^2/kg, up to 0.2 m^2/kg. Under standard physics, without primordial holes, a black hole inside or left by a star comes only from stellar collapse. It must be heavier than the maximum neutron-star mass: M_TOV ~ 2.16 (+0.17/-0.15) M_sun (Rezzolla, Most & Weih 2018, ApJL 852, L25), and at least 2.08 +/- 0.07 M_sun as measured for PSR J0740+6620 (Fonseca et al. 2021, ApJL 915, L12). That gives a lower bound near 2 M_sun = 3.9e30 kg. The upper bound, about 500 M_sun, is generous and covers direct collapse above the pair-instability gap (Woosley 2017, ApJ 836, 244). Caveat: the Result gives only a lower bound on the hole mass. The prediction differs from standard physics because the hole is sub-solar (m < M_star of about 1 M_sun) and sits inside a living star, not because of the size of m_E."
+  }
+}

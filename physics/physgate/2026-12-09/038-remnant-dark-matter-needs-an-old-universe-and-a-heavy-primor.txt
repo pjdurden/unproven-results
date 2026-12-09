@@ -1,0 +1,5 @@
+prediction interval: [2.235e-24, 1.80703e-8] kilogram/meter**3
+FAIL algebra: derivation 1 does not follow: n_rem = f*rho_DM/(k*m_P)
+FAIL algebra: derivation 2 does not follow: rho_init = f*rho_DM*r/k
+FAIL prediction [2.235e-24, 1.80703e-8] overlaps standard physics [0.0, 1e-07]: not testable against it
+PHYS GATE FAILED

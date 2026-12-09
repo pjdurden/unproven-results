@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1.2e2, 1.3e6]},
+    "t_c":  {"unit": "second", "range": [2.5e12, 2.6e18]}
+  },
+  "equations": [
+    {"name": "non-relativistic de Broglie wavelength, m = m_eV*eV/c^2", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"},
+    {"name": "coherence time: time for halo velocity to cross one wavelength", "lhs": "t_c", "rhs": "lam/v"}
+  ],
+  "derivations": [
+    {"claim": ["t_c", "m_eV*eV*lam**2/(2*pi*hbar*c**2)"], "eliminate": ["v", "t_c"]}
+  ],
+  "prediction": {
+    "expr": "m_eV*eV*lam**2/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [4e-23, 1.7e4],
+    "source": "Coherence time t_c = 2*pi*hbar/(m v^2) for standard (non-fuzzy) dark-matter candidates in the local halo. Mass span: from a QCD axion at 1e-12 eV (the Planck-scale-f_a end of the window; PDG 2024 Review of Particle Physics, 'Axions and Other Similar Particles', Navarro et al., Phys. Rev. D 110, 030001) up to WIMPs at 100 TeV (PDG 2024, 'Dark Matter' review). Speed span 150 to 300 km/s from the Standard Halo Model (Evans, O'Hare & McCabe, Phys. Rev. D 99, 023012 (2019), arXiv:1810.11468). The extremes are 1e14 eV at 300 km/s giving about 4.1e-23 s, and 1e-12 eV at 150 km/s giving about 1.65e4 s. Caveat: if the hypothesis is false, standard physics does not by itself rule out ultralight bosons between 1e-20 and 1e-12 eV. This range covers only the standard CDM and QCD-axion candidates."
+  }
+}

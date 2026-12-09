@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":     {"unit": "kelvin", "range": [2.72491, 2.72605]},
+    "dT_dip": {"unit": "kelvin", "range": [3.36109e-3, 3.36307e-3]},
+    "vCMB":   {"unit": "meter/second", "range": [369710, 369930]},
+    "vMat":   {"unit": "meter/second", "range": [1.0e5, 2.0e6]},
+    "D_N":    {"unit": "dimensionless", "range": [0.0125, 0.0185]},
+    "x":      {"unit": "dimensionless", "range": [1.6, 1.95]},
+    "alpha":  {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "K":      {"unit": "dimensionless", "range": [5.36, 6.68]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_prefactor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "ellis_baldwin_count_dipole (observer motion relative to matter frame)", "lhs": "D_N", "rhs": "K*vMat/c"},
+    {"name": "cmb_kinematic_dipole (observer motion relative to CMB frame)", "lhs": "dT_dip", "rhs": "T0*vCMB/c"}
+  ],
+  "derivations": [
+    {"claim": ["vMat", "D_N*c/(2 + x*(1 + alpha))"], "eliminate": ["K"]},
+    {"claim": ["vCMB", "c*dT_dip/T0"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "D_N*c/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [319820, 419820],
+    "source": "Predicted quantity: the observer's speed relative to the matter rest frame (|v_Mat|), taken from the quasar number-count dipole through the Ellis-Baldwin relation. Standard physics (cosmological principle holds) requires v_Mat = v_CMB = 369.82 +/- 0.11 km/s (Planck 2018 results I, A&A 641, A1 (2020); CMB dipole 3362.08 +/- 0.99 uK; T0 = 2.72548 +/- 0.00057 K, Fixsen 2009, ApJ 707, 916). The window is widened by +/-50 km/s to allow for the LambdaCDM large-scale bulk flow of matter at z~1 relative to the CMB, which has an rms of a few tens of km/s on Gpc scales. The D_N, x and alpha ranges come from CatWISE2020 quasars, Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826): measured D = 0.01554 against a kinematic expectation of about 0.0072, with x about 1.7 and alpha about 1.26. Caveat: the D_N range rests on a contested measurement. DESI 2026 (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess. If D_N is about 0.0072 instead, the prediction falls inside standard_range and the gate should fail."
+  }
+}

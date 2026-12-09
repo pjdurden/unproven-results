@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "Q": {"unit": "joule", "range": [0.0, 1.602176634e-8]},
+    "m": {"unit": "joule", "range": [1.460954e-8, 1.461021e-8]},
+    "M": {"unit": "joule", "range": [4.806530e-7, 1.602176634e-6]},
+    "r": {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "D_free": {"unit": "1/joule**2", "range": [2.0e15, 4.7e15]},
+    "D_pair": {"unit": "1/joule**2", "range": [2.0e15, 4.7e15]},
+    "delta": {"unit": "dimensionless", "range": [8.0e-5, 2.1e-3]}
+  },
+  "equations": [
+    {"name": "free light-pole Euclidean propagator (Z boson, m = m_Z = 91.1876(21) GeV, PDG 2024; Q = Euclidean momentum transfer 0..100 GeV)", "lhs": "D_free", "rhs": "1/(Q**2 + m**2)"},
+    {"name": "light pole plus Lee-Wick partner (mass M, residue r); M range 3-10 TeV: lower end from electroweak-precision bounds on LW gauge partners (Carone & Primulando, PRD 80, 055020 (2009); Underwood & Zwicky, PRD 79, 035016 (2009)), upper end is the naturalness reach if LW is to solve the hierarchy problem", "lhs": "D_pair", "rhs": "1/(Q**2 + m**2) + r/(Q**2 + M**2)"},
+    {"name": "Result: UV finiteness fixes the partner residue to exactly -1", "lhs": "r", "rhs": "-1"},
+    {"name": "fractional propagator deficit relative to the light pole alone", "lhs": "delta", "rhs": "1 - D_pair/D_free"}
+  ],
+  "derivations": [
+    {"claim": ["delta", "(Q**2 + m**2)/(Q**2 + M**2)"], "eliminate": ["D_pair", "D_free", "r"]}
+  ],
+  "prediction": {
+    "expr": "(Q**2 + m**2)/(Q**2 + M**2)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e300, 0.0],
+    "source": "Kallen-Lehmann spectral representation: G. Kallen, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); S. Weinberg, The Quantum Theory of Fields Vol. I, Sec. 10.7 (CUP 1995). With a positive-norm Hilbert space the spectral density is non-negative, so the Euclidean propagator is never smaller than its normalized single-particle pole term: D(Q^2) >= 1/(Q^2+m^2), so delta <= 0 (no finite lower bound). The Lee-Wick ghost (residue -1) gives delta > 0, about 8e-5 to 2e-3 for Q <= 100 GeV and M = 3-10 TeV. Caveats: this assumes positivity for the physical (gauge-invariant) Z channel, and the predicted size is below current Drell-Yan/electroweak precision for most of the M range."
+  }
+}

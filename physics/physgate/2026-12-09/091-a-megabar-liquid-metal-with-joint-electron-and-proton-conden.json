@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m_e":  {"unit": "kilogram", "range": [9.1093837015e-31, 9.1093837139e-31]},
+    "m_p":  {"unit": "kilogram", "range": [1.67262192369e-27, 1.67262192595e-27]},
+    "a_0":  {"unit": "meter", "range": [5.29177210544e-11, 5.29177210903e-11]},
+    "pi":   {"unit": "dimensionless", "range": [3.14159265, 3.14159266]},
+    "r_s":  {"unit": "dimensionless", "range": [1.0, 1.8]},
+    "n":    {"unit": "meter**-3", "range": [2.7e29, 1.62e30]},
+    "f_e":  {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "f_p":  {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "rho_e": {"unit": "meter**-3", "range": [2.7e26, 1.62e30]},
+    "rho_p": {"unit": "meter**-3", "range": [2.7e26, 1.62e30]},
+    "J_e":  {"unit": "joule/meter", "range": [3.3e-12, 2.1e-7]},
+    "J_p":  {"unit": "joule/meter", "range": [1.79e-15, 1.08e-10]},
+    "J_n":  {"unit": "joule/meter", "range": [1.79e-15, 1.08e-10]}
+  },
+  "equations": [
+    {"name": "electron (=proton) number density of metallic hydrogen from Wigner-Seitz radius r_s (Bohr units)", "lhs": "n", "rhs": "3/(4*pi*r_s**3*a_0**3)"},
+    {"name": "electron condensate density (superfluid fraction f_e of n)", "lhs": "rho_e", "rhs": "f_e*n"},
+    {"name": "proton condensate density (superfluid fraction f_p of n; charge neutrality n_p = n_e)", "lhs": "rho_p", "rhs": "f_p*n"},
+    {"name": "electron phase stiffness hbar^2 rho_e / m_e", "lhs": "J_e", "rhs": "hbar**2*rho_e/m_e"},
+    {"name": "proton phase stiffness hbar^2 rho_p / m_p", "lhs": "J_p", "rhs": "hbar**2*rho_p/m_p"},
+    {"name": "neutral (superfluid) mode stiffness of a two-component opposite-charge condensate: series combination (Babaev-Sudbo-Ashcroft)", "lhs": "J_n", "rhs": "J_e*J_p/(J_e + J_p)"}
+  ],
+  "derivations": [
+    {"claim": ["J_n", "hbar**2/(m_e/rho_e + m_p/rho_p)"], "eliminate": ["J_e", "J_p", "J_n"]},
+    {"claim": ["J_n", "hbar**2*n/(m_e/f_e + m_p/f_p)"], "eliminate": ["J_e", "J_p", "J_n", "rho_e", "rho_p"]},
+    {"claim": ["J_n", "hbar**2*(3/(4*pi*r_s**3*a_0**3))/(m_e/f_e + m_p/f_p)"], "eliminate": ["J_e", "J_p", "J_n", "rho_e", "rho_p", "n"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2/(m_e/(f_e*3/(4*pi*r_s**3*a_0**3)) + m_p/(f_p*3/(4*pi*r_s**3*a_0**3)))",
+    "unit": "joule/meter",
+    "standard_range": [0, 0],
+    "source": "Standard physics, i.e. no proton condensate: dense metallic hydrogen is a conventional single-component (electron) BCS superconductor with non-condensed protons (Ashcroft, Phys. Rev. Lett. 21, 1748 (1968); McMahon, Morales, Pierleoni & Ceperley, Rev. Mod. Phys. 84, 1607 (2012)). A single charged condensate's phase mode is absorbed by the gauge field (Anderson, Phys. Rev. 130, 439 (1963)), so it has no unscreened neutral superfluid mode and the neutral stiffness is exactly 0. A nonzero neutral-mode stiffness needs both electron and proton condensates (Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408). Constants: CODATA 2018/2022 (ranges span both). r_s from 1.0 to 1.8 covers the megabar metallic-fluid densities in McMahon et al. (2012)."
+  }
+}

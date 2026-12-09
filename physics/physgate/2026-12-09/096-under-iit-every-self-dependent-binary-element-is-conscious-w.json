@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "a":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "b":     {"unit": "dimensionless", "range": [0.0, 0.01]},
+    "c":     {"unit": "dimensionless", "range": [0.5, 0.505]},
+    "P_c":   {"unit": "dimensionless", "range": [0.990099, 1.0]},
+    "phi_e": {"unit": "dimensionless", "range": [0.683, 0.6932]},
+    "phi_c": {"unit": "dimensionless", "range": [0.6765, 0.6932]},
+    "Phi":   {"unit": "dimensionless", "range": [0.6765, 0.6932]},
+    "q":     {"unit": "dimensionless", "range": [0.6765, 0.6932]}
+  },
+  "equations": [
+    {"name": "cut mechanism: one-element directed cut replaces the self-input by uniform noise (causal marginalisation), c = (a+b)/2", "lhs": "c", "rhs": "(a + b)/2"},
+    {"name": "intact cause repertoire at the current ON state, uniform prior: p(x_{t-1}=ON | s=ON)", "lhs": "P_c", "rhs": "a/(a + b)"},
+    {"name": "effect-side intrinsic difference at the ON state (intact a vs cut c), in nats", "lhs": "phi_e", "rhs": "a*log(a/c)"},
+    {"name": "cause-side intrinsic difference at the ON state (cut cause repertoire is exactly 1/2), in nats", "lhs": "phi_c", "rhs": "P_c*log(2*P_c)"},
+    {"name": "Phi = min(phi_c, phi_e); with a = 1 and b >= 0, phi_c = phi_e/(1+b) <= phi_e, so the minimum is phi_c (one admissible cut, M = univ)", "lhs": "Phi", "rhs": "phi_c"},
+    {"name": "HYPOTHESIS (IIT, Tononi 2004): quantity of experience equals Phi", "lhs": "q", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["c", "(a + b)/2"], "eliminate": []},
+    {"claim": ["phi_e", "a*log(2*a/(a + b))"], "eliminate": ["c"]},
+    {"claim": ["phi_c", "(a/(a + b))*log(2*a/(a + b))"], "eliminate": ["P_c"]},
+    {"claim": ["q", "(a/(a + b))*log(2*a/(a + b))"], "eliminate": ["Phi", "phi_c", "P_c"]}
+  ],
+  "prediction": {
+    "expr": "(a/(a + b))*log(2*a/(a + b))",
+    "unit": "dimensionless",
+    "standard_range": [0.6765, 0.6932],
+    "source": "No physical constants enter this result: every symbol is a dimensionless probability or an information quantity in nats. Phi is a mathematical function of the transition probability matrix (Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465, 2023, doi:10.1371/journal.pcbi.1011465), so it takes the same value, (1/(1+b))ln(2/(1+b)) in [0.6765, ln 2] nats, whether the hypothesis is true or false. Standard physics has no observable for 'quantity of experience' and makes no prediction that IIT could contradict here. The hypothesis only adds the identification q = Phi, which no physical measurement can reach. The standard range therefore equals the predicted interval on purpose, and this gate SHOULD FAIL: the result is not a physically testable departure from standard physics. Empirical status: Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642:133-142 (2025), doi:10.1038/s41586-025-08888-1, PMID 40307561. It tests neural correlates, not Phi of single-element systems."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "S":     {"unit": "dimensionless", "range": [2.0714, 2.82843]},
+    "E1":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E2":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E3":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E4":    {"unit": "dimensionless", "range": [-1, 1]},
+    "D1":    {"unit": "dimensionless", "range": [0, 1]},
+    "D2":    {"unit": "dimensionless", "range": [0, 1]},
+    "D3":    {"unit": "dimensionless", "range": [0, 1]},
+    "D4":    {"unit": "dimensionless", "range": [0, 1]},
+    "delta": {"unit": "dimensionless", "range": [0.0119, 0.13807]}
+  },
+  "equations": [
+    {"name": "corrDis_ij: local determinism gives E(i,j) = 1 - 2 P_ij(D_ij)", "lhs": "E1", "rhs": "1 - 2*D1"},
+    {"name": "corrDis_ij': E(i,j') = 1 - 2 P_ij'(D_ij')", "lhs": "E2", "rhs": "1 - 2*D2"},
+    {"name": "corrDis_i'j: E(i',j) = 1 - 2 P_i'j(D_i'j)", "lhs": "E3", "rhs": "1 - 2*D3"},
+    {"name": "corrDis_i'j': E(i',j') = 1 - 2 P_i'j'(D_i'j')", "lhs": "E4", "rhs": "1 - 2*D4"},
+    {"name": "chsh: CHSH combination of actual correlations", "lhs": "S", "rhs": "E1 + E2 + E3 - E4"},
+    {"name": "gap: mean of the three setting-dependence gaps lower-bounded by subadditivity of D_i'j' within the union of D_ij, D_ij', D_i'j", "lhs": "delta", "rhs": "(D4 - D1 - D2 - D3)/3"}
+  ],
+  "derivations": [
+    {"claim": ["delta", "(S - 2)/6"], "eliminate": ["E1", "E2", "E3", "E4", "S", "delta"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Bell, Physics 1, 195 (1964) and Clauser-Horne-Shimony-Holt, PRL 23, 880 (1969): standard local-realist analysis assumes measurement independence rho(lambda|a,b) = rho(lambda), so every conditional-probability gap P(lambda in s | k,l) - P(lambda in s | k',l') is exactly 0; Hall, PRL 105, 250404 (2010) quantifies relaxing it. Cosmic Bell tests (Handsteiner et al., PRL 118, 060401 (2017); Rauch et al., PRL 121, 080403 (2018)) push any setting-hidden-variable correlation back 600 years and about 7.8 Gyr respectively. Measured S range: Storz et al., Nature 617, 265 (2023), loophole-free S = 2.0747 +/- 0.0033, up to the Tsirelson bound 2*sqrt(2) (Cirel'son, Lett. Math. Phys. 4, 93 (1980))."
+  }
+}

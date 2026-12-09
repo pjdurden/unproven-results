@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.2, 878.3]},
+    "B": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.13856e-3, 1.14000e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.71e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1214e-3, 1.1344e-3]},
+    "tau_beam": {"unit": "second", "range": [881.6, 891.8]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons: total width", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: dark branching fraction B of all decays", "lhs": "Gamma_dark", "rhs": "B*Gamma_tot"},
+    {"name": "dark decays emit no proton; the rest are proton-producing beta decays", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam method counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - B)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*B/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*B/(1 - B)",
+    "unit": "second",
+    "standard_range": [0.0, 0.004],
+    "source": "In the Standard Model every free-neutron decay yields a proton (n -> p e nu, plus radiative n -> p e nu gamma), so beam and bottle measure the same total width and tau_beam - tau_bottle = 0. The only proton-free SM channel the beam method misses is the two-body bound-state decay n -> H(1s,2s...) + anti-nu, with branching ratio about 3.9e-6 (Nemenov, Sov. J. Nucl. Phys. 31, 115 (1980); Faber et al., Phys. Rev. C 80, 035503 (2009)), so the shift is at most 3.9e-6 * 878 s ≈ 0.0035 s. tau_bottle range: UCNtau, Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), tau_n = 877.75 ± 0.28(stat) +0.22/-0.16(sys) s. B range: hypothesis 1/200 <= B < 3/200, per Fornal & Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

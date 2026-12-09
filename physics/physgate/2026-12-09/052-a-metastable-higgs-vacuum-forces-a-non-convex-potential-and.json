@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "n":   {"unit": "dimensionless", "range": [138, 140]},
+    "yr":  {"unit": "second", "range": [31556925.0, 31557600.0]},
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "tau": {"unit": "second", "range": [3.1556925e145, 3.15576e147]},
+    "L":   {"unit": "meter", "range": [9.4605e153, 9.4608e155]}
+  },
+  "equations": [
+    {"name": "vacuum lifetime as decade exponent (Gamma*c**3*tau**4 = 1 with Gamma ~ 1e-600 SI underflows a double, so tau is carried through n)", "lhs": "tau", "rhs": "yr*10**n"},
+    {"name": "past light-cone radius swept by a bubble wall moving at c over one lifetime", "lhs": "L", "rhs": "c*tau"}
+  ],
+  "derivations": [
+    {"claim": ["L", "c*yr*10**n"], "eliminate": ["tau"]}
+  ],
+  "prediction": {
+    "expr": "yr*10**n",
+    "unit": "second",
+    "standard_range": [4.351e17, 1.7976931348623157e308],
+    "source": "Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124: with current top mass, alpha_s and Higgs mass the SM lifetime (gravity included) is 10^139 yr, with a 95% CL range of 10^58 to 10^549 yr. Absolute stability (lifetime infinite) is excluded at about 3 sigma, and new physics below the Planck scale could make the vacuum stable (Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536). The lower bound is the age of the universe, 13.787 Gyr (Planck 2018 VI, A&A 641, A6, arXiv:1807.06209). The upper bound is the largest double and stands in for 'unbounded/stable', since JSON has no infinity. Honest outcome: the predicted interval [~3.2e145, ~3.2e147] s lies inside this range, so it is NOT disjoint and the gate should FAIL. Standard physics cannot currently rule this lifetime in or out. The Lean Result (a non-convex potential and a wall that keeps accelerating toward c) is a qualitative consequence that standard Coleman-De Luccia tunnelling already gives, so it has no separate number to test."
+  }
+}

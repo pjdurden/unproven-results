@@ -1,0 +1,6 @@
+prediction interval: [-0.01, 0.01] dimensionless
+FAIL algebra: derivation 1 does not follow: Q_ABC - Q_AB - Q_BC - Q_AC + Q_A + Q_B + Q_C = 0
+FAIL algebra: derivation 2 does not follow: I3 = d_ABC - d_AB - d_BC - d_AC + d_A + d_B + d_C
+FAIL algebra: derivation 3 does not follow: 7*eps = P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C
+FAIL prediction [-0.01, 0.01] overlaps standard physics [-0.001, 0.001]: not testable against it
+PHYS GATE FAILED

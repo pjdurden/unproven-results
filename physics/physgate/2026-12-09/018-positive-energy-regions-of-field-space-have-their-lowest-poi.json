@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "Mpl":    {"unit": "kilogram", "range": [4.340e-9, 4.342e-9]},
+    "V":      {"unit": "kilogram/(meter*second**2)", "range": [5.0e-10, 6.4e-10]},
+    "dVdphi": {"unit": "1/(meter*second**2)", "range": [1.1e-4, 9.0e-2]},
+    "c":      {"unit": "dimensionless", "range": [7.0e-4, 0.8]},
+    "eps":    {"unit": "dimensionless", "range": [2.0e-7, 0.33]},
+    "w":      {"unit": "dimensionless", "range": [-1.0, -0.77]}
+  },
+  "equations": [
+    {"name": "swampland de Sitter gradient bound (OOSV 2018), saturated: Mpl*|grad V|/V = c > 0, with the field phi measured in mass units", "lhs": "c", "rhs": "Mpl*dVdphi/V"},
+    {"name": "potential slow-roll parameter of the rolling dark-energy field", "lhs": "eps", "rhs": "(Mpl*dVdphi/V)**2/2"},
+    {"name": "slow-roll equation of state of a scalar field with dark energy dominating (from Klein-Gordon + Friedmann)", "lhs": "w", "rhs": "-1 + 2*eps/3"}
+  ],
+  "derivations": [
+    {"claim": ["w", "-1 + (Mpl*dVdphi/V)**2/3"], "eliminate": ["w", "eps"]},
+    {"claim": ["w", "-1 + c**2/3"], "eliminate": ["w", "eps", "c"]}
+  ],
+  "prediction": {
+    "expr": "-1 + (Mpl*dVdphi/V)**2/3",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, -1.0],
+    "source": "Standard range is the cosmological-constant (LambdaCDM) value w = -1 exactly, the baseline model in Planck 2018 VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209. Constants: reduced Planck mass sqrt(hbar*c/(8*pi*G)) = 4.341e-9 kg (CODATA 2018). Dark-energy density rho_Lambda*c^2 = Omega_Lambda*3*H0^2*c^2/(8*pi*G) is about 5.3e-10 J/m^3 for Omega_Lambda = 0.685 and H0 = 67.4 km/s/Mpc (Planck 2018). The upper end of 6.4e-10 J/m^3 allows H0 up to about 73 km/s/Mpc. The dVdphi range comes from c between 1e-3 and 0.6, the observational ceiling c < ~0.6 from Agrawal, Obied, Steinhardt, Vafa, PLB 784 (2018) 271, arXiv:1806.09718. The conjecture only requires c > 0, so the lower end is arbitrary and shrinking it pushes w as close to -1 as you like. Caveats: (1) w = -1 + c^2/3 is the slow-roll result when dark energy dominates; with matter present (Omega_m about 0.3), the 1+w0 of a real quintessence model is of the same order but not exactly c^2/3 (see arXiv:1806.09718). (2) 'Hypothesis false' does not force w = -1: standard physics also allows quintessence with w > -1. So the disjointness only shows that the conjecture rules out w = -1 exactly, not that it predicts something standard physics forbids. (3) The Lean Result (the minimum principle and the non-positive minimum for confining V) has no numerical content; this spec checks the 'dark energy must roll' consequence in the English hypothesis."
+  }
+}

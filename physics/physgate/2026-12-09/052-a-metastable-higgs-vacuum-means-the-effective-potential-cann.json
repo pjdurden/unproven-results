@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "g": {"unit": "dimensionless", "range": [-560, -552]},
+    "L": {"unit": "dimensionless", "range": [138, 140]}
+  },
+  "equations": [
+    {"name": "lifetime_definition_log10 (Gamma * tau^4 = 1 with g = log10(Gamma * c^3 * yr^4), Gamma in m^-3 s^-1, and L = log10(tau / 1 yr); log form used because tau^4 ~ 1e556 overflows IEEE doubles)", "lhs": "4*L + g", "rhs": "0"},
+    {"name": "hypothesis_lifetime_window (tau = 10^139 yr to within one order of magnitude, as in the Lean Hypothesis)", "lhs": "L", "rhs": "-g/4"}
+  ],
+  "derivations": [
+    {"claim": ["L", "-g/4"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "-g/4",
+    "unit": "dimensionless",
+    "standard_range": [102, 321],
+    "source": "Andreassen, Frost, Schwartz, 'Scale Invariant Instantons and the Complete Lifetime of the Standard Model', Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124: SM vacuum lifetime 10^(161 +160 -59) yr, so log10(tau/yr) is between about 102 and 321 given the uncertainties in m_t, alpha_s and m_h. The 10^139 yr figure in the hypothesis is the older Buttazzo et al. 2013 (arXiv:1307.3536) estimate. NOTE: this prediction is itself the standard-physics result, and no number tells metastable apart from stable. The Lean Result (non-convexity of V) is a qualitative statement with no measurable quantity. The predicted interval [138,140] lies inside standard_range, so this gate is expected to FAIL honestly."
+  }
+}

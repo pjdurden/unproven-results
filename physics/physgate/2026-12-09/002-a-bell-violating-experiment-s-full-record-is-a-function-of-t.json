@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "phi": {"unit": "radian", "range": [0.92729521, 0.92729522]},
+    "E00": {"unit": "dimensionless", "range": [-1, 1]},
+    "E01": {"unit": "dimensionless", "range": [-1, 1]},
+    "E10": {"unit": "dimensionless", "range": [-1, 1]},
+    "E11": {"unit": "dimensionless", "range": [-1, 1]},
+    "S":   {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "corr_A0_B0: Phi+ state, A0 = Z, B0 = cos(phi) Z + sin(phi) X (cos(phi)=3/5 as in Lean oB 0)", "lhs": "E00", "rhs": "cos(0 - phi)"},
+    {"name": "corr_A0_B1: B1 = cos(phi) Z - sin(phi) X (Lean oB 1)", "lhs": "E01", "rhs": "cos(0 + phi)"},
+    {"name": "corr_A1_B0: A1 = X (Lean oA 1)", "lhs": "E10", "rhs": "cos(pi/2 - phi)"},
+    {"name": "corr_A1_B1", "lhs": "E11", "rhs": "cos(pi/2 + phi)"},
+    {"name": "CHSH combination used in BellViolation (i=0,i'=1,j=0,j'=1)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*cos(phi) + 2*sin(phi)"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "2*cos(phi) + 2*sin(phi)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980), doi:10.1007/BF00417500. Experimental CHSH values inside it: Handsteiner et al., 'Cosmic Bell Test', Phys. Rev. Lett. 118, 060401 (2017), arXiv:1611.06985. The superdeterministic model reproduces quantum statistics by construction (Hossenfelder & Palmer, Front. Phys. 8:139 (2020), arXiv:1912.06462; Lean QuantumStatistics), so its S = 14/5 = 2.8 is expected to fall INSIDE this range. The disjointness check should FAIL: the hypothesis predicts no observable number that differs from standard QM."
+  }
+}

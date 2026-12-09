@@ -1,0 +1,29 @@
+{
+  "notes": "Honest verdict: this spec should FAIL the disjointness gate. The Result is an algebraic statement about the nonperturbative inner product: overlaps of closed-universe preparations are real and symmetric. It names no measurable quantity and contains no physical constant (no G, hbar, c, k_B), so every symbol here is a dimensionless normalized overlap. Under the hypothesis the predicted Im<a|b> is exactly 0. Standard quantum mechanics (the hypothesis false, i.e. the perturbative or ordinary Hilbert space) allows any Im<a|b> in [-1, 1] for normalized states. 0 lies inside that range, so the prediction cannot be told apart from standard physics. This matches the stated status: currently untestable. The equations and derivation encode Result steps 3-5. The Cauchy-Schwarz inequality (step 2) is written as an equality with a slack s = Re det(complex Gram) >= 0, and the range of s is pinned to [0, 0] because under the hypothesis the derivation forces s = -ImG**2 <= 0. Symbols: Gaa = G(a,a), Gbb = G(b,b), ReG = Re G(a,b), ImG = Im G(a,b), ReGba / ImGba = parts of G(b,a). States are normalized so that Gaa = Gbb = 1.",
+  "symbols": {
+    "Gaa":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReG":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImG":   {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "ReGba": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGba": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "s":     {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "hermitian_re (positivity => Gram Hermitian, step 1)", "lhs": "ReGba", "rhs": "ReG"},
+    {"name": "hermitian_im (positivity => Gram Hermitian, step 1)", "lhs": "ImGba", "rhs": "-ImG"},
+    {"name": "real_rank_le_1 (clause iii: real 2x2 Gram determinant vanishes, step 3)", "lhs": "Gaa*Gbb - ReG**2", "rhs": "0"},
+    {"name": "cauchy_schwarz (complex 2x2 Gram determinant = s, with s >= 0, step 2)", "lhs": "Gaa*Gbb - ReG**2 - ImG**2", "rhs": "s"}
+  ],
+  "derivations": [
+    {"claim": ["ImG**2", "-s"], "eliminate": ["Gaa"]},
+    {"claim": ["ReGba", "ReG"], "eliminate": ["ImGba"]},
+    {"claim": ["ImGba", "-ImG"], "eliminate": ["ReGba"]}
+  ],
+  "prediction": {
+    "expr": "ImG",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Standard QM: <b|a> = <a|b>* (complex in general) and the Schwarz inequality |<a|b>|^2 <= <a|a><b|b>, so for normalized states -1 <= Im<a|b> <= 1. See J. J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge Univ. Press, 2020), Sec. 1.2 (inner product postulate) and Sec. 1.4 (Schwarz inequality). Hypothesis context: D. Harlow, M. Usatyuk, Y. Zhao, arXiv:2501.02359 (2025)."
+  }
+}

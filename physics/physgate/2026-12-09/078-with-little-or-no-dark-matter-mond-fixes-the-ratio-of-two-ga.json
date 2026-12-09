@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":   {"unit": "kilogram", "range": [2.0e37, 1.0e42]},
+    "N":   {"unit": "kilogram", "range": [2.0e37, 1.0e42]},
+    "Mdi": {"unit": "kilogram", "range": [0.0, 1.0e41]},
+    "Mdj": {"unit": "kilogram", "range": [0.0, 1.0e41]},
+    "V":   {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "U":   {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "f_i": {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "f_j": {"unit": "dimensionless", "range": [0.0, 0.1]}
+  },
+  "equations": [
+    {"name": "deep_MOND_flat_speed_galaxy_i (limit of v^4 = q^2 a0 G (Mb+Md), q->1)", "lhs": "V**4", "rhs": "a0*G*(M + Mdi)"},
+    {"name": "deep_MOND_flat_speed_galaxy_j (limit of v^4 = q^2 a0 G (Mb+Md), q->1)", "lhs": "U**4", "rhs": "a0*G*(N + Mdj)"},
+    {"name": "dark_mass_cap_galaxy_i (Md = f Mb, 0 <= f <= 0.1)", "lhs": "Mdi", "rhs": "f_i*M"},
+    {"name": "dark_mass_cap_galaxy_j (Md = f Mb, 0 <= f <= 0.1)", "lhs": "Mdj", "rhs": "f_j*N"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "a0*G*M*(1 + f_i)"], "eliminate": ["Mdi"]},
+    {"claim": ["U**4", "a0*G*N*(1 + f_j)"], "eliminate": ["Mdj"]},
+    {"claim": ["V**4*N/(U**4*M)", "(1 + f_i)/(1 + f_j)"], "eliminate": ["Mdi", "Mdj"]}
+  ],
+  "prediction": {
+    "expr": "(1 + f_i)/(1 + f_j)",
+    "unit": "dimensionless",
+    "standard_range": [0.38, 2.6],
+    "source": "Quantity: R = (V/U)^4 / (M/N), the ratio of flat-speed^4 to baryonic mass for two galaxies, i.e. how far the baryonic Tully-Fisher relation (BTFR) scatters between galaxies. Under the hypothesis R is in [1/1.1, 1.1], about +/-0.04 dex. Standard range: in LambdaCDM, galaxy-halo models predict an intrinsic BTFR scatter of about 0.15-0.2 dex in log Mb at fixed V_flat (Desmond 2017, MNRAS 472, L35, 'The scatter, residual correlations and curvature of the SPARC baryonic Tully-Fisher relation'; see also Di Cintio & Lelli 2016, MNRAS 456, L127). For a pair of galaxies with 0.15 dex each, the difference has sigma = 0.21 dex, so the 2-sigma range is 10^(+/-0.42), which is [0.38, 2.6]. With Newtonian dynamics and halos left free (the Lean wTwo counterexample), R can be any value in (0, inf). HONEST CAVEAT: every standard range contains R = 1, so it overlaps the predicted interval [0.909, 1.1], and this gate SHOULD FAIL the disjointness test. The hypothesis does not move the BTFR's central value away from standard physics. What it adds is an upper bound on scatter, and an interval-disjointness test cannot show that. Observed SPARC scatter is about 0.10 dex (Lelli, McGaugh & Schombert 2019, MNRAS 484, 3267), including measurement errors."
+  }
+}

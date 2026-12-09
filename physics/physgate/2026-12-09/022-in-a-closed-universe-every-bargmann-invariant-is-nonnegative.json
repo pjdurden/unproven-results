@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "theta_xy": {"unit": "radian", "range": [-3.141592653589793, 3.141592653589793]},
+    "theta_yz": {"unit": "radian", "range": [-3.141592653589793, 3.141592653589793]},
+    "theta_xz": {"unit": "radian", "range": [-3.141592653589793, 3.141592653589793]},
+    "theta_zx": {"unit": "radian", "range": [-3.141592653589793, 3.141592653589793]},
+    "theta_yy": {"unit": "radian", "range": [0.0, 0.0]},
+    "Phi":      {"unit": "radian", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "hypothesis_rank1_nonprincipal_minor_phase: arg[G(x,y)G(y,z)] = arg[G(x,z)G(y,y)] (rows (x,y), cols (y,z) minor vanishes)", "lhs": "theta_xy + theta_yz", "rhs": "theta_xz + theta_yy"},
+    {"name": "psd_diagonal_real_nonnegative: arg G(y,y) = 0", "lhs": "theta_yy", "rhs": "0"},
+    {"name": "hermiticity_of_inner_product: arg G(z,x) = -arg G(x,z)", "lhs": "theta_zx", "rhs": "-theta_xz"},
+    {"name": "pancharatnam_berry_phase_of_3_loop: Phi = arg[G(x,y)G(y,z)G(z,x)]", "lhs": "Phi", "rhs": "theta_xy + theta_yz + theta_zx"}
+  ],
+  "derivations": [
+    {"claim": ["theta_xy + theta_yz + theta_zx", "theta_xz + theta_yy - theta_xz"], "eliminate": ["theta_xy", "theta_zx"]},
+    {"claim": ["Phi", "0"], "eliminate": ["Phi", "theta_xy", "theta_zx", "theta_yy"]}
+  ],
+  "prediction": {
+    "expr": "Phi",
+    "unit": "radian",
+    "standard_range": [-3.141592653589793, 3.141592653589793],
+    "source": "Pancharatnam, Proc. Indian Acad. Sci. A 44, 247 (1956); Bargmann, J. Math. Phys. 5, 862 (1964); Samuel & Bhandari, Phys. Rev. Lett. 60, 2339 (1988): the Bargmann-invariant (Pancharatnam-Berry) phase of a loop of states in a generic Hilbert space can be any value in (-pi, pi]. HONESTY NOTE: standard physics also allows Phi = 0 for some loops, so the predicted interval [0,0] is NOT disjoint from standard_range. The result is a universal constraint (every loop has Phi = 0, and the hypothesis also forces Delta >= 0, which rules out Phi = pi). It is not a single number that standard physics forbids, so this gate should FAIL by design. The phase relation also holds only mod 2*pi, which these linear equations ignore."
+  }
+}

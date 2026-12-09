@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "f":   {"unit": "dimensionless", "range": [0.5, 20]},
+    "M":   {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R":   {"unit": "meter", "range": [0, 0.17694]}
+  },
+  "equations": [
+    {"name": "few_earth_masses (FewEarthMasses: M_E/2 <= M <= 20 M_E)", "lhs": "M", "rhs": "f*M_E"},
+    {"name": "is_black_hole (IsBlackHole, saturated: body radius equals its Schwarzschild radius, the largest radius the hypothesis allows)", "lhs": "R", "rhs": "2*G*M/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["R", "2*G*f*M_E/c**2"], "eliminate": ["M"]}
+  ],
+  "prediction": {
+    "expr": "2*G*f*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 5.0e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of 0.5-20 Earth masses. Its physical radius then follows the empirical mass-radius relation for that mass range, roughly 0.8-4.5 Earth radii (about 5e6 to 2.9e7 m). The range given here is widened to cover the scatter in that relation. Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614), 'Probabilistic Forecasting of the Masses and Radii of Other Worlds'. Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103), 'The Planet Nine Hypothesis', sec. 7: R ~ 2-4 Earth radii for m ~ 5-10 Earth masses. Note: the Lean Result itself (negative third-body power during capture) is a sign condition, not a number, so the gated quantity is the body's maximum radius under the hypothesis, about 4.4e-3 to 0.18 m."
+  }
+}

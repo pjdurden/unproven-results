@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: rho_L_rms = f*(pi**2/30)*g_star*(k_B*T)**4/(hbar*c)**3
+FAIL algebra: derivation 2 does not follow: alpha**2/(V*rho_M**2) = f**2
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

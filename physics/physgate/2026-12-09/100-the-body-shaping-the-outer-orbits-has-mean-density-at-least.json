@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "pi":  {"unit": "dimensionless", "range": [3.14159265, 3.14159266]},
+    "m":   {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "r":   {"unit": "meter", "range": [0.1772, 0.1776]},
+    "rho": {"unit": "kilogram/meter**3", "range": [5.0e27, 5.2e27]}
+  },
+  "equations": [
+    {"name": "black_hole_boundary_schwarzschild_radius", "lhs": "r", "rhs": "2*G*m/c**2"},
+    {"name": "mean_density_of_body", "lhs": "rho", "rhs": "m/((4/3)*pi*r**3)"},
+    {"name": "upper_mass_cap_20_earth_masses", "lhs": "m", "rhs": "20*M_E"}
+  ],
+  "derivations": [
+    {"claim": ["rho", "3*c**6/(32*pi*G**3*m**2)"], "eliminate": ["r"]},
+    {"claim": ["rho", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["r", "m"]}
+  ],
+  "prediction": {
+    "expr": "3*c**6/(12800*pi*G**3*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [1.0e2, 2.0e18],
+    "source": "If the hypothesis is false, the perturber is an ordinary body of a few Earth masses. Planet Nine's mass is 5-10 M_E (Batygin et al. 2019, Phys. Rep. 805, 1, arXiv:1902.10103). Compressed rocky or iron planets in that mass range have mean densities of about 1e3 to 3e4 kg/m^3 (Zeng, Sasselov & Jacobsen 2016, ApJ 819, 127). The densest matter known outside a black hole, neutron-star cores, stays below about 2e18 kg/m^3 (Ozel & Freire 2016, ARA&A 54, 401). That gives an upper limit of 2e18 kg/m^3 for any object that is not a black hole."
+  }
+}

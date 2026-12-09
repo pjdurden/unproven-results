@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "E":   {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire: deterministic latch/inverter gives its actual successor (or predecessor) probability 1", "lhs": "P", "rhs": "1"},
+    {"name": "cut repertoire: severing the only self-loop replaces the input with uniform noise over 2 states", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic difference at the maximising state, which is phi for the only admissible cut and so is Phi (nats)", "lhs": "Phi", "rhs": "P*log(P/Q)"},
+    {"name": "hypothesis (IIT): quantity of experience equals Phi", "lhs": "E", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["Phi", "P", "Q"]},
+    {"claim": ["E", "log(2)"], "eliminate": ["E", "Phi", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "P*log(P/Q)",
+    "unit": "dimensionless",
+    "standard_range": [0.693147, 0.693148],
+    "source": "This value comes from information theory alone. Phi for a one-bit deterministic latch or inverter works out to ln 2 nats, and it does so without assuming the hypothesis. The intact repertoire is P=1 and the cut repertoire is Q=1/2, so the intrinsic difference is 1*ln(1/(1/2)) = ln 2. See Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465, and Shannon C.E., Bell Syst. Tech. J. 27:379 (1948). The hypothesis adds only the identification E = Phi. E is a quantity of experience, and it has no SI observable and no measurement protocol. In the Lean model it is a free field (world wNo sets it to 0 while the physics stays the same). So no standard-physics range for E can honestly be made disjoint from ln 2. The overlap is intentional, and the gate is expected to FAIL: this result predicts nothing physical that differs from standard physics."
+  }
+}

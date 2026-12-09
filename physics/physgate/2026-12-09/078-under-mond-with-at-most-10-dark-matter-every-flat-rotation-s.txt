@@ -1,0 +1,3 @@
+prediction interval: [375.632, 483.734] meter/second
+FAIL algebra: derivation 1 does not follow: v**4 = a0*G*Mb*(1 + f)
+PHYS GATE FAILED

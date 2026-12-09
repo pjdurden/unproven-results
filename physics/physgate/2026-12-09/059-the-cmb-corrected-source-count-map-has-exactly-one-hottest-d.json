@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":      {"unit": "kelvin", "range": [2.72491, 2.72605]},
+    "dT":      {"unit": "kelvin", "range": [3.36109e-3, 3.36307e-3]},
+    "vCMB":    {"unit": "meter/second", "range": [369710, 369930]},
+    "vMat":    {"unit": "meter/second", "range": [700000, 900000]},
+    "x":       {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha":   {"unit": "dimensionless", "range": [1.2, 1.3]},
+    "A":       {"unit": "dimensionless", "range": [5.63, 6.025]},
+    "D_count": {"unit": "dimensionless", "range": [0.0131, 0.0181]},
+    "R0":      {"unit": "dimensionless", "range": [0.0, 0.0115]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_amplification", "lhs": "A", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "cmb_kinematic_dipole", "lhs": "dT", "rhs": "T0*vCMB/c"},
+    {"name": "count_dipole_matter_frame", "lhs": "D_count", "rhs": "A*vMat/c"},
+    {"name": "cross_residual_along_axis", "lhs": "R0", "rhs": "D_count - A*dT/T0"}
+  ],
+  "derivations": [
+    {"claim": ["R0", "(2 + x*(1 + alpha))*(vMat - vCMB)/c"], "eliminate": ["D_count", "dT", "A"]},
+    {"claim": ["D_count - (2 + x*(1 + alpha))*dT/T0", "(2 + x*(1 + alpha))*(vMat - vCMB)/c"], "eliminate": ["A", "dT", "D_count"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0055, 0.0090],
+    "source": "Standard range: the kinematic count dipole D = [2 + x(1+alpha)] v_CMB/c (Ellis & Baldwin 1984, MNRAS 206, 377) with v_CMB = 369.82 +/- 0.11 km/s (Planck 2018 I, A&A 641, A1, arXiv:1807.06205), and the CatWISE2020 quasar values x ~ 1.7, alpha ~ 1.26. That gives D_kin ~ 0.0072, the value quoted by Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826). The range is widened by about 1 sigma for shot noise and clustering (sigma_D ~ 0.0017). Hypothesis side: v_Mat = 700-900 km/s is what Secrest et al.'s measured D = 0.01554 implies, i.e. v_Mat ~ 800 km/s. CAVEAT: this range comes from the contested measurement itself, not from the hypothesis alone (the hypothesis only says v_Mat != v_CMB). The DESI 2026 result (arXiv:2510.23769) finds no significant excess. The scalar residual equation assumes the matter and CMB dipoles are collinear; Secrest et al. find them about 28 degrees apart."
+  }
+}

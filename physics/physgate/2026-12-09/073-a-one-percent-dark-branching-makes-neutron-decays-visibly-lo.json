@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "b": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.5]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1370e-3, 1.1403e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.711e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1199e-3, 1.1346e-3]},
+    "tau_beam": {"unit": "second", "range": [881.4, 893.0]},
+    "Gamma_loss_min": {"unit": "1/second", "range": [5.68e-6, 1.711e-5]}
+  },
+  "equations": [
+    {"name": "bottle lifetime counts surviving neutrons: total rate", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: dark branching fraction b (0.5% to 1.5%)", "lhs": "Gamma_dark", "rhs": "b*Gamma_tot"},
+    {"name": "proton-emitting rate is the non-dark remainder", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam lifetime counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "light_baryon + energy conservation: every dark decay has visible baryon number <= 0, so the minimal visible baryon-loss rate equals the dark rate", "lhs": "Gamma_loss_min", "rhs": "Gamma_dark"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_dark", "b/tau_bottle"], "eliminate": ["Gamma_tot"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["Gamma_p", "Gamma_tot", "Gamma_dark"]},
+    {"claim": ["Gamma_loss_min", "b/tau_bottle"], "eliminate": ["Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "b/tau_bottle",
+    "unit": "1/second",
+    "standard_range": [0.0, 5.5e-38],
+    "source": "Standard physics conserves baryon number in neutron decay. Every observed free-neutron decay is n -> p e- anti-nu_e (PDG 2024, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01 and 2024 update). The tightest experimental limit on a neutron vanishing with no visible baryon is KamLAND, n -> invisible, tau > 5.8e29 yr (T. Araki et al., Phys. Rev. Lett. 96, 101802 (2006)), which gives Gamma < 1/(5.8e29 * 3.156e7 s) = 5.5e-38 s^-1. The prediction is a lower bound on the visible baryon-loss rate (Result: Gamma_tot <= 200 * Gamma_loss). It uses tau_bottle = 877.75 +/- 0.28 s (UCNtau, F.M. Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)) and PDG 878.4 +/- 0.5 s, widened to 877.0-879.5 s. Caveat: the KamLAND limit is for bound neutrons, where Fornal-Grinstein dark channels are kinematically forbidden. For free neutrons the comparison rests on Standard Model baryon-number conservation, not on a direct free-neutron measurement."
+  }
+}

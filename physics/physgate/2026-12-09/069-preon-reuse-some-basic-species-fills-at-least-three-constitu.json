@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "n_f":     {"unit": "dimensionless", "range": [12, 12]},
+    "k":       {"unit": "dimensionless", "range": [2, 3]},
+    "S":       {"unit": "dimensionless", "range": [1, 11]},
+    "N_slots": {"unit": "dimensionless", "range": [24, 36]},
+    "N_avg":   {"unit": "dimensionless", "range": [2.1818181818, 36]}
+  },
+  "equations": [
+    {"name": "total_constituent_slots (n_f = 3 generations x 4 types; k = minimum constituents per fermion, >= 2 under the hypothesis)", "lhs": "N_slots", "rhs": "n_f*k"},
+    {"name": "average_occupancy_per_used_species (S = number of basic species used, < 12 under the hypothesis; max_b N_b >= N_avg by pigeonhole)", "lhs": "N_avg", "rhs": "N_slots/S"}
+  ],
+  "derivations": [
+    {"claim": ["N_avg", "n_f*k/S"], "eliminate": ["N_slots"]}
+  ],
+  "prediction": {
+    "expr": "n_f*k/S",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "Standard Model fermion content: 3 generations x (up quark, down quark, charged lepton, neutrino), each its own pointlike field, so every species occurs exactly once (N_b = 1). See Particle Data Group, S. Navas et al., 'Review of Particle Physics', Phys. Rev. D 110, 030001 (2024), Standard Model review and the 'Searches for Quark and Lepton Compositeness' review (no compositeness seen; contact-interaction scales above ~10-30 TeV). NOTE: this is a lower bound from counting inside the model (max_b N_b >= 24/11, so >= 3 for integer counts). It is not a measurable physical quantity, and passing this gate does not count as experimental evidence."
+  }
+}

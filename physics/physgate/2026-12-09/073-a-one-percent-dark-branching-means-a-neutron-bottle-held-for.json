@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [876.5, 880.0]},
+    "tau_beam": {"unit": "second", "range": [880.5, 893.5]},
+    "B": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1363e-3, 1.1410e-3]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1193e-3, 1.1353e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.712e-5]},
+    "S": {"unit": "dimensionless", "range": [0.3623, 0.3661]}
+  },
+  "equations": [
+    {"name": "bottle lifetime counts all disappearances", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam lifetime counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "channel split: every open channel is proton-emitting or dark (total_split)", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction B in [1/200, 3/200)", "lhs": "Gamma_dark", "rhs": "B*Gamma_tot"},
+    {"name": "bottle survival after one beam lifetime", "lhs": "S", "rhs": "exp(-tau_beam/tau_bottle)"}
+  ],
+  "derivations": [
+    {"claim": ["tau_beam/tau_bottle", "1/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam", "S"]},
+    {"claim": ["S", "exp(-1/(1 - B))"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam", "S"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*B/(1 - B)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam", "S"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*B/(1 - B)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "With no dark decays, every Standard Model neutron decay channel (n -> p e nu-bar, including radiative n -> p e nu-bar gamma) emits a free proton. The only exception is bound-state beta decay to a neutral hydrogen atom, which the proton counter misses. Its branching ratio is about 4e-6 (L. L. Nemenov, Sov. J. Nucl. Phys. 31, 115 (1980); M. Faber et al., Phys. Rev. C 80, 035503 (2009)). So tau_beam - tau_bottle = tau_bottle*4e-6, about 3.5e-3 s, which lies inside [0, 0.01] s. The tau_bottle range [876.5, 880.0] s covers the PDG 2024 neutron mean life, 878.4 +/- 0.5 s (S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)), and UCNtau, 877.75 +0.28/-0.16 s (F. M. Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021))."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [4.0e11, 6.0e11]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kB":    {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "pi":    {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589794]},
+    "beta":  {"unit": "dimensionless", "range": [1.30, 1.70]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [5.0e16, 1.5e17]},
+    "S_rad": {"unit": "joule/kelvin", "range": [6.0e16, 2.6e17]}
+  },
+  "equations": [
+    {
+      "name": "bekenstein_hawking_entropy (known physics; S_BH of a Schwarzschild hole of initial mass M)",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*kB/(hbar*c)"
+    },
+    {
+      "name": "hypothesis: evaporation is non-unitary, so the final radiation keeps the full thermal entropy and has no purifying correlations. Its fine-grained entropy S_rad = beta*S_BH, where beta is the ratio of emitted-radiation entropy to the hole's entropy over its whole lifetime (Zurek 1982: 4/3; Page 1983: ~1.48 for massless emission from a nonrotating hole)",
+      "lhs": "S_rad",
+      "rhs": "beta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad/kB", "beta*4*pi*G*M**2/(hbar*c)"],
+      "eliminate": ["S_rad", "S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "beta*4*pi*G*M**2/(hbar*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Under unitary evolution (hypothesis false), the radiation left after complete evaporation of a hole formed from a pure state is itself pure, so its fine-grained von Neumann entropy S_rad/kB = 0 (the end of the Page curve): D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. The hypothesis's value of the entropy ratio comes from W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982) and D. N. Page, Phys. Rev. Lett. 50, 1013 (1983). The mass range is the initial mass of primordial black holes evaporating now, M* ~ 5.1e11 kg: B. J. Carr et al., Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297. Caveats: (1) The [0,0] range assumes complete evaporation. Remnant scenarios keep unitarity even though the radiation alone is mixed. (2) Measuring this would require full quantum tomography of all the Hawking quanta, which is not possible in practice. The gap between ~1e40 and 0 is real in principle but cannot be tested in practice, consistent with the hypothesis's stated status of 'currently untestable'."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "n":       {"unit": "dimensionless", "range": [2, 1e308]},
+    "P_final": {"unit": "dimensionless", "range": [1e-308, 0.5]},
+    "P_init":  {"unit": "dimensionless", "range": [1, 1]}
+  },
+  "equations": [
+    {"name": "purity of the normalised pure infalling state |psi><psi|", "lhs": "P_init", "rhs": "1"},
+    {"name": "Hawking-type evaporation sends the pure state to the maximally mixed state I/n on the n-dimensional asymptotic space (the depolarising witness in the Lean model)", "lhs": "P_final", "rhs": "1/n"}
+  ],
+  "derivations": [
+    {"claim": ["n*P_final", "1"], "eliminate": ["P_final"]},
+    {"claim": ["P_init - P_final", "1 - 1/n"], "eliminate": ["P_init", "P_final"]}
+  ],
+  "prediction": {
+    "expr": "n",
+    "unit": "dimensionless",
+    "standard_range": [1, 1e308],
+    "source": "S. W. Hawking, 'Breakdown of predictability in gravitational collapse', Phys. Rev. D 14, 2460 (1976); W. G. Unruh and R. M. Wald, 'Information loss', Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140. NOTE: the Result (dim of asymptotic Hilbert space >= 2) is a pure consistency constraint with no measurable signature. Standard unitary physics allows any dimension >= 1, and the real asymptotic Fock space is infinite-dimensional in both cases. The prediction interval [2, 1e308] therefore overlaps standard_range, and the gate SHOULD FAIL. No honest disjoint observable follows from this Result."
+  }
+}

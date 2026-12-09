@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.0e11, 1.0e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "f":     {"unit": "dimensionless", "range": [1.3, 1.7]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [3.0e15, 4.0e17]},
+    "S_rad": {"unit": "joule/kelvin", "range": [3.9e15, 6.8e17]}
+  },
+  "equations": [
+    {"name": "Bekenstein-Hawking entropy of the initial black hole (Hawking 1975, CMP 43, 199)", "lhs": "S_BH", "rhs": "4*pi*G*M**2*k_B/(hbar*c)"},
+    {"name": "Hypothesis (non-unitary, semiclassical Hawking evaporation): fine-grained entropy of the final radiation is the thermal entropy emitted, f*S_BH with f ~ 4/3 to 1.6 (Zurek 1982 PRL 49, 1683; Page 1983 PRL 50, 1013)", "lhs": "S_rad", "rhs": "f*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_rad", "4*pi*f*G*M**2*k_B/(hbar*c)"], "eliminate": ["S_BH"]}
+  ],
+  "prediction": {
+    "expr": "4*pi*f*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Unitary evaporation (hypothesis false): a pure infalling state gives a pure final radiation state, so its fine-grained von Neumann entropy returns to 0 after complete evaporation (Page curve). D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. CAVEAT: this is the fine-grained entropy of the whole radiation state. It cannot be measured in practice, and no black hole has been seen to evaporate. The number is a formal discriminator, not an observable. The Lean Result (no positive exact decoder exists) is a no-go theorem and adds no number of its own beyond this."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.027, 0.25]},
+    "L":     {"unit": "watt", "range": [1.9e26, 7.7e26]},
+    "Lnuc":  {"unit": "watt", "range": [0, 7.7e26]},
+    "Lgrav": {"unit": "watt", "range": [-7.7e24, 7.7e24]},
+    "Lacc":  {"unit": "watt", "range": [1.9e25, 6.93e26]},
+    "f":     {"unit": "dimensionless", "range": [0.1, 0.9]},
+    "g":     {"unit": "dimensionless", "range": [-0.01, 0.01]},
+    "Rnu":   {"unit": "dimensionless", "range": [0.08, 0.91]},
+    "m_min": {"unit": "kilogram", "range": [1e22, 1e27]}
+  },
+  "equations": [
+    {"name": "energy balance (World.energy, one hole in core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "hypothesis: star partly powered by accretion, fraction f of surface luminosity", "lhs": "Lacc", "rhs": "f*L"},
+    {"name": "thermal/gravitational reservoir power as fraction g of luminosity (small on main sequence)", "lhs": "Lgrav", "rhs": "g*L"},
+    {"name": "neutrino-inferred (nuclear) luminosity relative to photon luminosity", "lhs": "Rnu", "rhs": "Lnuc/L"},
+    {"name": "Eddington cap inverted: minimum core hole mass for the accretion excess", "lhs": "m_min", "rhs": "kappa*Lacc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["Rnu", "1 - f - g"], "eliminate": ["Lnuc", "Lacc", "Lgrav"]},
+    {"claim": ["m_min", "kappa*f*L/(4*pi*G*c)"], "eliminate": ["Lacc"]}
+  ],
+  "prediction": {
+    "expr": "1 - f - g",
+    "unit": "dimensionless",
+    "standard_range": [0.99, 1.01],
+    "source": "Standard solar/stellar models with no core black hole: L = Lnuc + Lgrav and the gravothermal term is far below 1% of L on the main sequence, so Lnuc/L = 1 to within ~1e-3 (Vinyoles et al. 2017, ApJ 835, 202, arXiv:1611.09867). The measured solar value is L_nu/L_sun = 1.04 +0.07/-0.08 at 1 sigma (Bergstrom et al. 2016, JHEP 03, 132, arXiv:1601.00972). This is consistent with no hole in the Sun, as Bellinger, Caplan et al. 2023 (arXiv:2312.07647) also conclude."
+  }
+}

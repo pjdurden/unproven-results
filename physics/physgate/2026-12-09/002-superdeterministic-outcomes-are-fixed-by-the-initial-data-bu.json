@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "V":   {"unit": "dimensionless", "range": [0.95, 1.0]},
+    "a0":  {"unit": "radian", "range": [-0.01, 0.01]},
+    "a1":  {"unit": "radian", "range": [1.5608, 1.5808]},
+    "b0":  {"unit": "radian", "range": [0.7754, 0.7954]},
+    "b1":  {"unit": "radian", "range": [-0.7954, -0.7754]},
+    "E00": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":   {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "QuantumStatistics: correlation of the maximally entangled state psi=(|00>+|11>)/sqrt2 for settings (a0,b0), with visibility V", "lhs": "E00", "rhs": "V*cos(a0 - b0)"},
+    {"name": "QuantumStatistics: correlation at settings (a0,b1)", "lhs": "E01", "rhs": "V*cos(a0 - b1)"},
+    {"name": "QuantumStatistics: correlation at settings (a1,b0)", "lhs": "E10", "rhs": "V*cos(a1 - b0)"},
+    {"name": "QuantumStatistics: correlation at settings (a1,b1)", "lhs": "E11", "rhs": "V*cos(a1 - b1)"},
+    {"name": "CHSH combination, as in BellViolation", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "V*(cos(a0 - b0) + cos(a0 - b1) + cos(a1 - b0) - cos(a1 - b1))"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "V*(cos(a0 - b0) + cos(a0 - b1) + cos(a1 - b0) - cos(a1 - b1))",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271247461903],
+    "source": "Quantum-mechanical CHSH bound |S| <= 2*sqrt(2): B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). Measured value: B. Hensen et al., Nature 526, 682-686 (2015), S = 2.42 +/- 0.20. HONESTY NOTE: the superdeterminism hypothesis requires QuantumStatistics, so by construction its CHSH value equals the standard quantum value. The predicted interval (about [2.68, 2.83]) sits inside standard_range, so this gate should FAIL. Neither the hypothesis nor the Result (outcomes fixed by initial data, not by settings) gives a number that differs from standard physics. As Hossenfelder & Palmer (arXiv:1912.06462) note, any deviation would need extra model-specific dynamics, and nothing like that appears in the Lean statement."
+  }
+}

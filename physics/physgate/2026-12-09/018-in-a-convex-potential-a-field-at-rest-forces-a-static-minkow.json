@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "H":  {"unit": "1/second", "range": [0.0, 0.0]},
+    "K":  {"unit": "joule/meter**3", "range": [0.0, 0.0]},
+    "u":  {"unit": "joule/meter**3", "range": [-1e-8, 1e-8]},
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":  {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {
+      "name": "Friedmann constraint (flat FRW, SI): H^2 = 8 pi G (kinetic + potential energy density) / (3 c^2). H is the Hubble rate of the world in Result: convex potential, fields at rest. Result proves H = 0 for all t (range [0,0]). K is the scalar kinetic energy density, which is 0 because phi(t) = phi(0) (range [0,0]). u is the potential/vacuum energy density V(phi(0))",
+      "lhs": "H**2",
+      "rhs": "8*pi*G*(K + u)/(3*c**2)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["u", "3*c**2*H**2/(8*pi*G) - K"],
+      "eliminate": ["H"]
+    }
+  ],
+  "prediction": {
+    "expr": "3*c**2*H**2/(8*pi*G) - K",
+    "unit": "joule/meter**3",
+    "standard_range": [4.7e-10, 7.2e-10],
+    "source": "Standard LambdaCDM (hypothesis false): a static cosmological-constant vacuum, i.e. a constant (convex) potential with fields at rest, carries the observed dark-energy density rho_Lambda c^2 = Omega_Lambda * 3 H0^2 c^2 / (8 pi G). Range uses H0 = 66-75 km/s/Mpc, covering Planck 2018 VI (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209: H0 = 67.36 +/- 0.54, Omega_Lambda = 0.6847 +/- 0.0073) and SH0ES (Riess et al., ApJL 934, L7 (2022), arXiv:2112.04510: H0 = 73.04 +/- 1.04). It uses Omega_Lambda = 0.65-0.75, which covers DESI DR2 (arXiv:2503.14738, Omega_m ~ 0.30). This gives about 4.8e-10 to 7.1e-10 J/m^3. Under the hypothesis, Result forces H = 0 and V(phi(0)) = 0 in this static convex case, so the static vacuum energy is exactly 0 and the observed acceleration must come from rolling fields."
+  }
+}

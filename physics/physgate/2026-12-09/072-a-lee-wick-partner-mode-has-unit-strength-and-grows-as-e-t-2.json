@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "Gamma_E": {"unit": "joule", "range": [1.602176634e-11, 1.602176634e-7]},
+    "Gamma":   {"unit": "1/second", "range": [1.519e23, 1.520e27]},
+    "ImE":     {"unit": "1/second", "range": [7.59e22, 7.60e26]},
+    "r":       {"unit": "dimensionless", "range": [-1, -1]},
+    "t":       {"unit": "second", "range": [-1.4e-23, 0]},
+    "A":       {"unit": "dimensionless", "range": [0, 1]},
+    "tau":     {"unit": "second", "range": [1.31e-27, 1.32e-23]}
+  },
+  "equations": [
+    {"name": "partner width as a decay rate (Gamma_E is the Lee-Wick partner width, 0.1 GeV to 1 TeV)", "lhs": "Gamma", "rhs": "Gamma_E/hbar"},
+    {"name": "UV finiteness: the partner alone cancels the light pole, p^2 D_pair -> 1 + r = 0", "lhs": "1 + r", "rhs": "0"},
+    {"name": "Lee-Wick partner pole in the upper half-plane, Im E0 = +Gamma/2 (acausal side)", "lhs": "ImE", "rhs": "Gamma/2"},
+    {"name": "time-domain mode magnitude |r e^{-i E0 t}| = |r| e^{Im E0 t}, with r < 0 so |r| = -r", "lhs": "A", "rhs": "-r*exp(ImE*t)"},
+    {"name": "precursor lead time: e-folding time of the mode before its source", "lhs": "tau", "rhs": "1/ImE"}
+  ],
+  "derivations": [
+    {"claim": ["r", "-1"], "eliminate": ["A", "r", "ImE", "Gamma", "tau"]},
+    {"claim": ["A", "exp(Gamma_E*t/(2*hbar))"], "eliminate": ["A", "r", "ImE", "Gamma", "tau"]},
+    {"claim": ["tau", "2*hbar/Gamma_E"], "eliminate": ["A", "r", "ImE", "Gamma", "tau"]}
+  ],
+  "prediction": {
+    "expr": "2*hbar/Gamma_E",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "Standard QFT is microcausal: the retarded propagator and every physical response function vanish for t < 0, so the lead time of any signal before its source is exactly zero. See M. E. Peskin & D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995), Sec. 2.4, and J. S. Toll, Phys. Rev. 104, 1760 (1956), 'Causality and the Dispersion Relation: Logical Foundations'. The partner width range (0.1 GeV to 1 TeV) assumes TeV-scale Lee-Wick partners, per Grinstein, O'Connell & Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845."
+  }
+}

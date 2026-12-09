@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "P_ABC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_A":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":     {"unit": "dimensionless", "range": [-3.0, 3.0]},
+    "I2_ABC": {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_AC":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_BC":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "delta":  {"unit": "dimensionless", "range": [1e-3, 6.0]},
+    "kappa":  {"unit": "dimensionless", "range": [-1e-2, 1e-2]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term (definition I3)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "second-order term between A∪B and C (definition I2)", "lhs": "I2_ABC", "rhs": "P_ABC - P_AB - P_C"},
+    {"name": "second-order term between A and C", "lhs": "I2_AC", "rhs": "P_AC - P_A - P_C"},
+    {"name": "second-order term between B and C", "lhs": "I2_BC", "rhs": "P_BC - P_B - P_C"},
+    {"name": "Sinha et al. normalised Sorkin parameter (delta = sum of |pairwise I2| at the same pixel)", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "I2_ABC - I2_AC - I2_BC"], "eliminate": ["I3", "I2_ABC", "I2_AC", "I2_BC"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-1e-2, 1e-2],
+    "source": "Born-rule quantum mechanics gives I3 = 0 for ideal disjoint paths (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Real slit geometries pick up nonzero kappa from looped (non-classical) Feynman paths, with an apparent |kappa| up to about 1e-3 to 1e-2 depending on wavelength and slit geometry (Sawant, Samuel, Sinha, Sinha, Sinha, PRL 113, 120406 (2014), arXiv:1308.2022). The experimental bound on genuine third-order interference is |kappa| below about 1e-2 (Sinha et al., Science 329, 418 (2010), arXiv:1007.4193). The hypothesis only requires kappa != 0, so its honest allowed interval [-1e-2, 1e-2] contains 0 and matches the standard range. The ranges are not disjoint, so this spec is expected to FAIL the gate. The derived Result (I3 != 0 implies at least 3 slits and pairwise I2 != 0) is also satisfied by ordinary quantum mechanics, which has I2 != 0. It therefore makes no prediction that differs from standard physics."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "k_B":    {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "m_P":    {"unit": "kilogram", "range": [2.17643e-8, 2.17645e-8]},
+    "Lambda": {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "L":      {"unit": "meter", "range": [5.0e-20, 5.2e-19]},
+    "M":      {"unit": "kilogram", "range": [3.3e7, 3.6e8]},
+    "T":      {"unit": "kelvin", "range": [3.5e14, 3.6e15]}
+  },
+  "equations": [
+    {"name": "planck_mass", "lhs": "m_P", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "species_bound (Dvali: Lambda^2 N = M_P^2, energies)", "lhs": "Lambda**2*N", "rhs": "m_P**2*c**4"},
+    {"name": "cutoff_length", "lhs": "L", "rhs": "hbar*c/Lambda"},
+    {"name": "smallest_semiclassical_BH (Schwarzschild radius = cutoff length)", "lhs": "2*G*M/c**2", "rhs": "L"},
+    {"name": "hawking_temperature", "lhs": "k_B*T", "rhs": "hbar*c**3/(8*pi*G*M)"}
+  ],
+  "derivations": [
+    {"claim": ["M", "hbar*c**3/(2*G*Lambda)"], "eliminate": ["L"]},
+    {"claim": ["T", "Lambda/(4*pi*k_B)"], "eliminate": ["M", "L"]},
+    {"claim": ["T", "sqrt(hbar*c**5/G)/(4*pi*k_B*sqrt(N))"], "eliminate": ["M", "L", "Lambda", "m_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c**5/G)/(4*pi*k_B*sqrt(N))",
+    "unit": "kelvin",
+    "standard_range": [3.5e29, 1.2e31],
+    "source": "Standard physics, hypothesis false: only the Standard Model fields plus the graviton couple to gravity, so N is of order 1 to 1e3 (the SM has about 1e2 field degrees of freedom; PDG Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)). The species bound Lambda = M_P/sqrt(N) (Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344) with M_P = 1.22091e19 GeV (CODATA 2018 G, hbar, c) then gives Lambda between 3.86e17 and 1.22e19 GeV. T = Lambda/(4 pi) is therefore between 3.07e16 and 9.72e17 GeV, which is 3.6e29 to 1.13e31 K at 1.160452e13 K/GeV. The range is widened slightly at both ends."
+  }
+}

@@ -1,0 +1,6 @@
+prediction interval: [0.909091, 1.1] dimensionless
+FAIL algebra: derivation 1 does not follow: V**4 = a0*G*M*(1 + f_i)
+FAIL algebra: derivation 2 does not follow: U**4 = a0*G*N*(1 + f_j)
+FAIL algebra: derivation 3 does not follow: V**4*N/(U**4*M) = (1 + f_i)/(1 + f_j)
+FAIL prediction [0.909091, 1.1] overlaps standard physics [0.38, 2.6]: not testable against it
+PHYS GATE FAILED

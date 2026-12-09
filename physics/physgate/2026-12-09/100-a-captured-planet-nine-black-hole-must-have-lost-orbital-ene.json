@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "k":   {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":   {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "r_s": {"unit": "meter", "range": [4.0e-3, 0.2]}
+  },
+  "equations": [
+    {"name": "few_earth_masses (FewEarthMasses: mass = k * earthMass, 1/2 <= k <= 20)", "lhs": "m", "rhs": "k*m_E"},
+    {"name": "schwarzschild_radius (IsBlackHole: radius <= 2 G m / c^2; the body's mass is held within r_s)", "lhs": "r_s", "rhs": "2*G*m/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["r_s", "2*G*k*m_E/c**2"], "eliminate": ["m"]}
+  ],
+  "prediction": {
+    "expr": "2*G*k*m_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 4.0e7],
+    "source": "If the hypothesis is false, the 0.5-20 Earth-mass body shaping the distant TNO orbits is an ordinary planet. Its radius then follows the empirical planetary mass-radius relation: Chen & Kipping 2017, ApJ 834, 17, 'Probabilistic Forecasting of the Masses and Radii of Other Worlds' (arXiv:1603.08614), which gives about 0.8 R_Earth at 0.5 M_Earth and about 4.7 R_Earth at 20 M_Earth. The range is widened to cover the relation's scatter (R_Earth = 6.371e6 m). For the expected properties of Planet Nine as a planet, see Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103). Under the hypothesis the predicted quantity is an upper bound on the radius of the region holding the body's mass (IsBlackHole), set by CODATA 2022 G, exact c and the IAU/CODATA Earth mass 5.9722(6)e24 kg."
+  }
+}

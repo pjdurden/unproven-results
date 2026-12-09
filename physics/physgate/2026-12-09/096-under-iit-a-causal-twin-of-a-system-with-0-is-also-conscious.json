@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire of the self-copying element in state ON (C1/E1)", "lhs": "P", "rhs": "1"},
+    {"name": "repertoire after the self-loop cut, causal marginalisation to uniform noise (C2/E2)", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic difference at the actual state, min over cause/effect and the only admissible cut", "lhs": "phi", "rhs": "P*log(P/Q)"}
+  ],
+  "derivations": [
+    {"claim": ["phi", "log(2)"], "eliminate": ["P", "Q", "phi"]}
+  ],
+  "prediction": {
+    "expr": "P*log(P/Q)",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599453, 0.6931471805599453],
+    "source": "HONEST NULL RESULT, so the gate should FAIL. The Result (causal twins share consciousness, quantity and quality) is only about phenomenal fields. Those fields are free in World and do not enter any physical equation, so the hypothesis predicts no measurable quantity that differs from standard physics. The only number in the derivation is Phi = ln 2 nats for the one-element self-loop. Phi is a function of the TPM alone, so it has the same value whether IIT is true or false. With the hypothesis false, standard physics gives exactly the same value. Definition: Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLOS Comput. Biol. 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465. Status of the theory: Cogitate Consortium, Nature 642, 133-142 (2025), PMID 40307561. Reindexing invariance of the TPM, repertoires, intrinsic difference and cuts (steps 1-7) is pure combinatorics and has no physical units to check."
+  }
+}
