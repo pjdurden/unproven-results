@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "rho": {"unit": "kilogram/meter**3", "range": [5.0e27, 9.0e30]},
+    "m":   {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "r":   {"unit": "meter", "range": [4.0e-3, 0.2]},
+    "f":   {"unit": "dimensionless", "range": [0.5, 20.0]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]}
+  },
+  "equations": [
+    {"name": "mean density of the ball holding the body's mass", "lhs": "rho", "rhs": "m/((4/3)*pi*r**3)"},
+    {"name": "black-hole condition taken at the Schwarzschild radius (r <= r_s, so this gives the smallest density)", "lhs": "r", "rhs": "2*G*m/c**2"},
+    {"name": "mass of a few Earth masses (0.5 to 20)", "lhs": "m", "rhs": "f*M_E"}
+  ],
+  "derivations": [
+    {"claim": ["rho", "3*c**6/(32*pi*G**3*m**2)"], "eliminate": ["r"]},
+    {"claim": ["rho", "3*c**6/(32*pi*G**3*f**2*M_E**2)"], "eliminate": ["r", "m"]}
+  ],
+  "prediction": {
+    "expr": "3*c**6/(32*pi*G**3*f**2*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [100.0, 3.0e18],
+    "source": "If the hypothesis is false, the 0.5 to 20 Earth-mass body is an ordinary planet: Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103) model Planet Nine as a super-Earth or mini-Neptune, with bulk density of order 10^3 to 10^4 kg/m^3. As a generous upper bound, no non-black-hole matter is denser than the maximum central density of a neutron star, a few times 10^18 kg/m^3 (Lattimer & Prakash 2016, Phys. Rep. 621, 127, arXiv:1512.07820). In any case, neutron stars cannot exist below about 0.1 solar masses."
+  }
+}

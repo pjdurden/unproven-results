@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f": {"unit": "dimensionless", "range": [0.25, 0.55]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e2, 1e11]},
+    "L_gamma": {"unit": "watt", "range": [5e18, 1e28]},
+    "eps": {"unit": "joule/kilogram", "range": [4.4e16, 9.9e16]}
+  },
+  "equations": [
+    {"name": "annihilation_luminosity (hypothesis: accreted matter annihilates with equal antimatter mass on an antistar)", "lhs": "L_gamma", "rhs": "2*f*Mdot*c**2"},
+    {"name": "gamma_energy_per_accreted_mass", "lhs": "eps", "rhs": "L_gamma/Mdot"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "2*f*c**2"], "eliminate": ["L_gamma"]},
+    {"claim": ["L_gamma", "eps*Mdot"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*f*c**2",
+    "unit": "joule/kilogram",
+    "standard_range": [0, 2e12],
+    "source": "If the hypothesis is false, a star accreting interstellar gas is ordinary matter, so nothing annihilates. All the radiated energy, gamma rays included, then comes from accretion, at most G*M/R per kg (Frank, King & Raine, Accretion Power in Astrophysics, 3rd ed., CUP 2002, Sec. 1.2, eq. 1.1). For the Sun G*M/R = 1.327e20/6.957e8 = 1.9e11 J/kg. Even for the most compact massive main-sequence stars (about 60-100 Msun at 10-15 Rsun) it stays at or below about 1.3e12 J/kg, so 2e12 J/kg is a generous upper bound. The gamma fraction f = 0.25-0.55 covers the pi0-decay gamma share of p-pbar annihilation energy at rest (Particle Data Group, Review of Particle Physics, PTEP 2022 083C01, p-pbar annihilation at rest; as modelled for antistar annihilation emission in Dupourque, Tibaldo & von Ballmoos, PRD 103, 083016 (2021), arXiv:2103.10073). The Mdot range is Bondi-Hoyle accretion of ISM (n = 0.01-100 cm^-3, v = 10-100 km/s) onto a solar-mass star (Bondi, MNRAS 112, 195 (1952))."
+  }
+}

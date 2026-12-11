@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "E_P":    {"unit": "joule", "range": [1.9560e9, 1.9562e9]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "m_h":    {"unit": "joule", "range": [2.0027e-8, 2.0092e-8]},
+    "Lambda": {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "E_bh":   {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "T":      {"unit": "dimensionless", "range": [9.0, 1000.0]}
+  },
+  "equations": [
+    {"name": "Dvali species bound: gravity cutoff energy squared times species count equals Planck energy squared", "lhs": "Lambda**2 * N", "rhs": "E_P**2"},
+    {"name": "microscopic black holes form at the quantum-gravity cutoff", "lhs": "E_bh", "rhs": "Lambda"},
+    {"name": "fine-tuning measure: squared ratio of cutoff to Higgs mass-energy", "lhs": "T", "rhs": "Lambda**2 / m_h**2"}
+  ],
+  "derivations": [
+    {"claim": ["T", "E_P**2 / (N * m_h**2)"], "eliminate": ["Lambda", "E_bh"]},
+    {"claim": ["E_bh**2", "E_P**2 / N"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "E_P**2 / (N * m_h**2)",
+    "unit": "dimensionless",
+    "standard_range": [9e30, 1e34],
+    "source": "Hypothesis false: gravity cutoff is at the Planck scale, Lambda = M_P/sqrt(N) with N between 1 and about 1e3 (Standard Model, about 100 degrees of freedom, plus modest extensions), so Lambda is between roughly 3.9e17 and 1.22e19 GeV. Planck energy M_P c^2 = 1.220890(14)e19 GeV = 1.956081e9 J (CODATA 2022, NIST, https://physics.nist.gov/cgi-bin/cuu/Value?plkmc2gev). Higgs mass m_h = 125.20 +/- 0.11 GeV (Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024)); the range used is 125.0 to 125.4 GeV, times 1.602176634e-10 J/GeV. Species bound: G. Dvali, arXiv:0706.2050; G. Dvali and M. Redi, Phys. Rev. D 77, 045027 (2008), arXiv:0710.4344. Note: the hypothesis predicts a cutoff Lambda of about 1.2 to 3.9 TeV, which is already in tension with LHC searches for microscopic black holes (CMS, JHEP 11 (2018) 042, arXiv:1805.06013, minimum black-hole mass excluded up to about 10 TeV)."
+  }
+}

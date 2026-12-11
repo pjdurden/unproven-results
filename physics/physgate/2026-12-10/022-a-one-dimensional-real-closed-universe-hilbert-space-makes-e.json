@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "Gaa":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ReGba": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGba": {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "hermiticity_real_part (G_psd: G(b,a) = conj G(a,b))", "lhs": "ReGba", "rhs": "ReGab"},
+    {"name": "hermiticity_imag_part (G_psd: G(b,a) = conj G(a,b))", "lhs": "ImGba", "rhs": "-ImGab"},
+    {"name": "complex_gram_rank_le_1: Re det = 0, i.e. Gaa*Gbb = Re(G(a,b)*G(b,a))", "lhs": "Gaa*Gbb", "rhs": "ReGab*ReGba - ImGab*ImGba"},
+    {"name": "real_gram_rank_le_1: det(Re G) = 0", "lhs": "Gaa*Gbb", "rhs": "ReGab*ReGba"}
+  ],
+  "derivations": [
+    {"claim": ["ImGba", "ImGab"], "eliminate": ["ReGba", "ImGba", "Gaa", "ImGab"]},
+    {"claim": ["ReGba", "ReGab"], "eliminate": ["ReGba", "ImGba", "Gaa", "ImGab"]}
+  ],
+  "prediction": {
+    "expr": "ImGab",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Standard physics (hypothesis false): the closed-universe inner product is only required to be a positive semidefinite Hermitian form, so the normalized overlap Im G(a,b)/sqrt(G(a,a)G(b,b)) can be anywhere in [-1,1], with the bound coming from Cauchy-Schwarz. Perturbatively the closed-universe Hilbert space is an infinite-dimensional complex space; see D. Harlow, M. Usatyuk, Y. Zhao, 'Quantum mechanics and observers for gravity in a closed universe', arXiv:2501.02359 (2025), and M. Usatyuk, Z.-Y. Wang, Y. Zhao, 'Closed universes in two dimensional gravity', arXiv:2402.00274 (2024). HONESTY NOTE: the hypothesis predicts Im G(a,b) = 0. That value lies inside the standard range, because standard physics also allows real overlaps, for example from time-reversal-invariant preparations. The quantities are dimensionless path-integral amplitudes and no measured SI constant enters, so this spec is expected to FAIL the disjointness check. The result is a mathematical consequence and not a prediction that can be tested against standard physics."
+  }
+}

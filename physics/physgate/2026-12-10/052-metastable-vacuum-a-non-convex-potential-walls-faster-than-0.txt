@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: Gamma*c**3*tau**4 = 10**(lgG + 4*L)
+FAIL algebra: derivation 2 does not follow: Gamma*c**3*tau**4 = 10**lgG*(tau/yr)**4
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

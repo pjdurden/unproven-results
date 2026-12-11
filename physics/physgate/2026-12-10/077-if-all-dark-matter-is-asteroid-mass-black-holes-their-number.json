@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.1e-21]},
+    "M":      {"unit": "kilogram",          "range": [1e14, 1e20]},
+    "n":      {"unit": "1/meter**3",        "range": [5.3e-42, 1.1e-35]}
+  },
+  "equations": [
+    {"name": "number_density_monochromatic_window", "lhs": "n", "rhs": "rho_DM/M"}
+  ],
+  "derivations": [
+    {"claim": ["n*M", "rho_DM"], "eliminate": ["n"]}
+  ],
+  "prediction": {
+    "expr": "rho_DM/M",
+    "unit": "1/meter**3",
+    "standard_range": [0, 1.1e-35],
+    "source": "Local DM density 0.3-0.6 GeV/cm^3 (5.3e-22 to 1.1e-21 kg/m^3): J. I. Read, J. Phys. G 41, 063101 (2014), arXiv:1404.1938. PBH abundance limits: B. Carr, K. Kohri, Y. Sendouda, J. Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778. These allow f_PBH = 0 (n = 0), and in the 1e14-1e20 kg window any f_PBH < 1 is unconstrained, so standard physics allows n anywhere up to just below rho_DM/M_min (about 1.1e-35 m^-3). Below 1e14 kg, evaporation limits (f <~ 1e-8 near 5e11 kg) give much smaller n. So standard_range overlaps the predicted interval, and this gate should FAIL: by number density alone, the hypothesis can't be told apart from a large but sub-unity PBH fraction."
+  }
+}

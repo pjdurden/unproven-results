@@ -1,0 +1,2 @@
+prediction interval: [0.0, 0.0] 1/second**2
+PHYS GATE OK

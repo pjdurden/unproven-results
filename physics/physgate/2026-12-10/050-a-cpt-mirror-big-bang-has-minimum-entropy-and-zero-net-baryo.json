@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "m":       {"unit": "kilogram", "range": [1e-19, 1e-17]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "H_p":     {"unit": "1/second", "range": [1e32, 1e34]},
+    "n_p":     {"unit": "1/meter**3", "range": [1e69, 1e72]},
+    "C_n":     {"unit": "dimensionless", "range": [1e-3, 1e-2]},
+    "E":       {"unit": "joule", "range": [1e3, 1e4]},
+    "rho_r":   {"unit": "joule/meter**3", "range": [1e90, 1e93]},
+    "g":       {"unit": "dimensionless", "range": [106.75, 112.25]},
+    "s_p":     {"unit": "1/meter**3", "range": [1e87, 1e90]},
+    "Y":       {"unit": "dimensionless", "range": [1e-20, 1e-17]},
+    "s0":      {"unit": "1/meter**3", "range": [2.8893e9, 2.8931e9]},
+    "rho_DM0": {"unit": "kilogram/meter**3", "range": [2.23e-27, 2.28e-27]},
+    "Och2":    {"unit": "dimensionless", "range": [0.1188, 0.1212]},
+    "H100":    {"unit": "1/second", "range": [3.2407792894e-18, 3.2407792895e-18]}
+  },
+  "equations": [
+    {"name": "gravitational production when Hubble rate reaches the mass scale (CPT-symmetric vacuum, BFT 2018)", "lhs": "H_p", "rhs": "m*c**2/hbar"},
+    {"name": "number density of right-handed neutrinos produced, O(C_n) Bogoliubov coefficient", "lhs": "n_p", "rhs": "C_n*(m*c/hbar)**3"},
+    {"name": "Friedmann equation, radiation era", "lhs": "H_p**2", "rhs": "8*pi*G*rho_r/(3*c**2)"},
+    {"name": "radiation energy density at temperature E = k_B T", "lhs": "rho_r", "rhs": "pi**2/30*g*E**4/(hbar*c)**3"},
+    {"name": "entropy density (in units of k_B) at production", "lhs": "s_p", "rhs": "2*pi**2/45*g*(E/(hbar*c))**3"},
+    {"name": "comoving yield, conserved after production", "lhs": "Y", "rhs": "n_p/s_p"},
+    {"name": "relic dark matter mass density today", "lhs": "rho_DM0", "rhs": "m*Y*s0"},
+    {"name": "observed cold dark matter density (Planck 2018)", "lhs": "rho_DM0", "rhs": "Och2*3*H100**2/(8*pi*G)"}
+  ],
+  "derivations": [
+    {"claim": ["rho_DM0", "45*C_n*m**4*c**6*s0/(2*pi**2*g*E**3)"], "eliminate": ["Y", "n_p", "s_p"]},
+    {"claim": ["E**4", "45*hbar*c**9*m**2/(4*pi**3*g*G)"], "eliminate": ["H_p", "rho_r"]},
+    {"claim": ["m", "(2*pi**2*g*(Och2*3*H100**2/(8*pi*G))*(45*hbar*c**9/(4*pi**3*g*G))**(3/4)/(45*C_n*c**6*s0))**(2/5)"], "eliminate": ["H_p", "n_p", "rho_r", "E", "s_p", "Y", "rho_DM0", "m"]}
+  ],
+  "prediction": {
+    "expr": "(2*pi**2*g*(Och2*3*H100**2/(8*pi*G))*(45*hbar*c**9/(4*pi**3*g*G))**(3/4)/(45*C_n*c**6*s0))**(2/5)",
+    "unit": "kilogram",
+    "standard_range": [1.783e-58, 1.989e32],
+    "source": "Viable dark-matter mass window if the CPT-mirror hypothesis is false: from ~1e-22 eV (fuzzy DM, Hu, Barkana & Gruzinov, PRL 85, 1158 (2000)) up to ~100 solar masses (primordial black holes, Carr & Kuhnel, Ann. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2002.12778); overview in Cirelli, Strumia & Zupan, 'Dark Matter', arXiv:2406.01705 (2024). Observational inputs: Planck 2018 VI, A&A 641, A6 (Omega_c h^2 = 0.120 +/- 0.001); Fixsen, ApJ 707, 916 (2009) (T_CMB = 2.7255 K, giving s0); CODATA 2018 (G, hbar, c). Hypothesis value m_N = 4.8e8 GeV = 8.56e-19 kg from Boyle, Finn & Turok, PRL 121, 251301 (2018), arXiv:1803.08928. C_n is the production coefficient; its range [1e-3, 1e-2] brackets the value (~2.4e-3) that reproduces BFT's 4.8e8 GeV in this sudden-production estimate. Honest note: the predicted interval (~2.7e8 to 6.9e8 GeV) lies INSIDE the standard range, so this gate should FAIL. Standard physics does not rule out a 5e8 GeV dark-matter particle, so this mass on its own cannot tell the hypothesis apart from standard physics."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "M_sun": {"unit": "kilogram", "range": [1.98837e30, 1.98845e30]},
+    "f":     {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R":     {"unit": "meter", "range": [1e-3, 0.18]},
+    "rs":    {"unit": "meter", "range": [4.43e-3, 0.178]},
+    "mu":    {"unit": "meter**3/second**2", "range": [1.32712e20, 1.32714e20]},
+    "r2":    {"unit": "meter", "range": [3.0e13, 1.8e14]},
+    "v2":    {"unit": "meter/second", "range": [0, 2.5e3]},
+    "E1":    {"unit": "meter**2/second**2", "range": [5.0e3, 1.25e9]},
+    "E2":    {"unit": "meter**2/second**2", "range": [-1.2e6, -5.0e5]},
+    "dt":    {"unit": "second", "range": [3.0e12, 1.42e17]},
+    "Pbar":  {"unit": "meter**2/second**3", "range": [-4.2e-4, -3.5e-12]}
+  },
+  "equations": [
+    {"name": "few_earth_masses (FewEarthMasses: M_E/2 <= m <= 20 M_E)", "lhs": "m", "rhs": "f*M_E"},
+    {"name": "schwarzschild_radius", "lhs": "rs", "rhs": "2*G*m/c**2"},
+    {"name": "is_black_hole (IsBlackHole: radius <= rs, saturated as the upper bound)", "lhs": "R", "rhs": "rs"},
+    {"name": "reduced_gravitational_parameter (mu used by Captured)", "lhs": "mu", "rhs": "G*(M_sun + m)"},
+    {"name": "bound_specific_energy_after_capture", "lhs": "E2", "rhs": "v2**2/2 - mu/r2"},
+    {"name": "mean_perturbing_power (MVT on dE/dt = <v, P_j>)", "lhs": "Pbar", "rhs": "(E2 - E1)/dt"}
+  ],
+  "derivations": [
+    {"claim": ["rs", "2*G*f*M_E/c**2"], "eliminate": ["m"]},
+    {"claim": ["R", "2*G*f*M_E/c**2"], "eliminate": ["rs", "m"]},
+    {"claim": ["E2", "v2**2/2 - G*(M_sun + m)/r2"], "eliminate": ["mu"]},
+    {"claim": ["Pbar*dt", "E2 - E1"], "eliminate": ["Pbar"]}
+  ],
+  "prediction": {
+    "expr": "2*G*f*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 1.0e8],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of 0.5 to 20 Earth masses. Its physical radius then follows planetary mass-radius relations: about 0.5 R_E for an iron-rich body, up to a generous 15 R_E for an inflated H/He envelope. The predicted quantity is the hypothesis's upper bound on the body's radius (radius <= 2Gm/c^2), about 4.4 mm to 0.18 m. Sources: Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614); Zeng, Sasselov & Jacobsen 2016, ApJ 819, 127 (arXiv:1512.08827); Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103), which gives Planet Nine's mass as 5-10 M_E. Constants: CODATA 2018 for G and c, IAU 2015 nominal values for GM_sun and GM_E."
+  }
+}

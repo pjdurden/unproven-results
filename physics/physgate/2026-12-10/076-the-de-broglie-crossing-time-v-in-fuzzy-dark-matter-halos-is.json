@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m":    {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1.2e2, 1.21e6]},
+    "tau":  {"unit": "second", "range": [2.5e12, 2.6e18]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength, m in eV/c^2 (lambda = 2*pi*hbar*c^2/(m*eV*v))", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m*eV*v)"},
+    {"name": "crossing time of one de Broglie wavelength", "lhs": "tau", "rhs": "lam/v"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "m*eV*lam**2/(2*pi*hbar*c**2)"], "eliminate": ["v"]}
+  ],
+  "prediction": {
+    "expr": "m*eV*lam**2/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [8e-38, 5e16],
+    "source": "tau = 2*pi*hbar*c^2/(m*eV*v^2) over the dark matter parameter space still allowed when the hypothesis is false. Upper end: lightest allowed all-DM boson m = 2.2e-21 eV (Dalal & Kravtsov 2022, Phys. Rev. D 106, 063517, arXiv:2203.05750) in ultra-faint dwarfs with v ~ 2 km/s (Simon 2019, ARA&A 57, 375, arXiv:1901.05465), which gives ~4.2e16 s. Lower end: Planck-mass particle (1.22e28 eV) at v = 600 km/s, which gives ~8.5e-38 s. Hypothesis-false worlds also include a 1e-22 to 1e-20 eV boson that makes up less than all of the dark matter (fraction < 1, as in the Lean notAlways witness), and those give exactly the predicted tau. HONEST NOTE: the predicted interval [~2.56e12, ~2.56e18] s overlaps this range, so this gate should FAIL. The Result follows from the hypothesis, but it does not tell the hypothesis apart from standard physics."
+  }
+}

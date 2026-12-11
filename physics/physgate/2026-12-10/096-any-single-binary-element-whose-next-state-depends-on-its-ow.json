@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "eps": {"unit": "dimensionless", "range": [1e-6, 0.5]},
+    "pT":  {"unit": "dimensionless", "range": [0.500001, 1.0]},
+    "pF":  {"unit": "dimensionless", "range": [0.0, 0.499999]},
+    "a":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.0, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "mechanism ON-probability from current state ON (sticky/self-dependent bit, bias eps)", "lhs": "pT", "rhs": "1/2 + eps"},
+    {"name": "mechanism ON-probability from current state OFF", "lhs": "pF", "rhs": "1/2 - eps"},
+    {"name": "only admissible cut (sources = whole system) replaces mechanism by its average over inputs (cut1)", "lhs": "a", "rhs": "(pT + pF)/2"},
+    {"name": "Phi at state ON: cause and effect intrinsic differences both equal max_x P(x)*log(P(x)/Q(x)), attained at x = ON with P = pT, Q = a", "lhs": "Phi", "rhs": "pT*log(pT/a)"}
+  ],
+  "derivations": [
+    {"claim": ["a", "1/2"], "eliminate": ["pT", "pF"]},
+    {"claim": ["Phi", "(1/2 + eps)*log(1 + 2*eps)"], "eliminate": ["pT", "pF", "a"]}
+  ],
+  "prediction": {
+    "expr": "(1/2 + eps)*log(1 + 2*eps)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.6931471805599453],
+    "source": "Integrated information (nats) of a single binary element is fixed by its TPM via the IIT formalism alone. That formalism is information theory applied to a stochastic transition matrix, and it gives the same value whether or not the hypothesis is true. For one bit the intrinsic difference is bounded by log 2 (max P=1 against cut Q=1/2). Oizumi, Albantakis & Tononi, PLoS Comput Biol 10(5):e1003588 (2014), doi:10.1371/journal.pcbi.1003588; Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023), doi:10.1371/journal.pcbi.1011465. NOTE: The hypothesis makes no physical prediction that differs from standard physics. It only adds phenomenal facts (conscious, quantity, quality) on top of the physically computed Phi. So the predicted interval [~1e-6, ln 2] sits inside standard_range, and this gate SHOULD FAIL. That failure is the honest result: the result's wildness is metaphysical and has no measurable signature."
+  }
+}

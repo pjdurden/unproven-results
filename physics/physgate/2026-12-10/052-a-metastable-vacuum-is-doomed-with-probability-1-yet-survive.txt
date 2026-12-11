@@ -1,0 +1,4 @@
+prediction interval: [3.59206e-520, 3.63424e-512] dimensionless
+FAIL algebra: derivation 1 does not follow: Nb = (T/tau)**4
+FAIL prediction [3.59206e-520, 3.63424e-512] overlaps standard physics [0, 1]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "na":  {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "nb":  {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "nc":  {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "Gab": {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "Gba": {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "Gbc": {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "Gcb": {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "Gca": {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "Gac": {"unit": "dimensionless", "range": [1e-3, 1.0]},
+    "P":   {"unit": "dimensionless", "range": [1e-9, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [1e-9, 1.0]},
+    "d":   {"unit": "dimensionless", "range": [1e-9, 1.0]}
+  },
+  "equations": [
+    {"name": "two_state_rank1_ab (2x2 Gram det = 0, clause ii)", "lhs": "Gab*Gba", "rhs": "na*nb"},
+    {"name": "two_state_rank1_bc (2x2 Gram det = 0, clause ii)", "lhs": "Gbc*Gcb", "rhs": "nb*nc"},
+    {"name": "two_state_rank1_ca (2x2 Gram det = 0, clause ii)", "lhs": "Gca*Gac", "rhs": "nc*na"},
+    {"name": "three_state_rank1 (3x3 Gram det = 0 by Sarrus, clause ii)", "lhs": "na*nb*nc + Gab*Gbc*Gca + Gac*Gcb*Gba - na*Gbc*Gcb - nb*Gac*Gca - nc*Gab*Gba", "rhs": "0"},
+    {"name": "def_P (Bargmann invariant a->b->c->a)", "lhs": "P", "rhs": "Gab*Gbc*Gca"},
+    {"name": "def_Q (reversed loop, = conj P)", "lhs": "Q", "rhs": "Gac*Gcb*Gba"},
+    {"name": "def_d (product of norms)", "lhs": "d", "rhs": "na*nb*nc"}
+  ],
+  "derivations": [
+    {"claim": ["P + Q", "2*d"], "eliminate": ["Gba", "Gcb", "Gac", "Gca", "P", "Q", "d"]},
+    {"claim": ["P*Q", "d**2"], "eliminate": ["Gba", "Gcb", "Gac", "Gca", "P", "Q", "d"]},
+    {"claim": ["(P - d)*(Q - d)", "0"], "eliminate": ["Gba", "Gcb", "Gac", "Gca", "P", "Q", "d"]},
+    {"claim": ["P", "d"], "eliminate": ["Gba", "Gcb", "Gac", "Gca", "P", "Q", "d"]}
+  ],
+  "prediction": {
+    "expr": "1",
+    "unit": "dimensionless",
+    "standard_range": [-0.125, 1.0],
+    "source": "Normalized Bargmann invariant Re[<a|b><b|c><c|a>]/(<a|a><b|b><c|c>), whose argument is the Pancharatnam geometric phase: V. Bargmann, J. Math. Phys. 5, 862 (1964); J. Samuel & R. Bhandari, Phys. Rev. Lett. 60, 2339 (1988). Positivity of the 3x3 Gram matrix (1 + 2 Re(xyz) - |x|^2 - |y|^2 - |z|^2 >= 0 for normalized overlaps) bounds it to [-1/8, 1]. The upper bound 1 (zero phase, all states parallel) is allowed in standard QM, so the hypothesis value 1 is INSIDE standard_range: this prediction is not disjoint and the gate should fail. Consistent with Harlow-Usatyuk-Zhao, arXiv:2501.02359, which calls the claim currently untestable."
+  }
+}

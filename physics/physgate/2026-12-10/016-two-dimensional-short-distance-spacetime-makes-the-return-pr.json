@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "c_light": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "ell_P":   {"unit": "meter", "range": [1.6160e-35, 1.6165e-35]},
+    "sigma":   {"unit": "meter**2", "range": [1e-72, 1e-71]},
+    "x":       {"unit": "dimensionless", "range": [3.8e-3, 3.9e-2]},
+    "k":       {"unit": "dimensionless", "range": [0.4999, 0.5001]},
+    "P2":      {"unit": "1/meter**2", "range": [7.9e69, 8.0e70]},
+    "P2k":     {"unit": "1/meter**2", "range": [1.59e70, 1.60e71]},
+    "P4":      {"unit": "1/meter**4", "range": [6.3e139, 6.4e141]},
+    "P4k":     {"unit": "1/meter**4", "range": [2.5e140, 2.6e142]},
+    "R2":      {"unit": "dimensionless", "range": [1.9996, 2.0004]},
+    "R4":      {"unit": "dimensionless", "range": [3.998, 4.002]}
+  },
+  "equations": [
+    {"name": "Planck length (known physics)", "lhs": "ell_P", "rhs": "sqrt(hbar*G/c_light**3)"},
+    {"name": "diffusion scale below Planck area (sigma << ell_P^2 regime)", "lhs": "x", "rhs": "sigma/ell_P**2"},
+    {"name": "hypothesis: d_S = 2 heat-kernel return probability at sigma", "lhs": "P2", "rhs": "1/(4*pi*sigma)"},
+    {"name": "hypothesis: d_S = 2 heat-kernel return probability at k*sigma", "lhs": "P2k", "rhs": "1/(4*pi*k*sigma)"},
+    {"name": "standard: flat 4D heat-kernel return probability at sigma", "lhs": "P4", "rhs": "1/(4*pi*sigma)**2"},
+    {"name": "standard: flat 4D heat-kernel return probability at k*sigma", "lhs": "P4k", "rhs": "1/(4*pi*k*sigma)**2"},
+    {"name": "return-probability ratio, hypothesis", "lhs": "R2", "rhs": "P2k/P2"},
+    {"name": "return-probability ratio, standard 4D", "lhs": "R4", "rhs": "P4k/P4"}
+  ],
+  "derivations": [
+    {"claim": ["R2", "1/k"], "eliminate": ["P2", "P2k"]},
+    {"claim": ["R4", "1/k**2"], "eliminate": ["P4", "P4k"]},
+    {"claim": ["-2*log(R2)/log(k)", "2"], "eliminate": ["P2", "P2k"]},
+    {"claim": ["-2*log(R4)/log(k)", "4"], "eliminate": ["P4", "P4k"]}
+  ],
+  "prediction": {
+    "expr": "1/k",
+    "unit": "dimensionless",
+    "standard_range": [3.998, 4.002],
+    "source": "Standard physics (smooth classical 4D spacetime, hypothesis false): the heat-kernel return probability is K(sigma) = (4*pi*sigma)^(-2) * (1 + sigma*R/6 + O(sigma^2)) (Seeley-DeWitt expansion; D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rep. 388 (2003) 279, arXiv:hep-th/0306138, Eq. 4.26 ff.), so as sigma -> 0+ the curvature terms vanish, d_S = 4, and P(k*sigma)/P(sigma) -> k^(-2) = 4 for k = 0.5 (range widened only for k in [0.4999, 0.5001]). The hypothesis (Carlip, arXiv:1705.05417, d_S -> 2) gives k^(-1) = 2. Caveat: sigma ~ 1e-72 to 1e-71 m^2 is below the Planck area, so no experiment can reach it; the two values are theoretical and not measured."
+  }
+}

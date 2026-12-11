@@ -1,0 +1,5 @@
+prediction interval: [1.4191e+110, 5.40212e+113] joule/meter**3
+FAIL algebra: derivation 1 does not follow: L = -alpha
+FAIL algebra: derivation 2 does not follow: N = kappa*c**10*t0**4/(hbar**2*G**2)
+FAIL algebra: derivation 3 does not follow: L**2 = f**2*rhoM**2*kappa*c**10*t0**4/(hbar**2*G**2)
+PHYS GATE FAILED

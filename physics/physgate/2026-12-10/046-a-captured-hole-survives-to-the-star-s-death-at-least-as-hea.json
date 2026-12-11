@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "pi":     {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589793]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "L":      {"unit": "watt", "range": [3.828e24, 2.0e27]},
+    "Lnuc":   {"unit": "watt", "range": [0.0, 2.0e27]},
+    "Lgrav":  {"unit": "watt", "range": [-1.0e26, 1.0e26]},
+    "Lacc":   {"unit": "watt", "range": [3.828e24, 1.0e27]},
+    "eff":    {"unit": "dimensionless", "range": [0.001, 0.42]},
+    "acc":    {"unit": "kilogram/second", "range": [1.0e8, 1.2e13]},
+    "m_Edd":  {"unit": "kilogram", "range": [3.0e23, 8.0e26]}
+  },
+  "equations": [
+    {"name": "accretion_power (Lacc = eff * acc * c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "energy_balance (L = Lnuc + Lgrav + Lacc, hole in core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "eddington_mass (mass whose Eddington luminosity equals Lacc; lower bound on hole mass at stop)", "lhs": "m_Edd", "rhs": "kappa*Lacc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["m_Edd", "kappa*(L - Lnuc - Lgrav)/(4*pi*G*c)"], "eliminate": ["m_Edd", "Lacc", "acc"]},
+    {"claim": ["m_Edd", "kappa*eff*acc*c/(4*pi*G)"], "eliminate": ["m_Edd", "Lacc", "L"]}
+  ],
+  "prediction": {
+    "expr": "kappa*Lacc/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [3.97e30, 4.0e41],
+    "source": "Predicted quantity: Eddington mass kappa*Lacc/(4 pi G c), the Result's lower bound on the mass of the black hole that is still in the core when the star dies. The Result also bounds that remnant from above by the star's final mass, which is below about 1 M_sun for a Sun-like star. The prediction range uses kappa from electron scattering, 0.2(1+X) cm^2/g >= 0.02 m^2/kg, up to Sun-like core opacity of about 2 cm^2/g = 0.2 m^2/kg, and an accretion power of 0.01 to about 2.6 L_sun. If the hypothesis is false (no primordial holes), black holes form only by stellar collapse. Their mass must then exceed the maximum neutron-star mass: M_TOV ~ 2.16 (+0.17/-0.15) M_sun (Rezzolla, Most & Weih 2018, ApJL 852, L25, arXiv:1711.00314), and PSR J0740+6620 shows neutron stars reach 2.08 +/- 0.07 M_sun (Fonseca et al. 2021, ApJL 915, L12, arXiv:2104.00880). So the standard lower bound is about 2.0 M_sun = 3.97e30 kg. The upper end is the maximum mass of an accreting black hole, about 5e10 M_sun and allowing up to about 2e11 M_sun (King 2016, MNRAS 456, L109, arXiv:1511.08502). Sub-solar black holes in Sun-like stars are the Hawking-star signature (Bellinger, Caplan et al. 2023, ApJ 959, 113, arXiv:2312.07647)."
+  }
+}

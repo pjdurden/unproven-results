@@ -1,0 +1,3 @@
+prediction interval: [4.40905, 13.3721] second
+FAIL units: proton width is total minus dark width (dark channels emit no proton): Dimension(1/time) vs Dimension(1)
+PHYS GATE FAILED

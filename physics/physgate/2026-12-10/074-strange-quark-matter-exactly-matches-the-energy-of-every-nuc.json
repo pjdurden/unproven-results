@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "m_Fe": {"unit": "kilogram", "range": [9.288214e-26, 9.288216e-26]},
+    "c": {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "A_Fe": {"unit": "dimensionless", "range": [56.0, 56.0]},
+    "E_Fe": {"unit": "joule", "range": [1.4906839e-10, 1.4906843e-10]},
+    "E_match": {"unit": "joule", "range": [1.4906839e-10, 1.4906843e-10]}
+  },
+  "equations": [
+    {"name": "energy per baryon of a neutral 56Fe atom (atomic mass 55.9349363 u, 1 u = 1.66053906660e-27 kg)", "lhs": "E_Fe", "rhs": "m_Fe*c**2/A_Fe"},
+    {"name": "Result with (Z,A)=(26,56) and E = nucE 26 56: some neutral composition with ys>0 has exactly this energy per baryon", "lhs": "E_match", "rhs": "E_Fe"}
+  ],
+  "derivations": [
+    {"claim": ["E_match", "m_Fe*c**2/A_Fe"], "eliminate": ["E_Fe"]}
+  ],
+  "prediction": {
+    "expr": "m_Fe*c**2/A_Fe",
+    "unit": "joule",
+    "standard_range": [1.4906839e-10, 2.1e-10],
+    "source": "If the hypothesis is false, the lowest energy per baryon of neutral strange quark matter can be anywhere from E(56Fe) = 930.41 MeV (1.49068e-10 J) upward. E(56Fe) itself is included, because the negation of Bodmer-Witten rules out only states strictly below iron. In bag-model calculations with B^(1/4) ~145-200 MeV and m_s ~0-300 MeV, values reach about 1300 MeV (2.1e-10 J). Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984); Witten, Phys. Rev. D 30, 272 (1984); 56Fe atomic mass from AME2020, Wang et al., Chin. Phys. C 45, 030003 (2021). The Result predicts a strange state at exactly E(56Fe), not below it. That value lies inside standard_range, so this gate should FAIL: the Result does not separate the hypothesis from standard physics."
+  }
+}

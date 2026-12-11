@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "S": {"unit": "dimensionless", "range": [2.02, 2.82]},
+    "X": {"unit": "dimensionless", "range": [0.02, 0.82]},
+    "D": {"unit": "dimensionless", "range": [0.0033333, 0.13667]}
+  },
+  "equations": [
+    {"name": "chsh_excess", "lhs": "X", "rhs": "S - 2"},
+    {"name": "measurement_dependence_floor", "lhs": "D", "rhs": "X / 6"}
+  ],
+  "derivations": [
+    {"claim": ["D", "(S - 2) / 6"], "eliminate": ["X"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2) / 6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Measurement independence P(lambda|a,b)=P(lambda), which is assumed in Bell's theorem (J. S. Bell, Physics 1, 195 (1964)), makes every conditional hidden-variable shift |P(lambda in S|k,l) - P(lambda in S|i',j')| exactly 0. Hossenfelder & Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462, identify the violation of this assumption as the defining feature of superdeterminism. S range: loophole-free CHSH value S = 2.42 +/- 0.20 (Hensen et al., Nature 526, 682 (2015)), taken at +/-2 sigma and capped below the Tsirelson bound 2*sqrt(2) = 2.828. Cosmic Bell test bounding the setting-correlation time: Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966."
+  }
+}

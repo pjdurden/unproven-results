@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "e1":  {"unit": "dimensionless", "range": [-1, 1]},
+    "e2":  {"unit": "dimensionless", "range": [-1, 1]},
+    "e3":  {"unit": "dimensionless", "range": [-1, 1]},
+    "C12": {"unit": "dimensionless", "range": [-1, 1]},
+    "C23": {"unit": "dimensionless", "range": [-1, 1]},
+    "C13": {"unit": "dimensionless", "range": [-1, 1]},
+    "K":   {"unit": "dimensionless", "range": [-3, 3]}
+  },
+  "equations": [
+    {"name": "pointer_1_two_valued_definite (hypothesis: psi is an eigenvector of P1_H(t1), A^2=1 => eigenvalue e1 = +-1)", "lhs": "e1**2", "rhs": "1"},
+    {"name": "pointer_2_two_valued_definite (hypothesis: eigenvalue e2 = +-1)", "lhs": "e2**2", "rhs": "1"},
+    {"name": "pointer_3_two_valued_definite (hypothesis: eigenvalue e3 = +-1)", "lhs": "e3**2", "rhs": "1"},
+    {"name": "correlator_12 = Re<psi0|P1_H(t1) P2_H(t2)|psi0> = e1*e2 (heis_act + psi0_dot)", "lhs": "C12", "rhs": "e1*e2"},
+    {"name": "correlator_23 = Re<psi0|P2_H(t2) P3_H(t3)|psi0> = e2*e3", "lhs": "C23", "rhs": "e2*e3"},
+    {"name": "correlator_13 = Re<psi0|P1_H(t1) P3_H(t3)|psi0> = e1*e3", "lhs": "C13", "rhs": "e1*e3"},
+    {"name": "Leggett-Garg combination K3", "lhs": "K", "rhs": "C12 + C23 - C13"}
+  ],
+  "derivations": [
+    {"claim": ["K", "e1*e2 + e2*e3 - e1*e3"], "eliminate": ["K", "C12", "C23", "C13"]},
+    {"claim": ["K", "1 - (1 - e1*e2)*(1 - e2*e3)"], "eliminate": ["K", "C12", "C23", "C13", "e2"]}
+  ],
+  "prediction": {
+    "expr": "1 - (1 - e1*e2)*(1 - e2*e3)",
+    "unit": "dimensionless",
+    "standard_range": [1.48, 1.5],
+    "source": "Protocol: a two-level system (qubit) precessing at angular frequency omega under H = (hbar*omega/2) sigma_x, with dichotomic pointer Q = sigma_z read at three equally spaced ticks with spacing tau, and omega*tau set to pi/3 +- 0.1 rad. Standard quantum mechanics (hypothesis false) gives K3 = 2cos(omega*tau) - cos(2*omega*tau), which is 3/2 at omega*tau = pi/3 and >= 1.485 across +-0.1 rad. 3/2 is also the Lueders/temporal-Tsirelson upper bound for dichotomic projective measurements in any dimension. Sources: A. J. Leggett and A. Garg, Phys. Rev. Lett. 54, 857 (1985); C. Emary, N. Lambert, F. Nori, 'Leggett-Garg inequalities', Rep. Prog. Phys. 77, 016001 (2014), Sec. 2-3 (arXiv:1304.5133); C. Budroni and C. Emary, Phys. Rev. Lett. 113, 050401 (2014) (bound 3/2 for N-level systems). Experimental violation with a superconducting qubit: A. Palacios-Laloy et al., Nature Physics 6, 442 (2010). The range is the ideal (decoherence-free) value. Real experiments show smaller but still >1 values, e.g. G. C. Knee et al., Nat. Commun. 3, 606 (2012). Under the hypothesis K3 takes only the values {1, -3}. Interval arithmetic on the factored form gives [-3, 1], which does not overlap the standard range."
+  }
+}

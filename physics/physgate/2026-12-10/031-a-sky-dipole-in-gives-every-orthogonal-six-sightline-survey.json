@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "c1":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c2":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c3":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "alpha_p1": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m1": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_p2": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m2": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_p3": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m3": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "P":      {"unit": "dimensionless", "range": [0.0, 1e-12]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]}
+  },
+  "equations": [
+    {"name": "fine-structure definition (mean value)", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole hypothesis, +e1", "lhs": "alpha_p1", "rhs": "alpha0*(1 + A*c1)"},
+    {"name": "dipole hypothesis, -e1", "lhs": "alpha_m1", "rhs": "alpha0*(1 - A*c1)"},
+    {"name": "dipole hypothesis, +e2", "lhs": "alpha_p2", "rhs": "alpha0*(1 + A*c2)"},
+    {"name": "dipole hypothesis, -e2", "lhs": "alpha_m2", "rhs": "alpha0*(1 - A*c2)"},
+    {"name": "dipole hypothesis, +e3", "lhs": "alpha_p3", "rhs": "alpha0*(1 + A*c3)"},
+    {"name": "dipole hypothesis, -e3", "lhs": "alpha_m3", "rhs": "alpha0*(1 - A*c3)"},
+    {"name": "frame completeness, sum_i (e_i.d)^2 = d.d = 1", "lhs": "c3**2", "rhs": "1 - c1**2 - c2**2"},
+    {"name": "antipodal power of the six-sightline survey", "lhs": "P", "rhs": "(alpha_p1 - alpha_m1)**2 + (alpha_p2 - alpha_m2)**2 + (alpha_p3 - alpha_m3)**2"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_p1 - alpha_m1", "2*alpha0*A*c1"], "eliminate": ["alpha_p1", "alpha_m1"]},
+    {"claim": ["alpha_p1 + alpha_m1", "2*alpha0"], "eliminate": ["alpha_p1", "alpha_m1"]},
+    {"claim": ["P", "4*alpha0**2*A**2*(c1**2 + c2**2 + c3**2)"], "eliminate": ["P", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "alpha_p3", "alpha_m3"]},
+    {"claim": ["P", "4*alpha0**2*A**2"], "eliminate": ["P", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "alpha_p3", "alpha_m3", "c3"]},
+    {"claim": ["4*alpha0**2 - P", "4*alpha0**2*(1 - A**2)"], "eliminate": ["P", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "alpha_p3", "alpha_m3", "c3"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (hypothesis false): alpha is a universal constant, as Local Position Invariance (part of the Einstein Equivalence Principle) requires. So alpha(e_i) = alpha(-e_i) on every sightline, and the true antipodal power is exactly 0 for every frame. See C. M. Will, 'The Confrontation between General Relativity and Experiment', Living Rev. Relativ. 17, 4 (2014), Sec. 2.1/2.4; alpha0 = 7.2973525643(11)e-3 from CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)). The hypothesis-side amplitude range A = 0.97(+0.22/-0.20)e-5 (1 sigma) is from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907, and King et al., MNRAS 422, 3370 (2012). That gives a predicted P of about 1.26e-14 to 3.02e-14. Caveat: per-sightline measurement errors are ~1e-6 in delta-alpha/alpha (e.g. ESPRESSO, Murphy et al., A&A 658, A123 (2022), which is consistent with zero). A measured P is therefore noise-biased above 0, so testing it requires subtracting that noise bias."
+  }
+}

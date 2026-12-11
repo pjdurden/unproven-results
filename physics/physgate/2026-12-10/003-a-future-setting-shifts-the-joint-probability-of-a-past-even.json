@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "mu_S":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "f_a":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "f_ap":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_a":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ap":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Delta": {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "joint probability under setting a: past in S and hidden variable below rational cut q (mu_S = past-measure of S, f_a = mean over S of hidden_a(Iio q))", "lhs": "P_a", "rhs": "mu_S*f_a"},
+    {"name": "joint probability under setting a' (other wing's setting held fixed)", "lhs": "P_ap", "rhs": "mu_S*f_ap"},
+    {"name": "setting-induced shift of the joint frequency (the Result asserts Delta > 0 for some a, a', S, q)", "lhs": "Delta", "rhs": "P_a - P_ap"}
+  ],
+  "derivations": [
+    {"claim": ["Delta", "mu_S*(f_a - f_ap)"], "eliminate": ["P_a", "P_ap"]}
+  ],
+  "prediction": {
+    "expr": "mu_S*(f_a - f_ap)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "If the hypothesis is false, the hidden-state law does not depend on future settings (measurement independence), so Delta = 0 exactly. See J. S. Bell, Physics 1, 195 (1964), and K. B. Wharton & N. Argaman, Rev. Mod. Phys. 92, 021002 (2020), Sec. on measurement independence and retrocausal models. Caveat: Delta depends on the hidden variable, which cannot be observed. Retrocausal models (H. Price & K. Wharton, arXiv:1002.0906 and later papers) are built to reproduce Born-rule statistics, so no measurable quantity is known to differ. The Result gives Delta > 0 but no positive lower bound. With honest ranges the prediction interval [-1, 1] contains 0, so it is not disjoint from standard_range, and this gate should FAIL."
+  }
+}

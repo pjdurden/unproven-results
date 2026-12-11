@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "theta_a":  {"unit": "radian", "range": [-0.001, 0.001]},
+    "theta_ap": {"unit": "radian", "range": [1.5698, 1.5718]},
+    "theta_b":  {"unit": "radian", "range": [0.7844, 0.7864]},
+    "theta_bp": {"unit": "radian", "range": [2.3552, 2.3572]},
+    "E_ab":     {"unit": "dimensionless", "range": [-1, 1]},
+    "E_abp":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E_apb":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E_apbp":   {"unit": "dimensionless", "range": [-1, 1]}
+  },
+  "equations": [
+    {"name": "singlet correlation, settings (a, b); retrocausal models are required to reproduce this (World.agrees)", "lhs": "E_ab", "rhs": "-cos(theta_a - theta_b)"},
+    {"name": "singlet correlation, settings (a, b')", "lhs": "E_abp", "rhs": "-cos(theta_a - theta_bp)"},
+    {"name": "singlet correlation, settings (a', b)", "lhs": "E_apb", "rhs": "-cos(theta_ap - theta_b)"},
+    {"name": "singlet correlation, settings (a', b')", "lhs": "E_apbp", "rhs": "-cos(theta_ap - theta_bp)"}
+  ],
+  "derivations": [
+    {
+      "claim": [
+        "-(E_ab - E_abp + E_apb + E_apbp)",
+        "cos(theta_a - theta_b) - cos(theta_a - theta_bp) + cos(theta_ap - theta_b) + cos(theta_ap - theta_bp)"
+      ],
+      "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]
+    }
+  ],
+  "prediction": {
+    "expr": "cos(theta_a - theta_b) - cos(theta_a - theta_bp) + cos(theta_ap - theta_b) + cos(theta_ap - theta_bp)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Quantum CHSH value for the singlet at the optimal angles is bounded by 2*sqrt(2) (Tsirelson bound): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980), doi:10.1007/BF00417500. Observed: Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20. HONEST NOTE: the Lean Result is a measure-theoretic restatement of the hypothesis (setting dependence of the hidden-state law shows up on a rational interval). It gives no new observable. Retrocausal models (Price 2010, arXiv:1002.0906) are built to reproduce the Born statistics, which the World.agrees field enforces, so the best testable quantity, the CHSH value, equals the standard QM value of about 2.828. The prediction interval overlaps standard_range on purpose, and this gate SHOULD FAIL: the hypothesis predicts nothing that differs from standard physics."
+  }
+}

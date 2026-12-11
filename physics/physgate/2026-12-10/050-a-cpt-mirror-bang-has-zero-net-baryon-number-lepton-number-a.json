@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "E_N": {
+      "unit": "joule",
+      "range": [7.5302e-2, 7.8507e-2]
+    },
+    "c": {
+      "unit": "meter/second",
+      "range": [299792458, 299792458]
+    },
+    "m_N": {
+      "unit": "kilogram",
+      "range": [8.378e-19, 8.735e-19]
+    }
+  },
+  "equations": [
+    {
+      "name": "rest energy of the CPT-symmetric-universe dark-matter right-handed neutrino (Boyle-Finn-Turok 2018: 4.8e8 GeV, taken as 4.7e8 to 4.9e8 GeV with 1 GeV = 1.602176634e-10 J exact; the band reflects the Omega_c h^2 = 0.120 +/- 0.001 input)",
+      "lhs": "m_N",
+      "rhs": "E_N/c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m_N", "E_N/c**2"],
+      "eliminate": []
+    }
+  ],
+  "prediction": {
+    "expr": "E_N/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "If the hypothesis is false, standard physics still allows an elementary dark-matter particle anywhere from about 1e-22 eV (fuzzy-DM lower bound: Hu, Barkana & Gruzinov, PRL 85, 1158 (2000); Irsic et al., PRL 119, 031302 (2017)) up to about the Planck mass, 2.176434e-8 kg (CODATA 2018). Cirelli, Panci & Serpico, 'Dark Matter', arXiv:2406.01705, review this mass range. The predicted 4.8e8 GeV (~8.6e-19 kg) falls inside this range, so the intervals overlap and the gate should FAIL. A DM mass is not a discriminating prediction unless it is tied to an independent signature. Note that the Lean Result (zero net B, L and helicity at the Bang; minimal entropy at the Bang) makes no numeric prediction. Standard inflation also gives zero asymmetry before reheating, so it cannot be told apart from standard physics either."
+  }
+}

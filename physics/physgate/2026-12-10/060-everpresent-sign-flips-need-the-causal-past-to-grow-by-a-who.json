@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "alpha":    {"unit": "kilogram/meter**3", "range": [7.0e92, 1.0e96]},
+    "rhoM":     {"unit": "kilogram/meter**3", "range": [2.5e-27, 2.9e-27]},
+    "V1":       {"unit": "dimensionless", "range": [5.0e239, 1.25e242]},
+    "V2":       {"unit": "dimensionless", "range": [1.0e241, 1.0e243]},
+    "r":        {"unit": "dimensionless", "range": [8.0, 20.0]},
+    "c":        {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "sigma_dL": {"unit": "kilogram/meter**3", "range": [6.0e-28, 1.3e-25]}
+  },
+  "equations": [
+    {
+      "name": "rms change of rho_Lambda between nested causal pasts V1 < V2: rho_Lambda_i = alpha*(N_i - V_i)/V_i with N_i Poisson(V_i) and shared atoms, so Var(rho2 - rho1) = alpha^2*(1/V1 - 1/V2)",
+      "lhs": "sigma_dL",
+      "rhs": "alpha*sqrt(1/V1 - 1/V2)"
+    },
+    {
+      "name": "hypothesis clause (2) at the later epoch: |alpha|/sqrt(V2) = c*rhoM with c in [1/10, 10]",
+      "lhs": "alpha",
+      "rhs": "c*rhoM*sqrt(V2)"
+    },
+    {
+      "name": "4-volume (Planck units) of the causal past grows by factor r between t0/2 and t0 (V ~ t^4 in FRW, about 16, widened for the matter-to-Lambda transition)",
+      "lhs": "V1",
+      "rhs": "V2/r"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["sigma_dL/rhoM", "c*sqrt(r - 1)"],
+      "eliminate": ["alpha", "V1"]
+    }
+  ],
+  "prediction": {
+    "expr": "c*sqrt(r - 1)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "In standard LambdaCDM (GR with a cosmological constant, w = -1), the contracted Bianchi identity plus matter conservation force Lambda to be exactly constant, so the r.m.s. change in rho_Lambda between t0/2 and t0, divided by today's matter density, is exactly 0. Planck Collaboration, Aghanim et al., 'Planck 2018 results. VI. Cosmological parameters', A&A 641, A6 (2020), arXiv:1807.06209 (base LambdaCDM fit; Omega_m h^2 = 0.1430, which gives rho_M0 of about 2.7e-27 kg/m^3). Hypothesis model: Ahmed, Dodelson, Greene, Sorkin, Phys. Rev. D 69, 103523 (2004), arXiv:astro-ph/0209274."
+  }
+}

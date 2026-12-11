@@ -1,0 +1,5 @@
+prediction interval: [6.97715e-7, 1.33023e-5] second
+FAIL units: lorentz_time_transform: Dimension(time, T) vs Dimension(1)
+FAIL units: prediction is not in second
+FAIL prediction [6.97715e-7, 1.33023e-5] overlaps standard physics [6.97e-07, 1.331e-05]: not testable against it
+PHYS GATE FAILED

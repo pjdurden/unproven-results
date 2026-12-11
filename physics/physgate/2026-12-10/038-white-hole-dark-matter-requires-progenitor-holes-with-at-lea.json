@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "mP":       {"unit": "kilogram",            "range": [2.17641e-8, 2.17646e-8]},
+    "tP":       {"unit": "second",              "range": [5.39118e-44, 5.39131e-44]},
+    "tUniv":    {"unit": "second",              "range": [4.3494e-17, 4.3534e17]},
+    "tEvap":    {"unit": "second",              "range": [8.67e-22, 4.3534e17]},
+    "m0":       {"unit": "kilogram",            "range": [2.17641e-2, 1.73e11]},
+    "mRem":     {"unit": "kilogram",            "range": [2.17641e-8, 2.17646e-7]},
+    "rhoDM":    {"unit": "kilogram/meter**3",   "range": [2.20e-27, 2.30e-27]},
+    "fRem":     {"unit": "dimensionless",       "range": [0.01, 1.0]},
+    "rhoRem":   {"unit": "kilogram/meter**3",   "range": [2.20e-29, 2.30e-27]},
+    "n":        {"unit": "1/meter**3",          "range": [1.0e-22, 1.06e-19]},
+    "rhoProg":  {"unit": "kilogram/meter**3",   "range": [2.2e-24, 1.9e-8]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation law (standard)",              "lhs": "tEvap",   "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "progenitor comoving mass density",                "lhs": "rhoProg", "rhs": "n*m0"},
+    {"name": "white-hole remnant density (one remnant per hole)", "lhs": "rhoRem", "rhs": "n*mRem"},
+    {"name": "hypothesis: remnants are fraction fRem >= 1% of DM", "lhs": "rhoRem", "rhs": "fRem*rhoDM"}
+  ],
+  "derivations": [
+    {"claim": ["rhoProg", "fRem*rhoDM*m0/mRem"], "eliminate": ["n", "rhoRem"]}
+  ],
+  "prediction": {
+    "expr": "fRem*rhoDM*m0/mRem",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0.0, 3e-8],
+    "source": "Quantity: present comoving density of formation mass of already-evaporated primordial black holes. Without the hypothesis nothing requires such holes, so 0 is allowed. Upper end: holes lighter than about 1e9 g (1e6 kg) evaporate before BBN and are essentially unconstrained except through Planck relics, which is exactly the hypothesis being tested (Carr, Kohri, Sendouda & Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Sec. 3 and Fig. 18). They may even dominate before evaporating, so the comoving progenitor density is capped only at about rho_rad,0 * T_evap/T_0 ~ 1e-30 kg/m^3 * 1e22 ~ 1e-8 kg/m^3 (order-of-magnitude estimate). rho_DM comes from Planck 2018 VI (arXiv:1807.06209): Omega_c h^2 = 0.1200 +/- 0.0012, times rho_crit/h^2 = 1.87834e-26 kg/m^3. The m_P and t_P values are CODATA 2018. The m0 upper limit is set by tEvap <= tUniv under the stated Hawking law. HONEST NOTE: the predicted interval [~2.2e-24, ~1.9e-8] lies inside the range standard physics allows, so this gate should FAIL. The Result is a consistency requirement, not a discriminating prediction. Its age clause (t > 5120*pi*1e18 t_P ~ 8.7e-22 s) is trivially met by the observed 13.787 Gyr and does not discriminate either."
+  }
+}

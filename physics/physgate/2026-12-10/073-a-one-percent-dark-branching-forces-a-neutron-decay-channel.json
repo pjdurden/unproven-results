@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.4, 878.1]},
+    "tau_beam": {"unit": "second", "range": [881.8, 891.5]},
+    "b": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.13882e-3, 1.13974e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.7097e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [1.12172e-3, 1.13405e-3]}
+  },
+  "equations": [
+    {"name": "bottle lifetime counts all disappearances (total width)", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam lifetime counts only proton-producing decays", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "proton width is total minus dark width (dark channels emit no proton)", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction about 1 percent", "lhs": "b", "rhs": "Gamma_dark/Gamma_tot"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_tot", "1/tau_bottle"], "eliminate": []},
+    {"claim": ["Gamma_p", "(1 - b)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["Gamma_p", "Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*b/(1 - b)"], "eliminate": ["Gamma_p", "Gamma_tot", "Gamma_dark"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*b/(1 - b)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "Standard Model: every free-neutron decay channel (n -> p e- anti-nu_e, including radiative n -> p e- anti-nu_e gamma) emits a proton, so the beam and bottle lifetimes are equal. The only exception is two-body bound beta decay n -> H anti-nu_e, where the proton is bound in neutral hydrogen and is not counted as a proton. Its branching ratio is about 3.9e-6 (Nemenov, Sov. J. Nucl. Phys. 31, 115 (1980); Faber et al., Phys. Rev. C 80, 035503 (2009)), which gives tau_beam - tau_bottle of about 3.4e-3 s for tau = 877.75 s. The range [0, 0.01] s covers this with margin. tau_bottle range from UCNtau: 877.75 +0.22 -0.16 (stat+sys) +/- 0.28 s, Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375. Hypothesis: Fornal and Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

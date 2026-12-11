@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "l_P":   {"unit": "meter", "range": [1.616236e-35, 1.616274e-35]},
+    "sigma": {"unit": "meter**2", "range": [2.6122e-70, 2.6124e-70]},
+    "P":     {"unit": "1/meter**4", "range": [7.326e138, 7.329e138]},
+    "Pp":    {"unit": "1/meter**6", "range": [-4.2085e208, -4.2060e208]},
+    "d_S":   {"unit": "dimensionless", "range": [2.0, 4.0]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P**2", "rhs": "hbar*G/c**3"},
+    {"name": "return_probability_w1_in_planck_units", "lhs": "P", "rhs": "1/(sigma*(sigma + l_P**2))"},
+    {"name": "return_probability_derivative", "lhs": "Pp", "rhs": "-(2*sigma + l_P**2)/(sigma**2*(sigma + l_P**2)**2)"},
+    {"name": "spectral_dimension_definition", "lhs": "d_S", "rhs": "-2*sigma*Pp/P"},
+    {"name": "darboux_scale_for_v_equal_3", "lhs": "sigma", "rhs": "l_P**2"}
+  ],
+  "derivations": [
+    {"claim": ["d_S", "4 - 2*l_P**2/(sigma + l_P**2)"], "eliminate": ["P", "Pp"]},
+    {"claim": ["d_S", "3"], "eliminate": ["P", "Pp", "sigma"]}
+  ],
+  "prediction": {
+    "expr": "4 - 2*l_P**2/(sigma + l_P**2)",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "Standard physics (smooth 4D spacetime, no dimensional reduction): the heat-kernel return probability on flat R^4 is P(sigma) = (4*pi*sigma)^(-2), so d_S = -2 dlogP/dlogsigma = 4 at every diffusion scale. See S. Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417, Sec. 2 (spectral dimension, d_S = n on flat n-dimensional space); J. Ambjorn, J. Jurkiewicz, R. Loll, Phys. Rev. Lett. 95 (2005) 171301, arXiv:hep-th/0505113. Caveat: the d_S = 3 scale (sigma ~ l_P^2 ~ 2.6e-70 m^2) is set by the toy profile w1 with Planck units put in; the Lean Result only proves that such a scale exists, not where it is. Experiments reach only ~1e-19 m (LHC), so this is not testable now."
+  }
+}

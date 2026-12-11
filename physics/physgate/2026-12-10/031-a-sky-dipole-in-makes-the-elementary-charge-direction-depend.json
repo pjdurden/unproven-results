@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.29735e-3, 7.29736e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2973e-3, 7.2975e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2972e-3, 7.2974e-3]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":   {"unit": "farad/meter", "range": [8.85418781e-12, 8.85418782e-12]},
+    "e2_p":   {"unit": "coulomb**2", "range": [2.5668e-38, 2.5672e-38]},
+    "e2_m":   {"unit": "coulomb**2", "range": [2.5668e-38, 2.5672e-38]}
+  },
+  "equations": [
+    {"name": "hypothesis: alpha dipole along the axis n = d (cos theta = +1)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "hypothesis: alpha dipole along the antipode n = -d (cos theta = -1)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "definition of alpha solved for e^2, direction d", "lhs": "e2_p", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "definition of alpha solved for e^2, direction -d", "lhs": "e2_m", "rhs": "4*pi*eps0*hbar*c*alpha_m"}
+  ],
+  "derivations": [
+    {"claim": ["e2_p + e2_m", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["e2_p", "e2_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e2_p - e2_m", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["e2_p", "e2_m", "alpha_p", "alpha_m"]},
+    {"claim": ["(e2_p - e2_m)/(e2_p + e2_m)", "A"], "eliminate": ["e2_p", "e2_m", "alpha_p", "alpha_m"]},
+    {"claim": ["(alpha_p - alpha_m)/alpha0", "2*A"], "eliminate": ["alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "2*A",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Prediction is the fractional antipodal difference (alpha(d) - alpha(-d))/alpha0 = (e^2(d) - e^2(-d))/(e^2 mean), predicted as 2A. The range for A is the Webb et al. dipole amplitude A = 0.97 (+0.22/-0.20) x 10^-5 at 1 sigma (Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907; King et al., MNRAS 422, 3370 (2012)). In standard physics (Standard Model plus GR with the Einstein equivalence principle and local position invariance), alpha is the same in every direction and at every place, so the antipodal difference is exactly 0. See J.-P. Uzan, 'The fundamental constants and their variation', Rev. Mod. Phys. 75, 403 (2003), Secs. II and VI. Observational context: other quasar measurements find no variation at the ~1e-6 level, e.g. ESPRESSO Delta alpha/alpha = (1.3 +/- 1.3) x 10^-6 (Murphy et al., A&A 658, A123 (2022)). This means the predicted ~2e-5 antipodal difference is in tension with newer data, although it is still disjoint from the standard value of 0. Constants: CODATA 2018/2022 (alpha, eps0) and SI 2019 exact values (c, hbar = h/2pi)."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "T":       {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "T_p":     {"unit": "kelvin", "range": [0.27249, 1.36305]},
+    "x":       {"unit": "dimensionless", "range": [0.1, 0.5]},
+    "a_r":     {"unit": "kilogram/(meter*second**2*kelvin**4)", "range": [7.5657e-16, 7.5658e-16]},
+    "rho_p":   {"unit": "kilogram/(meter*second**2)", "range": [5.0e-20, 1.6e-16]},
+    "rho_nu1": {"unit": "kilogram/(meter*second**2)", "range": [9.4e-15, 9.5e-15]},
+    "DeltaN":  {"unit": "dimensionless", "range": [7.0e-4, 0.47]},
+    "N_std":   {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "N_eff":   {"unit": "dimensionless", "range": [3.0445, 3.52]}
+  },
+  "equations": [
+    {"name": "mirror-to-ordinary photon temperature ratio (Berezhiani x parameter)", "lhs": "x", "rhs": "T_p/T"},
+    {"name": "mirror radiation: mirror photon plus 3 mirror neutrinos, mirror e+e- annihilation identical to ours (exact mirror symmetry of the hypothesis)", "lhs": "rho_p", "rhs": "a_r*T_p**4*(1 + 3*(7/8)*(4/11)**(4/3))"},
+    {"name": "energy density of one ordinary neutrino species after e+e- annihilation", "lhs": "rho_nu1", "rhs": "a_r*T**4*(7/8)*(4/11)**(4/3)"},
+    {"name": "extra effective neutrino number is mirror radiation in units of one neutrino species", "lhs": "DeltaN", "rhs": "rho_p/rho_nu1"},
+    {"name": "total effective number of relativistic species", "lhs": "N_eff", "rhs": "N_std + DeltaN"}
+  ],
+  "derivations": [
+    {"claim": ["DeltaN", "x**4*((8/7)*(11/4)**(4/3) + 3)"], "eliminate": ["rho_p", "rho_nu1", "T_p"]},
+    {"claim": ["N_eff", "N_std + x**4*((8/7)*(11/4)**(4/3) + 3)"], "eliminate": ["DeltaN", "rho_p", "rho_nu1", "T_p"]}
+  ],
+  "prediction": {
+    "expr": "N_std + x**4*((8/7)*(11/4)**(4/3) + 3)",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard Model N_eff = 3.0440 +/- 0.0002: Bennett, Buldgen, de Salas, Drewes, Gariazzo, Pastor, Wong, JCAP 04 (2021) 073, arXiv:2012.02726 (consistent with Froustey, Pitrou, Volpe, JCAP 12 (2020) 015, arXiv:2008.01074). Mirror-sector Delta N_eff ~ x^4 scaling and allowed x = T'/T (upper bound about 0.5 from BBN/CMB; x of about 0.2-0.3 used in mirror-dark-matter structure-formation fits): Berezhiani, Comelli, Villante, Phys. Lett. B 503 (2001) 362, arXiv:hep-ph/0008105; Ciarcelluti, Int. J. Mod. Phys. D 19 (2010) 2151, arXiv:1102.5530. CAVEAT: the lower bound x >= 0.1 is a scenario assumption, not something the hypothesis forces. If x < about 0.07, Delta N_eff falls inside the +/-0.0002 Standard Model band and the prediction stops being distinguishable."
+  }
+}

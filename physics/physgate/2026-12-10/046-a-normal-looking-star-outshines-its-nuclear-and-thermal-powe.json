@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 1.0]},
+    "m":     {"unit": "kilogram", "range": [5e11, 2e26]},
+    "fEdd":  {"unit": "dimensionless", "range": [1e-8, 1.0]},
+    "eff":   {"unit": "dimensionless", "range": [1e-4, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [1e-14, 1e15]},
+    "Lacc":  {"unit": "watt", "range": [1e3, 3e27]},
+    "L":     {"unit": "watt", "range": [1e25, 1e28]},
+    "Lnuc":  {"unit": "watt", "range": [0, 1e28]},
+    "Lgrav": {"unit": "watt", "range": [-1e26, 1e26]}
+  },
+  "equations": [
+    {"name": "accretion_power (Lacc = eff * acc * c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "eddington_fraction (hole radiates fraction fEdd of its Eddington luminosity, 0 < fEdd <= 1)", "lhs": "Lacc", "rhs": "fEdd*4*pi*G*c*m/kappa"},
+    {"name": "energy_balance (surface luminosity = nuclear + gravothermal + in-core accretion)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"}
+  ],
+  "derivations": [
+    {"claim": ["L - Lnuc - Lgrav", "fEdd*4*pi*G*c*m/kappa"], "eliminate": ["L", "Lacc", "acc"]},
+    {"claim": ["acc", "fEdd*4*pi*G*m/(kappa*c*eff)"], "eliminate": ["L", "Lacc", "acc"]}
+  ],
+  "prediction": {
+    "expr": "fEdd*4*pi*G*c*m/kappa",
+    "unit": "watt",
+    "standard_range": [0, 0],
+    "source": "Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed. (Springer, 2012), Ch. 4, energy equation dl/dm = eps_n - eps_nu + eps_g: in standard stellar physics, the surface luminosity equals net nuclear power plus gravothermal power exactly, so the excess L - Lnuc - Lgrav is 0. Empirical check for the Sun: Borexino Collaboration, Nature 562, 505 (2018), finds the neutrino-inferred solar luminosity agrees with the photon luminosity within its uncertainty of about 10%. Hypothesis source: Bellinger, Caplan et al., arXiv:2312.07647. Symbol ranges: m runs from the lowest PBH mass that survives Hawking evaporation over a Hubble time (~5e11 kg) up to ~1e-4 solar masses. kappa runs from electron scattering (0.02 m^2/kg) to cool low-mass cores (~1 m^2/kg). The lower bound of fEdd is roughly Bondi/Eddington for the smallest hole at low efficiency."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [0, 1e30]},
+    "f":    {"unit": "dimensionless", "range": [0.25, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [0, 1e12]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lam":  {"unit": "dimensionless", "range": [0.25, 1.12]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":    {"unit": "kilogram", "range": [1.6e29, 4.0e30]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.6e-24, 2.4e-18]},
+    "v":    {"unit": "meter/second", "range": [5.0e3, 1.5e5]}
+  },
+  "equations": [
+    {
+      "name": "annihilation luminosity of an antistar (Lean field `annihilation`): accreted matter annihilates with an equal mass of antimatter, fraction f of 2*Mdot*c^2 leaves as gamma rays. f for stopped p-pbar annihilation (pi0 -> 2 gamma share of 1.88 GeV) is about 0.25 to 0.5",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    },
+    {
+      "name": "Bondi-Hoyle accretion of interstellar gas onto a star of mass M moving through gas of density rho, with effective speed v = sqrt(c_s^2 + v_rel^2) and eigenvalue lam in [0.25, 1.12] (Bondi 1952). This sets the physical accretion floor a used by the Result",
+      "lhs": "Mdot",
+      "rhs": "4*pi*lam*G**2*M**2*rho/v**3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L", "8*pi*f*lam*G**2*M**2*rho*c**2/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*lam*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1e13],
+    "source": "Hypothesis false: an ordinary (matter) star has no matter-antimatter annihilation, and its only steady gamma-ray output comes from cosmic rays hitting its surface. Fermi-LAT measures the quiet solar disk at about 4.6e-7 ph cm^-2 s^-1 above 100 MeV at 1 AU, which is about 1e11 W (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093; Linden et al. 2018, PRL 121, 131103, arXiv:1803.05436). The upper limit of 1e13 W allows a margin of about 100x for more active stars and for time-averaged flare emission. Note that large solar flares can briefly reach about 1e15 W, so this range is for steady, time-averaged emission only. Bondi-Hoyle accretion as the antistar gamma-ray source follows Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073. Caveat: a stellar wind may push back ISM accretion, which would lower the real floor below the Bondi value."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "c_abs":       {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "d_abs":       {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "delta":       {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "overlap_mod": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P":           {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "phase of psi(s) = c*b_i has unit modulus (hypothesis: no real superposition)", "lhs": "c_abs", "rhs": "1"},
+    {"name": "phase of psi(t) = d*b_j has unit modulus (hypothesis: no real superposition)", "lhs": "d_abs", "rhs": "1"},
+    {"name": "sesquilinearity plus orthonormality of the ontological basis: |<c b_i, d b_j>| = |c||d| delta_ij, where delta_ij is 0 or 1", "lhs": "overlap_mod", "rhs": "c_abs*d_abs*delta"},
+    {"name": "Born rule: transition probability between the universe's states at ticks s and t", "lhs": "P", "rhs": "overlap_mod**2"}
+  ],
+  "derivations": [
+    {"claim": ["P", "delta**2"], "eliminate": ["overlap_mod", "c_abs", "d_abs"]}
+  ],
+  "prediction": {
+    "expr": "delta**2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Born rule: for normalized states, 0 <= |<psi|phi>|^2 <= 1 by Cauchy-Schwarz, and every value in that interval occurs. See M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (Cambridge Univ. Press, 2000), Sec. 2.2.3 (measurement postulate) and Sec. 9.2.2 (fidelity, F in [0,1]). Honesty note: under the hypothesis P can only be 0 or 1. Both values already lie inside the standard range, and the interval hull of {0,1} is [0,1], which is identical to standard_range. Interval arithmetic therefore cannot separate the two, and this gate SHOULD FAIL. The result is a structural restriction (P never strictly between 0 and 1 for the universe's own ontic history). It is not a numerical shift away from standard physics, and it gives no measurable quantity that 't Hooft's CA hypothesis (arXiv:1405.1548) places outside the quantum-mechanical range."
+  }
+}

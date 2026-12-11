@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "E_P":    {"unit": "joule", "range": [1.9558e9, 1.9564e9]},
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "E_bh":   {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "delta":  {"unit": "joule", "range": [6.1e-41, 6.2e-38]}
+  },
+  "equations": [
+    {"name": "Planck energy (known physics, observed gravitational strength)", "lhs": "E_P", "rhs": "sqrt(hbar*c**5/G)"},
+    {"name": "Dvali species bound Lambda**2 * N = E_P**2, positive root (hypothesis model)", "lhs": "Lambda", "rhs": "E_P/sqrt(N)"},
+    {"name": "microscopic black holes form at the quantum-gravity cutoff", "lhs": "E_bh", "rhs": "Lambda"},
+    {"name": "mean mass spacing of N species filling the range up to the cutoff", "lhs": "delta", "rhs": "Lambda/N"}
+  ],
+  "derivations": [
+    {"claim": ["Lambda**2*N", "E_P**2"], "eliminate": ["Lambda"]},
+    {"claim": ["delta", "E_P/N**(3/2)"], "eliminate": ["Lambda"]},
+    {"claim": ["delta", "sqrt(hbar*c**5/G)/N**(3/2)"], "eliminate": ["Lambda", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c**5/G)/N**(3/2)",
+    "unit": "joule",
+    "standard_range": [6.0e4, 2.0e9],
+    "source": "Standard physics (hypothesis false): gravitationally coupled species are only the known particle content, N between 1 and about 1e3. The Standard Model has g* = 106.75 relativistic degrees of freedom (Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, review 'Big-Bang Cosmology'), and the range is widened to 1e3 to allow modest beyond-SM sectors. With the cutoff Lambda = E_P/sqrt(N) and E_P = sqrt(hbar c^5/G) = 1.956081e9 J (CODATA 2022, Planck energy 1.220890e19 GeV; Tiesinga et al. / NIST CODATA 2022), the spacing E_P/N^(3/2) runs from 1.956e9 J (N=1) down to about 6.19e4 J (N=1e3). Species-bound relation from Dvali, arXiv:0706.2050, and Dvali & Redi, arXiv:0710.4344."
+  }
+}

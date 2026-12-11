@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "dt":    {"unit": "second", "range": [4.0e-6, 1.0e-5]},
+    "dx":    {"unit": "meter", "range": [100, 1000]},
+    "v":     {"unit": "meter/second", "range": [-296794533.42, 296794533.42]},
+    "gamma": {"unit": "dimensionless", "range": [1.0, 7.0889]},
+    "dtp":   {"unit": "second", "range": [6.9e-7, 9.5e-5]},
+    "delay": {"unit": "second", "range": [6.9e-7, 1.34e-5]}
+  },
+  "equations": [
+    {"name": "lorentz_factor", "lhs": "gamma", "rhs": "1/sqrt(1 - v**2/c**2)"},
+    {"name": "lorentz_time_transform", "lhs": "dtp", "rhs": "gamma*(dt - v*dx/c**2)"},
+    {"name": "boosted_delay_definition", "lhs": "delay", "rhs": "dtp/gamma"}
+  ],
+  "derivations": [
+    {"claim": ["delay", "dt - v*dx/c**2"], "eliminate": ["dtp", "gamma"]}
+  ],
+  "prediction": {
+    "expr": "dt - v*dx/c**2",
+    "unit": "second",
+    "standard_range": [6.97e-7, 1.331e-5],
+    "source": "Special relativity: Einstein, Ann. Phys. 17, 891 (1905); W. Rindler, Relativity: Special, General, and Cosmological, 2nd ed. (OUP 2006), ch. 2. For timelike-separated events (source emission to a setting choice up to 1000 m away, |v| <= 0.99c, c exact per SI 2019/CODATA), the frame-invariant ordering and this gamma-scaled delay are fixed by Lorentz kinematics alone. They are the same whether or not the hidden state depends on future settings. Retrocausal models (H. Price, arXiv:1002.0906; K. Wharton & N. Argaman, Rev. Mod. Phys. 92, 021002 (2020)) are built to reproduce the quantum and relativistic predictions, so the honest standard_range equals the predicted interval, about [6.98e-7, 1.330e-5] s. They are not disjoint, and this spec is expected to FAIL the gate: the Result says nothing testable beyond standard physics."
+  }
+}

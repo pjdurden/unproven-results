@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "t_U":  {"unit": "second", "range": [4.345e17, 4.357e17]},
+    "tau":  {"unit": "second", "range": [8.3e25, 8.5e43]},
+    "r_s":  {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "R":    {"unit": "dimensionless", "range": [1.9e8, 2.0e26]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation lifetime (photon+graviton-only estimate used in the Lean model; hypothesis restricts M to 1e17-1e23 g = 1e14-1e20 kg)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "Schwarzschild radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "Lifetime in units of the present age of the universe", "lhs": "R", "rhs": "tau/t_U"}
+  ],
+  "derivations": [
+    {"claim": ["R", "5120*pi*G**2*M**3/(hbar*c**4*t_U)"], "eliminate": ["tau"]},
+    {"claim": ["r_s*c**2/(2*G)", "M"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [5.0e18, 1e300],
+    "source": "Lifetime of the dark-matter constituent. With the hypothesis false, standard cosmology still requires dark matter to be at least this stable: CMB plus BAO/SNe bound on all-DM decay, tau > ~160 Gyr ~ 5.0e18 s (Poulin, Serpico & Lesgourgues, JCAP 08 (2016) 036, arXiv:1606.02073). Stable DM (e.g. WIMPs, axions) has no upper bound, so the top end is set to 1e300 s to stand in for infinity. NOTE: the predicted interval [~8.3e25, ~8.5e43] s lies entirely inside this range, so this gate is expected to FAIL. The Result restates Hawking's law for masses in the window and does not distinguish the hypothesis from standard physics. The PBH tau is also an underestimate of true lifetimes, since a full emission-species count shortens it by only an O(1-10) factor; the conclusion is unchanged."
+  }
+}

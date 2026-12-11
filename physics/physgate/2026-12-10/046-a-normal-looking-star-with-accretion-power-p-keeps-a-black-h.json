@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.04]},
+    "P":     {"unit": "watt", "range": [3.828e24, 3.828e26]},
+    "eff":   {"unit": "dimensionless", "range": [0.001, 0.1]},
+    "mdot":  {"unit": "kilogram/second", "range": [4.0e8, 5.0e12]},
+    "m_edd": {"unit": "kilogram", "range": [3.0e23, 6.2e25]}
+  },
+  "equations": [
+    {"name": "accretion_power (Lacc = eff * acc * c^2)", "lhs": "P", "rhs": "eff*mdot*c**2"},
+    {"name": "eddington_limit_saturated (Lacc = 4 pi G c m / kappa)", "lhs": "P", "rhs": "4*pi*G*c*m_edd/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["m_edd", "kappa*P/(4*pi*G*c)"], "eliminate": []},
+    {"claim": ["m_edd", "kappa*eff*mdot*c/(4*pi*G)"], "eliminate": ["P"]}
+  ],
+  "prediction": {
+    "expr": "kappa*P/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [0, 0],
+    "source": "Minimum mass of a black hole in the core of an ordinary-looking main-sequence star whose accretion power P is 1%-100% of L_sun (IAU 2015 B3 nominal L_sun = 3.828e26 W), with kappa set to electron-scattering opacity 0.02(1+X) m^2/kg, X in [0,1]. Result: about 3e23 to 6e25 kg, roughly 1.5e-7 to 3e-5 M_sun. Standard physics, with the hypothesis false, has no compact object in a main-sequence core, so the central hole mass and the accretion power are both 0. See Kippenhahn, Weigert & Weiss, 'Stellar Structure and Evolution', 2nd ed. (Springer 2012), chs. 20-22: main-sequence luminosity is set entirely by nuclear burning plus thermal/gravitational release. Hypothesis and P-scale: Bellinger, Caplan et al., ApJ 959, 113 (2023), arXiv:2312.07647. G from CODATA 2018: 6.67430(15)e-11. c is exact."
+  }
+}

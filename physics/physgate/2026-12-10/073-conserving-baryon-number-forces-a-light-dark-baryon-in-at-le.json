@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.0]},
+    "tau_beam": {"unit": "second", "range": [881.4, 892.4]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1376e-3, 1.1403e-3]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1205e-3, 1.1347e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.711e-5]},
+    "b": {"unit": "dimensionless", "range": [0.005, 0.015]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons (total rate)", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons (proton-channel rate)", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "total rate = proton channels + dark channels", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction about 1 percent", "lhs": "b", "rhs": "Gamma_dark/Gamma_tot"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_dark", "b*Gamma_tot"], "eliminate": ["Gamma_p", "tau_beam", "tau_bottle"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*b/(1 - b)"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_dark", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*b/(1 - b)",
+    "unit": "second",
+    "standard_range": [0.0, 0.004],
+    "source": "Beam-minus-bottle neutron lifetime gap. In the Standard Model every free-neutron decay produces a proton, apart from bound-state beta decay n -> H + antineutrino. That channel has branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009)), so tau_beam - tau_bottle <= 878 s * 4e-6 ~ 0.0035 s. The bottle lifetime range 877.0-879.0 s comes from UCNtau, Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), 877.75 +0.28/-0.16 s, and from the PDG 2024 average of 878.4 +/- 0.5 s. The dark branching fraction b in [0.005, 0.015] is the Hypothesis bound 1/200 <= b < 3/200 (Fornal & Grinstein, PRL 120, 191801 (2018), arXiv:1801.01124)."
+  }
+}

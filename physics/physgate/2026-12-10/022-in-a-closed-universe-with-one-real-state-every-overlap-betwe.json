@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "Gaa":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGab": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "complex Gram rank <= 1 (hypothesis ii) with Hermiticity: det of 2x2 Gram of ![a,b] vanishes", "lhs": "Gaa*Gbb", "rhs": "ReGab**2 + ImGab**2"},
+    {"name": "real Gram rank <= 1 (hypothesis iii): det of 2x2 Re-Gram of ![a,b] vanishes", "lhs": "Gaa*Gbb", "rhs": "ReGab**2"}
+  ],
+  "derivations": [
+    {"claim": ["ImGab**2", "0"], "eliminate": ["Gaa", "ImGab"]}
+  ],
+  "prediction": {
+    "expr": "ImGab/sqrt(Gaa*Gbb)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Cauchy-Schwarz bound |<a|b>| <= sqrt(<a|a><b|b>) on any Hilbert-space inner product; in standard (perturbative/semiclassical) quantum gravity the closed-universe Hilbert space is large and overlaps of path-integral preparations carry arbitrary relative phases, so the normalized imaginary part may lie anywhere in [-1,1]. See Harlow, Usatyuk, Zhao, arXiv:2501.02359 (perturbative vs nonperturbative closed-universe Hilbert space) and Marolf & Maxfield, JHEP 08 (2020) 044, arXiv:2002.08950. HONESTY NOTE: the Result (Im G_ab = 0) is a mathematical statement about unobservable closed-universe overlaps with no SI-measurable signature; the predicted value 0 lies inside the standard range, so this gate is expected to FAIL (not disjoint). This is the correct outcome: the hypothesis is currently untestable."
+  }
+}

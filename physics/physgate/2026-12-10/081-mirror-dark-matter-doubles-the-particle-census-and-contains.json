@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "x":       {"unit": "dimensionless", "range": [1e-3, 0.44]},
+    "N_std":   {"unit": "dimensionless", "range": [3.0431, 3.0442]},
+    "rho_g":   {"unit": "joule/meter**3", "range": [4.17e-14, 4.18e-14]},
+    "rho_m":   {"unit": "joule/meter**3", "range": [0.0, 1.0e-14]},
+    "dN":      {"unit": "dimensionless", "range": [0.0, 0.3]},
+    "N_eff":   {"unit": "dimensionless", "range": [3.0431, 3.35]}
+  },
+  "equations": [
+    {
+      "name": "mirror radiation is an exact copy of ordinary radiation (photons + 3 neutrinos) at temperature ratio x = T'/T",
+      "lhs": "rho_m",
+      "rhs": "x**4 * rho_g * (1 + (7/8)*(4/11)**(4/3)*N_std)"
+    },
+    {
+      "name": "definition of extra effective neutrino number from extra radiation density",
+      "lhs": "dN",
+      "rhs": "rho_m / ((7/8)*(4/11)**(4/3)*rho_g)"
+    },
+    {
+      "name": "total effective number of relativistic species at recombination",
+      "lhs": "N_eff",
+      "rhs": "N_std + dN"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["N_eff", "N_std + x**4*((8/7)*(11/4)**(4/3) + N_std)"],
+      "eliminate": ["rho_m", "dN"]
+    }
+  ],
+  "prediction": {
+    "expr": "N_std + x**4*((8/7)*(11/4)**(4/3) + N_std)",
+    "unit": "dimensionless",
+    "standard_range": [3.0431, 3.0442],
+    "source": "Standard Model N_eff: Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726 (N_eff = 3.0440 +/- 0.0002); Drewes et al., JCAP 01 (2025) 065, arXiv:2402.18481 (N_eff = 3.0433 with improved QED corrections). Upper bound x <= 0.44 comes from Planck 2018 (A&A 641, A6, arXiv:1807.06209): N_eff = 2.99 +0.34/-0.33 at 95% CL, so dN <~ 0.29. The mirror-temperature formula dN = 7.44 x^4 at CMB (6.14 x^4 at BBN) follows Berezhiani, Comelli & Villante, PLB 503 (2001) 362, hep-ph/0008105. HONESTY NOTE: the hypothesis needs x > 0 but sets no lower bound on it; mirror dark matter works for arbitrarily cold mirror sectors (x -> 0). The lower bound x = 1e-3 here is an arbitrary cutoff, not physics. At that end dN ~ 7e-12, so the predicted interval OVERLAPS standard_range and this gate should FAIL. Only x >~ 0.08 (dN >~ 3e-4) would separate from SM, and nothing in the hypothesis requires that."
+  }
+}

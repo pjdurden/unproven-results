@@ -1,0 +1,3 @@
+prediction interval: [0.00443451, 0.177424] meter
+FAIL units: mean_perturbing_power (MVT on dE/dt = <v, P_j>): Dimension(length**2/time**3) vs Dimension(1)
+PHYS GATE FAILED

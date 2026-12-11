@@ -1,0 +1,4 @@
+prediction interval: [9.47745, 954.102] dimensionless
+FAIL algebra: derivation 1 does not follow: T = E_P**2 / (N * m_h**2)
+FAIL algebra: derivation 2 does not follow: E_bh**2 = E_P**2 / N
+PHYS GATE FAILED

@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: m_edd = kappa*P/(4*pi*G*c)
+FAIL algebra: derivation 2 does not follow: m_edd = kappa*eff*mdot*c/(4*pi*G)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

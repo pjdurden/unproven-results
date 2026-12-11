@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "M":   {"unit": "kilogram", "range": [3.978e29, 9.945e29]},
+    "B":   {"unit": "pascal", "range": [9.2e33, 1.44e34]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "rho": {"unit": "kilogram/meter**3", "range": [4.09e17, 6.41e17]},
+    "R":   {"unit": "meter", "range": [5.2e3, 8.4e3]}
+  },
+  "equations": [
+    {
+      "name": "self-bound strange quark matter at zero pressure (MIT bag model: energy density = 4B, so mass density = 4B/c^2); under Bodmer-Witten, strange matter is the ground state and needs no gravity to stay bound",
+      "lhs": "rho",
+      "rhs": "4*B/c**2"
+    },
+    {
+      "name": "low-mass self-bound strange star (0.2-0.5 Msun): density is nearly uniform and compactness GM/(Rc^2) < 0.1, so the Newtonian uniform-sphere mass relation applies",
+      "lhs": "M",
+      "rhs": "4*pi*rho*R**3/3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["M", "16*pi*B*R**3/(3*c**2)"],
+      "eliminate": ["rho"]
+    }
+  ],
+  "prediction": {
+    "expr": "(3*M*c**2/(16*pi*B))**(1/3)",
+    "unit": "meter",
+    "standard_range": [9.7e3, 3.0e5],
+    "source": "Hebeler, Lattimer, Pethick & Schwenk, ApJ 773, 11 (2013), arXiv:1303.4662: chiral-EFT-constrained hadronic EOS give R(1.4 Msun) = 9.7-13.9 km, and gravitationally bound hadronic stars get larger at lower mass (R grows as M falls below ~1 Msun), so 0.2-0.5 Msun neutron stars have R >= 9.7 km. Upper end: near the minimum neutron-star mass (~0.1 Msun), R reaches a few hundred km (Haensel, Potekhin & Yakovlev, Neutron Stars 1: Equation of State and Structure, Springer 2007, ch. 6). Hypothesis side: B^(1/4) = 145-162 MeV is the Bodmer-Witten stability window for massless-s bag-model strange matter (Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984)), i.e. B = 57.5-89.6 MeV/fm^3 = 9.2e33-1.44e34 Pa. M = 0.2-0.5 Msun (Msun = 1.98892e30 kg). Using the surface density 4B/c^2 overestimates R slightly because the interior is a little denser, so the predicted interval is a conservative upper bound."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "alpha":  {"unit": "kilogram/meter", "range": [1.4e24, 4.0e26]},
+    "rhoM_j": {"unit": "kilogram/meter**3", "range": [1.0e4, 2.0e4]},
+    "V_j":    {"unit": "meter**4", "range": [1.5e42, 2.5e42]},
+    "rhoM_k": {"unit": "kilogram/meter**3", "range": [2.6e-27, 2.8e-27]},
+    "V_k":    {"unit": "meter**4", "range": [3.0e103, 2.0e104]},
+    "f_j":    {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "f_k":    {"unit": "dimensionless", "range": [0.1, 10.0]}
+  },
+  "equations": [
+    {"name": "hypothesis clause (2) at epoch j (BBN, t ~ 180 s): rms causal-set dark energy alpha/sqrt(V) equals f_j times ambient density, f_j in [1/10, 10]",
+     "lhs": "alpha/sqrt(V_j)", "rhs": "f_j*rhoM_j"},
+    {"name": "hypothesis clause (2) at epoch k (today, t0 = 13.8 Gyr): same fixed coupling alpha, f_k in [1/10, 10]",
+     "lhs": "alpha/sqrt(V_k)", "rhs": "f_k*rhoM_k"}
+  ],
+  "derivations": [
+    {"claim": ["rhoM_j*sqrt(V_j)/(rhoM_k*sqrt(V_k))", "f_k/f_j"], "eliminate": ["alpha", "rhoM_j"]}
+  ],
+  "prediction": {
+    "expr": "f_k/f_j",
+    "unit": "dimensionless",
+    "standard_range": [0.4, 2.5],
+    "source": "Ratio of rho_M*sqrt(V_causal_past) between the BBN epoch and today in standard flat LambdaCDM. Radiation era: rho = 3/(32 pi G t^2) (Kolb & Turner, The Early Universe, 1990, eq. 3.45), past-light-cone 4-volume V = (8 pi/105) (c t)^4 ~ 0.239 (c t)^4. Today: rho_m0 = Omega_m * 3 H0^2/(8 pi G) with Omega_m = 0.315 +/- 0.007, H0 = 67.4 +/- 0.5 km/s/Mpc, t0 = 13.80 Gyr (Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209). That gives rho*sqrt(V) ~ 2e25 kg/m at BBN and ~2.7e25 kg/m today, a ratio of ~0.75. The range is widened to [0.4, 2.5] to cover the uncertainty in g_* and in today's causal-past volume. HONEST NOTE: the hypothesis interval [0.01, 100] contains this standard range, so the gate SHOULD FAIL. Standard FRW plus LambdaCDM already keeps rho_M*sqrt(V) within O(1) over the observed history, so this Result does not distinguish the hypothesis from standard physics. Ahmed-Dodelson-Greene-Sorkin, PRD 69, 103523 (2004), arXiv:astro-ph/0209274."
+  }
+}

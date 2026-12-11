@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.29735256e-3, 7.29735258e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878110e-12, 8.8541878210e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.28e-3, 7.30e-3]},
+    "ep2":    {"unit": "coulomb**2", "range": [2.55e-38, 2.58e-38]},
+    "em2":    {"unit": "coulomb**2", "range": [2.55e-38, 2.58e-38]},
+    "K":      {"unit": "coulomb**2", "range": [5.10e-38, 5.16e-38]}
+  },
+  "equations": [
+    {"name": "Webb dipole along +d (n = d, cos theta = 1)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "Webb dipole along -d (n = -d, cos theta = -1)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "inferred charge squared along +d, alpha = e^2/(4 pi eps0 hbar c)", "lhs": "ep2", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "inferred charge squared along -d", "lhs": "em2", "rhs": "4*pi*eps0*hbar*c*alpha_m"},
+    {"name": "sum of squared charges over the opposite pair", "lhs": "K", "rhs": "ep2 + em2"}
+  ],
+  "derivations": [
+    {"claim": ["K", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["ep2", "em2", "alpha_p", "alpha_m"]},
+    {"claim": ["ep2 - em2", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["alpha_p", "alpha_m"]},
+    {"claim": ["(ep2 - em2)/(ep2 + em2)", "A"], "eliminate": ["ep2", "em2", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*eps0*hbar*c*alpha0*A",
+    "unit": "coulomb**2",
+    "standard_range": [0, 0],
+    "source": "In standard physics α is a universal constant: the Standard Model has a single electromagnetic coupling, and the Einstein equivalence principle (local position invariance) holds; see C. M. Will, 'The Confrontation between General Relativity and Experiment', Living Rev. Relativ. 17, 4 (2014), doi:10.12942/lrr-2014-4, and CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)), which gives one value α = 7.2973525643(11)e-3. So the charge inferred along +d and along -d is the same, and e(d)^2 - e(-d)^2 = 0 exactly. The dipole amplitude range for A is the approximately 2σ interval of A = 0.97(+0.22/-0.20)e-5 from Webb et al. 2010, arXiv:1008.3907."
+  }
+}

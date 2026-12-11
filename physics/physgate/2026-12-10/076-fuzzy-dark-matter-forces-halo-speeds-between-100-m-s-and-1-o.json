@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":    {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV":  {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":   {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":     {"unit": "meter/second", "range": [100, 2997924.58]}
+  },
+  "equations": [
+    {
+      "name": "non-relativistic de Broglie wavelength of the FDM boson in a halo (mass m = m_eV*eV/c^2)",
+      "lhs": "lam",
+      "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"],
+      "eliminate": ["v"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [2.0e3, 1.5e6],
+    "source": "Typical dark-matter halo velocity dispersions under standard Lambda-CDM, with the hypothesis false. Lower end: ultra-faint dwarf galaxies have sigma of about 2-10 km/s (Simon 2019, ARA&A 57:375, arXiv:1901.05465). Milky Way local DM speed is about 220-270 km/s (Evans, O'Hare & McCabe 2019, PRD 99:023012, arXiv:1810.11468). Upper end: rich clusters have sigma of about 1000-1500 km/s (e.g. Coma; Struble & Rood 1999, ApJS 125:35). NOTE: the predicted interval [~1.2e2, ~1.2e6] m/s overlaps this range, so the gate should FAIL. The Result is a consistency window that standard physics already satisfies, not a prediction that tells the two apart."
+  }
+}

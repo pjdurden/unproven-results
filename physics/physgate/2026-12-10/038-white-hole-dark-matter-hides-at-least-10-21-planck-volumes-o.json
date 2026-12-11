@@ -1,0 +1,42 @@
+{
+  "symbols": {
+    "mP":      {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "lP":      {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "tP":      {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "m0":      {"unit": "kilogram", "range": [2.17641e-2, 1.72e11]},
+    "t_evap":  {"unit": "second", "range": [8.67e-22, 4.344e17]},
+    "M_rem":   {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "k_M":     {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "V_rem":   {"unit": "meter**3", "range": [4.2e-81, 1.7e-28]},
+    "k_V":     {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "n_rem":   {"unit": "1/meter**3", "range": [1.0e-22, 1.1e-19]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.2e-29, 2.3e-27]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [2.2e-27, 2.3e-27]},
+    "f":       {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "V_hid":   {"unit": "dimensionless", "range": [4.2e-103, 1.9e-47]}
+  },
+  "equations": [
+    {"name": "hawking_evaporation_time (standard; m0 must satisfy t_evap < t_universe = 13.787 Gyr, fixing the m0 upper bound)", "lhs": "t_evap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "remnant_mass_planck_scale (hypothesis: mP <= M_rem <= 10 mP)", "lhs": "M_rem", "rhs": "k_M*mP"},
+    {"name": "rovelli_vidotto_interior_volume (hypothesis: V >= (m0/mP)^4 lP^3)", "lhs": "V_rem", "rhs": "k_V*(m0/mP)**4*lP**3"},
+    {"name": "remnant_mass_density", "lhs": "rho_rem", "rhs": "n_rem*M_rem"},
+    {"name": "hidden_volume_density", "lhs": "V_hid", "rhs": "n_rem*V_rem"},
+    {"name": "remnant_dark_matter_fraction (hypothesis: f >= 0.01)", "lhs": "rho_rem", "rhs": "f*rho_DM"}
+  ],
+  "derivations": [
+    {
+      "claim": ["V_hid/rho_DM", "f*k_V*(m0/mP)**4*lP**3/(k_M*mP)"],
+      "eliminate": ["t_evap", "M_rem", "V_rem", "rho_rem", "V_hid", "rho_DM"]
+    },
+    {
+      "claim": ["mP*V_hid/(lP**3*rho_DM)", "f*k_V*(m0/mP)**4/k_M"],
+      "eliminate": ["t_evap", "M_rem", "V_rem", "rho_rem", "V_hid", "rho_DM"]
+    }
+  ],
+  "prediction": {
+    "expr": "f*k_V*(m0/mP)**4*lP**3/(k_M*mP)",
+    "unit": "meter**3/kilogram",
+    "standard_range": [0.0, 0.0],
+    "source": "Quantity: hidden interior volume of surviving end-state objects of fully evaporated black holes, per unit observed dark-matter mass (V_hid/rho_DM). Standard semiclassical physics: Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975). A hole evaporates completely and leaves no remnant, so no evaporated-hole interior survives and V_hid = 0 exactly. Note: unevaporated PBHs are excluded by definition. Constants: CODATA 2018 Planck units (NIST); rho_DM from Planck 2018 Omega_c h^2 = 0.120 +/- 0.001 (Aghanim et al., A&A 641, A6 (2020)); t_universe = 13.787 +/- 0.020 Gyr (same source). The hypothesis predicts at least 0.01*1e24*lP^3/(10*mP) ~ 1.9e-76 m^3/kg (Rovelli & Vidotto, arXiv:1805.03872)."
+  }
+}

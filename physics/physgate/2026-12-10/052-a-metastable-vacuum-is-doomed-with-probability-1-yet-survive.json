@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T":    {"unit": "second", "range": [4.3445e17, 4.3572e17]},
+    "tau":  {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "Rate": {"unit": "1/(meter**3*second)", "range": [3.7e-616, 3.8e-608]},
+    "Nb":   {"unit": "dimensionless", "range": [3.5e-520, 3.7e-512]}
+  },
+  "equations": [
+    {"name": "lifetime_definition: one expected bubble in past light-cone four-volume c^3 tau^4 (Lean: Gamma*tau^4 = 1 with c = 1); hypothesis fixes tau in [1e138, 1e140] yr", "lhs": "Rate*c**3*tau**4", "rhs": "1"},
+    {"name": "poisson_mean: expected number of bubbles nucleated within the four-volume c^3 T^4 over the cosmic age T", "lhs": "Nb", "rhs": "Rate*c**3*T**4"}
+  ],
+  "derivations": [
+    {"claim": ["Nb", "(T/tau)**4"], "eliminate": ["Rate"]}
+  ],
+  "prediction": {
+    "expr": "(T/tau)**4",
+    "unit": "dimensionless",
+    "standard_range": [0, 1],
+    "source": "Quantity: expected number of true-vacuum bubbles in our past light cone over the cosmic age, N = Gamma c^3 T^4, so survival = exp(-N). T = 13.787 +/- 0.020 Gyr from Planck 2018 VI, Table 2 (arXiv:1807.06209); 1 yr = 3.15576e7 s (Julian). If the hypothesis is false, either the electroweak vacuum is absolutely stable (Gamma = 0, so N = 0), which is allowed within about 2-3 sigma of the top-mass and alpha_s uncertainties (Buttazzo et al. 2013, arXiv:1307.3536; Andreassen, Frost & Schwartz 2018, arXiv:1707.08124), or it is metastable with a lifetime outside 1e138-1e140 yr (AFS quote an uncertainty band spanning hundreds of orders of magnitude), or new physics changes Gamma. The only empirical bound comes from our survival, which gives N <~ O(1). So the standard range is [0, 1]. The predicted interval of about [3.6e-520, 3.7e-512] lies inside it, so this gate should FAIL: the Result (survival >= 1 - 1e-500 over the cosmic age) cannot be observed to differ from a stable vacuum. Because Gamma c^3 T^4 is far below 1 in both cases, the survival probability is 1 to within 1e-500 either way. The other two clauses (decay is certain as T -> infinity, and the wall Lorentz factor grows without bound) give no finite measurable number."
+  }
+}

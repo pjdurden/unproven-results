@@ -1,0 +1,6 @@
+prediction interval: [6.1856e-41, 6.18574e-38] joule
+FAIL algebra: derivation 1 does not follow: Lam = E_P/sqrt(N)
+FAIL algebra: derivation 2 does not follow: Lam**2*N = E_P**2
+FAIL algebra: derivation 3 does not follow: E_BH = sqrt(hbar*c**5/G)/sqrt(N)
+FAIL algebra: derivation 4 does not follow: dE = sqrt(hbar*c**5/G)/(sqrt(N)*(N - 1))
+PHYS GATE FAILED

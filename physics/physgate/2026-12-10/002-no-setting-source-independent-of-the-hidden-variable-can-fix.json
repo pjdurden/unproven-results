@@ -1,0 +1,21 @@
+{
+  "note": "This spec is expected to fail the disjointness check, and that failure is the correct outcome. The hypothesis requires QuantumStatistics in every test, so the CHSH value it predicts is the quantum value. The Result is a statement about measure-theoretic dependence: no source R independent of lambda can determine the settings. It does not predict any number that differs from standard quantum mechanics, because lambda is never observed. The prediction below is the observable in a cosmic Bell test (arXiv:1808.05966). It is identical under the hypothesis and under standard QM with measurement independence.",
+  "symbols": {
+    "V": {"unit": "dimensionless", "range": [0.9, 1.0]},
+    "E": {"unit": "dimensionless", "range": [0.6363961030678927, 0.7071067811865476]},
+    "S": {"unit": "dimensionless", "range": [2.545584412271571, 2.8284271247461903]}
+  },
+  "equations": [
+    {"name": "singlet-type correlation at the optimal CHSH analyzer angles, with visibility V (|E| = V/sqrt(2) for the three '+' pairs; the '-' pair has E = -V/sqrt(2))", "lhs": "E", "rhs": "V/sqrt(2)"},
+    {"name": "CHSH combination S = E(a,b) + E(a,b') + E(a',b) - E(a',b'), with E(a',b') = -E", "lhs": "S", "rhs": "E + E + E - (-E)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["E"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [2.545584412271571, 2.8284271247461903],
+    "source": "Standard QM with measurement independence gives S = 2*sqrt(2)*V for maximally entangled pairs at optimal angles, bounded above by Tsirelson's bound: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Cosmic Bell test with quasar-chosen settings, measured S well above 2 and consistent with QM: D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. Visibility range 0.9-1.0 is typical of photonic Bell tests of this kind."
+  }
+}

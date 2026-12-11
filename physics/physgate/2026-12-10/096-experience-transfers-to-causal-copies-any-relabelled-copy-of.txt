@@ -1,0 +1,3 @@
+prediction interval: [2.82313e-21, 2.91883e-21] joule
+FAIL prediction [2.82313e-21, 2.91883e-21] overlaps standard physics [2.82e-21, 2.92e-21]: not testable against it
+PHYS GATE FAILED

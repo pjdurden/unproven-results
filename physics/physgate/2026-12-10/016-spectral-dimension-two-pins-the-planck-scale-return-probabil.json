@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "ell_P": {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "x":    {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "sigma": {"unit": "meter**2", "range": [2.6e-72, 2.62e-70]},
+    "A":    {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "d_S":  {"unit": "dimensionless", "range": [1.0, 3.0]},
+    "P":    {"unit": "dimensionless", "range": [0.1, 10000.0]}
+  },
+  "equations": [
+    {"name": "Planck length (known physics)", "lhs": "ell_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "diffusion time probing the Planck scale, sigma = x * ell_P^2 with x <= 1", "lhs": "sigma", "rhs": "x*ell_P**2"},
+    {"name": "hypothesis + Result: in the short-distance window the return probability (normalised at sigma = ell_P^2) scales with local spectral dimension d_S in (1,3)", "lhs": "P", "rhs": "A*(sigma/ell_P**2)**(-d_S/2)"}
+  ],
+  "derivations": [
+    {"claim": ["P**2*x**d_S", "A**2"], "eliminate": ["P", "sigma"]},
+    {"claim": ["sigma*P**2", "A**2*ell_P**2*x**(1 - d_S)"], "eliminate": ["P", "sigma"]},
+    {"claim": ["sigma**3*P**2", "A**2*ell_P**6*x**(3 - d_S)"], "eliminate": ["P", "sigma"]}
+  ],
+  "prediction": {
+    "expr": "d_S",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "With the hypothesis false, spacetime is a smooth 4D (pseudo-)Riemannian manifold down to the Planck length (classical GR + continuum QFT). The flat-space heat kernel there is P(sigma) = (4*pi*sigma)^(-2), so d_S = -2 dlnP/dlnsigma = 4 at every scale. See S. Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417, Sec. 2 (spectral dimension, heat kernel on R^n gives d_S = n), and J. Ambjorn, J. Jurkiewicz, R. Loll, Phys. Rev. Lett. 95 (2005) 171301, arXiv:hep-th/0505113 (d_S = 4.02 +/- 0.1 at large sigma vs 1.80 +/- 0.25 at small sigma in CDT). Honesty note: no experiment currently probes sigma ~ ell_P^2 (about 2.6e-70 m^2). Both the hypothesis range [1,3] (the window from the Lean Result, which needs d_S strictly between 1 and 3) and the standard value of 4 are theory statements, not measurements."
+  }
+}

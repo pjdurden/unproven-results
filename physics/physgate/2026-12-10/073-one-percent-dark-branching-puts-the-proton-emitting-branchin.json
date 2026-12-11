@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.3, 878.3]},
+    "b": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1385e-3, 1.1399e-3]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1214e-3, 1.1342e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.710e-5]},
+    "tau_beam": {"unit": "second", "range": [881.7, 891.7]}
+  },
+  "equations": [
+    {"name": "bottle_lifetime_counts_all_decays", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam_lifetime_counts_proton_decays", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "every_channel_is_proton_or_dark", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis_dark_branching", "lhs": "Gamma_dark", "rhs": "b*Gamma_tot"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p/Gamma_tot", "1 - b"], "eliminate": ["tau_beam", "Gamma_tot", "Gamma_p", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["tau_beam", "Gamma_tot", "Gamma_p", "Gamma_dark"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*b/(1 - b)"], "eliminate": ["tau_beam", "Gamma_tot", "Gamma_p", "Gamma_dark"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*b/(1 - b)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "Beam-minus-bottle lifetime difference. In the Standard Model, every free-neutron decay yields a proton except bound-state beta decay to neutral hydrogen, with branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959). So tau_beam - tau_bottle is about 4e-6 * 878 s, roughly 0.0035 s, and the range [0, 0.01] s covers it. Radiative n -> p e nu gamma decays still emit a proton and do not add to the difference. tau_bottle range: UCNtau, 877.75 +/- 0.28 (stat) +0.22/-0.16 (syst) s (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375). b range: hypothesis, dark branching in [1/200, 3/200) (Fornal & Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124)."
+  }
+}

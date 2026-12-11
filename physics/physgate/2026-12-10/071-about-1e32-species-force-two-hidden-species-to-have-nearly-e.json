@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "E_P":  {"unit": "joule", "range": [1.95600e9, 1.95620e9]},
+    "N":    {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lam":  {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "E_BH": {"unit": "joule", "range": [6.18e-8, 6.19e-7]},
+    "dE":   {"unit": "joule", "range": [6.1e-41, 6.2e-38]}
+  },
+  "equations": [
+    {"name": "planck_energy", "lhs": "E_P", "rhs": "sqrt(hbar*c**5/G)"},
+    {"name": "species_bound_positive_root", "lhs": "Lam*sqrt(N)", "rhs": "E_P"},
+    {"name": "bh_threshold_at_cutoff", "lhs": "E_BH", "rhs": "Lam"},
+    {"name": "pigeonhole_max_min_gap", "lhs": "dE", "rhs": "Lam/(N - 1)"}
+  ],
+  "derivations": [
+    {"claim": ["Lam", "E_P/sqrt(N)"], "eliminate": []},
+    {"claim": ["Lam**2*N", "E_P**2"], "eliminate": []},
+    {"claim": ["E_BH", "sqrt(hbar*c**5/G)/sqrt(N)"], "eliminate": ["Lam", "E_P"]},
+    {"claim": ["dE", "sqrt(hbar*c**5/G)/(sqrt(N)*(N - 1))"], "eliminate": ["Lam", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(hbar*c**5/G)/(sqrt(N)*(N - 1))",
+    "unit": "joule",
+    "standard_range": [6.0e4, 1.4e9],
+    "source": "Quantity: the largest possible smallest mass gap among N gravitationally coupled species with masses in [0, Lambda], i.e. Lambda/(N-1) with Lambda = E_P/sqrt(N) (species bound, Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344). Planck energy E_P = sqrt(hbar c^5/G) = 1.220890(14)e19 GeV = 1.95608e9 J (CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). Without the hypothesis, the gravitationally coupled species are the Standard Model fields, about 1e2 degrees of freedom (PDG, Navas et al., Phys. Rev. D 110, 030001 (2024)). Taking N in [2, 1e3] gives Lambda between about 0.03 E_P and E_P, and the bound E_P/(sqrt(N)(N-1)) between about 6.2e4 J and 1.38e9 J. Caveat: this range treats 'hypothesis false' as N being SM-sized. N > 1e33 would also make the hypothesis false, but standard physics gives no reason for it."
+  }
+}

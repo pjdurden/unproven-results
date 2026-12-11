@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "radian", "range": [-0.01, 0.01]},
+    "alpha1": {"unit": "radian", "range": [1.5608, 1.5808]},
+    "beta0":  {"unit": "radian", "range": [0.7754, 0.7954]},
+    "beta1":  {"unit": "radian", "range": [-0.7954, -0.7754]},
+    "E00":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E01":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E10":    {"unit": "dimensionless", "range": [-1, 1]},
+    "E11":    {"unit": "dimensionless", "range": [-1, 1]},
+    "S":      {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "QuantumStatistics (hypothesis clause): correlation for the maximally entangled state psi = |00>+|11> with real +-1 observables, setting pair (0,0)", "lhs": "E00", "rhs": "cos(alpha0 - beta0)"},
+    {"name": "QuantumStatistics: setting pair (0,1)", "lhs": "E01", "rhs": "cos(alpha0 - beta1)"},
+    {"name": "QuantumStatistics: setting pair (1,0)", "lhs": "E10", "rhs": "cos(alpha1 - beta0)"},
+    {"name": "QuantumStatistics: setting pair (1,1)", "lhs": "E11", "rhs": "cos(alpha1 - beta1)"},
+    {"name": "CHSH combination (BellViolation clause)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "cos(alpha0 - beta0) + cos(alpha0 - beta1) + cos(alpha1 - beta0) - cos(alpha1 - beta1)"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "cos(alpha0 - beta0) + cos(alpha0 - beta1) + cos(alpha1 - beta0) - cos(alpha1 - beta1)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980), doi:10.1007/BF00417500. Measured loophole-free value S = 2.42 +- 0.20: B. Hensen et al., Nature 526, 682-686 (2015), doi:10.1038/nature15759. Expected verdict: FAIL, and that is correct. The hypothesis requires QuantumStatistics, so its prediction for every observable is the same as standard QM: S <= 2*sqrt(2), inside standard_range. The derived Result (P(init in S, a=i, b=j) != P(init in S) P(a=i, b=j)) only says that a nonzero correlation exists. It gives no lower bound on its size, so no observable quantity can be made disjoint from standard physics. Cosmic Bell tests (Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966) only push the origin of the correlation back to at least about 7.8 Gyr ago. They cannot separate the two cases numerically."
+  }
+}
