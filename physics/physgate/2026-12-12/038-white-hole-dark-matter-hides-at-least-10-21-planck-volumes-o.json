@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "m_P":     {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "l_P":     {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "t_P":     {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "t_U":     {"unit": "second", "range": [4.3445e17, 4.3572e17]},
+    "m0":      {"unit": "kilogram", "range": [2.17641e-2, 1.7304e11]},
+    "x":       {"unit": "dimensionless", "range": [1e6, 7.96e18]},
+    "t_evap":  {"unit": "second", "range": [8.67e-22, 4.3572e17]},
+    "M_rem":   {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "V_rem":   {"unit": "meter**3", "range": [4.2219e-81, 1.70e-29]},
+    "rho_int": {"unit": "kilogram/meter**3", "range": [1.28e21, 5.16e73]}
+  },
+  "equations": [
+    {"name": "planck_mass", "lhs": "m_P", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "planck_length", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "planck_time", "lhs": "t_P", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "mass_ratio (macroscopic: x >= 1e6)", "lhs": "x", "rhs": "m0/m_P"},
+    {"name": "hawking_evaporation_time (must be < t_U)", "lhs": "t_evap", "rhs": "5120*pi*t_P*x**3"},
+    {"name": "rovelli_vidotto_minimal_interior_volume (hypothesis: V_rem >= x**4 l_P**3; saturated gives the max density)", "lhs": "V_rem", "rhs": "x**4*l_P**3"},
+    {"name": "mean_interior_density", "lhs": "rho_int", "rhs": "M_rem/V_rem"}
+  ],
+  "derivations": [
+    {"claim": ["rho_int", "M_rem/(x**4*l_P**3)"], "eliminate": ["V_rem"]},
+    {"claim": ["rho_int", "M_rem*m_P**4/(m0**4*l_P**3)"], "eliminate": ["V_rem", "x"]},
+    {"claim": ["m_P/l_P**3", "c**5/(hbar*G**2)"], "eliminate": ["m_P", "l_P"]},
+    {"claim": ["t_P", "l_P/c"], "eliminate": ["t_P", "l_P"]}
+  ],
+  "prediction": {
+    "expr": "M_rem/V_rem",
+    "unit": "kilogram/meter**3",
+    "standard_range": [1.53e93, 1.3e97],
+    "source": "If the hypothesis is false, a Planck-mass relic (M between m_P and 10 m_P) holds its mass inside a region bounded by its areal radius r, with l_P <= r <= 2GM/c^2. The Schwarzschild bound gives rho >= 3c^6/(32 pi G^3 M^2) = (3/(32 pi))(m_P/M)^2 rho_P >= 1.53e93 kg/m^3 (Misner, Thorne & Wheeler, Gravitation, 1973, Sec. 31.2). The Planck-length floor gives rho <= 10 m_P/((4/3) pi l_P^3) ~ 1.2e97 kg/m^3. Planck units and rho_P = c^5/(hbar G^2) = 5.155e96 kg/m^3 are from CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010, 2021). Planck-mass relics as dark matter are from MacGibbon, Nature 329, 308 (1987). t_U = 13.787 +/- 0.020 Gyr is from Planck 2018 VI (A&A 641, A6, 2020). x_max ~ 7.95e18 comes from 5120 pi t_P x^3 < t_U. Caveat: interior volume inside a horizon depends on the slicing. The large volume used here is the Christodoulou-Rovelli maximal volume (Phys. Rev. D 91, 064046, 2015). So this gap compares that volume with the areal-radius volume. It is not an observable that can be measured from outside, because the remnants couple only through gravity."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G_aa": {"unit": "dimensionless", "range": [1e-3, 1e3]},
+    "G_bb": {"unit": "dimensionless", "range": [1e-3, 1e3]},
+    "G_ab": {"unit": "dimensionless", "range": [-1e3, 1e3]},
+    "t":    {"unit": "dimensionless", "range": [-1e6, 1e6]},
+    "N":    {"unit": "dimensionless", "range": [1e25, 1e29]},
+    "eps":  {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "rank<=1 real Gram determinant (Hypothesis ii+iii): squared overlap equals product of norms", "lhs": "G_ab**2", "rhs": "G_aa*G_bb"},
+    {"name": "real cancelling weight (Result, step 6)", "lhs": "t", "rhs": "-G_ab/G_bb"},
+    {"name": "observer-relative deviation from ordinary QM, exponentially small in observer degrees of freedom (Harlow-Usatyuk-Zhao 2025)", "lhs": "eps", "rhs": "exp(-N)"}
+  ],
+  "derivations": [
+    {"claim": ["G_aa + 2*t*G_ab + t**2*G_bb", "0"], "eliminate": ["t", "G_aa"]},
+    {"claim": ["G_ab**2 - G_aa*G_bb", "0"], "eliminate": ["G_aa"]}
+  ],
+  "prediction": {
+    "expr": "exp(-N)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard QM (hypothesis false) predicts zero observer-relative deviation from Born-rule probabilities; the best experimental bound is Sinha et al., Science 329, 418 (2010), triple-slit Sorkin parameter |kappa| <~ 1e-2. NOTE: with N ~ 1e25-1e29 (degrees of freedom of a macroscopic observer) the predicted deviation exp(-N) is ~10^(-4e24) or smaller. It underflows to 0 and cannot be told apart from the standard value, so this gate is EXPECTED TO FAIL. That matches the hypothesis status 'currently untestable' (arXiv:2501.02359). The Lean Result (real, symmetric overlaps with G_ab^2 = G_aa*G_bb) is a statement about the Hilbert space of a closed universe. It has no lab observable, and no honest number separates it from standard physics."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "symbols": {
+    "K_aa": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K_bb": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K_cc": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K_ab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_ba": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_bc": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_cb": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_ac": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_ca": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Q_A": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_B": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_C": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AB": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_BC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_ABC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3_q": {"unit": "dimensionless", "range": [-7.0, 7.0]},
+    "delta": {"unit": "dimensionless", "range": [0.01, 6.0]},
+    "eps": {"unit": "dimensionless", "range": [1e-6, 1e-2]},
+    "I3": {"unit": "dimensionless", "range": [1e-8, 6e-2]},
+    "kappa": {"unit": "dimensionless", "range": [1e-6, 1e-2]}
+  },
+  "equations": [
+    {"name": "quadratic measure, single slit A", "lhs": "Q_A", "rhs": "K_aa"},
+    {"name": "quadratic measure, single slit B", "lhs": "Q_B", "rhs": "K_bb"},
+    {"name": "quadratic measure, single slit C", "lhs": "Q_C", "rhs": "K_cc"},
+    {"name": "quadratic measure, slits A,B", "lhs": "Q_AB", "rhs": "K_aa + K_bb + K_ab + K_ba"},
+    {"name": "quadratic measure, slits B,C", "lhs": "Q_BC", "rhs": "K_bb + K_cc + K_bc + K_cb"},
+    {"name": "quadratic measure, slits A,C", "lhs": "Q_AC", "rhs": "K_aa + K_cc + K_ac + K_ca"},
+    {"name": "quadratic measure, slits A,B,C", "lhs": "Q_ABC", "rhs": "K_aa + K_bb + K_cc + K_ab + K_ba + K_bc + K_cb + K_ac + K_ca"},
+    {"name": "Sorkin third-order term of the quadratic (Born / decoherence-functional) model", "lhs": "I3_q", "rhs": "Q_ABC - Q_AB - Q_BC - Q_AC + Q_A + Q_B + Q_C"},
+    {"name": "hypothesis: genuine third-order term, of relative size eps", "lhs": "I3", "rhs": "eps*delta"},
+    {"name": "Sinha normalised Sorkin parameter (delta = |I_AB|+|I_BC|+|I_AC|)", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3_q", "0"], "eliminate": ["I3_q", "Q_A", "Q_B", "Q_C", "Q_AB", "Q_BC", "Q_AC", "Q_ABC"]},
+    {"claim": ["kappa", "eps"], "eliminate": ["kappa", "I3"]}
+  ],
+  "prediction": {
+    "expr": "eps",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Born rule / any quadratic quantum measure gives I3 = 0 identically for disjoint path sets, hence kappa = 0: R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003. Hypothesis range for eps: the hypothesis only says I3 != 0 and sets no magnitude. The lower bound 1e-6 is a modelling cutoff, not a prediction, and only the positive-sign branch is modelled. The upper bound 1e-2 is the experimental limit on |kappa| from the three-slit photon test, U. Sinha et al., Science 329, 418 (2010), arXiv:1007.4193; later multipath tests set tighter limits, e.g. T. Kauten et al., New J. Phys. 19, 033017 (2017). Caveat: in real slit experiments, Born-rule 'looped' (non-classical) paths give a nonzero measured kappa that depends on the geometry (H. De Raedt et al., PRA 85, 012101 (2012); R. Sawant et al., PRL 113, 120406 (2014); O. S. Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016)). So [0,0] is the ideal path-projected Born value. In a real apparatus the standard band is wider and can overlap the hypothesis range."
+  }
+}

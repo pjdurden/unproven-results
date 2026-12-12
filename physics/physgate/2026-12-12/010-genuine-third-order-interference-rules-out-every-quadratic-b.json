@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "DAA": {"unit": "dimensionless", "range": [0.0, 0.3333]},
+    "DBB": {"unit": "dimensionless", "range": [0.0, 0.3333]},
+    "DCC": {"unit": "dimensionless", "range": [0.0, 0.3333]},
+    "DAB": {"unit": "dimensionless", "range": [-0.3333, 0.3333]},
+    "DBC": {"unit": "dimensionless", "range": [-0.3333, 0.3333]},
+    "DAC": {"unit": "dimensionless", "range": [-0.3333, 0.3333]},
+    "PA":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PAB":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PBC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PAC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PABC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3q":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "I3":    {"unit": "dimensionless", "range": [-0.01, 0.01]},
+    "delta": {"unit": "dimensionless", "range": [0.1, 1.0]}
+  },
+  "equations": [
+    {"name": "quadratic rule, slit A alone", "lhs": "PA", "rhs": "DAA"},
+    {"name": "quadratic rule, slit B alone", "lhs": "PB", "rhs": "DBB"},
+    {"name": "quadratic rule, slit C alone", "lhs": "PC", "rhs": "DCC"},
+    {"name": "quadratic rule, slits A and B open (diag_union)", "lhs": "PAB", "rhs": "DAA + DBB + 2*DAB"},
+    {"name": "quadratic rule, slits B and C open (diag_union)", "lhs": "PBC", "rhs": "DBB + DCC + 2*DBC"},
+    {"name": "quadratic rule, slits A and C open (diag_union)", "lhs": "PAC", "rhs": "DAA + DCC + 2*DAC"},
+    {"name": "quadratic rule, all three slits open", "lhs": "PABC", "rhs": "DAA + DBB + DCC + 2*DAB + 2*DBC + 2*DAC"},
+    {"name": "Sorkin third-order term evaluated in a quadratic model", "lhs": "I3q", "rhs": "PABC - PAB - PBC - PAC + PA + PB + PC"},
+    {"name": "Sinha normalized Sorkin parameter (hypothesis: I3 != 0)", "lhs": "kappa", "rhs": "I3/delta"}
+  ],
+  "derivations": [
+    {"claim": ["I3q", "0"], "eliminate": ["PA", "PB", "PC", "PAB", "PBC", "PAC", "PABC"]}
+  ],
+  "prediction": {
+    "expr": "I3/delta",
+    "unit": "dimensionless",
+    "standard_range": [-0.001, 0.001],
+    "source": "Standard QM (Born rule) gives I3 = 0 exactly for ideal straight-path slits (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Ordinary QM still gives a small nonzero apparent kappa from non-classical (looped) paths, at most about 1e-3 for realistic optical geometries, depending on the geometry: Sawant et al., PRL 113, 120402 (2014); Sinha et al., PRL 113, 120402 / Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). The experimental bound on kappa is about 1e-2: Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. HONESTY NOTE: the hypothesis says only that I3 != 0. It gives no magnitude. The I3 range [-1e-2, 1e-2] is the window experiment has not yet excluded, and it necessarily contains 0 and the standard range. So the prediction interval overlaps standard_range and the gate SHOULD FAIL the disjointness check. The derivation step (I3 = 0 in every quadratic/Born-type model) is the content of the Lean Result and should pass."
+  }
+}

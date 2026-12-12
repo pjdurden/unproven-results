@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":         {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":         {"unit": "meter/second", "range": [299792458, 299792458]},
+    "H0":        {"unit": "1/second", "range": [2.139e-18, 2.398e-18]},
+    "Omega_m":   {"unit": "dimensionless", "range": [0.30, 0.33]},
+    "Omega_r":   {"unit": "dimensionless", "range": [7.5e-5, 9.7e-5]},
+    "z_rec":     {"unit": "dimensionless", "range": [1080, 1100]},
+    "kappa":     {"unit": "dimensionless", "range": [0.1, 10]},
+    "V":         {"unit": "dimensionless", "range": [1e223, 1e228]},
+    "alpha":     {"unit": "kilogram/(meter*second**2)", "range": [1e110, 1e115]},
+    "rho_c":     {"unit": "kilogram/(meter*second**2)", "range": [7.3e-10, 9.3e-10]},
+    "rho_M_rec": {"unit": "kilogram/(meter*second**2)", "range": [0.3, 0.6]},
+    "sigma_L":   {"unit": "kilogram/(meter*second**2)", "range": [0.03, 6]}
+  },
+  "equations": [
+    {"name": "critical energy density today (Friedmann)", "lhs": "rho_c", "rhs": "3*H0**2*c**2/(8*pi*G)"},
+    {"name": "ambient matter+radiation energy density at recombination (FRW scaling)", "lhs": "rho_M_rec", "rhs": "rho_c*(Omega_m*(1+z_rec)**3 + Omega_r*(1+z_rec)**4)"},
+    {"name": "hypothesis clause 1: rho_L = alpha*(N-V)/V with N ~ Poisson(V), so r.m.s. amplitude is alpha/sqrt(V) (V = causal-past 4-volume in Planck units)", "lhs": "sigma_L", "rhs": "alpha/sqrt(V)"},
+    {"name": "hypothesis clause 2: r.m.s. dark energy within a factor 10 of ambient density, sigma_L = kappa*rho_M with kappa in [1/10, 10]", "lhs": "sigma_L", "rhs": "kappa*rho_M_rec"}
+  ],
+  "derivations": [
+    {"claim": ["sigma_L", "kappa*3*H0**2*c**2/(8*pi*G)*(Omega_m*(1+z_rec)**3 + Omega_r*(1+z_rec)**4)"], "eliminate": ["rho_M_rec", "rho_c"]},
+    {"claim": ["alpha", "kappa*rho_M_rec*sqrt(V)"], "eliminate": ["sigma_L"]}
+  ],
+  "prediction": {
+    "expr": "kappa*3*H0**2*c**2/(8*pi*G)*(Omega_m*(1+z_rec)**3 + Omega_r*(1+z_rec)**4)",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [4e-10, 7e-10],
+    "source": "In LambdaCDM the dark-energy density is constant: rho_L = Omega_L*3*H0^2*c^2/(8*pi*G). Planck 2018 gives Omega_L = 0.6847 +/- 0.0073 and H0 = 67.4 +/- 0.5 km/s/Mpc (Planck Collaboration, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209). That is about 5.3e-10 J/m^3 at recombination and at every other epoch. The range here is widened to cover Omega_L in [0.67, 0.70] and H0 in [66, 74] km/s/Mpc, which includes the SH0ES value."
+  }
+}

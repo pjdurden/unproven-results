@@ -1,0 +1,4 @@
+prediction interval: [1.0e-10, 1.65e-10] meter/second**2
+FAIL algebra: derivation 1 does not follow: law = sqrt(a0*G*T)/r
+FAIL prediction [1.0e-10, 1.65e-10] overlaps standard physics [5e-11, 3e-10]: not testable against it
+PHYS GATE FAILED

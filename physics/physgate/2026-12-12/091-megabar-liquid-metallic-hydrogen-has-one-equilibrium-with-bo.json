@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "alpha_e":  {"unit": "joule", "range": [-6.1e-21, -6.1e-25]},
+    "beta_e":   {"unit": "joule*meter**3", "range": [6.5e-55, 6.1e-49]},
+    "alpha_p":  {"unit": "joule", "range": [-1.0e-20, -1.0e-28]},
+    "beta_p":   {"unit": "joule*meter**3", "range": [1.0e-58, 1.0e-46]},
+    "n_e_s":    {"unit": "1/meter**3", "range": [1.0e28, 9.4e29]},
+    "n_p_s":    {"unit": "1/meter**3", "range": [1.0e26, 9.4e29]},
+    "lambda_L": {"unit": "meter", "range": [5.0e-9, 6.0e-8]},
+    "mu_0":     {"unit": "kilogram*meter/(second**2*ampere**2)", "range": [1.25663706211e-6, 1.25663706213e-6]},
+    "e":        {"unit": "ampere*second", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_e":      {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":      {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]}
+  },
+  "equations": [
+    {"name": "electron_GL_minimiser (rho_e = -alpha_e/beta_e, |psi_e|^2 as superfluid number density)", "lhs": "n_e_s", "rhs": "-alpha_e/beta_e"},
+    {"name": "proton_GL_minimiser (rho_p = -alpha_p/beta_p, hypothesis: protons condensed)", "lhs": "n_p_s", "rhs": "-alpha_p/beta_p"},
+    {"name": "two_component_London_depth (both charged condensates screen the field)", "lhs": "1/lambda_L**2", "rhs": "mu_0*e**2*(n_e_s/m_e + n_p_s/m_p)"}
+  ],
+  "derivations": [
+    {"claim": ["n_e_s*beta_e", "-alpha_e"], "eliminate": []},
+    {"claim": ["n_p_s*beta_p", "-alpha_p"], "eliminate": []},
+    {"claim": ["1/lambda_L**2", "mu_0*e**2*(-alpha_e/(beta_e*m_e) - alpha_p/(beta_p*m_p))"], "eliminate": ["n_e_s", "n_p_s"]}
+  ],
+  "prediction": {
+    "expr": "1/sqrt(mu_0*e**2*(n_e_s/m_e + n_p_s/m_p))",
+    "unit": "meter",
+    "standard_range": [5.4e-9, 5.4e-8],
+    "source": "Standard physics (hypothesis false): only electrons condense (BCS phonon-mediated superconductivity of metallic hydrogen, Ashcroft, Phys. Rev. Lett. 21, 1748 (1968); McMahon & Ceperley, Phys. Rev. B 84, 144515 (2011)), so the London depth is lambda = sqrt(m_e/(mu_0 n_s e^2)) (London & London, Proc. R. Soc. A 149, 71 (1935); Tinkham, Introduction to Superconductivity, 2nd ed., eq. 1.9) with n_s from 1e28 m^-3 up to the full electron density at r_s = 1.2-1.5 (about 9.4e29 m^-3). The proton term changes 1/lambda^2 by at most m_e/m_p ~ 5.4e-4 relative, far below the spread in n_s, so this interval is expected to OVERLAP the prediction: the Result (GL energetics only) gives no quantitatively distinguishable prediction, and the gate should fail."
+  }
+}

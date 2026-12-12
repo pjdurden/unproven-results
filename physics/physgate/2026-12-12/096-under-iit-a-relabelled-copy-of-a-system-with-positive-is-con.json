@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "Phi_i": {"unit": "dimensionless", "range": [0.69314, 0.69315]},
+    "Phi_j": {"unit": "dimensionless", "range": [0.69314, 0.69315]},
+    "Q_i":   {"unit": "dimensionless", "range": [0.69314, 0.69315]},
+    "Q_j":   {"unit": "dimensionless", "range": [0.69314, 0.69315]}
+  },
+  "equations": [
+    {"name": "hypothesis_quantity_i (IIT: quantity of experience of system i equals its Phi, in nats)", "lhs": "Q_i", "rhs": "Phi_i"},
+    {"name": "hypothesis_quantity_j (IIT: quantity of experience of system j equals its Phi, in nats)", "lhs": "Q_j", "rhs": "Phi_j"},
+    {"name": "phi_relabel_invariance (bigPhi_relab: Phi depends only on the TPM up to relabelling elements; this is a theorem of the formalism, not a physical law)", "lhs": "Phi_j", "rhs": "Phi_i"}
+  ],
+  "derivations": [
+    {"claim": ["Q_j", "Q_i"], "eliminate": ["Phi_i", "Phi_j"]}
+  ],
+  "prediction": {
+    "expr": "Q_j - Q_i",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "No physical quantity is predicted. Q (quantity of experience) has no SI definition or measurement procedure. Its only operational proxy is Phi, which is computed from the transition probability matrix. Phi is invariant under relabelling whether or not IIT is true (Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465, 2023, doi:10.1371/journal.pcbi.1011465; relabelling invariance proven as bigPhi_relab in the Lean file). So the measurable difference between causal duplicates is 0 with or without the hypothesis. The prediction interval [0,0] intersects standard_range, and this gate should FAIL. The result is a metaphysical consequence (no zombie twins), not a testable deviation from standard physics. Symbol ranges are for the concrete self-loop system, Phi = ln 2 nats. The 2025 adversarial test (Cogitate Consortium, Nature 642:133-142, 2025, PMID 40307561) checked neural-correlate predictions, not this claim."
+  }
+}

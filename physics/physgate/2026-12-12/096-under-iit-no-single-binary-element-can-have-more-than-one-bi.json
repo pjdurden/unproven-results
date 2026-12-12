@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "q_exp": {"unit": "dimensionless", "range": [0.69314718055994, 0.69314718055995]},
+    "Phi":   {"unit": "dimensionless", "range": [0.69314718055994, 0.69314718055995]},
+    "p_on":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "p_cut": {"unit": "dimensionless", "range": [0.5, 0.5]}
+  },
+  "equations": [
+    {"name": "self_copying_bit_intact_repertoire: P(s'=ON | s=ON) = 1 for the self-loop mechanism", "lhs": "p_on", "rhs": "1"},
+    {"name": "cut_repertoire: severing the self-loop replaces the input with uniform noise, giving (p(ON)+p(OFF))/2", "lhs": "p_cut", "rhs": "p_on/2"},
+    {"name": "Phi_of_self_loop: intrinsic difference at the actual state (the sup is attained there and is <= log 2 by the one-element bound)", "lhs": "Phi", "rhs": "p_on*log(p_on/p_cut)"},
+    {"name": "hypothesis_IIT: quantity of experience equals integrated information", "lhs": "q_exp", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["p_cut", "1/2"], "eliminate": ["p_on"]},
+    {"claim": ["Phi", "log(2)"], "eliminate": ["p_on", "p_cut"]},
+    {"claim": ["q_exp", "log(2)"], "eliminate": ["Phi", "p_on", "p_cut"]}
+  ],
+  "prediction": {
+    "expr": "q_exp",
+    "unit": "dimensionless",
+    "standard_range": [-1e300, 1e300],
+    "source": "Standard physics has no observable called 'quantity of experience', so it does not constrain it. If the hypothesis is false, the quantity is a free real field. The Lean witness world wNo assigns 0 to a system with Phi > 0, so 0 is allowed, and nothing bounds the value in either direction. Phi = ln 2 nats for the self-copying bit is pure mathematics and holds whether IIT is true or not. Only the identification q_exp = Phi depends on the hypothesis, and no physical measurement can tell it apart from the alternative. References: Chalmers, D. J. (1995), 'Facing up to the problem of consciousness', J. Consciousness Studies 2(3):200-219; Albantakis, L. et al. (2023), 'Integrated information theory (IIT) 4.0', PLoS Comput. Biol. 19(10):e1011465; Cogitate Consortium (2025), 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642:133-142 (PMID 40307561). This range is honest, not tuned: it contains the prediction ln 2, so this gate is expected to FAIL. The result is not a physical prediction that differs from standard physics."
+  }
+}

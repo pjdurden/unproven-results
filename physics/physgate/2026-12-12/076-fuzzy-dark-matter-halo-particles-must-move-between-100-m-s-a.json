@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "pi":   {"unit": "dimensionless", "range": [3.141592653, 3.141592654]},
+    "m":    {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [100, 2997924.58]}
+  },
+  "equations": [
+    {
+      "name": "non-relativistic de Broglie wavelength of a particle of rest energy m*eV moving at v (hypothesis supplies m in [1e-22,1e-20] eV and lam in [0.1,10] kpc)",
+      "lhs": "lam",
+      "rhs": "2*pi*hbar*c**2/(m*eV*v)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["v", "2*pi*hbar*c**2/(m*eV*lam)"],
+      "eliminate": ["lam"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [2.0e3, 1.5e6],
+    "source": "Observed dark-matter halo velocity dispersions, which set typical DM particle speeds in standard (CDM) halos: about 2-4 km/s in the faintest dwarf galaxies (Simon 2019, ARA&A 57:375, arXiv:1901.05465; Simon et al. 2011, ApJ 733:46, Segue 1 sigma = 3.7 km/s) up to about 1000-1500 km/s in rich clusters (Colless & Dunn 1996, ApJ 458:435, Coma sigma ~ 1000 km/s; Binney & Tremaine, Galactic Dynamics, 2nd ed., 2008). Note: the predicted interval [~120 m/s, ~1.2e6 m/s] contains most of this range, so the disjointness check should FAIL. The Lean Result is a consistency bound (non-relativistic halo speed), not a prediction that tells fuzzy DM apart from standard physics."
+  }
+}

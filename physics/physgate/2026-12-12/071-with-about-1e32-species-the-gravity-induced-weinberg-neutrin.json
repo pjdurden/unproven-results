@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "E_P": {"unit": "joule", "range": [1.9560e9, 1.9562e9]},
+    "N": {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.19e-6]},
+    "v": {"unit": "joule", "range": [2.7862e-8, 2.7911e-8]},
+    "c5": {"unit": "dimensionless", "range": [0.1, 10]},
+    "E_nu": {"unit": "joule", "range": [1.25e-10, 1.26e-7]}
+  },
+  "equations": [
+    {"name": "planck_energy", "lhs": "E_P**2", "rhs": "hbar*c**5/G"},
+    {"name": "species_bound", "lhs": "Lambda**2*N", "rhs": "E_P**2"},
+    {"name": "weinberg_operator_mass", "lhs": "E_nu", "rhs": "c5*v**2/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["E_nu", "c5*v**2*sqrt(N)/E_P"], "eliminate": ["Lambda"]},
+    {"claim": ["E_nu", "c5*v**2*sqrt(N)*sqrt(G/(hbar*c**5))"], "eliminate": ["Lambda", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "c5*v**2*sqrt(N)*sqrt(G/(hbar*c**5))",
+    "unit": "joule",
+    "standard_range": [0, 7.21e-20],
+    "source": "KATRIN Collaboration, 'Direct neutrino-mass measurement based on 259 days of KATRIN data', Science 388, 180 (2025), arXiv:2406.13516: m_nu < 0.45 eV (90% CL) = 7.21e-20 J. Standard Model plus seesaw with Lambda near the reduced Planck scale gives about 1e-6 eV, which is inside this range. CODATA 2018 values are used for G, hbar and c. v = 246.22/sqrt(2) GeV, from G_F (PDG 2024)."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "M":     {"unit": "joule",        "range": [4.806529902e-7, 3.204353268e-6]},
+    "g":     {"unit": "dimensionless","range": [0.001, 0.2]},
+    "Gamma": {"unit": "joule",        "range": [4.806529902e-10, 6.408706536e-7]},
+    "tau":   {"unit": "second",       "range": [1.6455e-28, 2.1941e-25]},
+    "r":     {"unit": "dimensionless","range": [-1.0, -1.0]}
+  },
+  "equations": [
+    {"name": "lee_wick_spectral_sum_rule (UV finiteness: light residue + partner residue = 0)", "lhs": "1 + r", "rhs": "0"},
+    {"name": "partner_width (Gamma = g*M, g = Gamma/M of a Lee-Wick partner at 3-20 TeV)", "lhs": "Gamma", "rhs": "g*M"},
+    {"name": "acausal_time_advance (pole at M + i*Gamma/2 gives an amplitude ~exp(Gamma*t/(2*hbar)) at t<0, lasting ~hbar/Gamma)", "lhs": "tau", "rhs": "hbar/Gamma"}
+  ],
+  "derivations": [
+    {"claim": ["r", "-1"], "eliminate": ["r"]},
+    {"claim": ["tau", "hbar/(g*M)"], "eliminate": ["tau", "Gamma"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(g*M)",
+    "unit": "second",
+    "standard_range": [-1e30, 0.0],
+    "source": "Standard physics (no Lee-Wick partner) obeys microcausality: field operators commute at spacelike separation and retarded propagators are analytic in the upper half energy plane, so decay products can never show up before their source. Signed time advance <= 0; the lower bound -1e30 s stands in for -infinity. See R. F. Streater & A. S. Wightman, 'PCT, Spin and Statistics, and All That' (Benjamin, 1964), and J. S. Toll, Phys. Rev. 104, 1760 (1956). Hypothesis side: the advance is ~hbar/Gamma, from B. Grinstein, D. O'Connell, M. B. Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845, and Phys. Rev. D 79, 105019 (2009), arXiv:0805.2156. The partner mass range of 3-20 TeV (1 TeV = 1.602176634e-7 J) runs from the LHC/electroweak-precision lower limit to the naturalness upper limit (e.g. T. E. J. Underwood & R. Zwicky, Phys. Rev. D 79, 035016 (2009), arXiv:0805.3296). The range for Gamma/M of 1e-3 to 0.2 is a generous span of perturbative widths, not a measured value."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "t_P":  {"unit": "second", "range": [5.3909e-44, 5.3915e-44]},
+    "p":    {"unit": "dimensionless", "range": [1, 1e300]},
+    "T":    {"unit": "second", "range": [5.3909e-44, 5.3915e256]}
+  },
+  "equations": [
+    {"name": "Planck time (one automaton tick)", "lhs": "t_P", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "Exact recurrence period: p ticks, p = orderOf(sigma) >= 1 (Result, Lean)", "lhs": "T", "rhs": "p*t_P"}
+  ],
+  "derivations": [
+    {"claim": ["T", "p*sqrt(hbar*G/c**5)"], "eliminate": ["t_P"]}
+  ],
+  "prediction": {
+    "expr": "p*sqrt(hbar*G/c**5)",
+    "unit": "second",
+    "standard_range": [5.3909e-44, 1e308],
+    "source": "Standard QM gives no lower or upper bound on (quasi-)recurrence times of a finite-dimensional closed system. Bocchieri & Loinger, 'Quantum Recurrence Theorem', Phys. Rev. 107, 337 (1957). Cosmological estimates reach ~exp(10^122) Planck times: Dyson, Kleban & Susskind, 'Disturbing Implications of a Cosmological Constant', JHEP 0210:011 (2002), arXiv:hep-th/0208013. CODATA 2018 values for hbar, G and c. HONEST NOTE: the hypothesis predicts a qualitative difference, exact periodicity up to a phase rather than almost-periodicity. It does not predict a distinct numerical value. The period p = orderOf(sigma) is unconstrained from 1 up to the Landau function of n ~ exp(10^122), and the range here is capped at the float limit 1e300. So the predicted interval overlaps standard_range and this gate is expected to FAIL. That failure is correct and should not be engineered away."
+  }
+}

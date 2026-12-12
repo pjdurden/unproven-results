@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M":     {"unit": "kilogram", "range": [1.59e30, 2.39e30]},
+    "m":     {"unit": "kilogram", "range": [1.0e15, 1.0e26]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 10.0]},
+    "L":     {"unit": "watt", "range": [1.5e26, 7.7e26]},
+    "Lnuc":  {"unit": "watt", "range": [1.0e26, 7.7e26]},
+    "Lgrav": {"unit": "watt", "range": [-1.0e24, 1.0e24]},
+    "Lacc":  {"unit": "watt", "range": [1.0e8, 3.8e26]},
+    "LEdd":  {"unit": "watt", "range": [1.0e27, 6.0e33]},
+    "eff":   {"unit": "dimensionless", "range": [1.0e-6, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [1.0e-2, 1.0e10]}
+  },
+  "equations": [
+    {"name": "energy balance: surface luminosity = nuclear + thermal/gravitational + accretion (one hole in the core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion luminosity", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "Eddington luminosity of the star's own mass (the ceiling in Result; the bound itself is an inequality and is not checked here)", "lhs": "LEdd", "rhs": "4*pi*G*c*M/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["L - Lnuc - Lgrav", "eff*acc*c**2"], "eliminate": ["L", "Lacc"]},
+    {"claim": ["(L - Lnuc - Lgrav)/L", "eff*acc*c**2/(Lnuc + Lgrav + eff*acc*c**2)"], "eliminate": ["L", "Lacc"]}
+  ],
+  "prediction": {
+    "expr": "eff*acc*c**2/L",
+    "unit": "dimensionless",
+    "standard_range": [-0.10, 0.10],
+    "source": "Standard physics (no hole) gives L - Lnuc - Lgrav = 0 by energy conservation, with Lgrav negligible on the main sequence. The observational window that zero sits in is the best direct test of solar energy balance: Borexino Collaboration, 'Comprehensive measurement of pp-chain solar neutrinos', Nature 562, 505-510 (2018), arXiv:1707.09279. Its neutrino-inferred solar luminosity is L = 3.89 (+0.35, -0.42) x 10^26 W, against a photon luminosity of 3.828 x 10^26 W (IAU 2015 Resolution B3). That allows a fractional excess (L_gamma - L_nuc)/L_gamma of about -0.10 to +0.10. Note: the Result only says 0 < excess < nH x 4*pi*G*c*M/kappa. Lacc can be as small as you like, so the predicted interval reaches down to ~1e-19 and overlaps this range. This gate SHOULD FAIL. The Result is a bound, not a sharp prediction that can be told apart from standard physics."
+  }
+}

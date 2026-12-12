@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "M_P":  {"unit": "joule", "range": [1.9560e9, 1.9562e9]},
+    "N_s":  {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "Lam":  {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "E_th": {"unit": "joule", "range": [6.1e-8, 6.2e-7]},
+    "T_H":  {"unit": "joule", "range": [2.4e23, 2.6e24]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): Lambda^2 * N = M_P^2, M_P = non-reduced Planck energy sqrt(hbar c^5/G) = 1.22089e19 GeV", "lhs": "Lam**2 * N_s", "rhs": "M_P**2"},
+    {"name": "microscopic black holes form at the species cutoff", "lhs": "E_th", "rhs": "Lam"},
+    {"name": "Hawking temperature k_B*T_H = hbar c^3/(8 pi G M) = E_P^2/(8 pi M c^2) for a 4D Schwarzschild hole with the observed G", "lhs": "T_H", "rhs": "M_P**2 / (8*pi*E_th)"}
+  ],
+  "derivations": [
+    {"claim": ["T_H / E_th", "N_s / (8*pi)"], "eliminate": ["T_H", "E_th", "M_P"]}
+  ],
+  "prediction": {
+    "expr": "N_s / (8*pi)",
+    "unit": "dimensionless",
+    "standard_range": [0.0397, 1.1e29],
+    "source": "Ratio k_B*T_H / (threshold rest energy) = N/(8*pi) (species bound: G. Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344). Lower end: N >= 1 (pure GR, Lambda = M_P), ratio 1/(8*pi) = 0.0398; with Standard Model species only, N ~ 1e2 and the ratio is ~4. Upper end is the widest range experiment allows: CMS, 'Search for black holes and sphalerons in high-multiplicity final states in pp collisions at sqrt(s) = 13 TeV', JHEP 11 (2018) 042, arXiv:1805.06013, excludes semiclassical black holes with minimum mass below 7.6 to 10.1 TeV. Taking the most conservative 7.6 TeV gives Lambda >= 7.6e3 GeV, so N <= (1.22089e19/7.6e3)^2 = 2.58e30 and the ratio is <= 1.03e29 (rounded up to 1.1e29). Note: the hypothesis range N in [1e31, 1e33] puts Lambda at 0.39 to 3.9 TeV, which this CMS limit already excludes."
+  }
+}

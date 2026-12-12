@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":   {"unit": "kilogram", "range": [2.0e37, 2.0e42]},
+    "T":   {"unit": "kilogram", "range": [2.0e37, 2.2e42]},
+    "k":   {"unit": "dimensionless", "range": [1.0, 1.1]},
+    "V":   {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "r":   {"unit": "meter", "range": [3.0e20, 3.0e22]},
+    "x":   {"unit": "meter/second**2", "range": [1.0e-15, 1.0e-10]},
+    "law": {"unit": "meter/second**2", "range": [1.0e-13, 1.2e-10]}
+  },
+  "equations": [
+    {"name": "circular_orbit_flat_part", "lhs": "V**2/r", "rhs": "law"},
+    {"name": "newtonian_acceleration_all_enclosed_mass", "lhs": "x", "rhs": "G*T/r**2"},
+    {"name": "deep_mond_limit_hypothesis", "lhs": "law", "rhs": "sqrt(a0*x)"},
+    {"name": "dark_mass_cap_hypothesis_T_between_M_and_1.1M", "lhs": "T", "rhs": "k*M"}
+  ],
+  "derivations": [
+    {"claim": ["law", "sqrt(a0*G*T)/r"], "eliminate": ["law", "x"]},
+    {"claim": ["V**4", "a0*G*k*M"], "eliminate": ["law", "x", "T", "V"]},
+    {"claim": ["V**4/(G*M)", "a0*k"], "eliminate": ["law", "x", "T", "V"]}
+  ],
+  "prediction": {
+    "expr": "a0*k",
+    "unit": "meter/second**2",
+    "standard_range": [5.0e-11, 3.0e-10],
+    "source": "Quantity is the baryonic Tully-Fisher normalization V_flat^4/(G*M_baryon). Without MOND (LCDM plus dark halos) its value is not fixed by first principles. Hydrodynamical and semi-empirical LCDM models reproduce the observed relation with an effective acceleration scale of about 1e-10 m/s^2 and about 0.1-0.3 dex scatter: Navarro et al. 2017, MNRAS 471, 1841 (arXiv:1612.06329); Di Cintio & Lelli 2016, MNRAS 456, L127 (arXiv:1511.06616); Ludlow et al. 2017, PRL 118, 161103 (arXiv:1610.07663). Observed normalization in SPARC is about 47 Msun km^-4 s^4, which gives V^4/(GM) of about 1.6e-10 m/s^2: McGaugh 2012, AJ 143, 40; Lelli, McGaugh & Schombert 2016, ApJL 816, L14. The range given is the LCDM-allowed band of roughly 0.3 dex around 1.2e-10 m/s^2. HONEST NOTE: this band overlaps the MOND prediction interval [1.0e-10, 1.65e-10] m/s^2, so the gate is expected to FAIL. The BTFR normalization alone does not tell MOND apart from standard physics. The 10% galaxy-to-galaxy scatter bound is the sharper claim, but LCDM also allows scatter ratios near 1 for some pairs, so that does not give a disjoint interval either."
+  }
+}

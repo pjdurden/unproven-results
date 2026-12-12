@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "L":      {"unit": "watt", "range": [1.9e26, 7.7e26]},
+    "Lnuc":   {"unit": "watt", "range": [1.0e25, 7.7e26]},
+    "Lgrav":  {"unit": "watt", "range": [-1.0e25, 1.0e25]},
+    "Lacc":   {"unit": "watt", "range": [5.0e25, 7.0e26]},
+    "fA":     {"unit": "dimensionless", "range": [0.3, 0.9]},
+    "fEdd":   {"unit": "dimensionless", "range": [1.0e-6, 1.0]},
+    "m":      {"unit": "kilogram", "range": [1.0e24, 1.0e29]},
+    "rs":     {"unit": "meter", "range": [1.0e-3, 200.0]},
+    "d":      {"unit": "meter", "range": [1.0e-3, 2.0e8]},
+    "q":      {"unit": "dimensionless", "range": [1.0, 1.0e12]}
+  },
+  "equations": [
+    {"name": "energy balance: luminosity = nuclear + thermal/gravitational + accretion onto the in-core hole", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion fraction of the surface luminosity (hypothesis: 0 < Lacc < L while ordinary-looking)", "lhs": "fA", "rhs": "Lacc/L"},
+    {"name": "Eddington-limited accretion inside the star, fEdd <= 1", "lhs": "kappa*Lacc", "rhs": "fEdd*4*pi*G*c*m"},
+    {"name": "Schwarzschild radius of the hole", "lhs": "rs", "rhs": "2*G*m/c**2"},
+    {"name": "in-core condition at death: depth exceeds the horizon radius, q > 1", "lhs": "d", "rhs": "q*rs"}
+  ],
+  "derivations": [
+    {"claim": ["(Lnuc + Lgrav)/L", "1 - fA"], "eliminate": ["Lnuc", "Lacc", "m", "rs", "d"]},
+    {"claim": ["kappa*fA*L", "2*pi*c**3*d*fEdd/q"], "eliminate": ["Lnuc", "Lacc", "m", "rs", "d"]}
+  ],
+  "prediction": {
+    "expr": "1 - fA",
+    "unit": "dimensionless",
+    "standard_range": [0.80, 1.25],
+    "source": "Standard physics (no core black hole) has L = Lnuc + Lgrav, with Lgrav negligible on the main sequence, so (Lnuc+Lgrav)/L = 1. The direct test is the Sun: neutrino-inferred over photon luminosity L_nu/L_sun = 1.04 +0.07/-0.08 (1 sigma), from Bergstrom, Gonzalez-Garcia, Maltoni, Pena-Garay, Serenelli & Song, 'Updated determination of the solar neutrino fluxes from solar neutrino data', JHEP 03 (2016) 132, arXiv:1601.00972. The range used here is about +/-3 sigma. Caveat: the prediction only separates from standard physics when the accretion fraction fA is at least about 0.2, the strongly accretion-powered regime of Bellinger, Caplan et al. 2023 (ApJ 959, 113, arXiv:2312.07647). The hypothesis only needs fA > 0, and the authors expect the Sun to have no hole, so a solar measurement constrains only how common Hawking stars are, not whether they exist."
+  }
+}

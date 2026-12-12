@@ -1,0 +1,4 @@
+prediction interval: [1.25497e-10, 1.25941e-7] joule
+FAIL algebra: derivation 1 does not follow: E_nu = c5*v**2*sqrt(N)/E_P
+FAIL algebra: derivation 2 does not follow: E_nu = c5*v**2*sqrt(N)*sqrt(G/(hbar*c**5))
+PHYS GATE FAILED

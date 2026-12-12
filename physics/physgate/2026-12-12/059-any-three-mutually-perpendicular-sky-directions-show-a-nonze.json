@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "x":     {"unit": "dimensionless", "range": [1.65, 1.75]},
+    "alpha": {"unit": "dimensionless", "range": [1.2, 1.3]},
+    "D":     {"unit": "dimensionless", "range": [5.63, 6.025]},
+    "T0":    {"unit": "kelvin", "range": [2.725, 2.726]},
+    "nbar":  {"unit": "1/steradian", "range": [1.5e5, 3.0e5]},
+    "vC":    {"unit": "meter/second", "range": [369710, 369930]},
+    "vM":    {"unit": "meter/second", "range": [650000, 950000]},
+    "delta": {"unit": "meter/second", "range": [-300000, 300000]},
+    "T":     {"unit": "kelvin", "range": [2.725, 2.733]},
+    "N":     {"unit": "1/steradian", "range": [1.5e5, 3.1e5]},
+    "r":     {"unit": "dimensionless", "range": [0.005, 0.012]},
+    "A":     {"unit": "dimensionless", "range": [0.012, 0.0185]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_amplification", "lhs": "D", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "boosted_cmb_kinematic_dipole_along_n", "lhs": "T", "rhs": "T0*(1 + (vC + delta)/c)"},
+    {"name": "boosted_ellis_baldwin_counts_along_n", "lhs": "N", "rhs": "nbar*(1 + D*(vM + delta)/c)"},
+    {"name": "ellis_baldwin_residual", "lhs": "r", "rhs": "(N/nbar - 1) - D*(T/T0 - 1)"},
+    {"name": "observed_count_dipole_amplitude", "lhs": "A", "rhs": "D*vM/c"}
+  ],
+  "derivations": [
+    {"claim": ["r", "D*(vM - vC)/c"], "eliminate": ["r", "N", "T"]},
+    {"claim": ["A", "(2 + x*(1 + alpha))*vM/c"], "eliminate": ["A", "D"]},
+    {"claim": ["A - r", "D*vC/c"], "eliminate": ["A", "r", "N", "T"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vM/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0055, 0.0095],
+    "source": "If the cosmological principle holds, matter and CMB share a rest frame (vM = vC), so the quasar number-count dipole is the kinematic Ellis-Baldwin value D*vCMB/c plus a small intrinsic clustering dipole. vCMB = 369.82 +/- 0.11 km/s: Planck 2018 results I, A&A 641, A1 (arXiv:1807.06205). For CatWISE2020 quasars x ~ 1.7 and alpha ~ 1.26, giving an expected kinematic dipole of ~0.0072: Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826). The LCDM clustering dipole for high-z radio/quasar samples is <~ 2e-3: Gibelyou & Huterer 2012, MNRAS 427, 1994 (arXiv:1205.6476). Kinematic band [0.0069, 0.0074] widened for clustering gives [0.0055, 0.0095]."
+  }
+}

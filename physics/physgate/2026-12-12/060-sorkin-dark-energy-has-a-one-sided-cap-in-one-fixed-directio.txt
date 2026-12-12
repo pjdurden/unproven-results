@@ -1,0 +1,6 @@
+prediction interval: [4.8157e+112, 8.88416e+112] joule/meter**3
+FAIL algebra: derivation 1 does not follow: rhoL**2 = r**2*x**2*Vn*rhoM**2
+FAIL algebra: derivation 2 does not follow: rhoL**2 = r**2*((N - Vn)/Vn)**2*Vn*rhoM**2
+FAIL algebra: derivation 3 does not follow: Vn = f_V*c**4*t0**4/lP**4
+FAIL prediction [4.8157e+112, 8.88416e+112] overlaps standard physics [0, 4.633e+113]: not testable against it
+PHYS GATE FAILED

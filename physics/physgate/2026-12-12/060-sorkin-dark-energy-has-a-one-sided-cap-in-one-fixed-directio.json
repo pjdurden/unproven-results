@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lP":    {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "t0":    {"unit": "second", "range": [4.34e17, 4.36e17]},
+    "f_V":   {"unit": "dimensionless", "range": [0.1, 0.3]},
+    "V4":    {"unit": "meter**4", "range": [2.8e103, 8.8e103]},
+    "Vn":    {"unit": "dimensionless", "range": [4.1e242, 1.3e243]},
+    "N":     {"unit": "dimensionless", "range": [0, 1.3e243]},
+    "x":     {"unit": "dimensionless", "range": [-1, 0]},
+    "rhoM":  {"unit": "joule/meter**3", "range": [2.35e-10, 2.48e-10]},
+    "r":     {"unit": "dimensionless", "range": [0.1, 10]},
+    "alpha": {"unit": "joule/meter**3", "range": [1.5e111, 2.9e113]},
+    "rhoL":  {"unit": "joule/meter**3", "range": [-2.9e113, 0]}
+  },
+  "equations": [
+    {"name": "causal-past 4-volume of here-now (FRW: V = f_V (c t0)^4; EdS gives f_V = 0.171)", "lhs": "V4", "rhs": "f_V*c**4*t0**4"},
+    {"name": "4-volume in Planck units = expected number of causal-set atoms (unit-density sprinkling)", "lhs": "Vn", "rhs": "V4/lP**4"},
+    {"name": "Poisson fluctuation of atom count; capped side has N < Vn so -1 <= x < 0", "lhs": "x", "rhs": "(N - Vn)/Vn"},
+    {"name": "hypothesis (1): dark energy = alpha times atom-count fluctuation", "lhs": "rhoL", "rhs": "alpha*x"},
+    {"name": "hypothesis (2): rms |alpha|/sqrt(Vn) = r*rhoM with r in [1/10, 10]", "lhs": "alpha**2", "rhs": "r**2*Vn*rhoM**2"}
+  ],
+  "derivations": [
+    {"claim": ["rhoL**2", "r**2*x**2*Vn*rhoM**2"], "eliminate": ["alpha"]},
+    {"claim": ["rhoL**2", "r**2*((N - Vn)/Vn)**2*Vn*rhoM**2"], "eliminate": ["alpha", "x"]},
+    {"claim": ["Vn", "f_V*c**4*t0**4/lP**4"], "eliminate": ["V4"]}
+  ],
+  "prediction": {
+    "expr": "10*rhoM*sqrt(f_V)*c**2*t0**2/lP**2",
+    "unit": "joule/meter**3",
+    "standard_range": [0, 4.633e113],
+    "source": "Predicted quantity: the Result's one-sided cap on |rho_Lambda| today, 10*rho_M*sqrt(V) (about 4.8e112 to 8.9e112 J/m^3, roughly 0.1 to 0.2 Planck densities). In standard GR plus QFT (hypothesis false), Lambda is a free constant of either sign. Effective field theory only bounds the vacuum energy density by the cutoff, which at most is the Planck density c^7/(hbar G^2) = 4.633e113 J/m^3 (Weinberg, Rev. Mod. Phys. 61, 1 (1989), doi:10.1103/RevModPhys.61.1). The observed value is a constant rho_Lambda = 5.25e-10 J/m^3 (Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209: Omega_Lambda = 0.6847, H0 = 67.4). rho_M today comes from Omega_m h^2 = 0.1430 +/- 0.0011 times rho_crit c^2 / h^2 = 1.6881e-9 J/m^3 (same source), and t0 = 13.787 +/- 0.020 Gyr. l_P is the CODATA 2018 value. The cap lies inside what standard physics allows and far above the observed value, so it does not tell the hypothesis apart from standard physics. This gate is EXPECTED TO FAIL the disjointness check, and that is the honest outcome. The distinguishing consequence is in hypothesis (2), not in the Result: |rho_Lambda| would be about rho_M at all epochs, e.g. 0.03 to 6 J/m^3 at recombination, against a constant 5.25e-10 J/m^3 in LambdaCDM."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "e": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q": {"unit": "coulomb", "range": [-1.602176634e-19, -1.602176634e-19]},
+    "n": {"unit": "dimensionless", "range": [2, 100]},
+    "q_avg": {"unit": "coulomb", "range": [-8.01088317e-20, -1.602176634e-21]}
+  },
+  "equations": [
+    {"name": "electron charge (CODATA 2018 exact value of e)", "lhs": "Q", "rhs": "-e"},
+    {"name": "charge additivity over n >= 2 preon constituents (hypothesis + charge_add)", "lhs": "n*q_avg", "rhs": "Q"}
+  ],
+  "derivations": [
+    {"claim": ["q_avg/Q", "1/n"], "eliminate": ["q_avg", "Q"]},
+    {"claim": ["q_avg", "-e/n"], "eliminate": ["Q"]}
+  ],
+  "prediction": {
+    "expr": "1/n",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "Standard Model: the electron is a single pointlike elementary field, so its only constituent carries its full charge (q/Q = 1); no compositeness observed. Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, and S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024), 'Searches for Quark and Lepton Compositeness' review (contact-interaction limits Lambda > ~10-40 TeV); e exact per CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021))."
+  }
+}

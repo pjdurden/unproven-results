@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "N":    {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "M_P":  {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "Lam":  {"unit": "joule", "range": [6.0e-8, 6.3e-7]},
+    "L":    {"unit": "meter", "range": [5.0e-20, 5.2e-19]}
+  },
+  "equations": [
+    {"name": "Planck mass from G (standard physics)", "lhs": "M_P**2", "rhs": "hbar*c/G"},
+    {"name": "Dvali species bound: Lambda^2 N = (M_P c^2)^2", "lhs": "Lam**2*N", "rhs": "M_P**2*c**4"},
+    {"name": "length at which gravity becomes strong", "lhs": "L", "rhs": "hbar*c/Lam"}
+  ],
+  "derivations": [
+    {"claim": ["L**2", "N*hbar*G/c**3"], "eliminate": ["Lam", "M_P"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(N*hbar*G/c**3)",
+    "unit": "meter",
+    "standard_range": [1.6e-35, 2.0e-34],
+    "source": "CODATA 2018 (NIST, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)): Planck length sqrt(hbar*G/c^3) = 1.616255(18)e-35 m, i.e. N = 1 in pure GR. Dvali, arXiv:0706.2050, species bound L = sqrt(N)*l_P: with only Standard Model field content (N of order 100, about 118 degrees of freedom, sqrt(N) about 11), L stays below about 1.8e-34 m. Upper bound rounded to 2.0e-34 m."
+  }
+}

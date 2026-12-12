@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "v_CMB":   {"unit": "meter/second", "range": [369710, 369930]},
+    "v_Mat":   {"unit": "meter/second", "range": [7.8e5, 1.11e6]},
+    "D_obs":   {"unit": "dimensionless", "range": [0.0137, 0.0174]},
+    "x":       {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha":   {"unit": "dimensionless", "range": [0.7, 0.8]},
+    "A":       {"unit": "dimensionless", "range": [4.72, 5.24]},
+    "eps_min": {"unit": "dimensionless", "range": [1.0e-3, 3.0e-3]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_amplification", "lhs": "A", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "ellis_baldwin_count_dipole_matter_frame", "lhs": "D_obs", "rhs": "A*v_Mat/c"},
+    {"name": "frame_mismatch_lower_bound_triangle_inequality", "lhs": "eps_min", "rhs": "v_Mat/c - v_CMB/c"}
+  ],
+  "derivations": [
+    {"claim": ["v_Mat", "D_obs*c/(2 + x*(1 + alpha))"], "eliminate": ["A"]},
+    {"claim": ["eps_min", "D_obs/(2 + x*(1 + alpha)) - v_CMB/c"], "eliminate": ["A", "v_Mat"]}
+  ],
+  "prediction": {
+    "expr": "D_obs/(2 + x*(1 + alpha)) - v_CMB/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e-4],
+    "source": "Standard physics (the cosmological principle holds) has the matter and CMB rest frames coinciding, so eps_min = (|v_Mat| - |v_CMB|)/c = 0. The only allowed residual is a relative bulk flow on Gpc scales, which LCDM puts at a few tens of km/s (eps < 1e-4). See Ellis & Baldwin 1984, MNRAS 206, 377 (kinematic count dipole (2+x(1+alpha))v/c), and Planck 2018 I, A&A 641, A1 (v_CMB = 369.82 +/- 0.11 km/s). The hypothesis inputs come from Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826): CatWISE2020 quasar dipole D = 0.01554 with x ~ 1.7 and alpha ~ 0.75, and D_obs ranges widened to cover the reported uncertainty. Caveat: the DESI 2026 study (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant excess, so the D_obs input is contested."
+  }
+}

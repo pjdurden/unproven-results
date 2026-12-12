@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "e": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "V_Lambda": {"unit": "volt", "range": [7.0e12, 1.220890e28]},
+    "Lambda": {"unit": "joule", "range": [1.1215236438e-6, 1.9561e9]},
+    "r": {"unit": "meter", "range": [1.61e-35, 2.83e-20]}
+  },
+  "equations": [
+    {"name": "compositeness energy scale expressed through its electron-volt value (Lambda = e * V_Lambda); V_Lambda runs from the early-LHC dimuon contact-interaction floor of 7 TeV up to the Planck energy 1.220890e19 GeV, because the preon hypothesis does not fix the scale", "lhs": "Lambda", "rhs": "e*V_Lambda"},
+    {"name": "common size floor of composite quarks and leptons set by the compositeness scale (r ~ hbar*c/Lambda)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["r", "hbar*c/(e*V_Lambda)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/(e*V_Lambda)",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01 (and 2024 update, S. Navas et al., Phys. Rev. D 110, 030001), 'Searches for Quark and Lepton Compositeness' review: in the Standard Model, quarks and leptons are elementary point-like fields with zero intrinsic radius (no contact-interaction scale, Lambda -> infinity). Experimental floor on Lambda: CMS/ATLAS dilepton contact-interaction searches, e.g. CMS, Phys. Lett. B 712 (2012) 40, Lambda > ~7-9 TeV, as cited in the PHENO2012 talk."
+  }
+}

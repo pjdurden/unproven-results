@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "H0":     {"unit": "1/second", "range": [2.139e-18, 2.414e-18]},
+    "OmegaL": {"unit": "dimensionless", "range": [0.66, 0.71]},
+    "Hinf":   {"unit": "1/second", "range": [1.73e-18, 2.04e-18]},
+    "H":      {"unit": "1/second", "range": [1.73e-18, 2.04e-18]},
+    "K":      {"unit": "joule/meter**3", "range": [0, 0]},
+    "V":      {"unit": "joule/meter**3", "range": [4.8e-10, 6.7e-10]}
+  },
+  "equations": [
+    {"name": "friedmann_constraint_SI", "lhs": "H**2", "rhs": "8*pi*G*(K + V)/(3*c**2)"},
+    {"name": "exact_de_Sitter_phase", "lhs": "H", "rhs": "Hinf"},
+    {"name": "asymptotic_de_Sitter_rate_from_today", "lhs": "Hinf", "rhs": "H0*sqrt(OmegaL)"},
+    {"name": "fields_frozen_zero_kinetic_energy", "lhs": "K", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["V", "3*H0**2*OmegaL*c**2/(8*pi*G)"], "eliminate": ["K", "H", "Hinf"]}
+  ],
+  "prediction": {
+    "expr": "3*H0**2*OmegaL*c**2/(8*pi*G)",
+    "unit": "joule/meter**3",
+    "standard_range": [4.8e-10, 6.7e-10],
+    "source": "Standard LambdaCDM vacuum energy density rho_Lambda = Omega_Lambda * 3 H0^2 c^2/(8 pi G). Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209: H0 = 67.4 +/- 0.5 km/s/Mpc, Omega_Lambda = 0.6847 +/- 0.0073. Riess et al. 2022, ApJL 934, L7, arXiv:2112.04510: H0 = 73.04 +/- 1.04 km/s/Mpc (the range spans the Hubble tension, 66.0 to 74.5 km/s/Mpc). G: CODATA 2018, 6.67430(15)e-11. HONESTY NOTE: the Lean Result fixes V(p) = 3 Mpl^2 H0^2, and that is the same number standard physics gives for a cosmological constant. The qualitative hypothesis (no local minimum with V > 0) only makes p a hilltop or saddle. It puts no bound on |V''| or on w0 + 1. So the prediction interval overlaps standard_range, and this gate is expected to FAIL. A disjoint prediction would need the quantitative refined conjecture (|grad V|/V >= c or V'' <= -c' V/Mpl^2 with c, c' ~ O(1), arXiv:1806.08362, arXiv:1810.05506), and the Lean hypothesis does not state that."
+  }
+}

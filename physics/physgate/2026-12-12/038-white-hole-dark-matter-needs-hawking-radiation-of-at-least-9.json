@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "pi":        {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589794]},
+    "m_P":       {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "t_P":       {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "t_univ":    {"unit": "second", "range": [4.344e17, 4.357e17]},
+    "rho_DM":    {"unit": "kilogram/meter**3", "range": [2.21e-27, 2.30e-27]},
+    "rho_other": {"unit": "kilogram/meter**3", "range": [0.0, 2.28e-27]},
+    "rho_rem":   {"unit": "kilogram/meter**3", "range": [2.21e-29, 2.30e-27]},
+    "f":         {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "k":         {"unit": "dimensionless", "range": [1.0e6, 7.95e18]},
+    "r":         {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "m0":        {"unit": "kilogram", "range": [2.17641e-2, 1.7303e11]},
+    "m_rem":     {"unit": "kilogram", "range": [2.17641e-8, 2.176458e-7]},
+    "n_rem":     {"unit": "1/meter**3", "range": [1.0e-22, 1.06e-19]},
+    "radiated":  {"unit": "kilogram/meter**3", "range": [2.18e-24, 1.83e-8]},
+    "t_evap":    {"unit": "second", "range": [8.6718e-22, 4.357e17]}
+  },
+  "equations": [
+    {"name": "initial mass is macroscopic (k >= 1e6 Planck masses; k <= 7.95e18 so it has evaporated by today)", "lhs": "m0", "rhs": "k*m_P"},
+    {"name": "Hawking evaporation time", "lhs": "t_evap", "rhs": "5120*pi*t_P*(m0/m_P)**3"},
+    {"name": "hypothesis: Planck-mass white-hole remnant, m_P <= m_rem <= 10 m_P", "lhs": "m_rem", "rhs": "r*m_P"},
+    {"name": "remnant mass density from present number density", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "hypothesis: remnants are a fraction f >= 1% of dark matter", "lhs": "rho_rem", "rhs": "f*rho_DM"},
+    {"name": "dark-matter budget", "lhs": "rho_DM", "rhs": "rho_rem + rho_other"},
+    {"name": "mass radiated by evaporated holes, counted with present number density", "lhs": "radiated", "rhs": "n_rem*(m0 - m_rem)"}
+  ],
+  "derivations": [
+    {"claim": ["radiated", "f*rho_DM*(k/r - 1)"], "eliminate": ["n_rem", "m0", "m_rem", "rho_rem", "radiated", "rho_other", "t_evap"]},
+    {"claim": ["t_evap", "5120*pi*t_P*k**3"], "eliminate": ["n_rem", "m0", "m_rem", "rho_rem", "radiated", "rho_other", "t_evap"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM*(k/r - 1)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0.0, 1.0e2],
+    "source": "If the hypothesis is false, holes leave no remnant, and nothing links the radiated mass to dark matter. Holes lighter than about 1e9 g evaporate before BBN and are essentially unconstrained (Carr, Kohri, Sendouda & Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297, Sec. III and Fig. 9). They may even dominate the universe before evaporating. So the comoving radiated density can go from 0 (no primordial black holes) up to the comoving radiation density at reheating, roughly (T_RH/T_eq) * rho_DM, which is about 1e28 * rho_DM, or about 1e1-1e2 kg/m^3, for Planck-scale T_RH. rho_DM = Omega_c h^2 * rho_crit/h^2 = 0.1200(12) * 1.87834e-26 kg/m^3 (Planck 2018 VI, A&A 641, A6, arXiv:1807.06209). Planck mass and time are CODATA 2018 values. t_univ = 13.787(20) Gyr (Planck 2018 VI). Note: the predicted interval [~2.2e-24, ~1.8e-8] kg/m^3 lies inside this standard range, so this gate should honestly FAIL. Standard physics already allows the result, so it does not tell the two apart."
+  }
+}

@@ -1,0 +1,6 @@
+prediction interval: [5.47958e-9, 5.31408e-8] meter
+FAIL algebra: derivation 1 does not follow: n_e_s*beta_e = -alpha_e
+FAIL algebra: derivation 2 does not follow: n_p_s*beta_p = -alpha_p
+FAIL algebra: derivation 3 does not follow: 1/lambda_L**2 = mu_0*e**2*(-alpha_e/(beta_e*m_e) - alpha_p/(beta_p*m_p))
+FAIL prediction [5.47958e-9, 5.31408e-8] overlaps standard physics [5.4e-09, 5.4e-08]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0":    {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "f":     {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "M":     {"unit": "kilogram", "range": [2.0e37, 1.0e42]},
+    "r":     {"unit": "meter", "range": [3.0e19, 3.0e21]},
+    "V":     {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "g_N":   {"unit": "meter/second**2", "range": [1.0e-14, 1.0e-10]},
+    "g_eff": {"unit": "meter/second**2", "range": [1.0e-12, 1.5e-10]}
+  },
+  "equations": [
+    {"name": "circular orbit at large radius (flat part of the rotation curve)", "lhs": "V**2/r", "rhs": "g_eff"},
+    {"name": "Newtonian acceleration from enclosed baryons plus dark mass, Md = f*Mb with f <= 0.1 (hypothesis)", "lhs": "g_N", "rhs": "G*M*(1 + f)/r**2"},
+    {"name": "deep-MOND response far below a0 (hypothesis, Milgrom 1983)", "lhs": "g_eff", "rhs": "sqrt(a0*g_N)"}
+  ],
+  "derivations": [
+    {"claim": ["V**4/(G*M)", "a0*(1 + f)"], "eliminate": ["V", "g_eff", "g_N"]}
+  ],
+  "prediction": {
+    "expr": "a0*(1 + f)",
+    "unit": "meter/second**2",
+    "standard_range": [1.0e-11, 1.0e-9],
+    "source": "Under LCDM (MOND false), V_flat^4/(G*M_b) is not a universal constant. With M_200 = V_200^3/(10 G H0) (Mo, Mao & White 1998, MNRAS 295, 319), H0 = 67.4 km/s/Mpc and f_b = 0.157 (Planck 2018 VI, A&A 641, A6), and M_b = eta*f_b*M_200, it scales as 10*H0*V/(eta*f_b). For disc galaxies with V of about 50-300 km/s and retained baryon fraction eta of about 0.05-1 (missing-baryon problem; McGaugh et al. 2010, ApJ 708, L14), this gives roughly 1e-11 to 1e-9 m/s^2. LCDM models with abundance matching and feedback reproduce the observed normalization near 1.2e-10 m/s^2 (Desmond 2017, MNRAS 464, 4160; Navarro et al. 2017, MNRAS 471, 1841; observed: Lelli, McGaugh & Schombert 2019, MNRAS 484, 3267). So this interval contains the MOND prediction [1.0e-10, 1.65e-10]. The normalization does not separate the theories. What separates them is the slope and scatter (MOND: exactly 4 with no intrinsic scatter; LCDM: about 3-4 with scatter). One number cannot express that, so this gate is expected to FAIL on disjointness."
+  }
+}

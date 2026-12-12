@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m":      {"unit": "kilogram", "range": [1.78266192e-58, 1.78266192e-56]},
+    "E":      {"unit": "joule", "range": [1.602176634e-41, 1.602176634e-39]},
+    "v":      {"unit": "meter/second", "range": [1.0e4, 3.0e5]},
+    "lambda": {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "lr":     {"unit": "meter", "range": [4.9e17, 4.92e19]},
+    "rho":    {"unit": "joule/meter**3", "range": [4.8065299e-5, 9.6130598e-5]},
+    "f":      {"unit": "dimensionless", "range": [1, 1]},
+    "n":      {"unit": "1/meter**3", "range": [2.9e34, 6.1e36]},
+    "N":      {"unit": "dimensionless", "range": [3.0e87, 1.0e96]}
+  },
+  "equations": [
+    {"name": "rest energy of the dark-matter particle (m c^2 = massEV * eV)", "lhs": "E", "rhs": "m*c**2"},
+    {"name": "non-relativistic de Broglie wavelength, lambda = 2 pi hbar / (m v)", "lhs": "lambda", "rhs": "2*pi*hbar*c**2/(E*v)"},
+    {"name": "reduced de Broglie length (side of one phase-space cell)", "lhs": "lr", "rhs": "lambda/(2*pi)"},
+    {"name": "number density of the species from local DM energy density", "lhs": "n", "rhs": "f*rho/E"},
+    {"name": "phase-space occupation number per reduced de Broglie cube", "lhs": "N", "rhs": "n*lr**3"}
+  ],
+  "derivations": [
+    {"claim": ["N", "f*rho/E*(lambda/(2*pi))**3"], "eliminate": ["n", "lr"]},
+    {"claim": ["N", "f*rho*hbar**3*c**6/(E**4*v**3)"], "eliminate": ["n", "lr", "lambda"]},
+    {"claim": ["N", "f*rho*hbar**3/(m**4*c**2*v**3)"], "eliminate": ["n", "lr", "lambda", "E"]}
+  ],
+  "prediction": {
+    "expr": "f*rho/E*(lambda/(2*pi))**3",
+    "unit": "dimensionless",
+    "standard_range": [0, 2],
+    "source": "Tremaine & Gunn, Phys. Rev. Lett. 42, 407 (1979): under the Pauli principle, fermionic dark matter's phase-space occupation per state cannot exceed g = 2s+1 (2 for spin 1/2). Standard cold dark matter (thermal WIMPs, m ~ 10 GeV-10 TeV, v ~ 220 km/s) gives N ~ 1e-40, far below even that cap (Jungman, Kamionkowski & Griest, Phys. Rept. 267, 195 (1996)). Local density 0.3-0.6 GeV/cm^3: de Salas & Widmark, Rep. Prog. Phys. 84, 104901 (2021), arXiv:2012.11477. Caveat: the range covers fermionic or WIMP-like dark matter only. It does not exclude every way the hypothesis can be false. For example, a boson heavier than 1e-20 eV, or a QCD axion, would also give N >> 1."
+  }
+}

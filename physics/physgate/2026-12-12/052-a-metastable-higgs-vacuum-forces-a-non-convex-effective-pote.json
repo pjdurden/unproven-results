@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "lgGamma": {"unit": "dimensionless", "range": [-560.0, -552.0]},
+    "lgTau":   {"unit": "dimensionless", "range": [138.0, 140.0]}
+  },
+  "equations": [
+    {
+      "name": "lifetime_definition_log10 (Gamma * tau^4 = 1, with Gamma in yr^-4 and tau in yr; log10 is used because tau^4 ~ 1e556 yr^4 does not fit in IEEE double)",
+      "lhs": "lgGamma + 4*lgTau",
+      "rhs": "0"
+    }
+  ],
+  "derivations": [
+    {"claim": ["lgTau", "-lgGamma/4"], "eliminate": ["lgTau"]}
+  ],
+  "prediction": {
+    "expr": "-lgGamma/4",
+    "unit": "dimensionless",
+    "standard_range": [10.139, 1.0e308],
+    "source": "Prediction is log10(vacuum lifetime / 1 yr). If the hypothesis is false, physics allows either an absolutely stable vacuum (lifetime infinite, represented here by the 1e308 upper bound) or any finite lifetime consistent with our existence. The only empirical bound is lifetime > age of the universe, 13.787 +/- 0.020 Gyr, so log10 > 10.139 (Planck Collaboration 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209). The Standard Model calculation itself gives a 95% range of about 10^65 to 10^1383 yr (Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124). Both ranges contain the hypothesis interval [138, 140]. So the prediction cannot be told apart from what standard physics allows, and this gate should FAIL the disjointness check. The Lean Result (the effective potential is not convex) is a structural statement with no numerical observable."
+  }
+}

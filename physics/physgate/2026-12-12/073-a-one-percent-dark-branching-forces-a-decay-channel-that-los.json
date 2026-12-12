@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.5]},
+    "b": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [0.0011370, 0.0011403]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.68e-6, 1.711e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [0.0011199, 0.0011346]},
+    "tau_beam": {"unit": "second", "range": [881.4, 892.9]}
+  },
+  "equations": [
+    {"name": "bottle counts survivors: total width is inverse bottle lifetime", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: dark branching fraction b of total width", "lhs": "Gamma_dark", "rhs": "b*Gamma_tot"},
+    {"name": "proton-emitting width is the non-dark remainder", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam counts protons: beam lifetime is inverse proton width", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - b)/tau_bottle"], "eliminate": ["Gamma_tot", "Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*b/(1 - b)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*b/(1 - b)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "Standard Model: beam and bottle measure the same total width, so tau_beam - tau_bottle = 0. The only SM channel with no free proton is bound two-body beta decay n -> H + antineutrino, BR about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009); Wietfeldt & Greene, Rev. Mod. Phys. 83, 1173 (2011)). That gives Delta_tau of about 0.004 s, which is under 0.01 s. tau_bottle range covers UCNtau 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s (Gonzalez et al., PRL 127, 162501 (2021)) and the PDG 2024 bottle average of about 878.4 s. b range is the Lean Hypothesis [1/200, 3/200) (Fornal & Grinstein, PRL 120, 191801 (2018), arXiv:1801.01124)."
+  }
+}

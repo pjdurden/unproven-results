@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "Gaa":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "ReGab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGab": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "ReGba": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "ImGba": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "D":     {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "hermiticity_real_part (PSD Gram matrix of family (a,b): G(b,a) = conj G(a,b))", "lhs": "ReGba", "rhs": "ReGab"},
+    {"name": "hermiticity_imag_part", "lhs": "ImGba", "rhs": "-ImGab"},
+    {"name": "real_rank_le_1 (hypothesis clause iii: det Re-Gram of (a,b) = 0, Gaa and Gbb real by hermiticity)", "lhs": "Gaa*Gbb - ReGab*ReGba", "rhs": "0"},
+    {"name": "real_part_of_complex_gram_determinant (hypothesis clause ii sets this to 0)", "lhs": "D", "rhs": "Gaa*Gbb - (ReGab*ReGba - ImGab*ImGba)"}
+  ],
+  "derivations": [
+    {"claim": ["D", "-ImGab**2"], "eliminate": ["ReGba", "ImGba", "Gbb", "D"]}
+  ],
+  "prediction": {
+    "expr": "ImGab",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Standard QM inner product postulate <b|a> = conj(<a|b>) (Hermiticity only, no reality constraint) and the Schwarz inequality |<a|b>|^2 <= <a|a><b|b>: J. J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge Univ. Press, 2020), Sec. 1.2 and Sec. 1.6. Gravitational path integral inner product Hermitian PSD: D. Harlow, M. Usatyuk, Y. Zhao, arXiv:2501.02359 (2025). The hypothesis gives Im G(a,b) = 0 for normalized states, which lies inside [-1, 1], so the intervals are NOT disjoint: no number here separates the hypothesis from standard physics, and the gate should fail."
+  }
+}

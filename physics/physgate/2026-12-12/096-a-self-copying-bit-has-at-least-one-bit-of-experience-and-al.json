@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "m_on":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "m_off": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "P_e":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_e":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_c":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_c":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "phi_e": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "phi_c": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "intact effect repertoire of the self-copying bit in state ON: p(ON at t+1 | ON) = mech(ON)", "lhs": "P_e", "rhs": "m_on"},
+    {"name": "cut effect repertoire: self-loop input replaced by uniform noise, so the mechanism is averaged over both input states", "lhs": "Q_e", "rhs": "(m_on + m_off)/2"},
+    {"name": "intact cause repertoire under a uniform prior: p(ON at t-1 | ON) = tpm(ON->ON) / sum over a of tpm(a->ON)", "lhs": "P_c", "rhs": "m_on/(m_on + m_off)"},
+    {"name": "cut cause repertoire: the cut mechanism is the same for every prior state, so normalising gives 1/2", "lhs": "Q_c", "rhs": "((m_on + m_off)/2)/((m_on + m_off)/2 + (m_on + m_off)/2)"},
+    {"name": "effect-side intrinsic difference at the actual state (lower bound on the max over x)", "lhs": "phi_e", "rhs": "P_e*log(P_e/Q_e)"},
+    {"name": "cause-side intrinsic difference at the actual state (lower bound on the max over x)", "lhs": "phi_c", "rhs": "P_c*log(P_c/Q_c)"}
+  ],
+  "derivations": [
+    {"claim": ["phi_e", "m_on*log(2*m_on/(m_on + m_off))"], "eliminate": ["P_e", "Q_e"]},
+    {"claim": ["phi_c", "(m_on/(m_on + m_off))*log(2*m_on/(m_on + m_off))"], "eliminate": ["P_c", "Q_c"]}
+  ],
+  "prediction": {
+    "expr": "m_on*log(2*m_on/(m_on + m_off))",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805, 0.6931471806],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465. Phi is a mathematical function of a system's transition probability matrix, so it is defined and takes the same value whether or not the hypothesis is true. For a deterministic self-copying bit, this simplified system-level Phi is at least ln 2 nats under either assumption. No SI physical constant enters the computation. The hypothesis does not change Phi. It only says that Phi equals a quantity of experience, and standard physics has no measurable observable for that. Expected outcome: prediction and standard_range overlap, so the gate should FAIL. This result makes no physical prediction that differs from standard physics."
+  }
+}

@@ -1,0 +1,3 @@
+prediction interval: [3.32268e-18, 2.99041e-12] joule/meter
+FAIL units: vector potential at the vertex of the square (optimal gauge screening): Dimension(length*magnetic_density) vs Dimension(1)
+PHYS GATE FAILED

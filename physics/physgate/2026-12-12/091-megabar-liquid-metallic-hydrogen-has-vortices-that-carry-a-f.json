@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "m_e":   {"unit": "kilogram", "range": [9.1093836987e-31, 9.1093837043e-31]},
+    "m_p":   {"unit": "kilogram", "range": [1.67262192318e-27, 1.67262192420e-27]},
+    "rho_e": {"unit": "1/meter**3", "range": [3.0e29, 2.0e30]},
+    "rho_p": {"unit": "1/meter**3", "range": [3.0e29, 2.0e30]},
+    "a":     {"unit": "1/(kilogram*meter**3)", "range": [3.2e59, 2.2e60]},
+    "b":     {"unit": "1/(kilogram*meter**3)", "range": [1.7e56, 1.2e57]},
+    "f":     {"unit": "dimensionless", "range": [0.99, 1.0]}
+  },
+  "equations": [
+    {"name": "electron superfluid stiffness (London limit, per unit charge^2): rho_e/m_e", "lhs": "a", "rhs": "rho_e/m_e"},
+    {"name": "proton superfluid stiffness (London limit, per unit charge^2): rho_p/m_p", "lhs": "b", "rhs": "rho_p/m_p"},
+    {"name": "flux of a vortex winding only the electron phase, in units of Phi0 (two-component London model, Babaev-Sudbo-Ashcroft)", "lhs": "f", "rhs": "a/(a + b)"}
+  ],
+  "derivations": [
+    {"claim": ["f", "1/(1 + (rho_p*m_e)/(rho_e*m_p))"], "eliminate": ["f", "a", "b"]}
+  ],
+  "prediction": {
+    "expr": "1/(1 + (rho_p*m_e)/(rho_e*m_p))",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1.0],
+    "source": "Standard physics (no proton condensate, one-component superconductor): fluxoid quantization means an elementary vortex carries exactly one flux quantum Phi0 = h/(2e), so Phi/Phi0 = 1. Sources: B. S. Deaver & W. M. Fairbank, Phys. Rev. Lett. 7, 43 (1961); R. Doll & M. Näbauer, Phys. Rev. Lett. 7, 51 (1961); F. London, Superfluids Vol. 1 (1950). Phi0 = 2.067833848e-15 Wb is exact in SI (CODATA 2018). m_e and m_p are CODATA 2018 values with ±1 sigma ranges. Number-density range 3e29 to 2e30 m^-3 corresponds to about 0.5 to 3.3 g/cm^3, i.e. r_s of about 1.0 to 1.8 bohr, which spans the predicted density of metallic hydrogen above 1e11 Pa (E. Babaev, A. Sudbo, N. W. Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408; J. M. McMahon et al., Rev. Mod. Phys. 84, 1607 (2012)). Superfluid densities are taken deep in the condensed phase (T << Tc), where rho_s is about equal to the total density for each species. Near either Tc, rho_p goes to 0 and the predicted fraction goes to 1."
+  }
+}

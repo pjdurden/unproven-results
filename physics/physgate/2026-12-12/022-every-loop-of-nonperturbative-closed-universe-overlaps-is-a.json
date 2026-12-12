@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G_aa": {"unit": "dimensionless", "range": [0.999999, 1.000001]},
+    "G_bb": {"unit": "dimensionless", "range": [0.999999, 1.000001]},
+    "G_cc": {"unit": "dimensionless", "range": [0.999999, 1.000001]},
+    "G_ab": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_bc": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_ca": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "G_ac": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "L":    {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "loop_amplitude_definition (Bargmann invariant a->b->c->a)", "lhs": "L", "rhs": "G_ab*G_bc*G_ca"},
+    {"name": "rank_le_1_collapse_x=a_y=b_z=c (vanishing 2x2 minor of rank-1 Gram matrix)", "lhs": "G_ab*G_bc", "rhs": "G_ac*G_bb"},
+    {"name": "rank_le_1_collapse_x=a_y=c_z=a", "lhs": "G_ac*G_ca", "rhs": "G_aa*G_cc"}
+  ],
+  "derivations": [
+    {"claim": ["L", "G_ac*G_bb*G_ca"], "eliminate": ["L", "G_ab"]},
+    {"claim": ["L", "G_aa*G_bb*G_cc"], "eliminate": ["L", "G_ab", "G_ac"]}
+  ],
+  "prediction": {
+    "expr": "G_aa*G_bb*G_cc",
+    "unit": "dimensionless",
+    "standard_range": [-0.125, 1.0],
+    "source": "Range of Re of the third-order Bargmann invariant Re[<a|b><b|c><c|a>] for normalized states in standard quantum mechanics: upper bound 1 from Cauchy-Schwarz (V. Bargmann, J. Math. Phys. 5, 862 (1964); N. Mukunda & R. Simon, Ann. Phys. 228, 205 (1993)); lower bound -1/8 (R. Wagner, R. S. Barbosa, E. F. Galvao, 'Inequalities witnessing coherence, nonlocality, and contextuality', Phys. Rev. A 109, 032220 (2024); C. Fernandes et al., 'Unitary-invariant witnesses of quantum imaginarity', Phys. Rev. Lett. 133, 190201 (2024)). The Result's own counterexample (v0,v1,v2 with norm 2 each, loop -1) normalizes to exactly -1/8. HONEST NOTE: the hypothesis predicts the normalized loop amplitude is exactly 1 (zero geometric phase). That is inside the standard range, so this spec is EXPECTED TO FAIL the disjointness gate. The claim concerns the nonperturbative Hilbert space of a closed universe as seen from outside. No observer inside can measure it, and HUZ 2025 (arXiv:2501.02359) say observer-relative physics recovers standard QM up to corrections exponentially small in the observer's degrees of freedom (~exp(-10^23) or smaller). So there is no lab-accessible quantity whose interval is disjoint from standard physics."
+  }
+}

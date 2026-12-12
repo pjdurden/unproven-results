@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "n_c":     {"unit": "dimensionless", "range": [2, 3]},
+    "N_f":     {"unit": "dimensionless", "range": [12, 12]},
+    "N_s":     {"unit": "dimensionless", "range": [1, 11]},
+    "S":       {"unit": "dimensionless", "range": [24, 36]},
+    "occ_avg": {"unit": "dimensionless", "range": [2.18, 36]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda":  {"unit": "joule", "range": [1.1215e-6, 1.956e9]},
+    "r":       {"unit": "meter", "range": [1.6e-35, 2.9e-20]}
+  },
+  "equations": [
+    {"name": "constituent slots: 12 fermions, each a bound state of n_c >= 2 preons", "lhs": "S", "rhs": "n_c*N_f"},
+    {"name": "average occurrences per used preon species (pigeonhole average)", "lhs": "occ_avg", "rhs": "S/N_s"},
+    {"name": "compositeness radius set by contact scale Lambda (>= 7 TeV from LHC dilepton limits, <= Planck energy)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["occ_avg", "n_c*N_f/N_s"], "eliminate": ["S"]}
+  ],
+  "prediction": {
+    "expr": "n_c*N_f/N_s",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "In the Standard Model each of the 12 quark and lepton flavours (3 generations x {up-type, down-type, charged lepton, neutrino}) is its own pointlike elementary field. So there are 12 slots over 12 species, and each species occurs exactly once. R. L. Workman et al. (Particle Data Group), 'Review of Particle Physics', Prog. Theor. Exp. Phys. 2022, 083C01, Sec. 10 'Electroweak model and constraints on new physics' and Sec. 'Searches for quark and lepton compositeness'."
+  }
+}

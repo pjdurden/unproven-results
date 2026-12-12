@@ -1,0 +1,5 @@
+prediction interval: [0.0, 0.0] dimensionless
+FAIL algebra: derivation 1 does not follow: N = t*sqrt(c**5/(hbar*G))
+FAIL algebra: derivation 2 does not follow: P*(1 - P) = 0
+FAIL prediction [0.0, 0.0] overlaps standard physics [0, 0.25]: not testable against it
+PHYS GATE FAILED

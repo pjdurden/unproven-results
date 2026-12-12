@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lP":     {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "sigma0": {"unit": "meter**2", "range": [2.61220e-70, 2.61232e-70]},
+    "sigma":  {"unit": "meter**2", "range": [2.61220e-70, 2.61232e-70]},
+    "dS":     {"unit": "dimensionless", "range": [2, 4]}
+  },
+  "equations": [
+    {"name": "Planck length (standard physics)", "lhs": "lP", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "model assumption: crossover diffusion scale is the Planck scale (diffusion time sigma has units of length^2)", "lhs": "sigma0", "rhs": "lP**2"},
+    {"name": "hypothesis-satisfying world w1 (P = 1/(s(1+s)), s = sigma/sigma0): spectral dimension runs 2 -> 4", "lhs": "dS", "rhs": "4 - 2/(1 + sigma/sigma0)"},
+    {"name": "Result instance d = 3: the scale where the walker sees exactly 3 dimensions", "lhs": "sigma", "rhs": "sigma0"}
+  ],
+  "derivations": [
+    {"claim": ["sigma", "hbar*G/c**3"], "eliminate": ["sigma0", "lP"]},
+    {"claim": ["dS", "3"], "eliminate": ["sigma", "sigma0", "lP"]}
+  ],
+  "prediction": {
+    "expr": "4 - 2/(1 + sigma/(hbar*G/c**3))",
+    "unit": "dimensionless",
+    "standard_range": [4, 4],
+    "source": "Spectral dimension of a smooth classical 4D spacetime: the heat-kernel return probability on flat R^n gives P(sigma) ∝ sigma^(-n/2), so d_S = n = 4 at every scale (Carlip, 'Dimension and dimensional reduction in quantum gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417, Sec. 2; Ambjorn, Jurkiewicz & Loll, PRL 95 (2005) 171301, arXiv:hep-th/0505113). Constants: CODATA 2018 (hbar and c exact; G = 6.67430(15)e-11). Caveat: d_S at sigma ~ l_P^2 is not observable with any current or planned experiment, and the crossover scale sigma0 = l_P^2 is a modelling choice. Only the value d_S = 3 (forced by Darboux's theorem) is model-independent, not where it occurs."
+  }
+}

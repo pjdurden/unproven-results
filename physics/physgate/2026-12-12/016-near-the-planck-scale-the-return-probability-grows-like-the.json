@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "lP":    {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "k1":    {"unit": "dimensionless", "range": [0.01, 0.1]},
+    "s":     {"unit": "dimensionless", "range": [2, 10]},
+    "sigma1":{"unit": "meter**2", "range": [2.6e-72, 2.7e-71]},
+    "sigma2":{"unit": "meter**2", "range": [5.2e-72, 2.7e-70]},
+    "a":     {"unit": "dimensionless", "range": [0.775, 1.025]},
+    "R":     {"unit": "dimensionless", "range": [1.71, 10.6]},
+    "d_eff": {"unit": "dimensionless", "range": [1.55, 2.05]}
+  },
+  "equations": [
+    {"name": "Planck length (known physics)", "lhs": "lP**2", "rhs": "hbar*G/c**3"},
+    {"name": "first diffusion time probes the sub-Planckian regime", "lhs": "sigma1", "rhs": "k1*lP**2"},
+    {"name": "second diffusion time, also sub-Planckian", "lhs": "sigma2", "rhs": "s*sigma1"},
+    {"name": "Result: short-distance return probability P ~ sigma**(-a) with a -> 1, ratio R = P(sigma1)/P(sigma2)", "lhs": "R", "rhs": "s**a"},
+    {"name": "spectral dimension estimated from the two return probabilities, d_S = -2 dlnP/dlnsigma", "lhs": "d_eff", "rhs": "2*log(R)/log(s)"}
+  ],
+  "derivations": [
+    {"claim": ["sigma1", "k1*hbar*G/c**3"], "eliminate": ["lP"]},
+    {"claim": ["d_eff", "2*a"], "eliminate": ["R"]}
+  ],
+  "prediction": {
+    "expr": "2*a",
+    "unit": "dimensionless",
+    "standard_range": [4, 4],
+    "source": "Standard physics (smooth 4D spacetime, hypothesis false): the heat-kernel return probability on any smooth 4D Riemannian manifold is P(sigma) = (4*pi*sigma)**(-2) * (1 + O(sigma*Curvature)) as sigma -> 0, so d_S = -2 dlnP/dlnsigma -> 4 exactly at short distances. D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138, Eq. (4.26) leading term. The hypothesis range for a (0.775-1.025, i.e. d_S = 1.55-2.05) spans the quantum-gravity values of the UV spectral dimension: CDT d_S = 1.80 +/- 0.25 (Ambjorn, Jurkiewicz, Loll, PRL 95 (2005) 171301, arXiv:hep-th/0505113) and d_S = 2 in asymptotic safety and Horava-Lifshitz gravity (Lauscher & Reuter JHEP 0510:050, arXiv:hep-th/0508202; Horava PRL 102 (2009) 161301, arXiv:0902.3657), as reviewed in Carlip, arXiv:1705.05417. Caveat: sigma1, sigma2 ~ 1e-71 m^2 are about 30 orders of magnitude below anything that can be probed directly (LHC reaches about 1e-19 m), so the two intervals are disjoint but cannot be tested."
+  }
+}

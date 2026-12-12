@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_e":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":    {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "n_e":    {"unit": "1/meter**3", "range": [1e24, 9e29]},
+    "n_p":    {"unit": "1/meter**3", "range": [1e24, 9e29]},
+    "g_e":    {"unit": "1/meter", "range": [-1e8, 1e8]},
+    "g_p":    {"unit": "1/meter", "range": [-1e8, 1e8]},
+    "A":      {"unit": "tesla*meter", "range": [-1e-7, 1e-7]},
+    "A_star": {"unit": "tesla*meter", "range": [-1e-7, 1e-7]},
+    "a":      {"unit": "joule/meter", "range": [1e-14, 2e-8]},
+    "b":      {"unit": "joule/meter", "range": [5e-18, 7e-12]},
+    "kappa":  {"unit": "joule/meter", "range": [3e-18, 4e-12]},
+    "E":      {"unit": "joule/meter**3", "range": [0, 1e9]}
+  },
+  "equations": [
+    {"name": "electron phase stiffness (London, SI): hbar^2 n_e / m_e", "lhs": "a", "rhs": "hbar**2*n_e/m_e"},
+    {"name": "proton phase stiffness (London, SI): hbar^2 n_p / m_p", "lhs": "b", "rhs": "hbar**2*n_p/m_p"},
+    {"name": "London kinetic energy density of two oppositely charged condensates in a uniform vector potential", "lhs": "E", "rhs": "a/2*(g_e + e*A/hbar)**2 + b/2*(g_p - e*A/hbar)**2"},
+    {"name": "vector potential at the vertex of the square (optimal gauge screening)", "lhs": "A_star", "rhs": "hbar/e*(b*g_p - a*g_e)/(a + b)"},
+    {"name": "neutral (co-winding) mode stiffness", "lhs": "kappa", "rhs": "a*b/(2*(a + b))"}
+  ],
+  "derivations": [
+    {"claim": ["E", "kappa*(g_e + g_p)**2 + (a + b)/2*(e/hbar)**2*(A - A_star)**2"], "eliminate": ["E", "kappa", "A_star"]},
+    {"claim": ["a/2*(g_e + e*A_star/hbar)**2 + b/2*(g_p - e*A_star/hbar)**2", "kappa*(g_e + g_p)**2"], "eliminate": ["A_star", "kappa"]},
+    {"claim": ["kappa", "hbar**2/(2*(m_e/n_e + m_p/n_p))"], "eliminate": ["kappa", "a", "b"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2/(2*(m_e/n_e + m_p/n_p))",
+    "unit": "joule/meter",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, at most one charged species condenses. For a single charged condensate the gauge field absorbs every phase gradient (Anderson-Higgs mechanism; P. W. Anderson, Phys. Rev. 130, 439 (1963)), and the normal state has no superflow, so the unscreened neutral-mode stiffness is exactly zero. Only two coexisting charged condensates give a nonzero neutral superfluid mode: E. Babaev, A. Sudbo, N. W. Ashcroft, Nature 431, 666-668 (2004), doi:10.1038/nature02910, arXiv:cond-mat/0410408; E. Babaev, Phys. Rev. Lett. 89, 067001 (2002). Constants are CODATA 2018 (hbar and e exact). The condensate density range comes from the liquid metallic hydrogen mass density, about 0.6-1.5 g/cm^3 at 1-5 Mbar, which gives an upper limit of about 9e29 m^-3. The lower limit of 1e24 m^-3 stands for a small but nonzero superfluid fraction near T_c."
+  }
+}

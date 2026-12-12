@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "Lsun":   {"unit": "watt", "range": [3.828e26, 3.828e26]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 0.99]},
+    "eff":    {"unit": "dimensionless", "range": [0.0001, 0.42]},
+    "Lacc":   {"unit": "watt", "range": [3.828e24, 3.78972e26]},
+    "mdot":   {"unit": "kilogram/second", "range": [1.0e7, 4.3e13]},
+    "m_min":  {"unit": "kilogram", "range": [3.0e23, 3.1e26]}
+  },
+  "equations": [
+    {"name": "accretion supplies fraction f of a sunlike star's luminosity (hypothesis: 0 < Lacc < L)", "lhs": "Lacc", "rhs": "f*Lsun"},
+    {"name": "accretion luminosity (Lean: Lacc = eff*acc*c^2)", "lhs": "Lacc", "rhs": "eff*mdot*c**2"},
+    {"name": "minimum hole mass from Eddington bound kappa*Lacc <= 4*pi*G*c*m (Lean: edd_mul), equality case", "lhs": "m_min", "rhs": "kappa*Lacc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["m_min", "kappa*f*Lsun/(4*pi*G*c)"], "eliminate": ["Lacc"]},
+    {"claim": ["mdot", "f*Lsun/(eff*c**2)"], "eliminate": ["Lacc"]}
+  ],
+  "prediction": {
+    "expr": "kappa*f*Lsun/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [0, 0],
+    "source": "Standard stellar structure has no central compact object in a main-sequence star: Bahcall, Pinsonneault & Basu 2001, ApJ 555, 990 (standard solar model, arXiv:astro-ph/0010346); for comparison, Bellinger et al. 2023, ApJ 959, 113 (arXiv:2312.07647) model 'Hawking stars' with central black holes. Constants: CODATA 2018 G = 6.67430(15)e-11 (range is ±1σ); c is exact by SI definition; Lsun = 3.828e26 W is the IAU 2015 Resolution B3 nominal value. kappa runs from 0.02 m^2/kg (pure electron scattering, 0.02(1+X) with X=0) to 0.2 m^2/kg to include the larger core opacity. eff runs from 1e-4 up to 0.42 (thin-disk maximum for maximal Kerr). CAVEAT: the two ranges are disjoint only because the hypothesis itself says there is a hole (standard physics gives hole mass 0). This is the minimum hole mass the Result requires, not a separate observable that differs from standard physics. The Result is made of inequalities that follow from the axioms, and the hypothesis says the star looks ordinary within tol. So surface observables give no separation by construction. The real test is the population statistics of the evolution and endpoints of Hawking stars (Bellinger et al. 2023)."
+  }
+}

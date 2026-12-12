@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "V":  {"unit": "meter/second", "range": [1.70e5, 2.40e5]},
+    "M":  {"unit": "kilogram", "range": [7.95e40, 1.79e41]},
+    "r":  {"unit": "meter", "range": [6.17e20, 3.09e21]},
+    "T":  {"unit": "kilogram", "range": [8.3e40, 5.0e41]},
+    "D":  {"unit": "kilogram", "range": [0.0, 4.2e41]},
+    "g":  {"unit": "meter/second**2", "range": [5.0e-13, 9.0e-11]}
+  },
+  "equations": [
+    {"name": "newtonian_acceleration_of_total_enclosed_mass", "lhs": "g", "rhs": "G*T/r**2"},
+    {"name": "deep_mond_orbit_limit_law_g_eq_sqrt_a0_g_squared", "lhs": "(V**2/r)**2", "rhs": "a0*g"},
+    {"name": "total_mass_is_baryons_plus_dark", "lhs": "T", "rhs": "M + D"}
+  ],
+  "derivations": [
+    {"claim": ["T", "V**4/(a0*G)"], "eliminate": ["g", "T"]},
+    {"claim": ["D", "V**4/(a0*G) - M"], "eliminate": ["g", "T", "D"]}
+  ],
+  "prediction": {
+    "expr": "V**4/(a0*G)",
+    "unit": "kilogram",
+    "standard_range": [9.94e41, 3.98e42],
+    "source": "Milky Way total (virial/halo) mass in standard LCDM dynamics with a dark halo: 0.5e12-2.0e12 Msun (Msun = 1.98847e30 kg), the spread of modern estimates compiled in Wang, Han, Cautun et al. 2020, 'The mass of our Milky Way', Sci. China Phys. Mech. Astron. 63, 109801 (arXiv:1912.02599); consistent with Bland-Hawthorn & Gerhard 2016, ARA&A 54, 529 (M_vir = 1.3 +/- 0.3 e12 Msun). Input ranges: V = asymptotic Milky Way circular speed 170-240 km/s (Eilers et al. 2019, ApJ 871, 120; Jiao et al. 2023, A&A 678, A208, Gaia DR3); M = Milky Way baryonic mass 4e10-9e10 Msun (McMillan 2017, MNRAS 465, 76; Bland-Hawthorn & Gerhard 2016); r = 20-100 kpc, the outer rotation-curve region; G = CODATA 2018 6.67430(15)e-11; a0 = the hypothesis window 1.0e-10 to 1.5e-10 m/s^2."
+  }
+}

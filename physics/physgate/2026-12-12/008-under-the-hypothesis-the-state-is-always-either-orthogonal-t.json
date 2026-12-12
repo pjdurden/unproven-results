@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "T_tick": {"unit": "second", "range": [5.39119e-44, 5.39131e-44]},
+    "t":      {"unit": "second", "range": [4.345e17, 4.358e17]},
+    "N":      {"unit": "dimensionless", "range": [8.05e60, 8.09e60]},
+    "P":      {"unit": "dimensionless", "range": [0, 1]},
+    "Q":      {"unit": "dimensionless", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "automaton_tick_is_planck_time", "lhs": "T_tick", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "ticks_elapsed_since_initial_state", "lhs": "N", "rhs": "t/T_tick"},
+    {"name": "partial_overlap_indicator_from_survival_probability", "lhs": "Q", "rhs": "P*(1 - P)"},
+    {"name": "hypothesis_result_no_partial_overlap", "lhs": "Q", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["N", "t*sqrt(c**5/(hbar*G))"], "eliminate": ["T_tick"]},
+    {"claim": ["P*(1 - P)", "0"], "eliminate": ["Q"]}
+  ],
+  "prediction": {
+    "expr": "Q",
+    "unit": "dimensionless",
+    "standard_range": [0, 0.25],
+    "source": "Standard unitary QM: survival probability P(t)=|<psi(0)|psi(t)>|^2 lies in [0,1], so P(1-P) lies in [0,1/4]. All values are allowed, including 0 (e.g. Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Sakurai & Napolitano, Modern Quantum Mechanics, 3rd ed., Sec. 2.1). HONEST CAVEAT: the hypothesis predicts Q=0 exactly. Standard physics also allows Q=0, so the intervals overlap at 0 and this gate SHOULD FAIL. The result is also about the state of the whole universe, which no one can measure, and the exact revival time (order of sigma, up to Landau's function of exp(S/k_B)) has no numeric bound. 't Hooft, arXiv:1405.1548, notes the CA interpretation reproduces standard QM predictions for subsystems, so no disjoint observable is known."
+  }
+}

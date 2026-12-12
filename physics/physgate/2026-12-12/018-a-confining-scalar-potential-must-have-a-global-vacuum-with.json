@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "rho_vac": {"unit": "kilogram/(meter*second**2)", "range": [-4.6e113, 0.0]},
+    "rho_L":   {"unit": "kilogram/(meter*second**2)", "range": [4.98e-10, 5.53e-10]},
+    "Lambda":  {"unit": "1/meter**2", "range": [1.03e-52, 1.15e-52]},
+    "H0":      {"unit": "1/second", "range": [2.152e-18, 2.217e-18]},
+    "Omega_L": {"unit": "dimensionless", "range": [0.670, 0.699]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]}
+  },
+  "equations": [
+    {
+      "name": "LCDM vacuum energy density from the Friedmann equation (standard physics: observed dark energy is a stable positive vacuum)",
+      "lhs": "rho_L",
+      "rhs": "3*H0**2*Omega_L*c**2/(8*pi*G)"
+    },
+    {
+      "name": "Cosmological constant in terms of vacuum energy density",
+      "lhs": "Lambda",
+      "rhs": "8*pi*G*rho_L/c**4"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Lambda", "3*H0**2*Omega_L/c**2"],
+      "eliminate": ["rho_L"]
+    }
+  ],
+  "prediction": {
+    "expr": "rho_vac",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [4.98e-10, 5.53e-10],
+    "source": "Planck Collaboration 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209: H0 = 67.4 +/- 0.5 km/s/Mpc, Omega_Lambda = 0.6847 +/- 0.0073 (ranges taken at ~2 sigma), so rho_Lambda = 3 H0^2 Omega_Lambda c^2/(8 pi G) is about 5.25e-10 J/m^3. Hypothesis: the global vacuum of a confining potential has energy density <= 0. The lower bound -4.6e113 J/m^3 is the magnitude of the Planck energy density c^7/(hbar G^2), where the EFT stops being valid."
+  },
+  "notes": "Honesty caveats: (1) The Result is proved by a topological argument (a continuous coercive function on R^n attains its minimum) plus the hypothesis. It is not algebra, so rho_vac <= 0 enters as a symbol range and is not derived by the equations. The derivation step only checks the LCDM side. (2) The standard_range is the LCDM case: a confining potential (including n = 0, a pure Lambda) whose deepest vacuum is the observed positive vacuum. Standard physics does not forbid a metastable dS state that sits above a deeper AdS/Minkowski global minimum. So the disjointness tests the confining, single-vacuum model, not all of standard cosmology. (3) The literature's observable for the conjecture is evolving dark energy (w0 > -1, wa != 0; DESI DR2, arXiv:2503.14738). That is not what this Result predicts."
+}

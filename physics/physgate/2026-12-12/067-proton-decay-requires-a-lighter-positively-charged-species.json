@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "m_p":     {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_e":     {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_pi":    {"unit": "kilogram", "range": [2.4061e-28, 2.4063e-28]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "e":       {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_p":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_pi":    {"unit": "coulomb", "range": [0, 0]},
+    "M_X":     {"unit": "kilogram", "range": [1.78e-12, 1.79e-11]},
+    "alpha_G": {"unit": "dimensionless", "range": [0.025, 0.04]},
+    "K":       {"unit": "dimensionless", "range": [0.01, 10]},
+    "Q":       {"unit": "joule", "range": [1.2537e-10, 1.2539e-10]},
+    "Gamma":   {"unit": "1/second", "range": [6.0e-46, 2.0e-38]},
+    "tau":     {"unit": "second", "range": [5.0e37, 1.7e45]}
+  },
+  "equations": [
+    {"name": "proton charge", "lhs": "q_p", "rhs": "e"},
+    {"name": "neutral pion charge", "lhs": "q_pi", "rhs": "0*e"},
+    {"name": "charge conservation in p -> e+ pi0", "lhs": "q_p", "rhs": "q_e + q_pi"},
+    {"name": "kinematic Q-value of p -> e+ pi0 (must be > 0)", "lhs": "Q", "rhs": "(m_p - m_e - m_pi)*c**2"},
+    {"name": "GUT gauge-boson-exchange decay width, Gamma = K alpha_G^2 (m_p c^2)^5 / (hbar (M_X c^2)^4)", "lhs": "Gamma", "rhs": "K*alpha_G**2*m_p**5*c**2/(hbar*M_X**4)"},
+    {"name": "mean lifetime", "lhs": "tau", "rhs": "1/Gamma"}
+  ],
+  "derivations": [
+    {"claim": ["q_e", "e"], "eliminate": ["q_p", "q_pi"]},
+    {"claim": ["tau", "hbar*M_X**4/(K*alpha_G**2*m_p**5*c**2)"], "eliminate": ["Gamma"]},
+    {"claim": ["Q + m_e*c**2 + m_pi*c**2", "m_p*c**2"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "K*alpha_G**2*m_p**5*c**2/(hbar*M_X**4)",
+    "unit": "1/second",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, baryon number is conserved and the proton is absolutely stable, so Gamma(p -> e+ pi0) = 0. In the Standard Model B and L are accidental symmetries of the renormalizable Lagrangian (Weinberg, Phys. Rev. Lett. 43, 1566 (1979)). The only SM violation is from electroweak instantons/sphalerons, which conserve B-L and change B only in units of 3 (one per generation), so they cannot decay a single proton ('t Hooft, Phys. Rev. Lett. 37, 8 (1976)). Constants: CODATA 2018 (m_p, m_e, hbar, e, c). m_pi0 = 134.9768 MeV from PDG 2024. The GUT width scaling and the M_X ~ 1e15-1e16 GeV, alpha_GUT ~ 1/40-1/25 ranges are from Langacker, Phys. Rept. 72, 185 (1981). K is an O(0.01-10) hadronic matrix-element and phase-space factor. Caveat: the experimental limit tau/B(e+ pi0) > 2.4e34 yr, i.e. Gamma < 1.3e-42 /s (Super-Kamiokande, arXiv:2010.16098), already rules out the upper part of this predicted interval."
+  }
+}

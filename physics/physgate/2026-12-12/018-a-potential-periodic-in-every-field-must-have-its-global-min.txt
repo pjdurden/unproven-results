@@ -1,0 +1,3 @@
+prediction interval: [-1.0e-9, 0.0] kilogram/(meter*second**2)
+FAIL algebra: derivation 1 does not follow: V_now - V_min = 3*Omega_L*H0**2*c**2/(8*pi*G) - K - V0
+PHYS GATE FAILED

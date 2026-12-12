@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "Q1":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Q2":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Q3":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C12": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C23": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C13": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K3":  {"unit": "dimensionless", "range": [-3.0, 3.0]},
+    "t_P": {"unit": "second", "range": [5.39124e-44, 5.39126e-44]},
+    "tau": {"unit": "second", "range": [1e-9, 1e-3]},
+    "s":   {"unit": "dimensionless", "range": [1.8e34, 1.9e40]}
+  },
+  "equations": [
+    {"name": "tick_count: Heisenberg time s in Planck ticks between pointer reads (t_P = 5.391247e-44 s, CODATA 2018)", "lhs": "tau", "rhs": "s*t_P"},
+    {"name": "result_part2: psi(t) is a joint eigenvector of every A_k(s), so the pointer read at tick s_j has a definite value Q_j and the two-time correlator factorises (C12)", "lhs": "C12", "rhs": "Q1*Q2"},
+    {"name": "result_part2 (C23)", "lhs": "C23", "rhs": "Q2*Q3"},
+    {"name": "result_part2 (C13)", "lhs": "C13", "rhs": "Q1*Q3"},
+    {"name": "Leggett-Garg K3 combination (Leggett & Garg 1985)", "lhs": "K3", "rhs": "C12 + C23 - C13"}
+  ],
+  "derivations": [
+    {"claim": ["K3", "Q1*Q2 + Q2*Q3 - Q1*Q3"], "eliminate": ["C12", "C23", "C13"]},
+    {"claim": ["s", "tau/t_P"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "Q1*Q2 + Q2*Q3 - Q1*Q3",
+    "unit": "dimensionless",
+    "standard_range": [-3.0, 1.5],
+    "source": "Leggett & Garg, PRL 54, 857 (1985): macrorealism (the hypothesis's definite, jointly commuting pointer values) gives K3 <= 1. Standard QM for a two-level system allows K3 up to 3/2 (Emary, Lambert & Nori, Rep. Prog. Phys. 77, 016001 (2014), Sec. 3), and K3 up to 3 for higher dimensions with Lueders measurements (Budroni & Emary, PRL 113, 050401 (2014)). Observed: K3 ~ 1.4 in a superconducting qubit (Palacios-Laloy et al., Nat. Phys. 6, 442 (2010)) and violations reported by Knee et al., Nat. Commun. 7, 13253 (2016). HONEST NOTE: with Q_j in [-1,1], naive interval arithmetic gives [-3,3], and the true range at Q_j = +/-1 is [-3,1]. Both overlap the standard range, because the classical range is a subset of the quantum one. A violation (K3 > 1) would rule out this hypothesis, but no value of K3 confirms it. Also, in standard QM, decohered macroscopic pointer records satisfy K3 <= 1 anyway, and 't Hooft's superdeterministic reading allows that microscopic LG/Bell violations are not pointer-level statements. So this gate SHOULD FAIL: the Lean Result gives no number that differs from standard physics, which matches the 'currently untestable' status."
+  }
+}

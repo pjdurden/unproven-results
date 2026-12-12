@@ -1,0 +1,4 @@
+prediction interval: [1.37669e-130, 1.38071e-128] dimensionless
+FAIL algebra: derivation 1 does not follow: N = pi*T0**4/(3*tau**4)
+FAIL prediction [1.37669e-130, 1.38071e-128] overlaps standard physics [0, 1]: not testable against it
+PHYS GATE FAILED

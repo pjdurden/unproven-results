@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "Mc2":   {"unit": "joule", "range": [4.806529902e-7, 1.602176634e-5]},
+    "r":     {"unit": "dimensionless", "range": [1e-3, 0.3]},
+    "Gamma": {"unit": "joule", "range": [4.806529902e-10, 4.806529902e-6]},
+    "ImZ":   {"unit": "joule", "range": [2.403264951e-10, 2.403264951e-6]},
+    "tau":   {"unit": "second", "range": [2.19e-29, 2.20e-25]}
+  },
+  "equations": [
+    {"name": "Lee-Wick partner width as a fraction of its rest energy (Gamma/M ~ 1e-3 to 0.3; LW gauge-boson widths are a few percent, Rizzo arXiv:0704.3458)", "lhs": "Gamma", "rhs": "r*Mc2"},
+    {"name": "Lee-Wick pole position: Im z = +Gamma/2, in the upper half-plane (Grinstein-O'Connell-Wise arXiv:0704.1845)", "lhs": "ImZ", "rhs": "Gamma/2"},
+    {"name": "Advanced precursor: amplitude ~ exp(+ImZ*t/hbar) for t<0, so |amplitude|^2 has e-folding time hbar/(2*ImZ) into the past", "lhs": "tau", "rhs": "hbar/(2*ImZ)"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "hbar/Gamma"], "eliminate": ["ImZ"]},
+    {"claim": ["tau", "hbar/(r*Mc2)"], "eliminate": ["ImZ", "Gamma"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(r*Mc2)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "Standard physics: a causal (retarded) response function is analytic in the upper half energy plane (Titchmarsh theorem; H. M. Nussenzveig, 'Causality and Dispersion Relations', Academic Press 1972, ch. 1; Peskin & Schroeder, 'An Introduction to QFT', sec. 2.4). So there is no pole with Im z > 0 and no advanced precursor term: its e-folding time is exactly 0. Note this is the time constant of an upper-half-plane pole term, not a Wigner time delay; ordinary scattering can give small negative Wigner delays (a few times 1e-24 s for hadronic ranges) without any such pole. Hypothesis-side ranges: Lee-Wick partner masses >~ 3 TeV from electroweak precision fits (Alvarez, Da Rold, Schat, Szynkman arXiv:0802.1061; Underwood & Zwicky arXiv:0805.3296) and LHC non-observation. The 100 TeV upper limit is a naturalness cutoff (partners much heavier would no longer solve the hierarchy problem), not an experimental bound. hbar is exact (CODATA 2018)."
+  }
+}

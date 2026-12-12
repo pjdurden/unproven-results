@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m":    {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1.2e2, 1.21e6]},
+    "tau":  {"unit": "second", "range": [2.56e12, 2.57e18]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength, mass m given in eV (m c^2 / eV)", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m*eV*v)"},
+    {"name": "granule coherence time = crossing time of one wavelength", "lhs": "tau", "rhs": "lam/v"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(m*eV*lam)"], "eliminate": ["tau"]},
+    {"claim": ["tau", "lam**2*m*eV/(2*pi*hbar*c**2)"], "eliminate": ["v"]}
+  ],
+  "prediction": {
+    "expr": "lam**2*m*eV/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [0, 4.2e15],
+    "source": "If the hypothesis is false, dark matter can still be a boson just above the window, which is allowed by data: m > 1e-20 eV is consistent with the dwarf-galaxy bound m >~ 2.2e-21 eV (arXiv:2502.12030). Heavier CDM, such as WIMPs at GeV-TeV, gives tau = 2*pi*hbar/(m v^2), which is far below 1 s. The upper end uses m = 1e-20 eV and v = 3 km/s, the lowest stellar velocity dispersions seen in ultra-faint dwarfs (Simon 2019, ARA&A 57, 375, arXiv:1901.05465). That gives tau = 2*pi*hbar*c^2/(m*eV*v^2) ~ 4.1e15 s. Formula and context: Hui, Ostriker, Tremaine & Witten 2017, PRD 95, 043541, arXiv:1610.08297. Note: the predicted interval [~2.56e12, ~2.56e18] s overlaps this range, so the gate should honestly FAIL. The result restates the hypothesis's own mass and wavelength windows and does not separate it from standard physics."
+  }
+}

@@ -1,0 +1,6 @@
+prediction interval: [6.79238e-46, 1.77826e-38] 1/second
+FAIL units: neutral pion charge: Dimension(charge, Q) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: q_e = e
+FAIL algebra: derivation 2 does not follow: tau = hbar*M_X**4/(K*alpha_G**2*m_p**5*c**2)
+FAIL algebra: derivation 3 does not follow: Q + m_e*c**2 + m_pi*c**2 = m_p*c**2
+PHYS GATE FAILED

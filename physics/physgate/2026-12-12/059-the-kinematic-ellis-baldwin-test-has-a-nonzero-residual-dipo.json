@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "T0":    {"unit": "kelvin", "range": [2.72491, 2.72605]},
+    "T":     {"unit": "kelvin", "range": [2.7215, 2.7294]},
+    "Nbar":  {"unit": "1/steradian", "range": [1.4e5, 1.8e5]},
+    "N":     {"unit": "1/steradian", "range": [1.37e5, 1.84e5]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.9]},
+    "alpha": {"unit": "dimensionless", "range": [1.0, 1.4]},
+    "D":     {"unit": "dimensionless", "range": [5.2, 6.56]},
+    "vC":    {"unit": "meter/second", "range": [-370150.0, 370150.0]},
+    "u":     {"unit": "meter/second", "range": [2.2e5, 6.8e5]},
+    "vM":    {"unit": "meter/second", "range": [-150150.0, 1050150.0]},
+    "R":     {"unit": "dimensionless", "range": [0.0, 0.02]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_amplification", "lhs": "D", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "cmb_kinematic_dipole_along_nstar", "lhs": "T", "rhs": "T0*(1 + vC/c)"},
+    {"name": "ellis_baldwin_counts_along_nstar", "lhs": "N", "rhs": "Nbar*(1 + D*vM/c)"},
+    {"name": "residual_definition", "lhs": "R", "rhs": "(N/Nbar - 1) - D*(T/T0 - 1)"},
+    {"name": "relative_velocity_along_nstar", "lhs": "u", "rhs": "vM - vC"}
+  ],
+  "derivations": [
+    {"claim": ["R", "D*u/c"], "eliminate": ["N", "T", "vM"]},
+    {"claim": ["R", "(2 + x*(1 + alpha))*u/c"], "eliminate": ["N", "T", "vM", "D"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*u/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.002],
+    "source": "Standard physics (shared rest frame, v_Mat = v_CMB): the kinematic residual is exactly 0. On top of that, LCDM allows an intrinsic clustering dipole for high-z source counts of about 1e-4 to 1e-3 (Tiwari & Nusser 2016, JCAP 03(2016)062, arXiv:1509.02532). The upper bound of 2e-3 is a generous allowance for that. CMB velocity 369.82+/-0.11 km/s: Planck 2018 I, A&A 641, A1 (arXiv:1807.06205). T0 = 2.72548+/-0.00057 K: Fixsen 2009, ApJ 707, 916. x=1.7 and alpha=1.26 for the CatWISE2020 quasar sample, with observed dipole 0.01554 against an expected kinematic 0.0072 at 4.9 sigma: Secrest et al. 2021, ApJL 908, L51 (arXiv:2009.14826). CAVEAT: the hypothesis alone (v_Mat != v_CMB) does not fix the size of u. The u range [220, 680] km/s is the 2-sigma relative velocity implied by the Secrest excess, R = 0.0083+/-0.0034, divided by D. Any smaller u is still compatible with the hypothesis and would overlap standard_range. DESI 2026 (arXiv:2510.23769; A&A 2026, aa56955-25) reports no significant excess, so this range is contested."
+  }
+}

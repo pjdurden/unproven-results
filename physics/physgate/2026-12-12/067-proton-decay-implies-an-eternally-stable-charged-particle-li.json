@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "S":       {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gamma_m": {"unit": "1/second", "range": [0.0, 0.0]},
+    "r1":      {"unit": "1/second", "range": [0.0, 0.0]},
+    "r2":      {"unit": "1/second", "range": [0.0, 0.0]},
+    "t":       {"unit": "second", "range": [0.0, 4.35e17]},
+    "m_e":     {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":     {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]}
+  },
+  "equations": [
+    {"name": "total width of the lightest charged species m below the proton: sum of its channel rates, each forced to 0 by the minimal-mass argument", "lhs": "Gamma_m", "rhs": "r1 + r2"},
+    {"name": "survival probability of species m (Lean `survival`)", "lhs": "S", "rhs": "exp(-Gamma_m*t)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "exp(-(r1 + r2)*t)"], "eliminate": ["Gamma_m"]}
+  ],
+  "prediction": {
+    "expr": "Gamma_m",
+    "unit": "1/second",
+    "standard_range": [0.0, 4.8e-37],
+    "source": "Standard Model: the electron is the lightest charged particle, so charge conservation makes it absolutely stable (width 0). Experimental bound: Borexino Collaboration, 'Test of Electric Charge Conservation with Borexino', Phys. Rev. Lett. 115, 231802 (2015), arXiv:1509.01223, tau(e -> nu gamma) > 6.6e28 yr (90% CL), so Gamma_e < 1/(6.6e28 yr x 3.156e7 s/yr) = 4.8e-37 1/s. NOTE: the derived Result (a stable charged particle lighter than the proton, Gamma = 0) is exactly what standard physics already says about the electron. The predicted interval [0,0] lies inside standard_range, so this gate should FAIL. The Result is not a distinguishing prediction of proton decay."
+  }
+}
