@@ -1,0 +1,6 @@
+prediction interval: [0.249, 0.253] 1/meter**3
+FAIL units: comoving_baryon_charge_after_bang (q(B)=+q, q(Bbar)=-q): Dimension(length**(-3)) vs Dimension(1)
+FAIL units: comoving_baryon_charge_before_bang: Dimension(length**(-3)) vs Dimension(1)
+FAIL units: prediction is not in 1/meter**3
+FAIL prediction [0.249, 0.253] overlaps standard physics [-1e+30, 1e+30]: not testable against it
+PHYS GATE FAILED

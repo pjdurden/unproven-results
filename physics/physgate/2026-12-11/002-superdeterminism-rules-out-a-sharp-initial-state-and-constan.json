@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "theta": {"unit": "radian", "range": [0.9253, 0.9293]},
+    "E00": {"unit": "dimensionless", "range": [-1, 1]},
+    "E01": {"unit": "dimensionless", "range": [-1, 1]},
+    "E10": {"unit": "dimensionless", "range": [-1, 1]},
+    "E11": {"unit": "dimensionless", "range": [-1, 1]},
+    "S": {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "CHSH combination of the measured correlations", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"},
+    {"name": "Hypothesis clause QuantumStatistics: correlation for A0=Z, B0 at angle +theta on (|00>+|11>)/sqrt(2)", "lhs": "E00", "rhs": "cos(theta)"},
+    {"name": "Correlation for A0=Z, B1 at angle -theta", "lhs": "E01", "rhs": "cos(theta)"},
+    {"name": "Correlation for A1=X (angle pi/2), B0 at angle +theta", "lhs": "E10", "rhs": "sin(theta)"},
+    {"name": "Correlation for A1=X (angle pi/2), B1 at angle -theta", "lhs": "E11", "rhs": "-sin(theta)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*cos(theta) + 2*sin(theta)"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "2*cos(theta) + 2*sin(theta)",
+    "unit": "dimensionless",
+    "standard_range": [2.79, 2.81],
+    "source": "Standard quantum mechanics with the same state and settings as the Lean model (A0=Z, A1=X, B0,1=(3Z±4X)/5, so theta=arctan(4/3)=0.9273 rad) gives S = 2(cos theta + sin theta) = 14/5 = 2.8, below the Tsirelson bound 2*sqrt(2) (B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980); CHSH: Clauser, Horne, Shimony, Holt, Phys. Rev. Lett. 23, 880 (1969)). Superdeterminism is built to reproduce exactly these quantum statistics (Hossenfelder & Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462), and the cosmic Bell test (Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966) found Bell violations that agree with QM. The proved Result (initial data and hidden variables are not almost surely constant) concerns unobservable hidden-variable statistics and implies no measurable quantity different from standard physics. So the prediction interval [~2.7998, ~2.8000] overlaps standard_range on purpose, and this gate is expected to FAIL: the hypothesis and the Result give no testable difference."
+  }
+}

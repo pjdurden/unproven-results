@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m_e":    {"unit": "kilogram", "range": [9.1093837110e-31, 9.1093837170e-31]},
+    "m_p":    {"unit": "kilogram", "range": [1.67262192540e-27, 1.67262192650e-27]},
+    "n_e":    {"unit": "1/meter**3", "range": [3e29, 1e30]},
+    "n_p":    {"unit": "1/meter**3", "range": [3e29, 1e30]},
+    "K_e":    {"unit": "joule/meter", "range": [3e-9, 1.3e-8]},
+    "K_p":    {"unit": "joule/meter", "range": [1.9e-12, 6.7e-12]},
+    "k_s":    {"unit": "joule/meter", "range": [5e-13, 7e-12]},
+    "g_e":    {"unit": "1/meter", "range": [1e3, 1e6]},
+    "g_p":    {"unit": "1/meter", "range": [1e3, 1e6]},
+    "a":      {"unit": "1/meter", "range": [-1e6, 1e6]},
+    "a_star": {"unit": "1/meter", "range": [-1e6, 1e6]},
+    "E":      {"unit": "joule/meter**3", "range": [0, 1e6]}
+  },
+  "equations": [
+    {"name": "electron London stiffness (T << Tc, n_s ~ n_e)", "lhs": "K_e", "rhs": "hbar**2*n_e/m_e"},
+    {"name": "proton London stiffness (T << Tc, n_s ~ n_p)", "lhs": "K_p", "rhs": "hbar**2*n_p/m_p"},
+    {"name": "two-component London energy, charges -e and +e, a = eA/hbar", "lhs": "E", "rhs": "K_e/2*(g_e + a)**2 + K_p/2*(g_p - a)**2"},
+    {"name": "screening vector potential minimising E", "lhs": "a_star", "rhs": "(K_p*g_p - K_e*g_e)/(K_e + K_p)"},
+    {"name": "neutral (counterflow) mode stiffness", "lhs": "k_s", "rhs": "K_e*K_p/(K_e + K_p)"}
+  ],
+  "derivations": [
+    {"claim": ["E", "k_s/2*(g_e + g_p)**2 + (K_e + K_p)/2*(a - a_star)**2"], "eliminate": ["E", "a_star", "k_s"]},
+    {"claim": ["k_s", "hbar**2*n_e*n_p/(n_e*m_p + n_p*m_e)"], "eliminate": ["k_s", "K_e", "K_p"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2*n_e*n_p/(n_e*m_p + n_p*m_e)",
+    "unit": "joule/meter",
+    "standard_range": [0, 0],
+    "source": "Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408; Babaev, Phys. Rev. Lett. 89, 067001 (2002). In the BSA two-component London/GL model, the gauge-neutral mode theta_e+theta_p has nonzero stiffness only when both electrons and protons condense. If the hypothesis is false (no proton condensate: K_p = 0, or an ordinary one-component metal or superconductor), the vector potential a = -g_e screens every twist and the unscreened counterflow stiffness is exactly 0. Density range: metallic hydrogen at about 400-500 GPa has r_s about 1.3-1.6, so n is about 4e29-7e29 m^-3 (McMahon, Morales, Pierleoni & Ceperley, Rev. Mod. Phys. 84, 1607 (2012)), widened to [3e29, 1e30]. n_s ~ n assumes T well below Tc (Leggett, Rev. Mod. Phys. 71, S318 (1999)). Constants from CODATA 2022."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "V":    {"unit": "meter/second", "range": [1.7e5, 2.4e5]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "r":    {"unit": "meter", "range": [5.0e20, 3.0e21]},
+    "gN":   {"unit": "meter/second**2", "range": [5.0e-13, 2.0e-10]},
+    "Menc": {"unit": "kilogram", "range": [8.0e40, 5.0e41]}
+  },
+  "equations": [
+    {"name": "deep_MOND_orbit (hypothesis: v^2/r = law(gN) ~ sqrt(a0*gN) as gN -> 0+, flat curve v -> V)", "lhs": "V**2/r", "rhs": "sqrt(a0*gN)"},
+    {"name": "newtonian_field_of_enclosed_mass (known physics: gN = G*(Mb+Md)/r^2)", "lhs": "gN", "rhs": "G*Menc/r**2"}
+  ],
+  "derivations": [
+    {"claim": ["Menc", "V**4/(a0*G)"], "eliminate": ["gN", "Menc"]}
+  ],
+  "prediction": {
+    "expr": "V**4/(a0*G)",
+    "unit": "kilogram",
+    "standard_range": [2.98e41, 5.97e42],
+    "source": "Asymptotic total (baryonic + dark) mass of the Milky Way. Under the hypothesis it is the finite limit V^4/(a0 G), with V the outer flat circular speed: 170-240 km/s spans Eilers et al. 2019, ApJ 871, 120 (229 km/s at R0) and the declining outer curve from Gaia DR3 in Jiao et al. 2023, A&A 678, A208. a0 uses the hypothesis window [1.0, 1.5]e-10 m/s^2. G is CODATA 2018, 6.67430(15)e-11. Standard physics (LCDM, Newtonian dynamics) puts the Milky Way halo mass at about 1.5e11 to 3e12 Msun (1 Msun = 1.989e30 kg). The upper end is the compilation in Wang, Han, Cautun et al. 2020, Sci. China Phys. Mech. Astron. 63, 109801 (arXiv:1912.02086), median about 1e12 Msun with spread 0.5-3e12. The lower end is the Gaia DR3 Keplerian-decline estimate of about 1.8-2e11 Msun in Jiao et al. 2023 (arXiv:2309.00048). Honest note: the predicted interval, about 8.3e40 to 5.0e41 kg, overlaps this range at its low end, so this gate should fail. The data cannot yet tell the two apart at this level."
+  }
+}

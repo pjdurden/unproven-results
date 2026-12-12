@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":    {"unit": "joule*second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "eps0":    {"unit": "farad/meter", "range": [8.8541878e-12, 8.8541879e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.29735256e-3, 7.29735257e-3]},
+    "A":       {"unit": "dimensionless", "range": [6.0e-6, 1.6e-5]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.2973e-3, 7.2975e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.2972e-3, 7.2974e-3]},
+    "e_p":     {"unit": "coulomb", "range": [1.60216e-19, 1.60220e-19]},
+    "e_m":     {"unit": "coulomb", "range": [1.60215e-19, 1.60219e-19]},
+    "E":       {"unit": "coulomb", "range": [1.60217e-19, 1.60218e-19]}
+  },
+  "equations": [
+    {"name": "dipole_along_axis",     "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "dipole_against_axis",   "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "charge_along_axis",     "lhs": "e_p**2",  "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "charge_against_axis",   "lhs": "e_m**2",  "rhs": "4*pi*eps0*hbar*c*alpha_m"},
+    {"name": "charge_scale",          "lhs": "E**2",    "rhs": "4*pi*eps0*hbar*c*alpha0"}
+  ],
+  "derivations": [
+    {"claim": ["e_p**2 + e_m**2", "2*E**2"],
+     "eliminate": ["alpha_p", "alpha_m", "e_p", "e_m", "E"]},
+    {"claim": ["(e_p + e_m)**2 + (e_p - e_m)**2", "4*E**2"],
+     "eliminate": ["alpha_p", "alpha_m", "e_p", "e_m", "E"]},
+    {"claim": ["e_p**2 - e_m**2", "8*pi*eps0*hbar*c*alpha0*A"],
+     "eliminate": ["alpha_p", "alpha_m", "e_p", "e_m", "E"]},
+    {"claim": ["(2 - sqrt(1 + A) - sqrt(1 - A))*(1 + sqrt(1 + A)*sqrt(1 - A))*(2 + sqrt(1 + A) + sqrt(1 - A))", "2*A**2"],
+     "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "sqrt(4*pi*eps0*hbar*c*alpha0) * 2*A**2 / ((1 + sqrt(1 + A)*sqrt(1 - A)) * (2 + sqrt(1 + A) + sqrt(1 - A)))",
+    "unit": "coulomb",
+    "standard_range": [0.0, 0.0],
+    "source": "Predicted quantity is the antipodal bias 2E - (e(d) + e(-d)) along the dipole axis. In standard physics alpha, and so e, is the same in every direction (local position invariance / Einstein equivalence principle), so e(d) = e(-d) = E and the bias is exactly zero. See J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514; e = 1.602176634e-19 C is exact and position-independent in the SI (BIPM SI Brochure, 9th ed., 2019). The dipole amplitude range for A, (1.10 +/- 0.25)e-5 taken out to about 2 sigma, is from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. Standard-physics values for c, hbar, eps0 and alpha are from CODATA 2018/2022."
+  }
+}

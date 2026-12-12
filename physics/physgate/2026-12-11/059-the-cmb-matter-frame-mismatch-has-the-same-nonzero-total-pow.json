@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "vCMB":    {"unit": "meter/second", "range": [369490, 370150]},
+    "vMat":    {"unit": "meter/second", "range": [650000, 950000]},
+    "x":       {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha":   {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "T0":      {"unit": "kelvin", "range": [2.72377, 2.72719]},
+    "Tn":      {"unit": "kelvin", "range": [2.7270, 2.7306]},
+    "nbar":    {"unit": "dimensionless", "range": [50000, 200000]},
+    "N":       {"unit": "dimensionless", "range": [50500, 204100]},
+    "betaCMB": {"unit": "dimensionless", "range": [0.0012325, 0.0012347]},
+    "betaMat": {"unit": "dimensionless", "range": [0.002168, 0.003169]},
+    "g":       {"unit": "dimensionless", "range": [0.000933, 0.001937]},
+    "A":       {"unit": "dimensionless", "range": [0.01162, 0.02003]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic_dipole_axis", "lhs": "Tn", "rhs": "T0*(1 + vCMB/c)"},
+    {"name": "ellis_baldwin_counts_dipole_axis", "lhs": "N", "rhs": "nbar*(1 + (2 + x*(1 + alpha))*vMat/c)"},
+    {"name": "beta_cmb_definition", "lhs": "betaCMB", "rhs": "Tn/T0 - 1"},
+    {"name": "beta_mat_definition", "lhs": "betaMat", "rhs": "(N/nbar - 1)/(2 + x*(1 + alpha))"},
+    {"name": "gap_definition", "lhs": "g", "rhs": "betaMat - betaCMB"},
+    {"name": "count_dipole_amplitude", "lhs": "A", "rhs": "(N/nbar - 1)"}
+  ],
+  "derivations": [
+    {"claim": ["g", "(vMat - vCMB)/c"], "eliminate": ["g", "betaMat", "betaCMB", "N", "Tn"]},
+    {"claim": ["A", "(2 + x*(1 + alpha))*(vCMB/c + (vMat - vCMB)/c)"], "eliminate": ["A", "N"]},
+    {"claim": ["A", "(2 + x*(1 + alpha))*(betaCMB + g)"], "eliminate": ["A", "N", "g", "betaMat", "betaCMB", "Tn"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vMat/c",
+    "unit": "dimensionless",
+    "standard_range": [0.0066, 0.0079],
+    "source": "Standard (kinematic-only, cosmological principle holds, vMat = vCMB): A = (2 + x(1+alpha)) vCMB/c, with vCMB = 369.82 +/- 0.11 km/s (Planck 2018 I, A&A 641, A1, arXiv:1807.06205; 3-sigma used) and CatWISE2020 quasar x ~ 1.7, alpha ~ 1.26 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826, expected kinematic amplitude ~0.0072); the ranges for x and alpha are widened to [1.6,1.8] and [1.1,1.4]. T0 = 2.72548 +/- 0.00057 K (Fixsen 2009, ApJ 707, 916; 3-sigma). CAVEAT: the hypothesis only says vMat != vCMB and gives no magnitude. The vMat range [650, 950] km/s comes from the measured CatWISE dipole amplitude 0.0155 (Secrest et al. 2021), not from theory. So the predicted interval restates that measurement, it was not derived independently. The disjointness test therefore checks whether the measured dipole fits the kinematic expectation, and the DESI 2026 analysis (arXiv:2510.23769; A&A 2026, aa56955-25) finds no significant excess. The scalar treatment assumes vMat is parallel to vCMB along the dipole axis (the observed directions agree to within ~28 deg)."
+  }
+}

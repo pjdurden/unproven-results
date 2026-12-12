@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "T0":      {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "DeltaT":  {"unit": "kelvin", "range": [0.00336109, 0.00336307]},
+    "v_cmb":   {"unit": "meter/second", "range": [369710.0, 369930.0]},
+    "x":       {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha":   {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "K":       {"unit": "dimensionless", "range": [5.36, 6.32]},
+    "D":       {"unit": "dimensionless", "range": [0.0135, 0.0175]},
+    "v_mat":   {"unit": "meter/second", "range": [640000.0, 980000.0]}
+  },
+  "equations": [
+    {"name": "Ellis-Baldwin dipole prefactor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "kinematic CMB temperature dipole (first order in v/c)", "lhs": "DeltaT", "rhs": "T0*v_cmb/c"},
+    {"name": "Ellis-Baldwin number-count dipole in the matter frame (hypothesis: v_mat is independent of v_cmb)", "lhs": "D", "rhs": "K*v_mat/c"}
+  ],
+  "derivations": [
+    {"claim": ["v_cmb", "DeltaT*c/T0"], "eliminate": []},
+    {"claim": ["v_mat", "D*c/(2 + x*(1 + alpha))"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "D*c/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [369710.0, 369930.0],
+    "source": "Under the cosmological principle the source counts are isotropic in the CMB rest frame, so the observer's velocity relative to matter equals the CMB velocity, v = 369.82 +/- 0.11 km/s (Planck Collaboration 2020, Planck 2018 results I, A&A 641, A1, Table 3; arXiv:1807.06205). Inputs on the hypothesis side: the CatWISE quasar dipole D = 0.01554 (about 4.9 sigma above the kinematic value 0.0072), with x ~ 1.7 and alpha ~ 1.26 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). T0 = 2.72548 +/- 0.00057 K (Fixsen 2009, ApJ 707, 916). DeltaT = 3362.08 +/- 0.99 uK (Planck 2018 I). Caveat: the D range uses the contested Secrest et al. measurement. DESI 2026 (A&A, aa56955-25) finds no significant excess, and under that result D would sit inside the kinematic expectation."
+  }
+}

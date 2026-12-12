@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "h":     {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "mu0":   {"unit": "henry/meter", "range": [1.256637061e-6, 1.256637062e-6]},
+    "m_e":   {"unit": "kilogram", "range": [9.10938371e-31, 9.10938372e-31]},
+    "m_p":   {"unit": "kilogram", "range": [1.672621925e-27, 1.672621927e-27]},
+    "n_e":   {"unit": "1/meter**3", "range": [1e28, 1e30]},
+    "n_p":   {"unit": "1/meter**3", "range": [1e28, 1e30]},
+    "lam":   {"unit": "meter", "range": [5e-9, 6e-8]},
+    "Phi0":  {"unit": "weber", "range": [2.067833848e-15, 2.067833849e-15]},
+    "Phi_p": {"unit": "weber", "range": [1e-22, 2e-16]}
+  },
+  "equations": [
+    {"name": "superconducting flux quantum for charge-2e pairs", "lhs": "Phi0", "rhs": "h/(2*e)"},
+    {"name": "two-component London penetration depth (electron and proton condensates share one gauge field, Babaev-Sudbo-Ashcroft)", "lhs": "1/lam**2", "rhs": "mu0*e**2*(n_e/m_e + n_p/m_p)"},
+    {"name": "flux carried by a vortex winding only the protonic condensate phase", "lhs": "Phi_p", "rhs": "Phi0*mu0*e**2*lam**2*n_p/m_p"}
+  ],
+  "derivations": [
+    {"claim": ["Phi_p", "h/(2*e)*(n_p/m_p)/(n_e/m_e + n_p/m_p)"], "eliminate": ["Phi0", "lam"]}
+  ],
+  "prediction": {
+    "expr": "h/(2*e)*(n_p/m_p)/(n_e/m_e + n_p/m_p)",
+    "unit": "weber",
+    "standard_range": [2.067833848e-15, 2.067833849e-15],
+    "source": "If the hypothesis is false, dense liquid hydrogen is either not superconducting (no quantized vortices) or a single-condensate electronic superconductor (Ashcroft, PRL 21, 1748 (1968)), whose smallest vortex carries exactly one flux quantum Phi0 = h/2e = 2.067833848...e-15 Wb (CODATA 2022, exact in the 2019 SI; flux quantization measured by Deaver & Fairbank, PRL 7, 43 (1961) and Doll & Nabauer, PRL 7, 51 (1961); Tinkham, Introduction to Superconductivity, 2nd ed., 1996). The two-component state instead allows a protonic fractional vortex carrying Phi0*(n_p/m_p)/(n_e/m_e+n_p/m_p), roughly 1e-3 Phi0 or less: Babaev, PRL 89, 067001 (2002); Babaev, Sudbo & Ashcroft, Nature 431, 666 (2004)."
+  }
+}

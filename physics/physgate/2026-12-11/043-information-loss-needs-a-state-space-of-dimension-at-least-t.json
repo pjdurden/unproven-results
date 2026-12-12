@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "P": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "n": {"unit": "dimensionless", "range": [2, 2]}
+  },
+  "equations": [
+    {
+      "name": "Smallest purity in dimension n, reached by the maximally mixed state I/n (Tr rho^2 >= 1/n). The Lean witness depol on a qubit gives P = 1/2.",
+      "lhs": "P",
+      "rhs": "1/n"
+    }
+  ],
+  "derivations": [
+    {"claim": ["n", "1/P"], "eliminate": ["n"]}
+  ],
+  "prediction": {
+    "expr": "1/P",
+    "unit": "dimensionless",
+    "standard_range": [1, 1e300],
+    "source": "Quantity: the smallest dimension of the asymptotic Hilbert space that the model allows. When the hypothesis is false (unitary evolution), quantum mechanics allows any dimension n >= 1: the Lean unitaryWorld has n = 1, and Tr(rho^2) >= 1/d comes from Nielsen & Chuang, Quantum Computation and Quantum Information (CUP 2010), Sec. 2.4. For a real black hole, ln(dim) is about S_BH/k_B = A c^3/(4 G hbar), roughly 1e77 for one solar mass (Bekenstein, Phys. Rev. D 7, 2333 (1973); Hawking, Commun. Math. Phys. 43, 199 (1975)). Page, PRL 71, 3743 (1993) treats unitary evaporation in Hilbert spaces of exactly this size. The upper limit 1e300 is only the largest float available; the true standard range has no upper bound. HONEST NOTE: the hypothesis predicts n >= 2, and that already lies inside the standard range [1, inf). The result is a mathematical consequence of the model and gives no observable that differs from standard physics, so the gate should FAIL (the intervals overlap). Unruh & Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140, also describe information loss as currently untestable."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "t_U":   {"unit": "second", "range": [4.3445e17, 4.3572e17]},
+    "tau":   {"unit": "second", "range": [8.40e25, 8.43e43]},
+    "Mdot":  {"unit": "kilogram/second", "range": [3.9e-25, 4.0e-13]},
+    "f":     {"unit": "dimensionless", "range": [1.7e-27, 1.75e-9]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation lifetime (photon-only Page/Hawking form, as in the Lean setup)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "mass-loss rate implied by tau proportional to M^3: |dM/dt| = M/(3 tau)", "lhs": "Mdot", "rhs": "M/(3*tau)"},
+    {"name": "fraction of PBH (= all dark matter, by hypothesis) mass radiated over one cosmic age", "lhs": "f", "rhs": "t_U*Mdot/M"}
+  ],
+  "derivations": [
+    {"claim": ["f", "t_U/(3*tau)"], "eliminate": ["Mdot"]},
+    {"claim": ["f", "t_U*hbar*c**4/(15360*pi*G**2*M**3)"], "eliminate": ["Mdot", "tau"]}
+  ],
+  "prediction": {
+    "expr": "t_U*hbar*c**4/(15360*pi*G**2*M**3)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0.087],
+    "source": "If the hypothesis is false (dark matter is not PBHs in 1e17-1e23 g), standard physics allows a dark-matter depletion fraction per cosmic age anywhere from 0 (stable cold dark matter in LCDM) up to t_U/tau_min, where tau_min is the cosmological lower bound on the lifetime of decaying dark matter covering all of it: tau > 158 Gyr (Poulin, Serpico & Lesgourgues, 'A fresh look at linear cosmological constraints on a decaying dark matter component', JCAP 08 (2016) 036, arXiv:1606.02073). With t_U = 13.787 +/- 0.020 Gyr (Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209), that gives 13.8/158 ≈ 0.087. Honesty note: the predicted interval [~1.7e-27, ~1.7e-9] lies inside this range, so the gate should FAIL. The Result is an upper bound that dark matter with almost no loss also meets, so it does not tell the hypothesis apart from standard physics."
+  }
+}

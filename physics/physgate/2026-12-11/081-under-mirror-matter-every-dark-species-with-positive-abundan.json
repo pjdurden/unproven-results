@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "T":       {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "Tp":      {"unit": "kelvin", "range": [0.2724, 0.8179]},
+    "x":       {"unit": "dimensionless", "range": [0.1, 0.3]},
+    "a_rad":   {"unit": "joule/(meter**3*kelvin**4)", "range": [7.56572e-16, 7.56575e-16]},
+    "rho_gp":  {"unit": "joule/meter**3", "range": [4.1e-18, 3.4e-15]},
+    "rho_nu1": {"unit": "joule/meter**3", "range": [9.47e-15, 9.50e-15]},
+    "Nstd":    {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "Neff":    {"unit": "dimensionless", "range": [3.0438, 3.11]}
+  },
+  "equations": [
+    {"name": "mirror-to-ordinary photon temperature ratio (free parameter of the mirror sector)", "lhs": "x", "rhs": "Tp/T"},
+    {"name": "mirror photon energy density (Stefan-Boltzmann, same physics in the mirror sector)", "lhs": "rho_gp", "rhs": "a_rad*Tp**4"},
+    {"name": "energy density of one ordinary neutrino species after e+e- annihilation", "lhs": "rho_nu1", "rhs": "(7/8)*(4/11)**(4/3)*a_rad*T**4"},
+    {"name": "effective neutrino number: ordinary neutrinos + mirror neutrinos (scaled by x^4) + mirror photons in units of one neutrino species", "lhs": "Neff", "rhs": "Nstd*(1 + x**4) + rho_gp/rho_nu1"}
+  ],
+  "derivations": [
+    {"claim": ["Neff", "Nstd*(1 + x**4) + (8/7)*(11/4)**(4/3)*x**4"], "eliminate": ["Neff", "rho_gp", "rho_nu1", "Tp"]}
+  ],
+  "prediction": {
+    "expr": "Nstd*(1 + x**4) + (8/7)*(11/4)**(4/3)*x**4",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard Model N_eff = 3.0440 +/- 0.0002: Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726; Froustey, Pitrou & Volpe, JCAP 12 (2020) 015, arXiv:2008.01074. T_CMB = 2.72548 +/- 0.00057 K: Fixsen, ApJ 707 (2009) 916. Radiation constant a = 4*sigma/c from CODATA 2018. Mirror-sector contribution to N_eff and the upper bound x < ~0.3 needed for mirror baryons to act as dark matter (large-scale structure, BBN): Berezhiani, Comelli & Villante, PLB 503 (2001) 362, arXiv:hep-ph/0008105; Ciarcelluti, IJMPD 19 (2010) 2151, arXiv:1102.5530. Caveat: the hypothesis does not bound x from below. The lower limit x >= 0.1 is an assumption made here. As x -> 0 the prediction merges with the standard value, and for x below ~0.08 the interval overlaps standard_range. The predicted shift (~7e-4 to 0.06) is also below or near current CMB sensitivity (Planck sigma ~0.17, CMB-S4 target sigma ~0.03)."
+  }
+}

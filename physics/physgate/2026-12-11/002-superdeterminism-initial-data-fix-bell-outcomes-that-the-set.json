@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "theta": {"unit": "radian", "range": [0.3900, 0.3954]},
+    "V":     {"unit": "dimensionless", "range": [0.85, 1.0]},
+    "E00":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S_QM":  {"unit": "dimensionless", "range": [-2.8285, 2.8285]},
+    "S_SD":  {"unit": "dimensionless", "range": [-2.8285, 2.8285]}
+  },
+  "equations": [
+    {"name": "qm_correlation_a0_b0 (polarization Phi+ state, relative analyzer angle theta, visibility V)", "lhs": "E00", "rhs": "V*cos(2*theta)"},
+    {"name": "qm_correlation_a0_b1", "lhs": "E01", "rhs": "V*cos(2*theta)"},
+    {"name": "qm_correlation_a1_b0", "lhs": "E10", "rhs": "V*cos(2*theta)"},
+    {"name": "qm_correlation_a1_b1 (relative angle 3*theta)", "lhs": "E11", "rhs": "V*cos(6*theta)"},
+    {"name": "chsh_combination", "lhs": "S_QM", "rhs": "E00 + E01 + E10 - E11"},
+    {"name": "hypothesis_QuantumStatistics (superdeterministic model reproduces Born statistics exactly)", "lhs": "S_SD", "rhs": "S_QM"}
+  ],
+  "derivations": [
+    {"claim": ["S_QM", "V*(3*cos(2*theta) - cos(6*theta))"], "eliminate": ["E00", "E01", "E10", "E11"]},
+    {"claim": ["S_SD", "V*(3*cos(2*theta) - cos(6*theta))"], "eliminate": ["E00", "E01", "E10", "E11", "S_QM"]}
+  ],
+  "prediction": {
+    "expr": "V*(3*cos(2*theta) - cos(6*theta))",
+    "unit": "dimensionless",
+    "standard_range": [-2.8285, 2.8285],
+    "source": "Standard quantum mechanics bounds the CHSH value by |S| <= 2*sqrt(2) ~= 2.82843 (B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980)) and gives S = V*(3cos2θ - cos6θ) for these settings. Measured in the cosmic Bell test with high-redshift quasars: D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. NOTE: the hypothesis's QuantumStatistics clause makes the superdeterministic CHSH value the same as the quantum one, so the prediction interval (about [2.40, 2.8285]) lies inside standard_range. The Lean Result (outcomes set by initial data and not by the settings) is a statement about structure and gives no number that differs from QM. This gate should FAIL, and that is the honest outcome."
+  }
+}

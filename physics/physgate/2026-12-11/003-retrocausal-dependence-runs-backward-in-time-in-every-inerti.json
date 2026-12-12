@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "S":      {"unit": "dimensionless", "range": [2.1213, 2.6871]},
+    "S_max":  {"unit": "dimensionless", "range": [2.8284271, 2.8284272]},
+    "V":      {"unit": "dimensionless", "range": [0.75, 0.95]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "L":      {"unit": "meter", "range": [1270, 1290]},
+    "dt":     {"unit": "second", "range": [4.0e-6, 4.4e-6]},
+    "dx":     {"unit": "meter", "range": [0, 1290]},
+    "v":      {"unit": "meter/second", "range": [0, 2.96e8]},
+    "gamma":  {"unit": "dimensionless", "range": [1.0, 6.4]},
+    "dt_b":   {"unit": "second", "range": [0, 1.0e-4]}
+  },
+  "equations": [
+    {"name": "tsirelson_bound_quantum_CHSH_maximum", "lhs": "S_max", "rhs": "2*sqrt(2)"},
+    {"name": "CHSH_value_reproduced_by_retrocausal_model_equals_quantum_value_at_visibility_V", "lhs": "S", "rhs": "V*S_max"},
+    {"name": "light_travel_time_across_lab_separation", "lhs": "dt", "rhs": "L/c"},
+    {"name": "lorentz_factor", "lhs": "gamma", "rhs": "1/sqrt(1 - v**2/c**2)"},
+    {"name": "boosted_time_difference_hidden_state_to_measurement", "lhs": "dt_b", "rhs": "gamma*(dt - v*dx/c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["S_max"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [2.1213, 2.6871],
+    "source": "Standard QM CHSH value at the same visibility, S = 2*sqrt(2)*V with V in [0.75, 0.95]: Tsirelson, Lett. Math. Phys. 4, 93 (1980); measured S = 2.42 +/- 0.20 over a 1280 m separation in Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949. NOTE: the retrocausal hypothesis has quantum agreement built in (the World.agrees field; Price, arXiv:1002.0906), so its prediction interval is identical to the standard one and this gate is expected to FAIL (no disjoint, distinguishing prediction exists). The Result, 'later in every inertial frame' (dt_b > 0 for |v| < c), holds for any timelike-ordered pair in standard relativity too, so it predicts no new number."
+  }
+}

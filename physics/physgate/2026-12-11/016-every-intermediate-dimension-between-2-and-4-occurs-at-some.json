@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lP":    {"unit": "meter", "range": [1.6162e-35, 1.6163e-35]},
+    "sigma": {"unit": "meter**2", "range": [2.6120e-70, 2.6125e-70]},
+    "s":     {"unit": "meter**2", "range": [2.61e-70, 2.62e-68]},
+    "dS":    {"unit": "dimensionless", "range": [2.0, 3.01]}
+  },
+  "equations": [
+    {"name": "Planck length (known physics)", "lhs": "lP**2", "rhs": "hbar*G/c**3"},
+    {"name": "probe diffusion time set at the Planck scale (heat-kernel sigma has units of length^2)", "lhs": "sigma", "rhs": "lP**2"},
+    {"name": "hypothesis: spectral dimension flows 4 (IR) -> 2 (UV), profile of model w1, d_S = -2 sigma P'/P with P ~ 1/(sigma*(1+sigma/s)), transition scale s = l_*^2", "lhs": "dS", "rhs": "4 - 2/(1 + sigma/s)"}
+  ],
+  "derivations": [
+    {"claim": ["dS", "4 - 2/(1 + hbar*G/(c**3*s))"], "eliminate": ["sigma", "lP"]}
+  ],
+  "prediction": {
+    "expr": "4 - 2/(1 + hbar*G/(c**3*s))",
+    "unit": "dimensionless",
+    "standard_range": [3.999999, 4.000001],
+    "source": "Standard physics (smooth 4D Lorentzian manifold, no dimensional reduction): the heat-kernel return probability is P(sigma) = (4*pi*sigma)^-2 * (1 + sigma*R/6 + O(sigma^2 R^2)), so d_S = 4 - sigma*R/3 + ..., which is 4 to better than 1e-100 at sigma ~ l_P^2 for any observed curvature R. Ref: D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138; and S. Carlip, 'Dimension and dimensional reduction in quantum gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417 (d_S = 4 classically). Caveat: the predicted interval rests on two modelling assumptions, not on the hypothesis alone: the specific interpolating profile of w1, and a transition scale l_* between 1 and 10 Planck lengths. The hypothesis itself fixes neither. Different quantum gravity programs (CDT, asymptotic safety, Horava-Lifshitz) give different profiles. No experiment can probe d_S at sigma ~ l_P^2 (status: untestable)."
+  }
+}

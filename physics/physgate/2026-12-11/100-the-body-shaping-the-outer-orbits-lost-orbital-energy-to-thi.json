@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "f":     {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R":     {"unit": "meter", "range": [4.4e-3, 0.178]},
+    "mu":    {"unit": "meter**3/second**2", "range": [1.32712e20, 1.32721e20]},
+    "r":     {"unit": "meter", "range": [4.5e12, 1.5e14]},
+    "v":     {"unit": "meter/second", "range": [-3.0e3, 3.0e3]},
+    "a_p":   {"unit": "meter/second**2", "range": [-1.0e-9, 1.0e-9]},
+    "v_dot": {"unit": "meter/second**2", "range": [-7.0e-6, 7.0e-6]},
+    "r_dot": {"unit": "meter/second", "range": [-3.0e3, 3.0e3]},
+    "E_dot": {"unit": "meter**2/second**3", "range": [-3.0e-6, 3.0e-6]}
+  },
+  "equations": [
+    {"name": "few Earth masses (FewEarthMasses)", "lhs": "m", "rhs": "f*M_E"},
+    {"name": "mass held inside its Schwarzschild radius (IsBlackHole, saturated at the horizon)", "lhs": "R", "rhs": "2*G*m/c**2"},
+    {"name": "time derivative of the two-body Kepler energy |v|^2/2 - mu/|x| along the path (radial reduction)", "lhs": "E_dot", "rhs": "v*v_dot + mu*r_dot/r**2"},
+    {"name": "Newton's law for the body: Kepler pull with mu = G(M_sun+m) plus the perturbing acceleration (pertAcc)", "lhs": "v_dot", "rhs": "-mu/r**2 + a_p"},
+    {"name": "kinematics", "lhs": "r_dot", "rhs": "v"}
+  ],
+  "derivations": [
+    {"claim": ["R", "2*G*f*M_E/c**2"], "eliminate": ["m"]},
+    {"claim": ["E_dot", "v*a_p"], "eliminate": ["E_dot", "v_dot", "r_dot"]}
+  ],
+  "prediction": {
+    "expr": "2*G*f*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 5.0e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of 0.5-20 Earth masses. Its physical radius then runs from about 0.5 R_earth (a dense iron-rich body at the low-mass end) up to about 6-8 R_earth (a sub-Neptune with an H/He envelope at the high-mass end), so roughly 3e6 to 5e7 m. Mass-radius relations: Zeng, Sasselov & Jacobsen 2016, ApJ 819, 127 (arXiv:1512.08827); Lopez & Fortney 2014, ApJ 792, 1 (arXiv:1311.0329). Planet Nine's expected physical properties: Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103), Sec. 6."
+  }
+}

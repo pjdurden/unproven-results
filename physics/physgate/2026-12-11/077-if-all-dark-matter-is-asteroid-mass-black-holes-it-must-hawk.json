@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "t_U":   {"unit": "second", "range": [4.3445e17, 4.3571e17]},
+    "tau":   {"unit": "second", "range": [8.0e25, 8.9e43]},
+    "Mdot":  {"unit": "kilogram/second", "range": [3e-25, 5e-13]},
+    "f":     {"unit": "dimensionless", "range": [1e-27, 2e-9]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation lifetime (photon-only Page/Hawking form used in the Lean model)", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "linearised mass-loss rate, from dM/dt proportional to M**-2 so that Mdot = M/(3*tau)", "lhs": "Mdot", "rhs": "M/(3*tau)"},
+    {"name": "fraction of the hole's mass radiated in one present cosmic age", "lhs": "f", "rhs": "Mdot*t_U/M"}
+  ],
+  "derivations": [
+    {"claim": ["f", "t_U/(3*tau)"], "eliminate": ["Mdot"]},
+    {"claim": ["f", "t_U*hbar*c**4/(15360*pi*G**2*M**3)"], "eliminate": ["Mdot", "tau"]}
+  ],
+  "prediction": {
+    "expr": "t_U*hbar*c**4/(15360*pi*G**2*M**3)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0.083],
+    "source": "Hypothesis false means dark matter is stable or very long-lived particles, which emit no Hawking radiation. The fraction lost per cosmic age can be 0 (exactly stable DM). Its upper end comes from the CMB+BAO+SNe bound on the lifetime of all decaying DM, Gamma^-1 > 160 Gyr: Poulin, Serpico & Lesgourgues, JCAP 08 (2016) 036, arXiv:1606.02073. That gives 1 - exp(-13.8/160) ≈ 0.083. Age t_U = 13.787 ± 0.020 Gyr: Planck 2018 VI, A&A 641 (2020) A6, arXiv:1807.06209. G: CODATA 2022. Note: the predicted interval [~1.7e-27, ~1.7e-9] sits inside [0, 0.083]. The hypothesis sets a floor but does not give a value that standard physics rules out, so this gate should honestly FAIL the disjointness check."
+  }
+}

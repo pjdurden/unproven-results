@@ -1,0 +1,42 @@
+{
+  "symbols": {
+    "P_A":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_AA":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_BB":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_CC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "D_AB":  {"unit": "dimensionless", "range": [-0.5, 0.5]},
+    "D_BC":  {"unit": "dimensionless", "range": [-0.5, 0.5]},
+    "D_AC":  {"unit": "dimensionless", "range": [-0.5, 0.5]},
+    "I3":    {"unit": "dimensionless", "range": [1e-6, 1e-3]},
+    "delta": {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "kappa": {"unit": "dimensionless", "range": [1e-6, 1e-2]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term (definition, Sorkin 1994)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Normalisation by pairwise interference (Sinha et al. 2010)", "lhs": "delta", "rhs": "Abs(P_AB - P_A - P_B) + Abs(P_BC - P_B - P_C) + Abs(P_AC - P_A - P_C)"},
+    {"name": "Sorkin parameter (definition)", "lhs": "kappa", "rhs": "I3/delta"},
+    {"name": "Kernel model, slit A", "lhs": "P_A", "rhs": "D_AA"},
+    {"name": "Kernel model, slit B", "lhs": "P_B", "rhs": "D_BB"},
+    {"name": "Kernel model, slit C", "lhs": "P_C", "rhs": "D_CC"},
+    {"name": "Kernel model, slits AB", "lhs": "P_AB", "rhs": "D_AA + D_BB + 2*D_AB"},
+    {"name": "Kernel model, slits BC", "lhs": "P_BC", "rhs": "D_BB + D_CC + 2*D_BC"},
+    {"name": "Kernel model, slits AC", "lhs": "P_AC", "rhs": "D_AA + D_CC + 2*D_AC"},
+    {"name": "Kernel model, slits ABC", "lhs": "P_ABC", "rhs": "D_AA + D_BB + D_CC + 2*D_AB + 2*D_BC + 2*D_AC"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "0"], "eliminate": ["P_A", "P_B", "P_C", "P_AB", "P_BC", "P_AC", "P_ABC"]},
+    {"claim": ["kappa", "I3/delta"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "I3/delta",
+    "unit": "dimensionless",
+    "standard_range": [-0.03, 0.03],
+    "source": "Born rule with ideal slit blocking gives kappa = 0 exactly (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Real three-slit setups under standard QM still produce a nonzero apparent kappa from 'looped' (non-classical) paths in the full Maxwell/Schroedinger solution: Sawant, Samuel, Sinha, Sinha & Sinha, Phys. Rev. Lett. 113, 120406 (2014); measured at the percent level with plasmonic enhancement by Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). Experimental bound |kappa| <~ 1e-2: Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. NOTE: the hypothesis predicts only kappa != 0, with no magnitude; honest hypothesis ranges sit below the experimental bound, so this interval overlaps standard_range and the gate is expected to FAIL (not disjoint)."
+  }
+}

@@ -1,0 +1,3 @@
+prediction interval: [2.01974, 3.00045] dimensionless
+FAIL algebra: derivation 1 does not follow: dS = 4 - 2/(1 + hbar*G/(c**3*s))
+PHYS GATE FAILED

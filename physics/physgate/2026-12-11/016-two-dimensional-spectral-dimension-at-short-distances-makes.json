@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":        {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":        {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "lP":       {"unit": "meter", "range": [1.616221e-35, 1.616295e-35]},
+    "sigma":    {"unit": "meter**2", "range": [1e-40, 1e-38]},
+    "P":        {"unit": "1/meter**4", "range": [1e75, 1e81]},
+    "dPdsigma": {"unit": "1/meter**6", "range": [-2e121, -2e113]},
+    "dS":       {"unit": "dimensionless", "range": [3.999999, 4.0]},
+    "R":        {"unit": "dimensionless", "range": [0.999999, 1.0]}
+  },
+  "equations": [
+    {"name": "Planck length", "lhs": "lP", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "hypothesis: return probability with dimensional reduction below the Planck scale (Lean world w1, P = 1/(s(1+s)) with s = sigma/lP**2, written in SI units; d_S -> 2 as sigma -> 0, d_S -> 4 as sigma -> infinity)", "lhs": "P", "rhs": "1/(sigma*(sigma + lP**2))"},
+    {"name": "derivative of the return probability in diffusion time", "lhs": "dPdsigma", "rhs": "-(2*sigma + lP**2)/(sigma**2*(sigma + lP**2)**2)"},
+    {"name": "spectral dimension definition d_S = -2 sigma P'/P", "lhs": "dS", "rhs": "-2*sigma*dPdsigma/P"},
+    {"name": "Result quantity: return probability relative to the flat 4D law P ~ sigma**-2", "lhs": "R", "rhs": "sigma**2*P"}
+  ],
+  "derivations": [
+    {"claim": ["dS", "4 - 2*lP**2/(sigma + lP**2)"], "eliminate": ["P", "dPdsigma"]},
+    {"claim": ["R", "sigma/(sigma + lP**2)"], "eliminate": ["P"]},
+    {"claim": ["4 - dS", "2*hbar*G/(c**3*sigma + hbar*G)"], "eliminate": ["dS", "P", "dPdsigma", "lP"]}
+  ],
+  "prediction": {
+    "expr": "2*hbar*G/(c**3*sigma + hbar*G)",
+    "unit": "dimensionless",
+    "standard_range": [-7.8e-7, 7.8e-7],
+    "source": "The predicted quantity is the spectral-dimension deficit 4 - d_S at the shortest length scale probed so far, about 1e-20 to 1e-19 m at LHC energies, so sigma = L**2 is between 1e-40 and 1e-38 m**2. In standard physics (GR on a smooth 4-manifold) d_S = 4 exactly, so the deficit is 0. How well that is measured comes from A. Zeilinger and K. Svozil, 'Measuring the dimension of space-time', Phys. Rev. Lett. 54, 2553 (1985): from electron g-2, D = 4 - epsilon with |epsilon| <= (5.3 +/- 2.5)e-7, giving the range [-7.8e-7, 7.8e-7]. Constants: CODATA 2018 (hbar and c are exact in SI; G = 6.67430(15)e-11). Hypothesis: S. Carlip, arXiv:1705.05417. Profile shape follows the CDT fit d_S = a - b/(c + sigma) in J. Ambjorn, J. Jurkiewicz and R. Loll, Phys. Rev. Lett. 95, 171301 (2005). With this profile the predicted deficit at accessible scales is about 5e-32 to 5e-30, which falls inside the standard range by roughly 23 orders of magnitude, so this gate should FAIL. That matches the status 'currently untestable'. The deficit only reaches order 1 when sigma is near lP**2, about 2.6e-70 m**2."
+  }
+}

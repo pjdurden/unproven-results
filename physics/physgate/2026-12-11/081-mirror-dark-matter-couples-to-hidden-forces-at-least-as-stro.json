@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "eps0": {"unit": "farad/meter", "range": [8.8541878e-12, 8.8541879e-12]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "e": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "m_e": {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_H": {"unit": "kilogram", "range": [1.6735575e-27, 1.6735576e-27]},
+    "e_mirror": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "m_e_mirror": {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_H_mirror": {"unit": "kilogram", "range": [1.6735575e-27, 1.6735576e-27]},
+    "k": {"unit": "dimensionless", "range": [0.1, 30.0]},
+    "a0_mirror": {"unit": "meter", "range": [5.29177e-11, 5.29178e-11]},
+    "sigma_mirror": {"unit": "meter**2", "range": [8.797e-22, 2.640e-19]},
+    "s_mirror": {"unit": "meter**2/kilogram", "range": [5.25e5, 1.58e8]}
+  },
+  "equations": [
+    {"name": "mirror twin has equal electron mass (hypothesis: mass(sigma p) = mass p)", "lhs": "m_e_mirror", "rhs": "m_e"},
+    {"name": "mirror twin has equal hydrogen mass (hypothesis: mass(sigma p) = mass p)", "lhs": "m_H_mirror", "rhs": "m_H"},
+    {"name": "mirror charge under mirror EM equals ordinary charge under EM (hypothesis: charge copying, Result: dark coupling >= visible coupling)", "lhs": "e_mirror", "rhs": "e"},
+    {"name": "Bohr radius of mirror hydrogen (known atomic physics applied to the mirror sector)", "lhs": "a0_mirror", "rhs": "4*pi*eps0*hbar**2/(m_e_mirror*e_mirror**2)"},
+    {"name": "mirror H-H elastic cross-section, k*pi*a0^2 with k spanning low-energy atomic scattering (triplet scattering length ~1.3 a0 gives k ~7) down to keV collisions", "lhs": "sigma_mirror", "rhs": "k*pi*a0_mirror**2"},
+    {"name": "self-interaction cross-section per unit mass of mirror-hydrogen dark matter", "lhs": "s_mirror", "rhs": "sigma_mirror/m_H_mirror"}
+  ],
+  "derivations": [
+    {"claim": ["a0_mirror", "4*pi*eps0*hbar**2/(m_e*e**2)"], "eliminate": ["m_e_mirror", "e_mirror"]},
+    {"claim": ["s_mirror", "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_H"], "eliminate": ["a0_mirror", "sigma_mirror", "m_e_mirror", "e_mirror", "m_H_mirror"]}
+  ],
+  "prediction": {
+    "expr": "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_H",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0.0, 0.125],
+    "source": "Standard LCDM (collisionless cold dark matter, no mirror sector): sigma/m effectively 0 (a weak-scale WIMP gives ~1e-16 m^2/kg). The upper end is the observed bound sigma/m < 1.25 cm^2/g = 0.125 m^2/kg from the Bullet Cluster 1E 0657-56: Randall, Markevitch, Clowe, Gonzalez, Bradac, ApJ 679 (2008) 1173, arXiv:0704.0261. Caveat: atomic mirror DM gives sigma/m ~1e6-1e8 m^2/kg, which conflicts with that bound unless mirror DM sits in a dissipative plasma or disk and not in a collisionless halo, as Foot argues (arXiv:1401.3965). So disjointness here measures conflict with LCDM, not a clean confirmation."
+  }
+}

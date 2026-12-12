@@ -1,0 +1,42 @@
+{
+  "symbols": {
+    "c":         {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":      {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":      {"unit": "coulomb**2/(joule*meter)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "pi":        {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589793]},
+    "alpha0":    {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":         {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "mu":        {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "alpha_p":   {"unit": "dimensionless", "range": [7.2973e-3, 7.2975e-3]},
+    "alpha_m":   {"unit": "dimensionless", "range": [7.2972e-3, 7.2974e-3]},
+    "alpha_n":   {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "alpha_mn":  {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "e_p2":      {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "e_m2":      {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "e_n2":      {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "e_mn2":     {"unit": "coulomb**2", "range": [2.5669e-38, 2.5671e-38]},
+    "K":         {"unit": "coulomb**2", "range": [5.1339e-38, 5.1340e-38]}
+  },
+  "equations": [
+    {"name": "dipole law along axis d (cos theta = +1)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "dipole law along -d (cos theta = -1)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "dipole law, general direction n (cos theta = mu)", "lhs": "alpha_n", "rhs": "alpha0*(1 + A*mu)"},
+    {"name": "dipole law, antipode -n (cos theta = -mu)", "lhs": "alpha_mn", "rhs": "alpha0*(1 - A*mu)"},
+    {"name": "alpha = e^2/(4 pi eps0 hbar c) along d", "lhs": "e_p2", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "alpha = e^2/(4 pi eps0 hbar c) along -d", "lhs": "e_m2", "rhs": "4*pi*eps0*hbar*c*alpha_m"},
+    {"name": "alpha = e^2/(4 pi eps0 hbar c) along n", "lhs": "e_n2", "rhs": "4*pi*eps0*hbar*c*alpha_n"},
+    {"name": "alpha = e^2/(4 pi eps0 hbar c) along -n", "lhs": "e_mn2", "rhs": "4*pi*eps0*hbar*c*alpha_mn"},
+    {"name": "antipodal sum of squared charges on the axis", "lhs": "K", "rhs": "e_p2 + e_m2"}
+  ],
+  "derivations": [
+    {"claim": ["e_n2 + e_mn2", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["e_n2", "e_mn2", "alpha_n", "alpha_mn"]},
+    {"claim": ["K", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["K", "e_p2", "e_m2", "alpha_p", "alpha_m"]},
+    {"claim": ["e_p2 - e_m2", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["e_p2", "e_m2", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*eps0*hbar*c*alpha0*A",
+    "unit": "coulomb**2",
+    "standard_range": [0.0, 0.0],
+    "source": "Under standard physics (Einstein equivalence principle / local position invariance) alpha has no direction dependence, so e(d)^2 - e(-d)^2 = 0 exactly. See J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. Constants: CODATA 2022 (c, hbar exact in SI; eps0 = 8.8541878188(14)e-12 F/m; alpha = 7.2973525643(11)e-3). Dipole amplitude A = 0.97(+0.22/-0.20)e-5, used here at 2 sigma: Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907; King et al., MNRAS 422, 3370 (2012). The authors warn about undetected systematics, so this gate only tests whether the prediction differs from standard physics. It does not test whether the claimed dipole is real."
+  }
+}

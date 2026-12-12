@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "m_Fe":  {"unit": "kilogram", "range": [9.28821e-26, 9.28822e-26]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "A_Fe":  {"unit": "dimensionless", "range": [56, 56]},
+    "E_Fe":  {"unit": "joule", "range": [1.49068e-10, 1.49069e-10]},
+    "E0":    {"unit": "joule", "range": [1.33e-10, 1.4906e-10]},
+    "delta": {"unit": "joule", "range": [1.602176634e-14, 1.602176634e-11]},
+    "f":     {"unit": "dimensionless", "range": [0, 1]}
+  },
+  "equations": [
+    {"name": "Fe-56 energy per baryon as a neutral atom (rest energy / A)", "lhs": "E_Fe", "rhs": "m_Fe*c**2/A_Fe"},
+    {"name": "gap between iron and the strange-matter ground state (Result step 3)", "lhs": "delta", "rhs": "E_Fe - E0"}
+  ],
+  "derivations": [
+    {"claim": ["E0", "m_Fe*c**2/A_Fe - delta"], "eliminate": ["E_Fe"]},
+    {"claim": ["E0 + f*delta", "f*E_Fe + (1 - f)*E0"], "eliminate": ["delta"]}
+  ],
+  "prediction": {
+    "expr": "m_Fe*c**2/A_Fe - delta",
+    "unit": "joule",
+    "standard_range": [1.49068e-10, 1.49069e-10],
+    "source": "Standard physics (hypothesis false): the lowest energy per baryon of zero-pressure matter is the 56Fe atom's, M(56Fe)c^2/56 = 930.4118 MeV = 1.490684e-10 J. Atomic mass 55.93493633(49) u from AME2020 (Wang et al., Chinese Phys. C 45, 030003 (2021)). u = 1.66053906660e-27 kg and 1 MeV = 1.602176634e-13 J from CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). 56Fe has the lowest mass per nucleon; 62Ni is 930.4165 MeV, so it is higher. The hypothesis puts E0 below this. The delta range is 0.1-100 MeV. Its upper end follows the bag-model stability window, where E/A goes down to about 830 MeV (Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984)). Its lower end of 0.1 MeV is a modelling cutoff: the hypothesis only requires delta > 0."
+  }
+}

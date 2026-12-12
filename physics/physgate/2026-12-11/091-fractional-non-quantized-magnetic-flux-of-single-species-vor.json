@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "h":     {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "me":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "mp":    {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "n_e":   {"unit": "1/meter**3", "range": [1e27, 4e29]},
+    "n_p":   {"unit": "1/meter**3", "range": [1e27, 4e29]},
+    "Ke":    {"unit": "1/(meter**3*kilogram)", "range": [1.09e57, 4.40e59]},
+    "Kp":    {"unit": "1/(meter**3*kilogram)", "range": [5.97e53, 2.40e56]},
+    "fp":    {"unit": "dimensionless", "range": [1e-6, 0.2]},
+    "fe":    {"unit": "dimensionless", "range": [0.8, 1.0]},
+    "a":     {"unit": "dimensionless", "range": [-2.0, 2.0]},
+    "Phi0":  {"unit": "weber", "range": [2.067833848e-15, 2.067833849e-15]},
+    "Phi_p": {"unit": "weber", "range": [2e-21, 4e-16]}
+  },
+  "equations": [
+    {"name": "flux quantum of a pair condensate (charge 2e)", "lhs": "Phi0", "rhs": "h/(2*e)"},
+    {"name": "London stiffness of electron condensate", "lhs": "Ke", "rhs": "n_e/me"},
+    {"name": "London stiffness of proton condensate", "lhs": "Kp", "rhs": "n_p/mp"},
+    {"name": "proton-vortex flux fraction (minimiser of E(a)=Ke/2 a^2 + Kp/2 (1-a)^2)", "lhs": "fp", "rhs": "Kp/(Ke+Kp)"},
+    {"name": "electron-vortex flux fraction (minimiser of E(a)=Ke/2 (1+a)^2 + Kp/2 a^2, at a=-fe)", "lhs": "fe", "rhs": "Ke/(Ke+Kp)"},
+    {"name": "flux carried by a pure proton-phase vortex", "lhs": "Phi_p", "rhs": "fp*Phi0"}
+  ],
+  "derivations": [
+    {"claim": ["fp + fe", "1"], "eliminate": ["fp", "fe"]},
+    {"claim": ["Ke/2*a**2 + Kp/2*(1 - a)**2", "Ke/2*fp**2 + Kp/2*(1 - fp)**2 + (Ke + Kp)/2*(a - fp)**2"], "eliminate": ["fp"]},
+    {"claim": ["Ke/2*(1 + a)**2 + Kp/2*a**2", "Ke/2*(1 - fe)**2 + Kp/2*fe**2 + (Ke + Kp)/2*(a + fe)**2"], "eliminate": ["fe"]},
+    {"claim": ["Phi_p", "Phi0/(1 + n_e*mp/(n_p*me))"], "eliminate": ["Phi_p", "fp", "Ke", "Kp"]}
+  ],
+  "prediction": {
+    "expr": "h/(2*e)/(1 + n_e*mp/(n_p*me))",
+    "unit": "weber",
+    "standard_range": [2.0677e-15, 2.0679e-15],
+    "source": "Standard physics (single-condensate superconductor, hypothesis false): an isolated vortex carries exactly one flux quantum Phi0 = h/2e = 2.067833848e-15 Wb (exact in SI since 2019; CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). Flux quantization in units of h/2e confirmed experimentally by B. S. Deaver & W. M. Fairbank, Phys. Rev. Lett. 7, 43 (1961) and R. Doll & M. Näbauer, Phys. Rev. Lett. 7, 51 (1961). Fractional flux in two-component metallic hydrogen: E. Babaev, A. Sudbø, N. W. Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408."
+  }
+}

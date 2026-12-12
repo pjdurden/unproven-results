@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "w":       {"unit": "dimensionless", "range": [-1.0, -0.3]},
+    "K":       {"unit": "kilogram/(meter*second**2)", "range": [0.0, 1.0e-9]},
+    "V":       {"unit": "kilogram/(meter*second**2)", "range": [1.0e-10, 1.0e-9]},
+    "lam":     {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "H":       {"unit": "1/second", "range": [2.17e-18, 2.40e-18]},
+    "Omega_L": {"unit": "dimensionless", "range": [0.68, 0.70]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]}
+  },
+  "equations": [
+    {
+      "name": "scalar-field equation of state: w = p/rho with p = K - V, rho = K + V",
+      "lhs": "w",
+      "rhs": "(K - V)/(K + V)"
+    },
+    {
+      "name": "rolling-field attractor for potential slope |dV/dphi|/V = lam/Mpl (scaling solution, 1+w = lam^2/3): K/V = lam^2/(6 - lam^2)",
+      "lhs": "K/V",
+      "rhs": "lam**2/(6 - lam**2)"
+    },
+    {
+      "name": "Friedmann equation, dark-energy share: rho_DE = Omega_L * 3 H^2 c^2 / (8 pi G)",
+      "lhs": "K + V",
+      "rhs": "Omega_L*3*H**2*c**2/(8*pi*G)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["1 + w", "lam**2/3"],
+      "eliminate": ["w", "K", "V"]
+    }
+  ],
+  "prediction": {
+    "expr": "lam**2/3",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard LambdaCDM: dark energy is a cosmological constant with w = -1 exactly, so 1 + w = 0 (Planck Collaboration 2018, Results VI, A&A 641, A6 (2020), arXiv:1807.06209; measured w0 = -1.03 +/- 0.03 with Planck+SNe+BAO). Caveats: (1) the Lean hypothesis only says V cannot have a positive local minimum, so it implies 1+w > 0 with no lower bound. The positive lower bound used here comes from the refined OOSV gradient conjecture |grad V|/V >= c/Mpl with c ~ O(1) (arXiv:1806.08362). The range lam in [0.1, 1] is an assumption, not something derived. (2) The upper end conflicts with data: Agrawal, Obied, Steinhardt, Vafa (arXiv:1806.09718) find lam below about 0.6, and DESI DR2 (arXiv:2503.14738) prefers evolving dark energy at about 3 sigma in some data combinations only. (3) lam^2/3 is the dark-energy-dominated attractor value. For thawing quintessence today (Omega_L about 0.69), 1+w0 is smaller, so this is an upper-end estimate."
+  }
+}

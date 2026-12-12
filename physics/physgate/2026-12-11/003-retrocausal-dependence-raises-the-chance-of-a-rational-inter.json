@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "S_retro": {"unit": "dimensionless", "range": [-2.8285, 2.8285]},
+    "S_QM":    {"unit": "dimensionless", "range": [-2.8285, 2.8285]},
+    "V":       {"unit": "dimensionless", "range": [0.90, 1.0]},
+    "d":       {"unit": "meter", "range": [1279.0, 1281.0]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "t_light": {"unit": "second", "range": [4.26e-6, 4.28e-6]}
+  },
+  "equations": [
+    {"name": "hypothesis_agrees_with_born (World.agrees: retrocausal hidden-state model reproduces quantum statistics by construction)", "lhs": "S_retro", "rhs": "S_QM"},
+    {"name": "qm_chsh_value_singlet_with_visibility (optimal settings, Werner-type noise)", "lhs": "S_QM", "rhs": "2*sqrt(2)*V"},
+    {"name": "spacelike_separation_light_time (World.spacelike: Delft stations d apart)", "lhs": "t_light", "rhs": "d/c"}
+  ],
+  "derivations": [
+    {"claim": ["S_retro", "2*sqrt(2)*V"], "eliminate": ["S_QM"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum CHSH correlations: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980); observed S = 2.42 +/- 0.20 in loophole-free test, B. Hensen et al., Nature 526, 682 (2015), stations 1.3 km apart. NOTE: the retrocausal hypothesis (Price, arXiv:1002.0906) is built to reproduce the Born statistics (World.agrees), so its prediction interval [2.546, 2.828] lies inside the standard range. The gate is expected to FAIL on disjointness, and that is the honest outcome: no distinguishing number exists, and the Lean Result (equivalent to the Hypothesis) concerns only the unobservable hidden-state law."
+  }
+}

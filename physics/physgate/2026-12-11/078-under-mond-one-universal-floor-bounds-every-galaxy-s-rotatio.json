@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb": {"unit": "kilogram", "range": [3.0e38, 5.0e38]},
+    "r":  {"unit": "meter", "range": [1.0e20, 2.0e20]},
+    "gb": {"unit": "meter/second**2", "range": [5.0e-13, 3.4e-12]},
+    "v":  {"unit": "meter/second", "range": [3.7e4, 4.8e4]}
+  },
+  "equations": [
+    {"name": "newtonian_acceleration_from_baryons_only (Md = 0 under the hypothesis)", "lhs": "gb", "rhs": "G*Mb/r**2"},
+    {"name": "orbit_in_deep_MOND_limit (gb << a0, law(x) -> sqrt(a0*x))", "lhs": "v**2/r", "rhs": "sqrt(a0*gb)"}
+  ],
+  "derivations": [
+    {"claim": ["v**4", "G*Mb*a0"], "eliminate": ["gb", "v"]}
+  ],
+  "prediction": {
+    "expr": "(G*Mb*a0)**(1/4)",
+    "unit": "meter/second",
+    "standard_range": [1.0e4, 7.0e4],
+    "source": "Test system: an isolated, low-acceleration dwarf like NGC 1052-DF2 (stellar mass ~2e8 M_sun, i.e. Mb about 3e38 to 5e38 kg, r about 3 to 6.5 kpc). Standard physics is Newton plus a non-negative dark halo, so the circular speed v can be anywhere between two limits. Lower limit: baryons only, v = sqrt(G*Mb/r), about 10 km/s. DF2 is measured as consistent with no dark matter: van Dokkum et al. 2018, Nature 555, 629, arXiv:1803.10237; Danieli et al. 2019, ApJL 874, L12, sigma about 7.8 km/s. Upper limit: a LCDM abundance-matched halo for M* ~2e8 M_sun (M_halo ~1e10.5 to 1e11 M_sun), Vmax up to about 70 km/s: Behroozi, Wechsler & Conroy 2013, ApJ 770, 57; Moster, Naab & White 2013, MNRAS 428, 3121. G is CODATA 2018 (6.67430(15)e-11, 2 sigma). Honest note: the deep-MOND isolated prediction is about 37.6 to 47.3 km/s, which falls inside this standard range. The two do not separate on this one number, so the gate is expected to FAIL. The result is a one-sided floor: standard physics allows speeds below it (dark-matter-deficient systems) and MOND forbids them. The deep-MOND limit sets c = 1; the Lean theorem only proves some unknown c > 0, so the real floor could be lower. The external-field effect is not modelled."
+  }
+}

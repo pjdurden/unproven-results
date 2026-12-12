@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "c":          {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_p":        {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "m_e":        {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_pi0":      {"unit": "kilogram", "range": [2.406171e-28, 2.406189e-28]},
+    "q_p":        {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_e":        {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_pi":       {"unit": "coulomb", "range": [0, 0]},
+    "Q":          {"unit": "joule", "range": [1.2861e-10, 1.2863e-10]},
+    "Gamma_epi":  {"unit": "1/second", "range": [1e-100, 1.32e-42]},
+    "Gamma_p":    {"unit": "1/second", "range": [1e-100, 1.32e-42]},
+    "tau_p":      {"unit": "second", "range": [7.57e41, 1e100]},
+    "N_e":        {"unit": "dimensionless", "range": [0, 0]},
+    "gamma0":     {"unit": "1/second", "range": [1e-100, 1.32e-42]},
+    "Gamma_e":    {"unit": "1/second", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "proton_width_single_channel_toy (hypothesis: p -> e+ pi0 is the open B-violating channel)", "lhs": "Gamma_p", "rhs": "Gamma_epi"},
+    {"name": "proton_lifetime", "lhs": "tau_p", "rhs": "1/Gamma_p"},
+    {"name": "charge_conservation_p_to_e_pi0", "lhs": "q_p", "rhs": "q_e + q_pi"},
+    {"name": "Q_value_kinematics", "lhs": "Q", "rhs": "(m_p - m_e - m_pi0)*c**2"},
+    {"name": "positron_width_as_sum_over_open_channels", "lhs": "Gamma_e", "rhs": "N_e*gamma0"},
+    {"name": "positron_is_lightest_charged_species_no_open_channels", "lhs": "N_e", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["tau_p", "1/Gamma_epi"], "eliminate": ["tau_p", "Gamma_p"]},
+    {"claim": ["q_e", "q_p - q_pi"], "eliminate": ["q_e"]},
+    {"claim": ["Q", "(m_p - m_e - m_pi0)*c**2"], "eliminate": []},
+    {"claim": ["Gamma_e", "0"], "eliminate": ["Gamma_e", "N_e"]}
+  ],
+  "prediction": {
+    "expr": "Gamma_e",
+    "unit": "1/second",
+    "standard_range": [0, 4.8e-37],
+    "source": "Borexino Collaboration, M. Agostini et al., 'Test of Electric Charge Conservation with Borexino', Phys. Rev. Lett. 115, 231802 (2015), arXiv:1509.01223: electron lifetime (e- -> nu gamma) > 6.6e28 yr at 90% CL, so Gamma <= 1/(6.6e28 yr * 3.15576e7 s/yr) = 4.8e-37 s^-1; by CPT the same bound holds for the positron. Standard physics (exact charge conservation, e+/e- lightest charged particle) predicts Gamma_e = 0 exactly. HONEST NOTE: the derived Result (a lighter positively charged species that is absolutely stable) is also true in standard physics. The predicted interval [0,0] lies inside standard_range, so this gate SHOULD FAIL. The Result is not a distinguishing prediction of proton decay. The only thing the hypothesis adds is Gamma_epi > 0 with Super-K bound tau/B > 2.4e34 yr (arXiv:2010.16098, Phys. Rev. D 102, 112011 (2020)), and that has no lower bound, so it does not separate from standard physics either. Proton mass, electron mass and c are CODATA 2022; pi0 mass is PDG 2024 (134.9768 +/- 0.0005 MeV)."
+  }
+}

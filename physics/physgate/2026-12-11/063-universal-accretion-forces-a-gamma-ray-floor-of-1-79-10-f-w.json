@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "L":    {"unit": "kilogram*meter**2/second**3", "range": [1e16, 1e30]},
+    "f":    {"unit": "dimensionless", "range": [0.25, 0.55]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0, 1e13]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":    {"unit": "kilogram", "range": [1.6e29, 2.0e31]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.6e-23, 2.4e-19]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.5e5]}
+  },
+  "equations": [
+    {"name": "annihilation_luminosity (hypothesis: accreted matter annihilates with an equal mass of the antistar, L = 2 f Mdot c^2)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "bondi_hoyle_accretion (standard ISM accretion onto a star of mass M moving at v through gas of density rho)", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*c**2*G**2*M**2*rho/v**3"], "eliminate": ["L", "Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*c**2*G**2*M**2*rho/v**3",
+    "unit": "kilogram*meter**2/second**3",
+    "standard_range": [0.0, 1e15],
+    "source": "Standard physics (no antistars): stars have no annihilation luminosity, so an ordinary isolated non-degenerate star emits only cosmic-ray-induced and flare gamma rays. Quiet Sun >100 MeV disk+IC emission ~1e11 W: Abdo et al. (Fermi-LAT) 2011, ApJ 734, 116, arXiv:1104.2093. Brightest Fermi-LAT solar flares (>100 MeV flux ~1e-3 ph cm^-2 s^-1) reach ~1e14-1e15 W: Ajello et al. 2021, ApJS 252, 13, arXiv:2101.10010. Upper bound 1e15 W adds margin. Scope caveat: this range covers single stars only. Colliding-wind binaries (Eta Carinae ~1e27 W, Abdo et al. 2010 ApJ 723, 649) and pulsars fall outside it, and they overlap the upper part of the predicted interval. So disjointness holds only for single, non-degenerate sources. Inputs: f ~ 1/3 of p-pbar rest energy goes to pi0 gamma rays (range widened); M from 0.08 to 10 Msun; rho = 1.4 m_p * n with n from 0.01 to 100 cm^-3; v from 10 to 150 km/s; G is CODATA 2018. Accretion is pure Bondi-Hoyle, which ignores suppression by stellar winds or magnetospheres, so the lower end is optimistic (see Dupourque et al. 2021, arXiv:2103.10073)."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "a0":  {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "M":   {"unit": "kilogram", "range": [2.98e30, 4.98e30]},
+    "Md":  {"unit": "kilogram", "range": [0.0, 4.98e29]},
+    "r":   {"unit": "meter", "range": [3.0857e15, 6.1714e15]},
+    "x":   {"unit": "meter/second**2", "range": [5.0e-12, 4.0e-11]},
+    "V":   {"unit": "meter/second", "range": [370.0, 490.0]},
+    "v_N": {"unit": "meter/second", "range": [175.0, 345.0]}
+  },
+  "equations": [
+    {"name": "newtonian_acceleration_from_enclosed_mass", "lhs": "x", "rhs": "G*(M + Md)/r**2"},
+    {"name": "deep_mond_circular_orbit_law(hypothesis, x << a0)", "lhs": "V**2/r", "rhs": "sqrt(a0*x)"},
+    {"name": "newtonian_circular_orbit(hypothesis false, same baryons)", "lhs": "v_N**2/r", "rhs": "x"}
+  ],
+  "derivations": [
+    {"claim": ["V**4", "a0*G*(M + Md)"], "eliminate": ["x"]},
+    {"claim": ["V**4", "a0*r**2*v_N**2/r"], "eliminate": ["x"]},
+    {"claim": ["v_N**2", "G*(M + Md)/r"], "eliminate": ["x"]}
+  ],
+  "prediction": {
+    "expr": "(a0*G*(M + Md))**(1/4)",
+    "unit": "meter/second",
+    "standard_range": [175.0, 345.0],
+    "source": "Test system: an isolated stellar binary with total mass 1.5-2.5 M_sun (M_sun = 1.98847e30 kg, IAU 2015 B3) at separation 0.1-0.2 pc (internal Newtonian acceleration 5e-12 to 4e-11 m/s^2, deep below a0). Hypothesis (Milgrom 1983, ApJ 270, 365; BTFR form V^4 = a0 G M): flat orbital speed 376-484 m/s. Standard physics: Newtonian circular speed v = sqrt(G M_enc / r), with G from CODATA 2018 (6.67430(15)e-11). Dark matter adds essentially nothing here: the local density of about 0.01 M_sun/pc^3 (Read 2014, J. Phys. G 41, 063101) puts under 1e-4 M_sun inside 0.2 pc, and Md is allowed up to 10% of M anyway. That gives 179-344 m/s. Gaia DR3 wide-binary analyses that favour Newton: Banik et al. 2024, MNRAS 527, 4573; arXiv:2602.24035. A study reporting a MOND signal: arXiv:2608.24556. Caveat: the Lean model has no external-field effect. In real MOND the Galactic field (about 1.8e-10 m/s^2) suppresses most of this boost for solar-neighbourhood binaries, so this number tests the formal hypothesis as written, not every MOND variant."
+  }
+}

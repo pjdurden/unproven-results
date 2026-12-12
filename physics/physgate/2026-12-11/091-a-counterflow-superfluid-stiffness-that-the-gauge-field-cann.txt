@@ -1,0 +1,3 @@
+prediction interval: [5.98082e-13, 2.21512e-11] joule/meter
+FAIL units: screening vector potential minimising E: Dimension(1/length) vs Dimension(1)
+PHYS GATE FAILED

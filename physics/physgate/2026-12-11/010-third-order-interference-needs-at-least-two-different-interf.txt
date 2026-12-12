@@ -1,0 +1,4 @@
+prediction interval: [-3.0, 4.0] dimensionless
+FAIL algebra: derivation 4 does not follow: I2_AB_C = I2_AC_B + I2_A_B - I2_A_C
+FAIL prediction [-3.0, 4.0] overlaps standard physics [0.0, 0.0]: not testable against it
+PHYS GATE FAILED

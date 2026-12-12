@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "a_p": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "a_m": {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "q": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "n1p": {"unit": "1/meter**3", "range": [0.249, 0.253]},
+    "n2p": {"unit": "1/meter**3", "range": [0.0, 2.5e-7]},
+    "n1m": {"unit": "1/meter**3", "range": [0.0, 2.5e-7]},
+    "n2m": {"unit": "1/meter**3", "range": [0.249, 0.253]},
+    "Q_p": {"unit": "1/meter**3", "range": [0.248, 0.253]},
+    "Q_m": {"unit": "1/meter**3", "range": [0.248, 0.253]}
+  },
+  "equations": [
+    {"name": "hypothesis_scale_factor_odd: a(-tau0) = -a(tau0)", "lhs": "a_m", "rhs": "-a_p"},
+    {"name": "hypothesis_density_mirror_baryon: n_B(-tau0) = n_Bbar(tau0)", "lhs": "n1m", "rhs": "n2p"},
+    {"name": "hypothesis_density_mirror_antibaryon: n_Bbar(-tau0) = n_B(tau0)", "lhs": "n2m", "rhs": "n1p"},
+    {"name": "comoving_baryon_charge_after_bang (q(B)=+q, q(Bbar)=-q)", "lhs": "Q_p", "rhs": "a_p**3*(q*n1p - q*n2p)"},
+    {"name": "comoving_baryon_charge_before_bang", "lhs": "Q_m", "rhs": "a_m**3*(q*n1m - q*n2m)"}
+  ],
+  "derivations": [
+    {"claim": ["Q_m", "Q_p"], "eliminate": ["a_m", "n1m", "n2m", "Q_m", "Q_p"]}
+  ],
+  "prediction": {
+    "expr": "a_m**3*(q*n1m - q*n2m)",
+    "unit": "1/meter**3",
+    "standard_range": [-1e30, 1e30],
+    "source": "Present-day baryon density n_B = Omega_b h^2 * rho_crit/h^2 / m_p = 0.02237(15) * 1.87834e-26 kg m^-3 / 1.67262e-27 kg = 0.251 m^-3: Planck Collaboration 2018 results VI, A&A 641, A6 (2020), Table 2. Antibaryon density limit (no large antimatter domains in the observable universe): Cohen, De Rujula & Glashow, ApJ 495, 539 (1998). Standard LambdaCDM has no tau<0 branch, so it puts no constraint on the comoving charge at -tau0. The standard_range is therefore effectively unbounded. The Result is a symmetry identity, Q(-tau)=Q(tau), and gives no observable number that differs from standard physics, so this gate is expected to FAIL the disjointness check. The hypothesis's actual testable claim (right-handed-neutrino dark matter at 4.8e8 GeV, Boyle-Finn-Turok PRL 121, 251301 (2018), arXiv:1803.08928) is not derived by this Result."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "E_M":   {"unit": "joule", "range": [3.204353268e-7, 1.602176634e-6]},
+    "kappa": {"unit": "dimensionless", "range": [1e-3, 0.3]},
+    "Gamma": {"unit": "joule", "range": [3.204353268e-10, 4.806529902e-7]},
+    "tau":   {"unit": "second", "range": [2.19e-28, 3.30e-25]}
+  },
+  "equations": [
+    {"name": "Lee-Wick partner width as a fraction of its rest energy (hypothesis: partner pole at M + i*Gamma/2)", "lhs": "Gamma", "rhs": "kappa*E_M"},
+    {"name": "acausal lead time from an upper-half-plane pole: amplitude ~ exp(-Gamma*|t|/(2*hbar)) for t<0, e-folding time hbar/Gamma", "lhs": "tau", "rhs": "hbar/Gamma"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "hbar/(kappa*E_M)"], "eliminate": ["Gamma"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(kappa*E_M)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "Standard physics, where the hypothesis is false: microcausality forces retarded propagators that are analytic for Im E > 0, so decay products never show up before their source. The time advance is exactly 0 s. See R. F. Streater & A. S. Wightman, 'PCT, Spin and Statistics, and All That' (Benjamin, 1964), and S. Weinberg, 'The Quantum Theory of Fields' Vol. 1 (CUP, 1995), Sec. 5.1 and 10.7. Where the hypothesis values come from: the Lee-Wick partner pole at M + i*Gamma/2 is from Grinstein, O'Connell & Wise, PRD 77, 025012 (2008), arXiv:0704.1845. Partner masses of about 2-10 TeV are set by electroweak-precision and LHC limits, e.g. Alvarez, Da Rold, Schat & Szynkman, PRD 77, 115026 (2008), arXiv:0802.1061. The width fraction Gamma/M of 1e-3 to 0.3 is a deliberately broad range for weakly to strongly coupled partners. CAVEAT: the predicted advance is about 1e-28 to 3e-25 s. That is roughly 10 orders of magnitude below what LHC timing can resolve (about 1e-11 s). The two intervals do not overlap, but nobody can measure the difference today."
+  }
+}

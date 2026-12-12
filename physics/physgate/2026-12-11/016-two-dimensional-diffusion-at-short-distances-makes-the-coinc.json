@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "hbar":       {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":          {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":          {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "l_P":        {"unit": "meter", "range": [1.61620e-35, 1.61632e-35]},
+    "k":          {"unit": "dimensionless", "range": [0.1, 100.0]},
+    "sigma_star": {"unit": "meter**2", "range": [2.6e-71, 2.7e-68]},
+    "sigma":      {"unit": "meter**2", "range": [1e-72, 1e-71]},
+    "P":          {"unit": "1/meter**4", "range": [1e136, 1e141]},
+    "dPdsigma":   {"unit": "1/meter**6", "range": [-1e213, -1e206]},
+    "d_S":        {"unit": "dimensionless", "range": [2.0, 2.6]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "crossover_scale_in_planck_units", "lhs": "sigma_star", "rhs": "k*l_P**2"},
+    {"name": "return_probability_reduced_model (4D heat kernel 1/(4*pi*sigma)**2 for sigma >> sigma_star, ~1/sigma i.e. 2D for sigma << sigma_star; dimensional form of Lean world w1)", "lhs": "P", "rhs": "1/(16*pi**2*sigma*(sigma + sigma_star))"},
+    {"name": "derivative_of_return_probability", "lhs": "dPdsigma", "rhs": "-(2*sigma + sigma_star)/(16*pi**2*sigma**2*(sigma + sigma_star)**2)"},
+    {"name": "spectral_dimension_definition", "lhs": "d_S", "rhs": "-2*sigma*dPdsigma/P"}
+  ],
+  "derivations": [
+    {"claim": ["d_S", "4 - 2*sigma_star/(sigma + sigma_star)"], "eliminate": ["P", "dPdsigma"]},
+    {"claim": ["d_S", "4 - 2/(1 + c**3*sigma/(k*hbar*G))"], "eliminate": ["P", "dPdsigma", "sigma_star", "l_P"]}
+  ],
+  "prediction": {
+    "expr": "4 - 2/(1 + c**3*sigma/(k*hbar*G))",
+    "unit": "dimensionless",
+    "standard_range": [4.0, 4.0],
+    "source": "Standard physics (smooth 4D Lorentzian/Riemannian manifold, GR + QFT): the heat-kernel diagonal is K(x,x,sigma) = (4*pi*sigma)**-2 * (1 + a1*sigma + ...) as sigma -> 0, so the spectral dimension -2 dlnP/dlnsigma -> 4 exactly at short diffusion times; curvature corrections O(sigma*R) are ~1e-120 or smaller at sigma ~ 1e-71 m^2. See D.V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138; the comparison with d_S -> 2 is from S. Carlip, 'Dimension and dimensional reduction in quantum gravity', Class. Quantum Grav. 34 (2017) 193001, arXiv:1705.05417. Caveats: the probe scale sigma (1e-72 to 1e-71 m^2, i.e. sigma < 0.04 l_P^2) is a chosen evaluation point, not a measured constant. k (crossover diffusion time in units of l_P^2, 0.1 to 100) is model dependent and not fixed by any one theory. The interpolating form of P is one model of the hypothesis (Lean world w1); the hypothesis itself only fixes the limit d_S -> 2. No experiment can reach this scale, so the disjointness here shows a difference in principle, not a testable prediction."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "M":     {"unit": "joule",        "range": [1.602176634e-7, 1.602176634e-6]},
+    "w":     {"unit": "dimensionless","range": [0.005, 0.2]},
+    "Gamma": {"unit": "joule",        "range": [8.01088317e-10, 3.204353268e-7]},
+    "tau":   {"unit": "second",       "range": [3.29e-28, 1.32e-25]},
+    "r_l":   {"unit": "dimensionless","range": [1.0, 1.0]},
+    "r_q":   {"unit": "dimensionless","range": [-1.0, -1.0]}
+  },
+  "equations": [
+    {"name": "light_pole_canonical_residue", "lhs": "r_l", "rhs": "1"},
+    {"name": "LW_partner_alone_cancels_UV_coefficient (lim p^2*D_pair = r_l + r_q = 0)", "lhs": "r_l + r_q", "rhs": "0"},
+    {"name": "partner_width_as_fraction_of_mass", "lhs": "Gamma", "rhs": "w*M"},
+    {"name": "acausal_advance_time_from_pole_at_M_plus_i_Gamma_over_2 (|e^{-iE0 t/hbar}|^2 = e^{Gamma t/hbar}, t<0)", "lhs": "tau", "rhs": "hbar/Gamma"}
+  ],
+  "derivations": [
+    {"claim": ["r_q", "-1"], "eliminate": ["r_l"]},
+    {"claim": ["r_l + r_q", "0"], "eliminate": []},
+    {"claim": ["tau", "hbar/(w*M)"], "eliminate": ["Gamma"]}
+  ],
+  "prediction": {
+    "expr": "hbar/(w*M)",
+    "unit": "second",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard QFT is microcausal: field commutators vanish at spacelike separation, so retarded propagators are analytic in the upper half energy plane (Titchmarsh theorem) and products cannot appear before their source, giving an advance time of exactly 0. All residues are positive (Kallen-Lehmann positivity), so no upper-half-plane ghost pole exists. See S. Weinberg, The Quantum Theory of Fields Vol. I (CUP 1995), Sec. 5.1 and Sec. 10.7. The ranges for the Lee-Wick partner (M = 1-10 TeV, Gamma/M = 0.005-0.2) come from: Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845; electroweak precision bounds on LW partners at the TeV scale, Alvarez, Da Rold, Schat, Szynkman, arXiv:0802.1061; and naturalness of the Higgs mass for the upper end. hbar is the exact CODATA 2018 value, and 1 eV = 1.602176634e-19 J exactly."
+  }
+}

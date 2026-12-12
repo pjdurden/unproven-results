@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "P_A":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I2_A_B":   {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_B_C":   {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_A_C":   {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_AB_C":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_AC_B":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I2_A_BC":  {"unit": "dimensionless", "range": [-2.0, 1.0]},
+    "I3":       {"unit": "dimensionless", "range": [-3.0, 4.0]}
+  },
+  "equations": [
+    {"name": "Sorkin I2(A,B), definition",       "lhs": "I2_A_B",  "rhs": "P_AB - P_A - P_B"},
+    {"name": "Sorkin I2(B,C), definition",       "lhs": "I2_B_C",  "rhs": "P_BC - P_B - P_C"},
+    {"name": "Sorkin I2(A,C), definition",       "lhs": "I2_A_C",  "rhs": "P_AC - P_A - P_C"},
+    {"name": "Sorkin I2(A u B, C), definition",  "lhs": "I2_AB_C", "rhs": "P_ABC - P_AB - P_C"},
+    {"name": "Sorkin I2(A u C, B), definition",  "lhs": "I2_AC_B", "rhs": "P_ABC - P_AC - P_B"},
+    {"name": "Sorkin I2(A, B u C), definition",  "lhs": "I2_A_BC", "rhs": "P_ABC - P_A - P_BC"},
+    {"name": "Sorkin I3(A,B,C), definition",     "lhs": "I3",      "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"}
+  ],
+  "derivations": [
+    {"claim": ["I3", "I2_AB_C - I2_A_C - I2_B_C"], "eliminate": ["I3", "I2_AB_C", "I2_A_C", "I2_B_C"]},
+    {"claim": ["I3", "I2_AC_B - I2_A_B - I2_B_C"], "eliminate": ["I3", "I2_AC_B", "I2_A_B", "I2_B_C"]},
+    {"claim": ["I3", "I2_A_BC - I2_A_B - I2_A_C"], "eliminate": ["I3", "I2_A_BC", "I2_A_B", "I2_A_C"]},
+    {"claim": ["I2_AB_C", "I2_AC_B + I2_A_B - I2_A_C"], "eliminate": ["I2_AB_C", "I2_AC_B", "I2_A_B", "I2_A_C"]}
+  ],
+  "prediction": {
+    "expr": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Born rule => I3 = 0 identically for disjoint path sets: R. D. Sorkin, 'Quantum Mechanics as Quantum Measure Theory', Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003. Experimental three-slit test with photons finds the normalized Sorkin parameter |kappa| below about 1e-2, consistent with zero: U. Sinha, C. Couteau, T. Jennewein, R. Laflamme, G. Weihs, 'Ruling Out Multi-Order Interference in Quantum Mechanics', Science 329, 418 (2010), arXiv:1007.4193. NOTE: neither the hypothesis nor the Result fixes a size for I3. With honest probability ranges [0,1], the predicted interval [-3,4] contains 0 and overlaps standard_range, so this gate is expected to FAIL. The Result is a combinatorial statement (at least two distinct nonzero I2 pairs), not a numerical departure from standard physics."
+  }
+}

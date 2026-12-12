@@ -1,0 +1,4 @@
+prediction interval: [2.12132, 2.68701] dimensionless
+FAIL units: boosted_time_difference_hidden_state_to_measurement: Dimension(time, T) vs Dimension(1)
+FAIL prediction [2.12132, 2.68701] overlaps standard physics [2.1213, 2.6871]: not testable against it
+PHYS GATE FAILED

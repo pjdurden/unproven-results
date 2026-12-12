@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "S":        {"unit": "dimensionless", "range": [2.22, 2.8284271248]},
+    "S_T":      {"unit": "dimensionless", "range": [2.8284271247, 2.8284271248]},
+    "Dsum_min": {"unit": "dimensionless", "range": [0.11, 0.4142135624]},
+    "D_min":    {"unit": "dimensionless", "range": [0.0366666, 0.1380712]}
+  },
+  "equations": [
+    {"name": "tsirelson_bound_QM_max_CHSH", "lhs": "S_T", "rhs": "2*sqrt(2)"},
+    {"name": "result_bound_saturated_minimum_total_setting_shift", "lhs": "Dsum_min", "rhs": "(S - 2)/2"},
+    {"name": "pigeonhole_minimum_single_shift_over_three_setting_pairs", "lhs": "D_min", "rhs": "Dsum_min/3"}
+  ],
+  "derivations": [
+    {"claim": ["D_min", "(S - 2)/6"], "eliminate": ["Dsum_min"]},
+    {"claim": ["(S_T - 2)/6", "(2*sqrt(2) - 2)/6"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Measurement independence rho(lambda|a,b)=rho(lambda), assumed in J. S. Bell, Physics 1, 195 (1964) and J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969), makes every shift P(lambda in s|i,j) - P(lambda in s|i',j') exactly 0. M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010) quantifies the measurement dependence needed for a local deterministic model to reach a given CHSH value. The S range uses the 1-sigma lower edge of the loophole-free result S = 2.42 +/- 0.20 (B. Hensen et al., Nature 526, 682 (2015)) and the Tsirelson bound 2*sqrt(2) (B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980)) as the upper edge. Caveat: the predicted quantity concerns the hidden variable lambda, which no experiment can observe directly, so the two ranges being disjoint is a statement about models, not a directly measurable deviation."
+  }
+}

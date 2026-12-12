@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-06, 1.956e9]},
+    "k":      {"unit": "1/meter", "range": [3.547e13, 6.187e34]},
+    "r_f":    {"unit": "meter", "range": [1.616e-35, 2.819e-20]}
+  },
+  "equations": [
+    {"name": "compositeness wavenumber: a bound state of preons has structure at the inverse compositeness scale (Lambda between the 7 TeV dimuon contact-interaction limit and the Planck energy)", "lhs": "k", "rhs": "Lambda/(hbar*c)"},
+    {"name": "spatial extent of a composite fermion (Result: radius > 0 because the fermion has at least 2 constituents)", "lhs": "r_f", "rhs": "1/k"}
+  ],
+  "derivations": [
+    {"claim": ["r_f", "hbar*c/Lambda"], "eliminate": ["k"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard Model: quarks and leptons are elementary pointlike fields with no intrinsic spatial extent (radius exactly 0). See Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, 'Searches for Quark and Lepton Compositeness' review (Lambda > ~7 TeV from early LHC dimuon data, CMS Phys. Lett. B 712 (2012) 40; https://indico.cern.ch/event/156307/contributions/211030/attachments/170747/240648/PHENO2012.pdf). In the SM limit, 1/Lambda goes to 0."
+  }
+}

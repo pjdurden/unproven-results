@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "V":     {"unit": "dimensionless", "range": [0.80, 1.0]},
+    "E_ab":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp":{"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":     {"unit": "dimensionless", "range": [-2.8285, 2.8285]},
+    "L":     {"unit": "meter", "range": [1279.0, 1281.0]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "t_sep": {"unit": "second", "range": [4.26e-6, 4.28e-6]}
+  },
+  "equations": [
+    {"name": "singlet correlator, settings a=0, b=pi/4 (visibility V)", "lhs": "E_ab", "rhs": "-V*cos(-pi/4)"},
+    {"name": "singlet correlator, settings a=0, b'=3*pi/4", "lhs": "E_abp", "rhs": "-V*cos(-3*pi/4)"},
+    {"name": "singlet correlator, settings a'=pi/2, b=pi/4", "lhs": "E_apb", "rhs": "-V*cos(pi/4)"},
+    {"name": "singlet correlator, settings a'=pi/2, b'=3*pi/4", "lhs": "E_apbp", "rhs": "-V*cos(-pi/4)"},
+    {"name": "CHSH combination (sign chosen so S>0 for the singlet)", "lhs": "S", "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"},
+    {"name": "light-travel time between the stations; settings must be chosen inside this window for World.spacelike to hold", "lhs": "t_sep", "rhs": "L/c"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]},
+    {"claim": ["t_sep", "L/c"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Station separation L = 1.28 km and visibility range taken from the loophole-free Bell test of Hensen et al., Nature 526, 682 (2015) (measured S = 2.42 +/- 0.20). HONEST NOTE: the retrocausal hypothesis (Price, arXiv:1002.0906) and the World structure's 'agrees' field require the observed statistics to equal the Born rule exactly, so the only observable prediction is the standard quantum CHSH value. The Lean Result (a threshold shift in the law of the hidden variable) is about an unobservable quantity and gives no measurable number that differs from standard physics. The predicted interval [2.263, 2.828] sits inside standard_range, so this gate SHOULD FAIL the disjointness check. That failure is the correct verdict: the hypothesis is currently untestable."
+  }
+}

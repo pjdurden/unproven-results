@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "m":      {"unit": "kilogram", "range": [1e-60, 1e-6]},
+    "n_DM":   {"unit": "1/meter**3", "range": [1e-12, 1e30]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.23e-27, 2.28e-27]},
+    "s0":     {"unit": "1/meter**3", "range": [2.889e9, 2.894e9]},
+    "Mpl":    {"unit": "kilogram", "range": [4.3405e-9, 4.3415e-9]},
+    "kappa":  {"unit": "dimensionless", "range": [1e-4, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "present dark-matter mass density = particle mass x number density (rho_DM from Planck 2018 Omega_c h^2 = 0.1200 +/- 0.0012 times rho_crit/h^2 = 1.87834e-26 kg/m^3)",
+      "lhs": "rho_DM",
+      "rhs": "m*n_DM"
+    },
+    {
+      "name": "CPT-symmetric-universe gravitational production of a conformally coupled right-handed neutrino at H ~ m in radiation era: comoving yield n/s = kappa*(m/Mpl)**(3/2), conserved to today (s0 = entropy density / k_B at T0 = 2.7255 K; kappa = O(1)-uncertain coefficient absorbing g_* and production efficiency)",
+      "lhs": "n_DM",
+      "rhs": "kappa*s0*(m/Mpl)**(3/2)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m", "(rho_DM/(kappa*s0))**(2/5)*Mpl**(3/5)"],
+      "eliminate": ["n_DM", "m"]
+    }
+  ],
+  "prediction": {
+    "expr": "(rho_DM/(kappa*s0))**(2/5)*Mpl**(3/5)",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 2.2e-8],
+    "source": "Standard physics (no CPT mirror) doesn't fix the dark-matter particle mass. Observations allow roughly 1e-22 eV (fuzzy/ultralight DM, Lyman-alpha and dwarf-galaxy limits) up to about the Planck mass, 1.22e19 GeV = 2.18e-8 kg, for an elementary particle. See Particle Data Group, R.L. Workman et al. / S. Navas et al., Review of Particle Physics, 'Dark Matter' review (Phys. Rev. D 110, 030001, 2024), and G. Bertone & T.M.P. Tait, Nature 562, 51 (2018), Fig. 1. Boyle-Finn-Turok's m = 4.8e8 GeV = 8.56e-19 kg (arXiv:1803.08928) falls inside this range. The predicted interval, about 3.4e-20 to 1.4e-18 kg, is therefore NOT disjoint from standard physics, and this gate is expected to fail honestly."
+  }
+}

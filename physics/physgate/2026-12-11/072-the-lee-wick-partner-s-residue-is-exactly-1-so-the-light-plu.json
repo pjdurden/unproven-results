@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "p2":     {"unit": "joule**2", "range": [2.566969932e-16, 7.700909796e-16]},
+    "m":      {"unit": "joule", "range": [0.0, 1.602176634e-37]},
+    "M":      {"unit": "joule", "range": [4.806529902e-7, 1.602176634e-5]},
+    "r":      {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "D_free": {"unit": "1/joule**2", "range": [1.2985e15, 3.8957e15]},
+    "D_pair": {"unit": "1/joule**2", "range": [1.2940e15, 3.8957e15]},
+    "R":      {"unit": "dimensionless", "range": [0.99667, 1.0]},
+    "S":      {"unit": "dimensionless", "range": [0.99336, 1.0]}
+  },
+  "equations": [
+    {"name": "free_euclidean_propagator (standard physics, light pole only; photon, m = mass-energy bound)", "lhs": "D_free", "rhs": "1/(p2 + m**2)"},
+    {"name": "lee_wick_pair_propagator (light pole + wrong-sign partner of mass-energy M)", "lhs": "D_pair", "rhs": "1/(p2 + m**2) + r/(p2 + M**2)"},
+    {"name": "residue_fixed_by_UV_finiteness (Lean residue_of_pair: p2*D_pair -> 0 forces r = -1)", "lhs": "r", "rhs": "-1"},
+    {"name": "propagator_suppression_ratio at spacelike momentum transfer Q^2 = p2", "lhs": "R", "rhs": "D_pair/D_free"},
+    {"name": "cross_section_ratio for single-boson t-channel exchange (sigma ~ |D|^2)", "lhs": "S", "rhs": "R**2"}
+  ],
+  "derivations": [
+    {"claim": ["D_pair", "(M**2 - m**2)/((p2 + m**2)*(p2 + M**2))"], "eliminate": ["D_pair", "r"]},
+    {"claim": ["R", "(M**2 - m**2)/(p2 + M**2)"], "eliminate": ["R", "D_pair", "D_free", "r"]},
+    {"claim": ["S", "((M**2 - m**2)/(p2 + M**2))**2"], "eliminate": ["S", "R", "D_pair", "D_free", "r"]}
+  ],
+  "prediction": {
+    "expr": "((M**2 - m**2)/(p2 + M**2))**2",
+    "unit": "dimensionless",
+    "standard_range": [0.95, 1.05],
+    "source": "Observable: high-Q^2 neutral-current e±p DIS cross section divided by its SM prediction, at Q^2 = 1e4 to 3e4 GeV^2 (p2 in J^2, 1 GeV = 1.602176634e-10 J). If the hypothesis is false, the ratio is 1 within the combined measurement and SM-prediction uncertainty, which is about ±5% or more in these bins: H1 and ZEUS Collaborations, 'Combination of measurements of inclusive deep inelastic e±p scattering cross sections and QCD analysis of HERA data', Eur. Phys. J. C 75 (2015) 580, arXiv:1506.06042. The Lee-Wick partner mass-energy range of 3 to 100 TeV starts at the electroweak-precision lower bound on Lee-Wick gauge partners of a few TeV (Alvarez, Da Rold, Schat, Szynkman, Phys. Rev. D 79 (2009) 015005 / arXiv:0810.3663; Underwood and Zwicky, Phys. Rev. D 79 (2009) 035016 / arXiv:0805.3296). The upper end is the naturalness-motivated scale and is not fixed by the theory. Caveat: the |D|^2 scaling ignores gamma-Z interference and the partner width. Expected verdict: FAIL. The predicted ratio lies in about [0.9934, 0.999998], which sits inside the standard band, so this result cannot currently be told apart from standard physics. This matches the status that the partners sit above collider reach."
+  }
+}

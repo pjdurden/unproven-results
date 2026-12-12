@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "vC":       {"unit": "meter/second", "range": [369710, 369930]},
+    "vM":       {"unit": "meter/second", "range": [650000, 1000000]},
+    "u":        {"unit": "meter/second", "range": [-299792458, 299792458]},
+    "Delta":    {"unit": "meter/second", "range": [280070, 630290]},
+    "x":        {"unit": "dimensionless", "range": [1.7, 1.9]},
+    "alpha":    {"unit": "dimensionless", "range": [1.2, 1.3]},
+    "K":        {"unit": "dimensionless", "range": [5.74, 6.37]},
+    "beta_cmb": {"unit": "dimensionless", "range": [-1.01, 1.01]},
+    "beta_cnt": {"unit": "dimensionless", "range": [-1.01, 1.01]},
+    "D":        {"unit": "dimensionless", "range": [0.0124, 0.0213]}
+  },
+  "equations": [
+    {"name": "Ellis-Baldwin kinematic coefficient", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "boosted CMB velocity-equivalent anisotropy along n (first order in v/c)", "lhs": "beta_cmb", "rhs": "(vC - u)/c"},
+    {"name": "boosted count velocity-equivalent anisotropy along n (first order in v/c)", "lhs": "beta_cnt", "rhs": "(vM - u)/c"},
+    {"name": "hypothesis: matter frame differs from CMB frame, projected on n = (vMat - vCMB)/|vMat - vCMB|", "lhs": "Delta", "rhs": "vM - vC"},
+    {"name": "Ellis-Baldwin number-count dipole amplitude in the CMB frame's observer", "lhs": "D", "rhs": "K*vM/c"}
+  ],
+  "derivations": [
+    {"claim": ["beta_cnt - beta_cmb", "Delta/c"], "eliminate": ["beta_cnt", "beta_cmb", "Delta"]},
+    {"claim": ["D", "(2 + x*(1 + alpha))*vM/c"], "eliminate": ["D", "K"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*vM/c",
+    "unit": "dimensionless",
+    "standard_range": [0.00707, 0.00787],
+    "source": "Standard case (vMat = vCMB): D = [2 + x(1+alpha)] vCMB/c (Ellis & Baldwin 1984, MNRAS 206, 377), with vCMB = 369.82 +/- 0.11 km/s (Planck 2018 I, arXiv:1807.06205) and the quasar sample's x = 1.7-1.9, alpha = 1.2-1.3 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826, which gives an expected kinematic D of about 0.0073). The vM range 650-1000 km/s comes from the excess Secrest et al. 2021 measured (D = 0.01554, which implies about 800 km/s). The hypothesis alone does not fix vM, so the gap between the two intervals reflects that data choice. DESI 2026 (A&A, aa56955-25; arXiv:2510.23769) finds no significant deviation. Projections onto n assume vMat is roughly parallel to vCMB (Secrest et al. find them about 28 deg apart)."
+  }
+}

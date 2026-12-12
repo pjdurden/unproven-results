@@ -1,0 +1,49 @@
+{
+  "symbols": {
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2973e-3, 7.2974e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "cn":     {"unit": "dimensionless", "range": [-1, 1]},
+    "cm":     {"unit": "dimensionless", "range": [-1, 1]},
+    "cp":     {"unit": "dimensionless", "range": [-1, 1]},
+    "a_np":   {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "a_nm":   {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "a_mp":   {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "a_mm":   {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "a_pp":   {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "a_pm":   {"unit": "dimensionless", "range": [7.29e-3, 7.31e-3]},
+    "Dn":     {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "Dm":     {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "Dp":     {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "K":      {"unit": "dimensionless", "range": [0, 4.3e-14]}
+  },
+  "equations": [
+    {"name": "fine-structure constant (monopole) from e, eps0, hbar, c", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole hypothesis, direction n",  "lhs": "a_np", "rhs": "alpha0*(1 + A*cn)"},
+    {"name": "dipole hypothesis, direction -n", "lhs": "a_nm", "rhs": "alpha0*(1 - A*cn)"},
+    {"name": "dipole hypothesis, direction m",  "lhs": "a_mp", "rhs": "alpha0*(1 + A*cm)"},
+    {"name": "dipole hypothesis, direction -m", "lhs": "a_mm", "rhs": "alpha0*(1 - A*cm)"},
+    {"name": "dipole hypothesis, direction p",  "lhs": "a_pp", "rhs": "alpha0*(1 + A*cp)"},
+    {"name": "dipole hypothesis, direction -p", "lhs": "a_pm", "rhs": "alpha0*(1 - A*cp)"},
+    {"name": "antipodal asymmetry n", "lhs": "Dn", "rhs": "a_np - a_nm"},
+    {"name": "antipodal asymmetry m", "lhs": "Dm", "rhs": "a_mp - a_mm"},
+    {"name": "antipodal asymmetry p", "lhs": "Dp", "rhs": "a_pp - a_pm"},
+    {"name": "Parseval for orthonormal triad and unit axis d", "lhs": "cn**2 + cm**2 + cp**2", "rhs": "1"},
+    {"name": "triad total squared asymmetry", "lhs": "K", "rhs": "Dn**2 + Dm**2 + Dp**2"}
+  ],
+  "derivations": [
+    {"claim": ["Dn", "2*alpha0*A*cn"], "eliminate": ["Dn", "a_np", "a_nm"]},
+    {"claim": ["Dm", "2*alpha0*A*cm"], "eliminate": ["Dm", "a_mp", "a_mm"]},
+    {"claim": ["Dp", "2*alpha0*A*cp"], "eliminate": ["Dp", "a_pp", "a_pm"]},
+    {"claim": ["K", "4*alpha0**2*A**2"], "eliminate": ["K", "Dn", "Dm", "Dp", "a_np", "a_nm", "a_mp", "a_mm", "a_pp", "a_pm", "cp"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics (Einstein equivalence principle / local position invariance, Standard Model with a universal constant alpha) makes alpha the same in every direction, so D(n)=0 for all n and the triad sum K=0 exactly; see J.-P. Uzan, 'Varying constants, gravitation and cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. alpha0 value: CODATA 2022 (alpha = 7.2973525643(11)e-3, eps0 = 8.8541878188(14)e-12 F/m). Dipole amplitude A range: 2-sigma interval around A = 0.97(+0.22/-0.20)e-5, from J. A. King et al., MNRAS 422, 3370 (2012), arXiv:1202.4758 (the Keck+VLT analysis following Webb et al. 2010, arXiv:1008.3907)."
+  }
+}

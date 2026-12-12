@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "r_s":  {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "t_ev": {"unit": "second", "range": [8.3e25, 8.5e43]}
+  },
+  "equations": [
+    {"name": "Schwarzschild radius (GR)", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "Hawking evaporation lifetime (photon-only estimate, as in the Lean model)", "lhs": "t_ev", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"}
+  ],
+  "derivations": [
+    {"claim": ["r_s", "2*G*M/c**2"], "eliminate": []},
+    {"claim": ["t_ev*hbar*c**4", "5120*pi*G**2*M**3"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*G*M/c**2",
+    "unit": "meter",
+    "standard_range": [7.4e-16, 3.0e13],
+    "source": "Without the hypothesis, primordial black holes can have any mass that has not evaporated yet. The lower end is M ≈ 5e11 kg (5e14 g), the mass whose lifetime equals the age of the universe, giving r_s ≈ 7.4e-16 m (Carr, Kohri, Sendouda & Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297). The upper end is PBH masses up to about 1e10 solar masses (1.99e40 kg), the top of the mass range covered by the constraints in Carr & Kühnel, Ann. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838, giving r_s ≈ 3.0e13 m. CODATA 2018 values for G, c and hbar. Note: the predicted interval [1.48e-13, 1.49e-7] m sits inside this standard range, so the gate should fail. The Result just restates the mass window as a radius; it is not a prediction that departs from standard physics."
+  }
+}

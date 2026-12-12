@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q":     {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "k":     {"unit": "dimensionless", "range": [2, 1000000]},
+    "q_sum": {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "q_avg": {"unit": "coulomb", "range": [1.068e-25, 5.341e-20]},
+    "P":     {"unit": "coulomb**2", "range": [1.140e-44, 5.705e-39]}
+  },
+  "equations": [
+    {"name": "up-type quark charge (observed, 2/3 e)", "lhs": "Q", "rhs": "(2/3)*e"},
+    {"name": "charge additivity over constituents (charge_add)", "lhs": "q_sum", "rhs": "Q"},
+    {"name": "mean constituent charge over k >= 2 constituents (preon hypothesis)", "lhs": "q_avg", "rhs": "q_sum/k"},
+    {"name": "mean constituent charge projected on fermion charge; the smallest projection q_b*Q is <= this", "lhs": "P", "rhs": "q_avg*Q"}
+  ],
+  "derivations": [
+    {"claim": ["P", "Q**2/k"], "eliminate": ["q_avg", "q_sum"]},
+    {"claim": ["P", "4*e**2/(9*k)"], "eliminate": ["q_avg", "q_sum", "Q"]}
+  ],
+  "prediction": {
+    "expr": "4*e**2/(9*k)",
+    "unit": "coulomb**2",
+    "standard_range": [1.1408755e-38, 1.1408756e-38],
+    "source": "Standard Model: the up quark is a single pointlike field, so its only 'constituent' carries the full charge Q = (2/3)e (PDG 2024, R.L. Workman et al., Quark summary tables), which gives min projected constituent charge q_b*Q = Q^2 = 4e^2/9 = 1.14088e-38 C^2, with e = 1.602176634e-19 C exact (CODATA 2018, SI 2019). No compositeness has been seen: PDG 2024 review 'Searches for Quark and Lepton Compositeness' puts contact-interaction scales Lambda above about 20-40 TeV. Caveat: this quantity (an upper bound on the smallest constituent's projected charge) cannot be measured directly, because constituent charges are not observable. Separating it from the SM value is a structural statement, not an experimental test. The upper end of k (10^6) is an arbitrary finite cap, since the hypothesis only requires k >= 2."
+  }
+}

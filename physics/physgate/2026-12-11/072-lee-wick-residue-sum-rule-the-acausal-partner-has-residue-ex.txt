@@ -1,0 +1,5 @@
+prediction interval: [3.29106e-28, 1.31642e-25] second
+FAIL algebra: derivation 1 does not follow: r_q = -1
+FAIL algebra: derivation 2 does not follow: r_l + r_q = 0
+FAIL algebra: derivation 3 does not follow: tau = hbar/(w*M)
+PHYS GATE FAILED

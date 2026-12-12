@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "N_ord":   {"unit": "dimensionless", "range": [12, 12]},
+    "N_mir":   {"unit": "dimensionless", "range": [12, 12]},
+    "N_extra": {"unit": "dimensionless", "range": [0, 1000]},
+    "N_F":     {"unit": "dimensionless", "range": [24, 1012]},
+    "m_p":     {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_q":     {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [2.22e-27, 2.29e-27]},
+    "rho_mir": {"unit": "kilogram/meter**3", "range": [2.22e-27, 2.29e-27]}
+  },
+  "equations": [
+    {"name": "force count: ordinary gauge bosons + mirror gauge bosons + any other gauge bosons", "lhs": "N_F", "rhs": "N_ord + N_mir + N_extra"},
+    {"name": "tau is injective on ordinary forces and maps them outside the ordinary set, so there are exactly as many mirror gauge bosons as ordinary ones", "lhs": "N_mir", "rhs": "N_ord"},
+    {"name": "a mirror twin has the same mass as its partner (mirror proton = proton)", "lhs": "m_q", "rhs": "m_p"},
+    {"name": "the mirror species' total abundance is all of the dark matter", "lhs": "rho_mir", "rhs": "rho_DM"}
+  ],
+  "derivations": [
+    {"claim": ["N_F", "2*N_ord + N_extra"], "eliminate": ["N_mir"]},
+    {"claim": ["m_q - m_p", "0"], "eliminate": []},
+    {"claim": ["rho_mir - rho_DM", "0"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "N_F",
+    "unit": "dimensionless",
+    "standard_range": [12, 12],
+    "source": "Standard Model gauge group SU(3)xSU(2)xU(1), which has exactly 12 gauge bosons (8 gluons, W+, W-, Z, photon): R.L. Workman et al. (Particle Data Group), Prog. Theor. Exp. Phys. 2022, 083C01, and S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024), review 'The Standard Model and related topics'. Mass input: CODATA 2018 proton mass m_p = 1.67262192369e-27 kg. Dark matter density: Planck 2018 VI (A&A 641, A6, 2020), Omega_c h^2 = 0.120 +/- 0.001, so rho_DM = 0.120 x 1.87834e-26 kg/m^3 = 2.25e-27 kg/m^3. Caveat: [12,12] is the Standard Model's count, not a bound from experiment. Non-mirror dark sectors with their own gauge forces (e.g. a dark photon) would also push N_F above 12, so a gauge boson count above 12 does not by itself single out mirror matter. The dark matter mass (m_q = m_p) does not separate the two either, because standard physics leaves the dark matter mass open from about 1e-22 eV up to the scale of primordial black holes."
+  }
+}

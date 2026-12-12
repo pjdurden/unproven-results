@@ -1,0 +1,3 @@
+prediction interval: [0.0124453, 0.021248] dimensionless
+FAIL units: hypothesis: matter frame differs from CMB frame, projected on n = (vMat - vCMB)/|vMat - vCMB|: Dimension(length/time) vs Dimension(1)
+PHYS GATE FAILED

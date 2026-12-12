@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m_max": {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "R_max": {"unit": "meter", "range": [0.1770, 0.1774]}
+  },
+  "equations": [
+    {"name": "upper end of the 'few Earth masses' clause (m <= 20 M_E)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "Schwarzschild radius at the maximum allowed mass bounds the body's radius (radius <= 2 G m / c^2)", "lhs": "R_max", "rhs": "2*G*m_max/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["R_max", "40*G*M_E/c**2"], "eliminate": ["R_max", "m_max"]}
+  ],
+  "prediction": {
+    "expr": "40*G*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 3.0e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of about 0.5-20 Earth masses. Its physical radius then follows planetary mass-radius relations: about 0.6 R_E (pure iron, 0.5 M_E) up to about 4.5 R_E (gas-rich sub-Neptune, 20 M_E), so roughly 3e6 to 3e7 m with R_E = 6.371e6 m. Sources: Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103), Sec. 6, which gives an expected radius of about 2-4 R_E for a 5-10 M_E Planet Nine; Zeng, Sasselov & Jacobsen 2016, ApJ 819, 127 (arXiv:1512.08827), and Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614), for mass-radius relations; CODATA 2018 for G and c; IAU 2015 Resolution B3 / Luzum et al. 2011 for M_E."
+  }
+}

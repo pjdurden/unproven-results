@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "t":    {"unit": "second", "range": [1e-9, 1e-6]},
+    "eps":  {"unit": "dimensionless", "range": [0, 0]},
+    "C":    {"unit": "meter**2", "range": [0, 0]},
+    "S":    {"unit": "meter**2", "range": [0, 0]}
+  },
+  "equations": [
+    {
+      "name": "two-time commutator of a free particle's recorded position, |[x(t), x(0)]|. Standard QM has eps = 1. The CA hypothesis Result (pointer observables commute at all times) forces eps = 0",
+      "lhs": "C",
+      "rhs": "eps*hbar*t/m"
+    },
+    {
+      "name": "Robertson bound: the minimum product Delta x(0) * Delta x(t) equals half the commutator magnitude",
+      "lhs": "S",
+      "rhs": "C/2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["S", "eps*hbar*t/(2*m)"], "eliminate": ["C"]}
+  ],
+  "prediction": {
+    "expr": "eps*hbar*t/(2*m)",
+    "unit": "meter**2",
+    "standard_range": [5.78e-14, 5.79e-11],
+    "source": "Standard value is hbar*t/(2*m_e) for an electron, t from 1 ns to 1 us. Free-particle Heisenberg picture [x(t),x(0)] = -i*hbar*t/m: Sakurai & Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge 2020), Sec. 2.2. Uncertainty relation: H. P. Robertson, Phys. Rev. 34, 163 (1929). Constants: hbar is exact (SI 2019), m_e = 9.1093837139(28)e-31 kg (CODATA 2022). CAVEAT: the hypothesis gives eps = 0 only if the electron's position counts as a pointer observable at both times. 't Hooft (arXiv:1405.1548) argues that emergent quantum observables, unlike ontological ones, can fail to commute. So this tests the Lean formalisation, not necessarily 't Hooft's full theory."
+  }
+}
