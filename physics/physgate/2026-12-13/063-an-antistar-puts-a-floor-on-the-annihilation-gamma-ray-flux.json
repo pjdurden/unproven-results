@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "f":     {"unit": "dimensionless", "range": [0.2, 0.5]},
+    "lam":   {"unit": "dimensionless", "range": [0.25, 1.12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":     {"unit": "kilogram", "range": [1.989e29, 3.978e30]},
+    "rho":   {"unit": "kilogram/meter**3", "range": [2.3e-24, 2.4e-19]},
+    "v":     {"unit": "meter/second", "range": [1.0e4, 1.0e5]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "r_o":   {"unit": "meter", "range": [2.4686e20, 2.5920e20]},
+    "R_gal": {"unit": "meter", "range": [4.6286e20, 9.2571e20]},
+    "D":     {"unit": "meter", "range": [7.0e20, 1.2e21]},
+    "Mdot":  {"unit": "kilogram/second", "range": [1.0, 3.0e11]},
+    "L":     {"unit": "watt", "range": [3.0e16, 3.0e28]},
+    "F":     {"unit": "watt/meter**2", "range": [1.0e-27, 1.0e-14]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity of an accreting antistar (hypothesis: baryonNumber < 0 branch)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "Bondi-Hoyle accretion of interstellar matter onto a star", "lhs": "Mdot", "rhs": "4*pi*lam*G**2*M**2*rho/v**3"},
+    {"name": "triangle-inequality bound on observer-source distance", "lhs": "D", "rhs": "r_o + R_gal"},
+    {"name": "inverse-square flux floor at maximal distance D", "lhs": "F", "rhs": "L/(4*pi*D**2)"}
+  ],
+  "derivations": [
+    {"claim": ["F", "f*Mdot*c**2/(2*pi*D**2)"], "eliminate": ["L"]},
+    {"claim": ["F", "2*f*lam*G**2*M**2*rho*c**2/(v**3*(r_o + R_gal)**2)"], "eliminate": ["L", "Mdot", "D"]}
+  ],
+  "prediction": {
+    "expr": "2*f*lam*G**2*M**2*rho*c**2/(v**3*(r_o + R_gal)**2)",
+    "unit": "watt/meter**2",
+    "standard_range": [0, 0],
+    "source": "In standard physics the Milky Way has no antimatter domains or antistars, so the annihilation gamma-ray flux from any stellar point source is exactly zero. See Cohen, De Rujula & Glashow, 'A Matter-Antimatter Universe?', ApJ 495, 539 (1998), arXiv:astro-ph/9707087. The constraint is applied to antistar candidates in Dupourque, Tibaldo & von Ballmoos, PRD 103, 083016 (2021), arXiv:2103.10073. Constants and ranges used here: G from CODATA 2018 (6.67430(15)e-11). R0 is about 8.18 kpc (GRAVITY Collaboration, A&A 625, L10, 2019). The ISM density runs from n = 1e-3 to 1e2 cm^-3, with mu = 1.4 m_p. Annihilation gamma fraction f is about 0.2-0.5 (pi0 decay in p-pbar annihilation). Bondi lambda runs from 0.25 to 1.12. Caveat: the Bondi rate ignores suppression by stellar winds, so if winds stop accretion the true Mdot_min can drop below this range."
+  }
+}

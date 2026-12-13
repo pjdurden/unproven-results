@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "M_Fe": {"unit": "kilogram", "range": [9.28821e-26, 9.28822e-26]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "A":    {"unit": "dimensionless", "range": [56, 56]},
+    "E_Fe": {"unit": "joule", "range": [1.49068e-10, 1.49069e-10]},
+    "E_deg": {"unit": "joule", "range": [1.49068e-10, 1.49069e-10]},
+    "yu":   {"unit": "dimensionless", "range": [1.0, 1.05]},
+    "yd":   {"unit": "dimensionless", "range": [1.0, 1.5]},
+    "ys":   {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "ye":   {"unit": "dimensionless", "range": [0.0, 0.05]}
+  },
+  "equations": [
+    {"name": "Fe56 energy per baryon (neutral atom, 55.934936 u)", "lhs": "E_Fe", "rhs": "M_Fe*c**2/A"},
+    {"name": "Result: strange composition degenerate with Fe56", "lhs": "E_deg", "rhs": "E_Fe"},
+    {"name": "baryon number per baryon", "lhs": "yu + yd + ys", "rhs": "3"},
+    {"name": "charge neutrality", "lhs": "2*yu - yd - ys", "rhs": "3*ye"}
+  ],
+  "derivations": [
+    {"claim": ["E_deg", "M_Fe*c**2/A"], "eliminate": ["E_Fe"]},
+    {"claim": ["ye", "yu - 1"], "eliminate": ["yd"]}
+  ],
+  "prediction": {
+    "expr": "M_Fe*c**2/A",
+    "unit": "joule",
+    "standard_range": [1.49068e-10, 1.9e-10],
+    "source": "Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984). In the MIT bag model with standard parameters (B^1/4 ≈ 145–170 MeV, m_s ≈ 0–300 MeV), bulk strange quark matter has E/A from about 930 MeV up to roughly 1.2 GeV. If the hypothesis is false, every strange composition lies at or above the 56Fe energy per baryon. That value is 930.412 MeV = 1.49068e-10 J, from the AME2020 atomic mass of 55.934936 u (Wang et al., Chin. Phys. C 45, 030003 (2021)). HONESTY NOTE: the Result only says some strange composition has energy exactly E_Fe. That value sits on the lower edge of what standard physics allows, so the two intervals touch and are not disjoint. This spec is expected to FAIL the disjointness gate. The Result is a degeneracy (threshold) statement, not a number that distinguishes the hypothesis from standard physics."
+  }
+}

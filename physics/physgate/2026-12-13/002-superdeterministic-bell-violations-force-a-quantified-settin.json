@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "S":         {"unit": "dimensionless", "range": [2.0648, 2.82843]},
+    "Delta_min": {"unit": "dimensionless", "range": [0.0108, 0.13807]},
+    "c_base":    {"unit": "dimensionless", "range": [0.0, 2.0]},
+    "d_sum":     {"unit": "dimensionless", "range": [-3.0, 3.0]}
+  },
+  "equations": [
+    {"name": "chsh_from_agreement_probabilities (Result steps 3-5: S = 2(base + d_ij' + d_i'j - d_i'j') - 2, with base in [0,2] and d_sum the signed sum of the three setting shifts)", "lhs": "S", "rhs": "2*(c_base + d_sum) - 2"},
+    {"name": "minimal_setting_dependence_shift (Result: pigeonhole lower bound on max |P(lambda in s | k,l) - P(lambda in s | i,j)|)", "lhs": "Delta_min", "rhs": "(S - 2)/6"}
+  ],
+  "derivations": [
+    {"claim": ["Delta_min", "(2*(c_base + d_sum) - 4)/6"], "eliminate": ["S"]},
+    {"claim": ["S", "6*Delta_min + 2"], "eliminate": ["c_base", "d_sum"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (QM with free/independent settings, i.e. hypothesis false) assumes measurement independence: P(lambda | a,b) = P(lambda), so every conditional hidden-variable shift is exactly 0 (J.S. Bell, Physics 1, 195 (1964); Hossenfelder & Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462). S range: lower end = 3-sigma low of the loophole-free CHSH value S = 2.0747 +/- 0.0033 (Storz et al., Nature 617, 265 (2023)); upper end = Tsirelson bound 2*sqrt(2) (Cirel'son, Lett. Math. Phys. 4, 93 (1980)). Settings independence pushed back ~7.8 Gyr by the cosmic Bell test (Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966). CAVEAT: Delta_min is a lower bound on a shift in the distribution of an unobserved hidden variable, not a directly measurable quantity. Its disjointness from [0,0] holds by construction (standard physics sets the shift to 0 by assumption), so passing this gate is not an experimental discriminator."
+  }
+}

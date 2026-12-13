@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":         {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":      {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":      {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":    {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":         {"unit": "dimensionless", "range": [0.6e-5, 1.6e-5]},
+    "alpha_max": {"unit": "dimensionless", "range": [7.2972e-3, 7.2976e-3]},
+    "alpha_min": {"unit": "dimensionless", "range": [7.2972e-3, 7.2976e-3]},
+    "alpha_eq":  {"unit": "dimensionless", "range": [7.2972e-3, 7.2976e-3]},
+    "e_max":     {"unit": "ampere*second", "range": [1.60216e-19, 1.60219e-19]},
+    "e_min":     {"unit": "ampere*second", "range": [1.60216e-19, 1.60219e-19]},
+    "e_eq":      {"unit": "ampere*second", "range": [1.60216e-19, 1.60219e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis: dipole alpha at the max pole p (n.p = 1, amplitude normalised to A > 0)", "lhs": "alpha_max", "rhs": "alpha0*(1 + A)"},
+    {"name": "hypothesis: dipole alpha at the antipode -p (n.p = -1)", "lhs": "alpha_min", "rhs": "alpha0*(1 - A)"},
+    {"name": "hypothesis: dipole alpha on the equatorial great circle (n.p = 0)", "lhs": "alpha_eq", "rhs": "alpha0"},
+    {"name": "charge definition at p: e = sqrt(4 pi eps0 hbar c alpha)", "lhs": "e_max", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_max)"},
+    {"name": "charge definition at -p", "lhs": "e_min", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_min)"},
+    {"name": "charge definition on the equator", "lhs": "e_eq", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_eq)"}
+  ],
+  "derivations": [
+    {"claim": ["e_eq**2", "(e_max**2 + e_min**2)/2"], "eliminate": ["e_eq", "e_max", "e_min", "alpha_eq", "alpha_max", "alpha_min"]},
+    {"claim": ["e_max**2 - e_min**2", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["e_max", "e_min", "alpha_max", "alpha_min"]},
+    {"claim": ["(e_max**2 - e_min**2)/(e_max**2 + e_min**2)", "A"], "eliminate": ["e_max", "e_min", "alpha_max", "alpha_min"]}
+  ],
+  "prediction": {
+    "expr": "A",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics: alpha is a universal constant (Einstein equivalence principle / local position invariance), so the pole-to-antipode squared-charge asymmetry (e_max^2 - e_min^2)/(e_max^2 + e_min^2) = Delta-alpha/alpha dipole amplitude is exactly 0. See J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514; CODATA 2022 alpha = 7.2973525643(11)e-3 (Tiesinga et al., NIST). Hypothesis range for A is about 2 sigma around Webb et al. 2011, PRL 107, 191101, arXiv:1008.3907 (A = 1.10 +/- 0.25 e-5). Caveat: later independent quasar measurements (e.g. ESPRESSO, Murphy et al. 2022, A&A 658, A123) are consistent with no variation at the ~1e-6 level."
+  }
+}

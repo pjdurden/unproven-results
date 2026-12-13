@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m":      {"unit": "kilogram", "range": [1e22, 2e24]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.08, 0.2]},
+    "L":      {"unit": "kilogram*meter**2/second**3", "range": [3.0e26, 4.6e26]},
+    "Lnuc":   {"unit": "kilogram*meter**2/second**3", "range": [3.0e26, 4.6e26]},
+    "Lgrav":  {"unit": "kilogram*meter**2/second**3", "range": [-1e24, 1e24]},
+    "Lacc":   {"unit": "kilogram*meter**2/second**3", "range": [2.5e21, 6.3e24]},
+    "eff":    {"unit": "dimensionless", "range": [1e-4, 0.42]},
+    "mdot":   {"unit": "kilogram/second", "range": [1e5, 1e12]}
+  },
+  "equations": [
+    {"name": "energy balance: surface luminosity = nuclear + thermal/gravitational + accretion onto the core hole",
+     "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion power from rest-mass inflow at radiative efficiency eff",
+     "lhs": "Lacc", "rhs": "eff*mdot*c**2"},
+    {"name": "Eddington-saturated accretion (Bondi rate in a solar-like core, rho~1.5e5 kg/m^3, c_s~5e5 m/s, exceeds the Eddington rate for m >= 1e20 kg)",
+     "lhs": "Lacc", "rhs": "12.566370614359172*G*c*m/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["(L - Lnuc - Lgrav)/L", "12.566370614359172*G*c*m/(kappa*L)"], "eliminate": ["Lacc"]},
+    {"claim": ["mdot", "12.566370614359172*G*m/(kappa*eff*c)"], "eliminate": ["Lacc"]}
+  ],
+  "prediction": {
+    "expr": "12.566370614359172*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Fractional luminosity excess (L - Lnuc - Lgrav)/L of a sunlike main-sequence star. With no hole in the core, energy conservation in the stellar energy equation gives L = Lnuc + Lgrav exactly, so the excess is 0: Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed. (Springer 2012), Ch. 4 & 30. The best current observational test, comparing the neutrino-inferred solar luminosity with the photon luminosity, gives L_nu/L_sun = 1.04 (+0.07/-0.08): Bergstrom et al., JHEP 03 (2016) 132, arXiv:1601.00972. That is too coarse to resolve the predicted excess of about 3e-5 to 2e-2. Hawking-star models: Bellinger et al. 2023, arXiv:2312.06782; Caplan et al., arXiv:2312.07647."
+  }
+}

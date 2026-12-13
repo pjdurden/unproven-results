@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525682e-3, 7.2973525704e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "cu":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "cv":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "cx":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "su":     {"unit": "dimensionless", "range": [-8.69e-8, 8.69e-8]},
+    "sv":     {"unit": "dimensionless", "range": [-8.69e-8, 8.69e-8]},
+    "sx":     {"unit": "dimensionless", "range": [-8.69e-8, 8.69e-8]},
+    "Dpow":   {"unit": "dimensionless", "range": [3.15e-15, 7.55e-15]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878115e-12, 8.8541878141e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]}
+  },
+  "equations": [
+    {"name": "fine-structure definition (mean value alpha0 fixes e)", "lhs": "e", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha0)"},
+    {"name": "antipodal split along u: alpha(n)=alpha0*(1+A n.d) at n=u and n=-u", "lhs": "su", "rhs": "(alpha0*(1 + A*cu) - alpha0*(1 + A*(-cu)))/2"},
+    {"name": "antipodal split along v", "lhs": "sv", "rhs": "(alpha0*(1 + A*cv) - alpha0*(1 + A*(-cv)))/2"},
+    {"name": "antipodal split along x", "lhs": "sx", "rhs": "(alpha0*(1 + A*cx) - alpha0*(1 + A*(-cx)))/2"},
+    {"name": "Parseval for orthonormal triad (u,v,x) and unit axis d: (u.d)^2+(v.d)^2+(x.d)^2 = d.d = 1", "lhs": "cu**2 + cv**2 + cx**2", "rhs": "1"},
+    {"name": "anisotropy power of the triad", "lhs": "Dpow", "rhs": "su**2 + sv**2 + sx**2"}
+  ],
+  "derivations": [
+    {"claim": ["su", "alpha0*A*cu"], "eliminate": ["su"]},
+    {"claim": ["sv", "alpha0*A*cv"], "eliminate": ["sv"]},
+    {"claim": ["sx", "alpha0*A*cx"], "eliminate": ["sx"]},
+    {"claim": ["Dpow", "alpha0**2*A**2"], "eliminate": ["Dpow", "su", "sv", "sx", "cx"]}
+  ],
+  "prediction": {
+    "expr": "alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (Einstein equivalence principle / local position invariance, Standard Model with spacetime-independent couplings) makes alpha the same in every direction, so every antipodal split is 0 and the triad anisotropy power D = 0 exactly; see J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. Constant values: alpha0 = 7.2973525693(11)e-3 and eps0 = 8.8541878128(13)e-12 F/m from CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)); e, hbar and c are exact in the 2019 SI. The dipole amplitude range A = 0.97(+0.22/-0.20)e-5 (1 sigma) is from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907, which reports evidence whose systematics are disputed. That paper gives a value for A; standard physics does not predict one."
+  }
+}

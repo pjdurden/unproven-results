@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "x": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "y": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "z": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "p": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "q": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "r": {"unit": "dimensionless", "range": [1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "minor_ab: 2x2 real Gram minor of (a,b) vanishes (reality clause, rank Re G <= 1; x = Re G(a,b) = Re G(b,a) by Hermiticity, p = Re G(a,a), q = Re G(b,b))", "lhs": "p*q", "rhs": "x**2"},
+    {"name": "minor_bc: 2x2 real Gram minor of (b,c) vanishes (y = Re G(b,c), r = Re G(c,c))", "lhs": "q*r", "rhs": "y**2"},
+    {"name": "minor_ca: 2x2 real Gram minor of (c,a) vanishes (z = Re G(c,a))", "lhs": "r*p", "rhs": "z**2"},
+    {"name": "det3: 3x3 real Gram determinant of (a,b,c) vanishes (reality clause)", "lhs": "p*q*r + 2*x*y*z - p*y**2 - q*z**2 - r*x**2", "rhs": "0"}
+  ],
+  "derivations": [
+    {"claim": ["x*y*z", "p*q*r"], "eliminate": ["p", "r", "z"]}
+  ],
+  "prediction": {
+    "expr": "x*y*z/(p*q*r)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Cauchy-Schwarz inequality |<a|b>| <= ||a|| ||b|| (e.g. Nielsen & Chuang, Quantum Computation and Quantum Information, Cambridge Univ. Press 2000, Sec. 2.1.4) bounds each normalized real overlap to [-1,1], so the normalized triangle product of three states in an ordinary Hilbert space lies in [-1,1]. Both endpoint regions are reached: +1 for identical states, and negative values for real trine states (pairwise overlaps -1/2, product -1/8; Peres, Quantum Theory: Concepts and Methods, Kluwer 1993, Sec. 9-6). No SI constants are involved: the Result is a purely kinematic statement about dimensionless inner products. The hypothesis forces x*y*z = p*q*r, i.e. a normalized triangle product of exactly +1 for states of nonzero norm, which lies INSIDE the standard range. So this prediction is honestly not disjoint from standard physics, and the gate should fail. Nothing measurable separates the hypothesis from standard physics here, consistent with its 'currently untestable' status (Harlow, Usatyuk, Zhao, arXiv:2501.02359)."
+  }
+}

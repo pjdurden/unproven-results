@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "a0":  {"unit": "radian", "range": [-0.01, 0.01]},
+    "a1":  {"unit": "radian", "range": [0.7754, 0.7954]},
+    "b0":  {"unit": "radian", "range": [0.3827, 0.4027]},
+    "b1":  {"unit": "radian", "range": [-0.4027, -0.3827]},
+    "E00": {"unit": "dimensionless", "range": [-1, 1]},
+    "E01": {"unit": "dimensionless", "range": [-1, 1]},
+    "E10": {"unit": "dimensionless", "range": [-1, 1]},
+    "E11": {"unit": "dimensionless", "range": [-1, 1]},
+    "S":   {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "superdeterministic model reproduces Born correlation, setting pair (0,0), polarization-entangled Phi+", "lhs": "E00", "rhs": "cos(2*(a0 - b0))"},
+    {"name": "Born correlation, setting pair (0,1)", "lhs": "E01", "rhs": "cos(2*(a0 - b1))"},
+    {"name": "Born correlation, setting pair (1,0)", "lhs": "E10", "rhs": "cos(2*(a1 - b0))"},
+    {"name": "Born correlation, setting pair (1,1)", "lhs": "E11", "rhs": "cos(2*(a1 - b1))"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "cos(2*(a0 - b0)) + cos(2*(a0 - b1)) + cos(2*(a1 - b0)) - cos(2*(a1 - b1))"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "cos(2*(a0 - b0)) + cos(2*(a0 - b1)) + cos(2*(a1 - b0)) - cos(2*(a1 - b1))",
+    "unit": "dimensionless",
+    "standard_range": [0, 2.8285],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) = 2.82843 for quantum correlations: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Observed cosmic Bell test value S ~ 2.65: Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. NOTE: by construction the hypothesis (QuantumStatistics) reproduces the Born statistics exactly (see also Hossenfelder & Palmer, arXiv:1912.06462), and the Lean Result is a statement about the information content of initial data, not about a measurable quantity. The predicted interval therefore lies inside standard_range, and this gate SHOULD FAIL: the result does not give an observable that differs from standard quantum mechanics."
+  }
+}

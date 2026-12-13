@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "r_s":  {"unit": "meter", "range": [1e-13, 1e-6]},
+    "tau":  {"unit": "second", "range": [1e20, 1e40]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "hawking_lifetime", "lhs": "tau", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"}
+  ],
+  "derivations": [
+    {"claim": ["r_s*c**2", "2*G*M"], "eliminate": ["r_s"]},
+    {"claim": ["tau*hbar*c**4", "5120*pi*G**2*M**3"], "eliminate": ["tau"]},
+    {"claim": ["tau", "640*pi*r_s**3*c**2/(hbar*G)*hbar**0*1/1*1"], "eliminate": ["tau", "M"]}
+  ],
+  "prediction": {
+    "expr": "2*G*M/c**2",
+    "unit": "meter",
+    "standard_range": [2.6e-85, 1.5e-7],
+    "source": "Mass is in kg: M = 1e14–1e20 kg is the 1e17–1e23 g window, so the predicted r_s is about 1.48e-13 to 1.49e-7 m. With the hypothesis false (dark matter not all PBHs), standard physics still allows dark-matter constituents from ultralight bosons at m ~ 1e-22 eV/c^2 = 1.8e-58 kg (r_s ~ 2.6e-85 m; Hu, Barkana & Gruzinov, PRL 85, 1158 (2000), arXiv:astro-ph/0003365) up to PBHs that make up all the dark matter in the unconstrained asteroid-mass window 1e17–1e23 g (r_s up to ~1.5e-7 m; Carr, Kohri, Sendouda & Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2006.02838, Fig. 10 and Sec. 7). The window is unconstrained in standard physics, so the hypothesis is a claim about composition and not a departure from known physics. The predicted interval therefore lies entirely inside standard_range and this gate should FAIL: the Result restates the mass window as a radius window and makes no prediction that standard physics rules out. Lensing (HSC M31 microlensing, Niikura et al., Nat. Astron. 3, 524 (2019)) and star or white-dwarf capture are the observables that can distinguish it."
+  }
+}

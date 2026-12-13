@@ -1,0 +1,4 @@
+prediction interval: [3.15569e+145, 3.15576e+147] second
+FAIL algebra: derivation 1 does not follow: tau = yr*10**(-g/4)
+FAIL prediction [3.15569e+145, 3.15576e+147] overlaps standard physics [4.34e+17, 1e+308]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "V":   {"unit": "dimensionless", "range": [0.95, 1.0]},
+    "phi": {"unit": "radian", "range": [0.9272, 0.9274]},
+    "E00": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":   {"unit": "dimensionless", "range": [-2.8285, 2.8285]}
+  },
+  "equations": [
+    {"name": "QuantumStatistics: correlation for settings (A0=0, B0=+phi), Phi+ state, visibility V", "lhs": "E00", "rhs": "V*cos(0 - phi)"},
+    {"name": "QuantumStatistics: correlation for settings (A0=0, B1=-phi)", "lhs": "E01", "rhs": "V*cos(0 + phi)"},
+    {"name": "QuantumStatistics: correlation for settings (A1=pi/2, B0=+phi)", "lhs": "E10", "rhs": "V*cos(pi/2 - phi)"},
+    {"name": "QuantumStatistics: correlation for settings (A1=pi/2, B1=-phi)", "lhs": "E11", "rhs": "V*cos(pi/2 + phi)"},
+    {"name": "CHSH combination (BellViolation in the Lean hypothesis)", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*V*(cos(phi) + sin(phi))"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "2*V*(cos(phi) + sin(phi))",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247, 2.8284271247],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Loophole-free measurement S = 2.42 +/- 0.20: B. Hensen et al., Nature 526, 682 (2015). Cosmic Bell test with quasar-chosen settings: D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. HONESTY NOTE: the hypothesis includes QuantumStatistics, so by construction superdeterminism reproduces the quantum CHSH value exactly. With the Lean model's observables (cos phi = 3/5, sin phi = 4/5) it gives S = 2.8 at V = 1, which sits inside the standard quantum range. The proved Result (initial data is not a.e. constant) is a statement about the ensemble of unobservable initial conditions, not a measurable number. This spec is therefore expected to FAIL the disjointness check: the derivation predicts nothing that differs from standard physics."
+  }
+}

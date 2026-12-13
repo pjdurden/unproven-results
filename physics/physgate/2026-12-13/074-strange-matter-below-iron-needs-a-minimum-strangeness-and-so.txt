@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: M*c**2 = 16*pi*R**3*B/3
+FAIL algebra: derivation 2 does not follow: M = 16*pi*Bq**4*R**3/(3*hbar**3*c**5)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

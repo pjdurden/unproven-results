@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "Phi_i": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "Phi_j": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "q_i":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "q_j":   {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "IIT hypothesis: quantity of experience of system i equals its integrated information (nats)", "lhs": "q_i", "rhs": "Phi_i"},
+    {"name": "IIT hypothesis applied to the twin j (valid because Phi_j > 0)", "lhs": "q_j", "rhs": "Phi_j"},
+    {"name": "Theorem bigPhi_relabel: Phi is invariant under relabelling the elements (CausalIso i j)", "lhs": "Phi_j", "rhs": "Phi_i"},
+    {"name": "Concrete witness: the self-copying bit has Phi = ln 2 nats (cause and effect loss are both 1*ln(1/(1/2)))", "lhs": "Phi_i", "rhs": "log(2)"}
+  ],
+  "derivations": [
+    {"claim": ["Phi_j", "Phi_i"], "eliminate": []},
+    {"claim": ["q_j", "q_i"], "eliminate": ["q_j", "q_i", "Phi_j"]},
+    {"claim": ["q_j", "log(2)"], "eliminate": ["q_j", "Phi_j", "Phi_i"]}
+  ],
+  "prediction": {
+    "expr": "q_j",
+    "unit": "dimensionless",
+    "standard_range": [-1.0e308, 1.0e308],
+    "source": "There is no standard-physics value for this. In standard physics (the Standard Model plus general relativity), 'quantity of experience' is not a physical observable, so with the hypothesis false it is unconstrained. The Lean model states this outright: World.quantity is a free field in R, and the witness world wNo gives quantity 0 to a system with Phi >= ln 2. Phi itself is a computable property of the transition probability matrix that does not depend on the hypothesis (Albantakis et al. 2023, 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465, doi:10.1371/journal.pcbi.1011465). No accepted measurement maps it to experience; the adversarial test of IIT against global neuronal workspace theory challenged key tenets of both rather than fixing a value (Cogitate Consortium 2025, Nature 642:133-142, doi:10.1038/s41586-025-08888-1; PMID 40307561). So the predicted interval [ln 2, ln 2] lies inside standard_range, and this gate is meant to FAIL. The Result is a logical consequence of the theory (relabelling invariance of Phi), not a measurable deviation from standard physics, and these ranges should not be narrowed to force disjointness."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "T0":    {"unit": "second", "range": [4.3445e17, 4.3571e17]},
+    "tau":   {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "Gamma": {"unit": "1/(meter**3*second)", "range": [3.74e-616, 3.75e-608]},
+    "p":     {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "hypothesis: vacuum lifetime defined by one expected bubble per past light-cone four-volume (Gamma*c^3*tau^4 = 1, tau ~ 1e138..1e140 yr)", "lhs": "Gamma*c**3*tau**4", "rhs": "1"},
+    {"name": "Poisson survival law: probability the vacuum has already decayed within the age of the universe", "lhs": "p", "rhs": "1 - exp(-Gamma*c**3*T0**4)"}
+  ],
+  "derivations": [
+    {"claim": ["p", "1 - exp(-T0**4/tau**4)"], "eliminate": ["Gamma", "p"]}
+  ],
+  "prediction": {
+    "expr": "1 - exp(-T0**4/tau**4)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "If the hypothesis is false, either new physics makes the electroweak vacuum absolutely stable (Gamma = 0, so p = 0) or the vacuum is unstable with a lifetime other than 1e138-1e140 yr. The only empirical limit is that we have survived, which still leaves p anywhere in [0, 1). Whether the vacuum is stable or metastable depends on m_t and alpha_s within current uncertainties: Degrassi et al., JHEP 08 (2012) 098, arXiv:1205.6497; Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536; Andreassen, Frost, Schwartz, Phys. Rev. D 97 (2018) 056006, arXiv:1707.08124. T0 = 13.787 +/- 0.020 Gyr (Planck 2018 VI, A&A 641 (2020) A6, arXiv:1807.06209), converted with the Julian year 3.15576e7 s. The predicted p is about 1e-512 to 1e-520. That sits inside the standard range and is far too small to observe, so this result is not a distinguishing prediction and the gate should fail. Note that Gamma and p fall below double-precision range (about 1e-308), so the checker needs arbitrary-precision arithmetic to evaluate them."
+  }
+}

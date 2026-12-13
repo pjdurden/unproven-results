@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "yr":  {"unit": "second", "range": [31557600.0, 31557600.0]},
+    "n":   {"unit": "dimensionless", "range": [88.0, 241.0]},
+    "lgG": {"unit": "dimensionless", "range": [-964.0, -352.0]},
+    "tau": {"unit": "second", "range": [3.15576e95, 3.15576e248]}
+  },
+  "equations": [
+    {"name": "lifetime_definition_Gamma_c3_tau4_eq_1_in_log_form (lgG = log10(Gamma*c**3*yr**4))", "lhs": "lgG", "rhs": "-4*n"},
+    {"name": "lifetime_in_seconds (n = log10(tau/yr))", "lhs": "tau", "rhs": "yr*10**n"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "yr*10**(-lgG/4)"], "eliminate": ["n"]},
+    {"claim": ["n", "-lgG/4"], "eliminate": ["tau"]}
+  ],
+  "prediction": {
+    "expr": "yr*10**n",
+    "unit": "second",
+    "standard_range": [4.351e17, 1.7976931348623157e308],
+    "source": "Prediction: SM vacuum lifetime tau = (Gamma*c^3)^(-1/4) = 10^(139 +102 -51) yr, so n in [88, 241] (Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124). The spread comes mostly from the top-quark mass and alpha_s. Standard range (hypothesis false): the vacuum is stable (Gamma = 0, tau = infinity; the upper bound here is the largest double, standing in for +inf) or new physics changes Gamma. The only empirical constraint is that the vacuum has survived the age of the universe, 13.787 +/- 0.020 Gyr = 4.351e17 s (Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209). HONESTY NOTE: the prediction interval [3.2e95, 3.2e248] s lies inside the standard range, so this spec is EXPECTED TO FAIL the disjointness gate. That is the correct outcome. No measurement can tell a 10^139-yr lifetime apart from a stable vacuum, and the Lean Result (the RG-improved potential V is nonconvex on [v, psi]) is a purely mathematical statement with no numeric observable. Logs are used because Gamma*c^3 ~ 10^-560 s^-4 underflows IEEE doubles."
+  }
+}

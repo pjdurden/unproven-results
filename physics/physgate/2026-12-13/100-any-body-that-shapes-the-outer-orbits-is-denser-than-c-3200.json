@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "mu":  {"unit": "dimensionless", "range": [0.5, 20.0]},
+    "Me":  {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "f":   {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "m":   {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "r_s": {"unit": "meter", "range": [4.43e-3, 1.775e-1]},
+    "r":   {"unit": "meter", "range": [4.43e-9, 1.775e-1]}
+  },
+  "equations": [
+    {"name": "few_earth_masses: body mass as a multiple of Earth's mass (0.5 to 20, the FewEarthMasses clause)", "lhs": "m", "rhs": "mu*Me"},
+    {"name": "schwarzschild_radius", "lhs": "r_s", "rhs": "2*G*m/c**2"},
+    {"name": "is_black_hole: the mass sits inside its Schwarzschild radius, r = f*r_s with 0 < f <= 1", "lhs": "r", "rhs": "f*r_s"}
+  ],
+  "derivations": [
+    {"claim": ["m/r**3", "c**6/(8*G**3*mu**2*Me**2*f**3)"], "eliminate": ["m", "r", "r_s"]},
+    {"claim": ["m/r**3", "(c**6/(3200*G**3*Me**2)) * (400/(mu**2*f**3))"], "eliminate": ["m", "r", "r_s"]}
+  ],
+  "prediction": {
+    "expr": "c**6/(8*G**3*mu**2*Me**2*f**3)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [1.0e2, 2.0e5],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of about 5 to 10 Earth masses (Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1, arXiv:1902.10103). The mass-radius relations for planets of 0.5 to 20 Earth masses give bulk densities from about 0.1 g/cm^3 (puffy sub-Neptunes) to about 30 g/cm^3 (an upper bound beyond compressed pure-iron cores) (Zeng et al. 2019, PNAS 116, 9723; Seager et al. 2007, ApJ 669, 1279). Since m/r^3 = (4*pi/3)*rho, that is about 4e2 to 1.3e5 kg/m^3, given here with margin."
+  }
+}

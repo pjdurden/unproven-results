@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "r_q":    {"unit": "dimensionless", "range": [-1.0, -1.0]},
+    "r_rest": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "A_pair": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "A_full": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "M_LW":   {"unit": "kilogram", "range": [1.78266e-24, 1.78267e-23]},
+    "Gamma":  {"unit": "joule", "range": [1.602e-11, 1.603e-8]},
+    "pos_re": {"unit": "joule", "range": [1.6021e-7, 1.6022e-6]},
+    "pos_im": {"unit": "joule", "range": [8.01e-12, 8.015e-9]}
+  },
+  "equations": [
+    {"name": "UV coefficient of light pole + LW partner: lim p^2*D_pair = 1 + r_q (Lean pair_limit)", "lhs": "A_pair", "rhs": "1 + r_q"},
+    {"name": "Hypothesis: partner alone cancels the light pole in the UV (PairUVFinite)", "lhs": "A_pair", "rhs": "0"},
+    {"name": "UV coefficient of full propagator: lim p^2*D = 1 + r_q + sum of other extra residues (Lean uv_limit)", "lhs": "A_full", "rhs": "1 + r_q + r_rest"},
+    {"name": "Hypothesis: full propagator UV-finite (UVFinite)", "lhs": "A_full", "rhs": "0"},
+    {"name": "World axiom: Re(pos) = partner rest energy", "lhs": "pos_re", "rhs": "M_LW*c**2"},
+    {"name": "World axiom |Im pos| = Gamma/2, with hypothesis Im pos > 0 (acausal, upper half-plane)", "lhs": "pos_im", "rhs": "Gamma/2"}
+  ],
+  "derivations": [
+    {"claim": ["r_q", "-1"], "eliminate": ["A_pair", "A_full", "r_q", "r_rest", "pos_re", "pos_im"]},
+    {"claim": ["r_q + r_rest", "-1"], "eliminate": ["A_pair", "A_full", "r_q", "r_rest", "pos_re", "pos_im"]},
+    {"claim": ["pos_im", "Gamma/2"], "eliminate": ["A_pair", "A_full", "r_q", "r_rest", "pos_re", "pos_im"]},
+    {"claim": ["pos_re", "M_LW*c**2"], "eliminate": ["A_pair", "A_full", "r_q", "r_rest", "pos_re", "pos_im"]}
+  ],
+  "prediction": {
+    "expr": "r_q + r_rest",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e300],
+    "source": "Källén–Lehmann spectral representation: in a unitary, causal QFT the spectral density rho(s) >= 0, so every state beyond the single-particle pole adds non-negative residue. Normalizing the light pole's residue to 1 gives total extra residue (1-Z)/Z, which lies in [0, infinity) for 0 < Z <= 1. G. Källén, Helv. Phys. Acta 25, 417 (1952); H. Lehmann, Nuovo Cimento 11, 342 (1954); Peskin & Schroeder, An Introduction to QFT (1995), Sec. 7.1, Eq. (7.9) and the following discussion of Z <= 1. Context: Lee–Wick partner masses used here (1–10 TeV, widths 0.1–100 GeV) are illustrative ranges above current LHC reach, per Grinstein, O'Connell, Wise, Phys. Rev. D 77, 025012 (2008), arXiv:0704.1845. Unit conversion uses CODATA 2018: 1 GeV/c^2 = 1.78266192e-27 kg, 1 GeV = 1.602176634e-10 J, c exact."
+  }
+}

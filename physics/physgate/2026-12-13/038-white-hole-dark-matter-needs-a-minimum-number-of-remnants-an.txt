@@ -1,0 +1,5 @@
+prediction interval: [1.00163e-22, 1.07057e-19] 1/meter**3
+FAIL algebra: derivation 1 does not follow: t_evap = 5120*pi*t_P*r0**3
+FAIL algebra: derivation 2 does not follow: n_rem = f*rho_DM/(k*m_P)
+FAIL prediction [1.00163e-22, 1.07057e-19] overlaps standard physics [1e-60, 1.4e+31]: not testable against it
+PHYS GATE FAILED

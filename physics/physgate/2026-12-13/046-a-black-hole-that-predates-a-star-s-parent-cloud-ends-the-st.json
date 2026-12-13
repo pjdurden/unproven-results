@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_onset": {"unit": "kilogram", "range": [2e14, 2e20]},
+    "m_stop":  {"unit": "kilogram", "range": [2e14, 1.4e29]},
+    "eff":     {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "acc":     {"unit": "kilogram/second", "range": [2.6e5, 4.4e11]},
+    "Lacc":    {"unit": "kilogram*meter**2/second**3", "range": [1e22, 3.9e26]},
+    "tau":     {"unit": "second", "range": [1e15, 3.2e17]}
+  },
+  "equations": [
+    {"name": "accretion power (Lacc = eff*acc*c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "hole growth by non-radiated accreted mass, integrated over the stellar phase at mean rate acc", "lhs": "m_stop", "rhs": "m_onset + (1 - eff)*acc*tau"}
+  ],
+  "derivations": [
+    {"claim": ["m_stop", "m_onset + (1 - eff)*Lacc*tau/(eff*c**2)"], "eliminate": ["acc"]}
+  ],
+  "prediction": {
+    "expr": "m_onset + (1 - eff)*Lacc*tau/(eff*c**2)",
+    "unit": "kilogram",
+    "standard_range": [3.97e30, 1.989e33],
+    "source": "In standard physics, a black hole left by a star must be heavier than the maximum neutron-star mass. That mass is at least about 2.0 solar masses (3.97e30 kg): PSR J0348+0432 at 2.01 Msun (Antoniadis et al. 2013, Science 340, 1233232) and PSR J0740+6620 at 2.08 Msun (Fonseca et al. 2021, ApJL 915, L12). The TOV limit is at most about 2.16 Msun (Rezzolla, Most & Weih 2018, ApJL 852, L25). The upper end, about 1e3 Msun, is a generous bound for stellar-origin black holes. Hole masses below this range in a sunlike star come from asteroid-mass primordial black holes (about 1e-16 to 1e-10 Msun) and Eddington-limited accretion of at most one solar luminosity: Bellinger et al. 2023, ApJ 959, 113, arXiv:2312.07647."
+  }
+}

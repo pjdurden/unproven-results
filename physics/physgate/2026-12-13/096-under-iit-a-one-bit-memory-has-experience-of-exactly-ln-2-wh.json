@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "P": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi_cause": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "phi_effect": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "E_exp": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "intact repertoire of the one-bit memory puts probability 1 on the stored state (cause_self, eff_self)", "lhs": "P", "rhs": "1"},
+    {"name": "cutting the self-loop makes both repertoires uniform over the 2 states (cause_cut, eff_cut)", "lhs": "Q", "rhs": "1/2"},
+    {"name": "cause-side intrinsic difference, max_x P log(P/Q); states with P=0 add 0", "lhs": "phi_cause", "rhs": "P*log(P/Q)"},
+    {"name": "effect-side intrinsic difference", "lhs": "phi_effect", "rhs": "P*log(P/Q)"},
+    {"name": "the only admissible cut is univ and phi_cause = phi_effect, so Phi = min(phi_cause, phi_effect) = phi_cause", "lhs": "Phi", "rhs": "phi_cause"},
+    {"name": "HYPOTHESIS (IIT): the quantity of experience equals Phi", "lhs": "E_exp", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["phi_cause", "log(2)"], "eliminate": ["P", "Q"]},
+    {"claim": ["phi_effect", "log(2)"], "eliminate": ["P", "Q"]},
+    {"claim": ["Phi", "log(2)"], "eliminate": ["phi_cause", "P", "Q"]},
+    {"claim": ["E_exp", "log(2)"], "eliminate": ["Phi", "phi_cause", "P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "P*log(P/Q)",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805, 0.6931471806],
+    "source": "Shannon, C. E. (1948), 'A Mathematical Theory of Communication', Bell Syst. Tech. J. 27, 379-423 (one binary degree of freedom carries ln 2 nats); Oizumi, Albantakis & Tononi (2014), PLoS Comput. Biol. 10(5): e1003588, and Albantakis et al. (2023), PLoS Comput. Biol. 19(10): e1011465 (IIT 4.0; Phi is defined from the TPM alone). HONEST NOTE: Phi = ln 2 for a one-bit self-copying element is a mathematical consequence of the TPM, which standard physics and probability fix the same way whether or not IIT is true. The hypothesis adds only the identification E_exp = Phi. No physical measurement can see that identification, so standard physics allows the same value, ln 2, for this expression. The ranges overlap, and the gate should FAIL: this result makes no prediction that differs from standard physics."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "N":       {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "E_P":     {"unit": "joule", "range": [1.9559e9, 1.9563e9]},
+    "Lambda":  {"unit": "joule", "range": [6.1e-8, 6.3e-7]},
+    "rho_vac": {"unit": "joule/meter**3", "range": [2.8e78, 3.0e80]}
+  },
+  "equations": [
+    {"name": "planck_energy (observed Planck mass times c^2, about 1.22e19 GeV)", "lhs": "E_P**2", "rhs": "hbar*c**5/G"},
+    {"name": "species_bound (Dvali: Lambda^2 N = M_P^2)", "lhs": "Lambda**2*N", "rhs": "E_P**2"},
+    {"name": "summed zero-point vacuum energy of N species, each cut off at Lambda", "lhs": "rho_vac", "rhs": "N*Lambda**4/(16*pi**2*(hbar*c)**3)"}
+  ],
+  "derivations": [
+    {"claim": ["N*Lambda**4*N", "E_P**4"], "eliminate": ["Lambda"]},
+    {"claim": ["rho_vac", "E_P**4/(16*pi**2*N*(hbar*c)**3)"], "eliminate": ["rho_vac", "Lambda"]},
+    {"claim": ["rho_vac", "c**7/(16*pi**2*N*hbar*G**2)"], "eliminate": ["rho_vac", "Lambda", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "c**7/(16*pi**2*N*hbar*G**2)",
+    "unit": "joule/meter**3",
+    "standard_range": [1e107, 3e111],
+    "source": "Naive zero-point (Planck-cutoff) vacuum energy rho ~ M_P^4/(16 pi^2) per species: S. Weinberg, 'The cosmological constant problem', Rev. Mod. Phys. 61, 1 (1989); J. Martin, 'Everything you always wanted to know about the cosmological constant problem', C. R. Physique 13, 566 (2012), arXiv:1205.3365. Without the hypothesis, the number of gravitationally coupled species is the Standard Model count (about 118 degrees of freedom, PDG Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)), or up to roughly 1e4 if generous BSM sectors are allowed. That makes the cutoff about M_P and rho = c^7/(16 pi^2 N hbar G^2) between about 1e107 and 2.9e111 J/m^3 for N between 1 and about 3e4."
+  }
+}

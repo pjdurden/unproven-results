@@ -1,0 +1,4 @@
+prediction interval: [0.0, 3.0816e-25] kilogram
+FAIL algebra: derivation 1 does not follow: n_X = 0
+FAIL prediction [0.0, 3.0816e-25] overlaps standard physics [1.78266192e-58, 2.176434e-08]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "a1":      {"unit": "1/second", "range": [2.08e-20, 2.10e-20]},
+    "tau":     {"unit": "second", "range": [1e-10, 1.4e16]},
+    "a_plus":  {"unit": "dimensionless", "range": [2.08e-30, 2.94e-4]},
+    "a_minus": {"unit": "dimensionless", "range": [-2.94e-4, -2.08e-30]},
+    "t_plus":  {"unit": "second", "range": [1.04e-40, 2.06e12]},
+    "t_minus": {"unit": "second", "range": [1.04e-40, 2.06e12]},
+    "m_chi":   {"unit": "kilogram", "range": [7.13e-19, 9.98e-19]}
+  },
+  "equations": [
+    {"name": "radiation-era scale factor after the Bang (a=1 today, a1 = H0*sqrt(Omega_r))", "lhs": "a_plus", "rhs": "a1*tau"},
+    {"name": "hypothesis: CPT reflection makes a odd, a(-tau) = -a(tau)", "lhs": "a_minus", "rhs": "-a1*tau"},
+    {"name": "cosmic time after the Bang, t = int_0^tau a dsigma = a^2/(2 a1)", "lhs": "t_plus", "rhs": "a_plus**2/(2*a1)"},
+    {"name": "cosmic time on the pre-Bang branch, t = int_0^{-tau} a dsigma = a^2/(2 a1) for odd linear a", "lhs": "t_minus", "rhs": "a_minus**2/(2*a1)"}
+  ],
+  "derivations": [
+    {"claim": ["t_plus", "a1*tau**2/2"], "eliminate": ["a_plus"]},
+    {"claim": ["t_minus", "t_plus"], "eliminate": ["t_minus", "t_plus", "a_minus", "a_plus"]},
+    {"claim": ["a_minus", "-a_plus"], "eliminate": ["a_minus", "a_plus"]}
+  ],
+  "prediction": {
+    "expr": "m_chi",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Prediction is the BFT dark-matter right-handed-neutrino mass 4.8e8 GeV (range 4.0e8-5.6e8 GeV allows for O(1) coefficient uncertainty), taken from Boyle, Finn & Turok, PRL 121, 251301 (2018), arXiv:1803.08928. It is NOT derived by the Lean Result, which only proves a is odd and that cosmic time is even. Standard range: particle dark matter allowed from ~1e-22 eV (fuzzy DM; Hu, Barkana & Gruzinov, PRL 85, 1158 (2000)) up to the Planck mass 2.18e-8 kg (non-thermal superheavy DM; Chung, Kolb & Riotto, PRD 59, 023501 (1998); PDG 2024 Review 'Dark Matter'). The intervals overlap, so this gate should FAIL. Standard physics already allows a 4.8e8 GeV dark-matter particle, and the even-cosmic-time result has no observable that standard FLRW lacks for tau>0."
+  }
+}

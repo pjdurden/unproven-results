@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "V":     {"unit": "dimensionless", "range": [0.85, 1.0]},
+    "S_qm":  {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "S_ret": {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "qm_chsh_werner_state_optimal_angles", "lhs": "S_qm", "rhs": "2*sqrt(2)*V"},
+    {"name": "retrocausal_model_agrees_with_born_rule (World.agrees)", "lhs": "S_ret", "rhs": "S_qm"}
+  ],
+  "derivations": [
+    {"claim": ["S_ret", "2*sqrt(2)*V"], "eliminate": ["S_qm"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Standard QM bound on the CHSH value S: B. S. Cirel'son (Tsirelson), Lett. Math. Phys. 4, 93 (1980), |S| <= 2*sqrt(2). The visibility range V in [0.85, 1.0] covers real experiments, e.g. Hensen et al., Nature 526, 682 (2015), which measured S = 2.42 +/- 0.20. Caveat: the hypothesis requires agreement with the Born rule (field 'agrees' in World), so the retrocausal CHSH prediction is the same as the quantum one. The prediction interval [2.404, 2.828] lies inside standard_range, so this gate is expected to FAIL. That matches the stated status 'currently untestable' (Price 2010, arXiv:1002.0906). The Lean Result (a rational-interval witness for the hidden-state law) is about unobservable hidden-state probabilities, so it gives no observable number that differs from standard physics."
+  }
+}

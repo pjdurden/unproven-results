@@ -1,0 +1,4 @@
+prediction interval: [6.8237e-140, 1.37851e-137] meter**4
+FAIL algebra: derivation 1 does not follow: V_min = k*hbar**2*G**2/c**6
+FAIL prediction [6.8237e-140, 1.37851e-137] overlaps standard physics [0, 1e+106]: not testable against it
+PHYS GATE FAILED

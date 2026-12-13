@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "Gaa":    {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gbb":    {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Gab_re": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Gab_im": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "hypothesis (ii): complex 2x2 Gram rank <= 1, real part of det = 0, using Hermiticity G(b,a) = conj G(a,b) and real diagonal from PSD",
+      "lhs": "Gaa*Gbb - Gab_re**2 - Gab_im**2",
+      "rhs": "0"
+    },
+    {
+      "name": "hypothesis (iii): real (realified) 2x2 Gram rank <= 1, det = 0",
+      "lhs": "Gaa*Gbb - Gab_re**2",
+      "rhs": "0"
+    }
+  ],
+  "derivations": [
+    {"claim": ["Gab_im", "0"], "eliminate": ["Gab_im", "Gbb"]},
+    {"claim": ["(Gab_re**2 + Gab_im**2)/(Gaa*Gbb)", "1"], "eliminate": ["Gab_im", "Gbb"]}
+  ],
+  "prediction": {
+    "expr": "Gab_im/sqrt(Gaa*Gbb)",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, 1.0],
+    "source": "Cauchy-Schwarz bound on the normalized imaginary overlap Im<a|b>/(||a|| ||b||) for any complex Hilbert-space inner product (Nielsen & Chuang, Quantum Computation and Quantum Information, CUP 2010, Sec. 2.1.4). Perturbatively (QFT on the closed-universe background) the overlaps of distinct preparations can take any value in this range, and the 'notAlways' world gives exactly -1 (Harlow, Usatyuk, Zhao, arXiv:2501.02359). HONESTY NOTE: there are no SI constants here. The result concerns nonperturbative overlaps of closed-universe states, which no observer inside the universe can measure, so the predicted interval [0,0] lies inside standard_range. This spec should FAIL the disjointness gate, which matches the hypothesis's stated status: currently untestable."
+  }
+}

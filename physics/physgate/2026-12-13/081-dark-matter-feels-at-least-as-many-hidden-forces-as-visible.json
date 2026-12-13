@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":  {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "me":    {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "mp":    {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "me_m":  {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "e_m":   {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "mp_m":  {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "a_m":   {"unit": "meter", "range": [5.2917721e-11, 5.2917722e-11]},
+    "mH_m":  {"unit": "kilogram", "range": [1.673532e-27, 1.673534e-27]},
+    "k":     {"unit": "dimensionless", "range": [1.0, 50.0]},
+    "sigma": {"unit": "meter**2", "range": [8.79e-21, 4.40e-19]}
+  },
+  "equations": [
+    {"name": "mirror_symmetry_electron_mass (hypothesis: twin has equal mass)", "lhs": "me_m", "rhs": "me"},
+    {"name": "mirror_symmetry_charge (hypothesis: twin carries same charge under mirror force)", "lhs": "e_m", "rhs": "e"},
+    {"name": "mirror_symmetry_proton_mass (hypothesis: twin has equal mass)", "lhs": "mp_m", "rhs": "mp"},
+    {"name": "mirror_bohr_radius (Bohr model applied to mirror hydrogen bound by mirror electromagnetism)", "lhs": "a_m", "rhs": "4*pi*eps0*hbar**2/(me_m*e_m**2)"},
+    {"name": "mirror_hydrogen_mass (binding energy neglected, ~1e-8 relative)", "lhs": "mH_m", "rhs": "mp_m + me_m"},
+    {"name": "mirror_H_H_elastic_cross_section (atomic-size cross section, k = dimensionless factor for low-energy H-H scattering, of order 1-50)", "lhs": "sigma", "rhs": "k*pi*a_m**2"}
+  ],
+  "derivations": [
+    {"claim": ["a_m", "4*pi*eps0*hbar**2/(me*e**2)"], "eliminate": ["me_m", "e_m"]},
+    {"claim": ["mH_m", "mp + me"], "eliminate": ["mp_m", "me_m"]},
+    {"claim": ["sigma/mH_m", "k*pi*(4*pi*eps0*hbar**2/(me*e**2))**2/(mp + me)"], "eliminate": ["sigma", "a_m", "mH_m", "me_m", "e_m", "mp_m"]}
+  ],
+  "prediction": {
+    "expr": "k*pi*(4*pi*eps0*hbar**2/(me*e**2))**2/(mp + me)",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0.0, 0.125],
+    "source": "Collisionless cold dark matter (hypothesis false) predicts sigma/m ≈ 0. The observational upper bound sigma/m < 1.25 cm^2/g = 0.125 m^2/kg comes from the Bullet Cluster 1E 0657-56: Randall, Markevitch, Clowe, Gonzalez & Bradac, ApJ 679, 1173 (2008), arXiv:0704.0261. CODATA 2022 constants: Mohr et al., NIST SP 961 / Rev. Mod. Phys. (2025)."
+  }
+}

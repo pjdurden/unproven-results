@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "tau_n":      {"unit": "second",        "range": [877.3, 878.2]},
+    "Br":         {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot":  {"unit": "1/second",      "range": [1.1386e-3, 1.1399e-3]},
+    "Gamma_dark": {"unit": "1/second",      "range": [5.69e-6, 1.711e-5]},
+    "Gamma_p":    {"unit": "1/second",      "range": [1.1215e-3, 1.1343e-3]},
+    "tau_beam":   {"unit": "second",        "range": [881.7, 891.6]}
+  },
+  "equations": [
+    {"name": "bottle lifetime counts all surviving neutrons (total rate)", "lhs": "Gamma_tot", "rhs": "1/tau_n"},
+    {"name": "hypothesis: dark branching fraction about 1 percent", "lhs": "Br", "rhs": "Gamma_dark/Gamma_tot"},
+    {"name": "proton-emitting rate is the total minus the dark (proton-free) rate", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam lifetime counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_dark", "Br/tau_n"], "eliminate": ["Gamma_dark", "Gamma_tot"]},
+    {"claim": ["tau_beam - tau_n", "tau_n*Br/(1 - Br)"], "eliminate": ["tau_beam", "Gamma_p", "Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "Br/tau_n",
+    "unit": "1/second",
+    "standard_range": [0.0, 1e-160],
+    "source": "Result: the rate of free-neutron decays whose visible (Standard Model) baryon number is <= 0 is at least Gamma_dark = Br/tau_n. If the hypothesis is false, the Standard Model conserves baryon number to all orders in perturbation theory. The only B-violating process is electroweak instanton tunnelling, whose amplitude is suppressed by exp(-8 pi^2/g^2) and whose rate is suppressed by exp(-16 pi^2/g^2) ~ 1e-170 ('t Hooft, Phys. Rev. Lett. 37, 8 (1976), 'Symmetry Breaking through Bell-Jackiw Anomalies'). Every SM neutron channel keeps a proton or a hydrogen atom in the final state: n -> p e nu, n -> p e nu gamma, and bound-state n -> H nu with BR ~ 4e-6 (Faber et al., Phys. Rev. C 80, 055502 (2009)). So the visible baryon-loss rate is effectively 0, and the upper limit used here is far looser than the instanton suppression requires. tau_n range is the UCN bottle value 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s, from Gonzalez et al. (UCNtau), Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375. The Br range comes from the hypothesis rounded to the nearest percent, Fornal & Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

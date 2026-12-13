@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.98e29, 1.99e29]},
+    "R":     {"unit": "meter", "range": [4.0e3, 5.0e3]},
+    "rho":   {"unit": "kilogram/meter**3", "range": [3.9e17, 6.6e17]},
+    "B":     {"unit": "kilogram/(meter*second**2)", "range": [9.2e33, 1.48e34]},
+    "Bq":    {"unit": "kilogram*meter**2/second**2", "range": [2.32e-11, 2.62e-11]},
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {
+      "name": "MIT bag constant written as an energy scale: B = (B^(1/4))^4/(hbar c)^3. Bodmer-Witten stability window B^(1/4) of about 145-163 MeV (Farhi & Jaffe 1984)",
+      "lhs": "B",
+      "rhs": "Bq**4/(hbar**3*c**3)"
+    },
+    {
+      "name": "Self-bound strange quark matter at zero pressure (stellar surface, low-mass star): energy density = 4B",
+      "lhs": "rho*c**2",
+      "rhs": "4*B"
+    },
+    {
+      "name": "Low-mass strange star is close to uniform density (self-bound, GM/(R c^2) ~ 0.03)",
+      "lhs": "M",
+      "rhs": "4*pi*R**3*rho/3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["M*c**2", "16*pi*R**3*B/3"],
+      "eliminate": ["rho"]
+    },
+    {
+      "claim": ["M", "16*pi*Bq**4*R**3/(3*hbar**3*c**5)"],
+      "eliminate": ["rho", "B"]
+    }
+  ],
+  "prediction": {
+    "expr": "(3*M*hbar**3*c**5/(16*pi*Bq**4))**(1/3)",
+    "unit": "meter",
+    "standard_range": [1.0e4, 1.0e8],
+    "source": "Standard physics (no absolutely stable strange matter): a 0.1 solar-mass compact object is either a gravitationally bound neutron star just above the minimum mass M_min ~ 0.087-0.094 Msun, with radius tens to about 260 km (Haensel, Zdunik & Douchin, A&A 385, 301 (2002), arXiv:astro-ph/0201319; Haensel, Potekhin & Yakovlev, 'Neutron Stars 1: Equation of State and Structure', Springer 2007, ch. 6), or a low-mass helium white dwarf with R ~ 0.02-0.1 Rsun (~1e7-7e7 m; Althaus et al., A&A 557, A19 (2013)). Self-bound radius window from bag-model stability bounds: Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984); Alcock, Farhi & Olinto, ApJ 310, 261 (1986)."
+  }
+}

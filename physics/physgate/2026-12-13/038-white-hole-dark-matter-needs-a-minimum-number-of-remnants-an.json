@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "m_P":    {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "t_P":    {"unit": "second", "range": [5.39118e-44, 5.39131e-44]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.18e-27, 2.33e-27]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "k":      {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "m_rem":  {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "rho_rem":{"unit": "kilogram/meter**3", "range": [2.18e-29, 2.33e-27]},
+    "n_rem":  {"unit": "1/meter**3", "range": [1.0e-22, 1.08e-19]},
+    "r0":     {"unit": "dimensionless", "range": [1.0e6, 7.95e18]},
+    "m0":     {"unit": "kilogram", "range": [2.17641e-2, 1.731e11]},
+    "t_evap": {"unit": "second", "range": [8.67e-22, 4.36e17]}
+  },
+  "equations": [
+    {"name": "Hawking evaporation time (standard law, as in the Lean World)", "lhs": "t_evap", "rhs": "5120*pi*t_P*(m0/m_P)**3"},
+    {"name": "macroscopic initial mass, m0 = r0 m_P with r0 >= 1e6", "lhs": "m0", "rhs": "r0*m_P"},
+    {"name": "hypothesis: remnant mass is Planck-scale, m_P <= m_rem <= 10 m_P", "lhs": "m_rem", "rhs": "k*m_P"},
+    {"name": "remnant mass density = number density x remnant mass", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "hypothesis: remnants are a fraction f >= 1% of observed dark matter", "lhs": "rho_rem", "rhs": "f*rho_DM"}
+  ],
+  "derivations": [
+    {"claim": ["t_evap", "5120*pi*t_P*r0**3"], "eliminate": ["m0"]},
+    {"claim": ["n_rem", "f*rho_DM/(k*m_P)"], "eliminate": ["rho_rem", "m_rem"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM/(k*m_P)",
+    "unit": "1/meter**3",
+    "standard_range": [1.0e-60, 1.4e31],
+    "source": "Standard physics (no white-hole remnants) only says n_DM = rho_DM/m_DM, where m_DM is the mass of whatever makes up dark matter. That mass is allowed to lie anywhere from about 1e-22 eV (1.8e-58 kg, the fuzzy/ultralight DM lower limit: Hui, Ostriker, Tremaine & Witten, Phys. Rev. D 95, 043541 (2017), arXiv:1610.08297) up to about 1e3 solar masses (2e33 kg, the primordial-black-hole and MACHO upper range: Carr & Kuhnel, Annu. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838). rho_DM comes from Planck 2018 (Omega_c h^2 = 0.1200 +/- 0.0012, A&A 641, A6, arXiv:1807.06209) and rho_crit/h^2 = 1.87834e-26 kg/m^3. Planck units are CODATA 2018. This range contains Planck-mass and WIMPzilla-type candidates, so it overlaps the predicted interval [~1.0e-22, ~1.07e-19] m^-3. The gate should honestly FAIL: the remnant number density cannot be told apart from standard dark matter by its number density alone, which matches the source's 'currently untestable' status."
+  }
+}

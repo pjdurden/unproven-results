@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "rhoDM":   {"unit": "kilogram/meter**3", "range": [2.23e-27, 2.28e-27]},
+    "f":       {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "mP":      {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "tP":      {"unit": "second", "range": [5.39110e-44, 5.39130e-44]},
+    "m_rem":   {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "m0":      {"unit": "kilogram", "range": [2.17641e-2, 1.73e11]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.23e-29, 2.28e-27]},
+    "N":       {"unit": "1/meter**3", "range": [1.02e-22, 1.05e-19]},
+    "rho_rad": {"unit": "kilogram/meter**3", "range": [2.2e-24, 1.9e-8]},
+    "t_evap":  {"unit": "second", "range": [8.67e-22, 4.36e17]}
+  },
+  "equations": [
+    {"name": "remnant share of dark matter (hypothesis: f >= 0.01)", "lhs": "rho_rem", "rhs": "f*rhoDM"},
+    {"name": "remnant number density today (one remnant per evaporated hole)", "lhs": "N", "rhs": "rho_rem/m_rem"},
+    {"name": "mass radiated by remnant progenitors, weighted by today's number density", "lhs": "rho_rad", "rhs": "N*(m0 - m_rem)"},
+    {"name": "Hawking evaporation time (standard law)", "lhs": "t_evap", "rhs": "5120*pi*tP*(m0/mP)**3"}
+  ],
+  "derivations": [
+    {"claim": ["rho_rad", "f*rhoDM*(m0 - m_rem)/m_rem"], "eliminate": ["N", "rho_rem"]},
+    {"claim": ["rho_rad*m_rem", "f*rhoDM*(m0 - m_rem)"], "eliminate": ["N", "rho_rem"]}
+  ],
+  "prediction": {
+    "expr": "f*rhoDM*(m0 - m_rem)/m_rem",
+    "unit": "kilogram/meter**3",
+    "standard_range": [0.0, 1.0e-2],
+    "source": "Quantity: comoving mass-equivalent of Hawking radiation from primordial black holes that have already evaporated (initial mass times today's number density). Without the hypothesis (no remnants), standard physics needs no PBHs at all, so 0 is allowed. Holes lighter than about 1e6 kg (1e9 g) evaporate before BBN and are essentially unconstrained up to early PBH domination (beta' ~ 1). For m0 ~ 1e-2 kg, Omega_PBH ~ (beta'/1.15e-8)(M/M_sun)^(-1/2), which gives about 1e24, i.e. roughly 1e-2 kg/m^3 with rho_crit = 8.53e-27 kg/m^3. References: Carr, Kohri, Sendouda & Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297, Sec. II and Figs. 8-9. rhoDM uses Omega_c h^2 = 0.120 +/- 0.001 and rho_crit/h^2 = 1.87834e-26 kg/m^3 (Planck 2018 VI, A&A 641, A6, arXiv:1807.06209; PDG 2024). The upper limit on m0 (1.73e11 kg) comes from requiring t_evap < t_Univ = 4.35e17 s. HONEST NOTE: the predicted interval [about 2.2e-24, 1.9e-8] kg/m^3 lies inside the standard range, so the gate should FAIL. The '>= 999 rho_DM radiated' result is a bookkeeping consequence, and standard early-universe cosmology cannot tell it apart, because radiation from early evaporation redshifts into the ordinary thermal bath. This agrees with the source's own status: 'currently untestable'."
+  }
+}

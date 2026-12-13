@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "PB1":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PB_a":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "PB_a2": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "L":     {"unit": "meter", "range": [1275.0, 1285.0]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "t_min": {"unit": "second", "range": [4.0e-6, 4.5e-6]}
+  },
+  "equations": [
+    {"name": "marginalB_setting_a: sum_x born(rho, effA a x, F) = born(rho, sum_x effA a x, F) = born(rho, 1, F) (born_sum_left + effA_sum)", "lhs": "PB_a", "rhs": "PB1"},
+    {"name": "marginalB_setting_a_prime: same steps for setting a'", "lhs": "PB_a2", "rhs": "PB1"},
+    {"name": "earliest_arrival_at_B_of_A's_setting_choice: retrocausal hidden-state dependence opens no channel, so the only route is a luminal signal across the wing separation", "lhs": "t_min", "rhs": "L/c"}
+  ],
+  "derivations": [
+    {"claim": ["PB_a2 - PB_a", "0"], "eliminate": ["PB_a", "PB_a2"]},
+    {"claim": ["t_min", "L/c"], "eliminate": ["t_min"]}
+  ],
+  "prediction": {
+    "expr": "L/c",
+    "unit": "second",
+    "standard_range": [4.25e-6, 4.29e-6],
+    "source": "Standard physics: no-signalling theorem (Ghirardi, Rimini, Weber, Lett. Nuovo Cimento 27, 293 (1980)) means wing B can only learn A's setting by a signal at speed <= c. Wing separation L = 1280 m from the loophole-free Bell test of Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949, so L/c is about 4.27 microseconds. c is exact (SI 2019). The retrocausal Result (Price, arXiv:1002.0906) gives the same far-wing marginals and the same L/c bound. This is because the model was built to reproduce quantum statistics. The predicted interval overlaps standard_range, so the gate is expected to FAIL. That is the honest outcome: the hypothesis has no distinguishing prediction."
+  }
+}

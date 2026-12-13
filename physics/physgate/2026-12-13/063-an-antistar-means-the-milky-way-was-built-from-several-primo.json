@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [1.0e20, 1.0e29]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0e6, 1.0e14]},
+    "f":    {"unit": "dimensionless", "range": [0.2, 0.6]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":    {"unit": "kilogram", "range": [1.0e30, 4.0e30]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.6e-22, 2.4e-19]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]}
+  },
+  "equations": [
+    {"name": "Bondi-Hoyle-Lyttleton accretion of ordinary ISM gas (density rho, relative speed v) onto a star of mass M", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"},
+    {"name": "annihilation law from the Lean World: accreted matter plus an equal mass of antimatter, fraction f released as gamma rays", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"], "eliminate": ["L", "Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1.0e17],
+    "source": "Standard physics (no antistars): a main-sequence star accreting ordinary ISM has no annihilation and therefore no steady annihilation gamma luminosity; its only steady gamma emission comes from cosmic-ray interactions. For the quiescent Sun, Fermi-LAT measures L(>100 MeV) of about 1e10-1e11 W (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093), and no ordinary main-sequence star other than the Sun is a detected steady Fermi source. The 1e17 W upper bound is set far above this as a generous margin. The antistar accretion-annihilation model and the f, rho and v ranges follow Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073)."
+  }
+}

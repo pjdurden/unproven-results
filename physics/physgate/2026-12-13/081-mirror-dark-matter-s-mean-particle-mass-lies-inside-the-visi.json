@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "m_a":    {"unit": "kilogram", "range": [0.0, 8.03e-37]},
+    "m_b":    {"unit": "kilogram", "range": [3.0711e-25, 3.0816e-25]},
+    "t":      {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "M_T":    {"unit": "kilogram", "range": [0.0, 3.0816e-25]},
+    "M_X":    {"unit": "kilogram", "range": [0.0, 2.176434e-8]},
+    "M_dm":   {"unit": "kilogram", "range": [0.0, 3.0816e-25]},
+    "rho_DM": {"unit": "1/meter**3", "range": [2.0e5, 7.0e5]},
+    "n_T":    {"unit": "1/meter**3", "range": [2.0e5, 7.0e5]},
+    "n_X":    {"unit": "1/meter**3", "range": [0.0, 7.0e5]},
+    "K":      {"unit": "kilogram/meter**3", "range": [0.0, 2.16e-19]}
+  },
+  "equations": [
+    {"name": "dm_def: dark density is the sum of twin (T) and non-twin (X) dark abundances", "lhs": "rho_DM", "rhs": "n_T + n_X"},
+    {"name": "hypothesis: twin abundance is the whole dark-matter density", "lhs": "n_T", "rhs": "rho_DM"},
+    {"name": "darkMassMoment: abundance-weighted dark mass sum", "lhs": "K", "rhs": "n_T*M_T + n_X*M_X"},
+    {"name": "mean dark-matter particle mass", "lhs": "M_dm", "rhs": "K/rho_DM"},
+    {"name": "hypothesis: twins have visible masses, so their weighted mean lies between the lightest (m_a) and heaviest (m_b) visible masses", "lhs": "M_T", "rhs": "(1 - t)*m_a + t*m_b"}
+  ],
+  "derivations": [
+    {"claim": ["n_X", "0"], "eliminate": ["n_X", "n_T"]},
+    {"claim": ["M_dm", "M_T"], "eliminate": ["M_dm", "K", "n_X", "n_T"]},
+    {"claim": ["M_dm", "(1 - t)*m_a + t*m_b"], "eliminate": ["M_dm", "K", "n_X", "n_T", "M_T"]}
+  ],
+  "prediction": {
+    "expr": "(1 - t)*m_a + t*m_b",
+    "unit": "kilogram",
+    "standard_range": [1.78266192e-58, 2.176434e-8],
+    "source": "Standard physics allows dark-matter particle masses from about 1e-22 eV (fuzzy/ultralight bosonic DM: Hui, Ostriker, Tremaine & Witten, Phys. Rev. D 95, 043541 (2017), arXiv:1610.08297) up to about the Planck mass (2.176434e-8 kg, CODATA 2018) for elementary particles. See PDG Review of Particle Physics, 'Dark Matter' review (Baudis & Profumo), Phys. Rev. D 110, 030001 (2024). Visible-mass bounds: lightest neutrino mass is between 0 and 0.45 eV (KATRIN, Science 388, 180 (2025), arXiv:2406.13516). Top-quark mass is 172.57 +/- 0.29 GeV (PDG 2024). 1 eV/c^2 = 1.78266192e-36 kg. The predicted interval [0, ~3.08e-25 kg] lies inside the standard range, so the two ranges are NOT disjoint. The result only narrows the allowed range; it does not predict a value that standard physics forbids, so this gate should fail."
+  }
+}

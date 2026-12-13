@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV_J": {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "m":    {"unit": "kilogram", "range": [1.7826e-58, 1.7827e-56]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [120.0, 1.21e6]}
+  },
+  "equations": [
+    {"name": "particle rest mass from mc^2 in eV (hypothesis: 1e-22 to 1e-20 eV boson)", "lhs": "m", "rhs": "m_eV*eV_J/c**2"},
+    {"name": "non-relativistic de Broglie wavelength (hypothesis: 0.1 to 10 kpc)", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV_J*lam)"], "eliminate": ["m", "v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV_J*lam)",
+    "unit": "meter/second",
+    "standard_range": [2.0e3, 1.5e6],
+    "source": "Without the hypothesis, dark-matter speeds in halos come from virial equilibrium in the halo potential and do not depend on the particle's nature. Ultra-faint dwarf galaxies have velocity dispersions of about 2-3 km/s (Simon 2019, ARA&A 57, 375, arXiv:1901.05465), and massive galaxy clusters reach about 1000-1500 km/s (Evrard et al. 2008, ApJ 672, 122, arXiv:astro-ph/0702241). This range overlaps the predicted interval of about 120 m/s to 1.2e6 m/s, so the honest gate result is FAIL. The speed bound restates the kpc wavelength assumption and does not tell the hypothesis apart from standard physics."
+  }
+}

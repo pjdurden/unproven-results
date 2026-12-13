@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "e":  {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q":  {"unit": "coulomb", "range": [-1.602176634e-19, -1.602176634e-19]},
+    "q1": {"unit": "coulomb", "range": [-1.602176634e-19, 0.0]},
+    "q2": {"unit": "coulomb", "range": [-1.602176634e-19, 0.0]},
+    "f":  {"unit": "dimensionless", "range": [0.0, 0.5]}
+  },
+  "equations": [
+    {"name": "electron_charge (observed charge of the electron, exact in SI since 2019)", "lhs": "Q", "rhs": "-e"},
+    {"name": "charge_add (hypothesis: the electron is a bound state of >= 2 constituents, here split into q1 and the rest q2, and charge adds up)", "lhs": "Q", "rhs": "q1 + q2"},
+    {"name": "same_sign_split (branch (a) of Result, with no opposite-sign constituents: q1 is the constituent with the smaller magnitude and carries the fraction f of Q, so 0 <= f <= 1/2 by labelling)", "lhs": "q1", "rhs": "f*Q"}
+  ],
+  "derivations": [
+    {"claim": ["q2", "-(1 - f)*e"], "eliminate": ["Q", "q1", "q2"]},
+    {"claim": ["-q1", "f*e"], "eliminate": ["Q", "q1", "q2"]}
+  ],
+  "prediction": {
+    "expr": "f*e",
+    "unit": "coulomb",
+    "standard_range": [1.602176634e-19, 1.602176634e-19],
+    "source": "Predicted quantity: the magnitude of the smallest-charge constituent of the electron. With the hypothesis false (Standard Model), the electron is a single pointlike basic field. Its only constituent is the electron itself, which carries |q| = e = 1.602176634e-19 C exactly: SI Brochure, 9th ed. (BIPM 2019), and CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). Experiments see no substructure: PDG Review of Particle Physics (Navas et al., Phys. Rev. D 110, 030001 (2024)), 'Searches for Quark and Lepton Compositeness', puts contact-interaction scales above roughly 10 TeV. Caveat: this spec covers only branch (a) of Result, the case with no opposite-sign constituents, where some constituent must carry |q| <= e/2. Branch (b), where constituents of opposite sign partly cancel, puts no bound on any one constituent's charge and is not tested here. The prediction is also a bound that follows from charge additivity, not a measured number. Separating it from the standard value shows that the hypothesis is logically different from the Standard Model. It does not show that an experiment could tell them apart."
+  }
+}

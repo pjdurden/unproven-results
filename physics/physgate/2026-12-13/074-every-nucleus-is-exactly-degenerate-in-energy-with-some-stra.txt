@@ -1,0 +1,4 @@
+prediction interval: [1.49068e-10, 1.49068e-10] joule
+FAIL algebra: derivation 2 does not follow: ye = yu - 1
+FAIL prediction [1.49068e-10, 1.49068e-10] overlaps standard physics [1.49068e-10, 1.9e-10]: not testable against it
+PHYS GATE FAILED

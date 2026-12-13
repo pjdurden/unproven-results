@@ -1,0 +1,5 @@
+prediction interval: [0.000161618, 0.0161633] meter
+FAIL algebra: derivation 1 does not follow: R2 = N*hbar*c/E_P
+FAIL algebra: derivation 2 does not follow: R1 = N*sqrt(N)*hbar*c/E_P
+FAIL algebra: derivation 3 does not follow: R2 = N*sqrt(hbar*G/c**3)
+PHYS GATE FAILED

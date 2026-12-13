@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "m_p":      {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "m_pmirror": {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "m_DM":     {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]}
+  },
+  "equations": [
+    {"name": "twin_equal_mass (hypothesis: mass(sigma p) = mass(p) for the proton)", "lhs": "m_pmirror", "rhs": "m_p"},
+    {"name": "dark_matter_is_mirror_baryons (hypothesis: mirror abundance is all of the DM; per-particle mass dominated by mirror nucleons)", "lhs": "m_DM", "rhs": "m_pmirror"}
+  ],
+  "derivations": [
+    {"claim": ["m_DM", "m_p"], "eliminate": ["m_pmirror"]}
+  ],
+  "prediction": {
+    "expr": "m_p",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 1.99e32],
+    "source": "Particle Data Group, R.L. Workman et al. / S. Navas et al., Review of Particle Physics, 'Dark Matter' review (L. Baudis & S. Profumo), Phys. Rev. D 110, 030001 (2024): viable dark matter particle/object masses span roughly 1e-22 eV (fuzzy/ultralight DM, 1.78e-58 kg) up to ~100 solar masses (compact objects/primordial black holes, 1.99e32 kg). m_p from CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)): 1.67262192595(52)e-27 kg. NOTE: the predicted DM constituent mass (~proton mass) lies INSIDE the standard allowed range, so this gate is expected to FAIL; the Result (dark masses copy visible masses, zero visible charge) is not, by itself, a number that standard physics forbids."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "kilogram*meter**2/second**2", "range": [1.12e-6, 1.96e9]},
+    "r": {"unit": "meter", "range": [1.6e-35, 2.9e-20]}
+  },
+  "equations": [
+    {"name": "compositeness radius: a bound state of preons with binding/contact scale Lambda has spatial extent r ~ hbar*c/Lambda (Lean field `radius` ≈ 1/Λ, nonzero iff composite). Lambda range: lower end 7 TeV = 1.12e-6 J (LHC dimuon contact-interaction bound quoted in the hypothesis status); upper end Planck energy 1.96e9 J (the hypothesis does not fix Lambda)", "lhs": "r", "rhs": "hbar*c/Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["r*Lambda/(hbar*c)", "1"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024), review 'Searches for Quark and Lepton Compositeness': in the Standard Model quarks and leptons are elementary pointlike fields (radius exactly 0, no contact interaction, Lambda -> infinity). Caveat: the predicted interval (~1.6e-35 m to ~2.8e-20 m) is disjoint from 0 only because the hypothesis requires nonzero size. Its upper end is already below direct sensitivity, since LHC contact-interaction limits now exceed 7 TeV. So the prediction is nonzero in principle but unfalsifiable over most of its range."
+  }
+}

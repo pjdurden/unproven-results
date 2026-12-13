@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_sun":   {"unit": "kilogram", "range": [1.9884e30, 1.9885e30]},
+    "M_earth": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":       {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R_s":     {"unit": "meter", "range": [4.43e-3, 1.78e-1]},
+    "r":       {"unit": "meter", "range": [4.5e12, 1.5e14]},
+    "v":       {"unit": "meter/second", "range": [1.0, 5.0e3]},
+    "a":       {"unit": "meter/second**2", "range": [-1.0e-2, 1.0e-2]},
+    "P":       {"unit": "meter/second**2", "range": [-1.0e-9, 1.0e-9]},
+    "E":       {"unit": "meter**2/second**2", "range": [-1.5e7, 1.0e7]},
+    "Edot":    {"unit": "meter**2/second**3", "range": [-5.0e-6, 5.0e-6]},
+    "E0":      {"unit": "meter**2/second**2", "range": [1.0e-3, 1.0e7]},
+    "E1":      {"unit": "meter**2/second**2", "range": [-1.5e7, -4.0e5]},
+    "t0":      {"unit": "second", "range": [0, 1.43e17]},
+    "t1":      {"unit": "second", "range": [1.0e9, 1.44e17]},
+    "W":       {"unit": "meter**2/second**3", "range": [-2.5e-2, -1.0e-15]}
+  },
+  "equations": [
+    {"name": "two_body_energy (radial reduction of energy(G(M_sun+m)), x, v)",
+     "lhs": "E", "rhs": "v**2/2 - G*(M_sun + m)/r"},
+    {"name": "equation_of_motion: a = P - G(M_sun+m) x/|x|^3 (radial component, Setting.perturb)",
+     "lhs": "a", "rhs": "P - G*(M_sun + m)/r**2"},
+    {"name": "energy_rate: E' = <v,a> + mu <x,v>/|x|^3 (radial component)",
+     "lhs": "Edot", "rhs": "v*a + G*(M_sun + m)*v/r**2"},
+    {"name": "mean_value_theorem on [s, t_c]: <v(c),P(c)> = (E(t_c)-E(s))/(t_c-s)",
+     "lhs": "W", "rhs": "(E1 - E0)/(t1 - t0)"},
+    {"name": "IsBlackHole: radius bounded by the Schwarzschild radius",
+     "lhs": "R_s", "rhs": "2*G*m/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["Edot", "v*P"], "eliminate": ["a"]},
+    {"claim": ["W", "(E1 - E0)/(t1 - t0)"], "eliminate": []},
+    {"claim": ["R_s", "2*G*m/c**2"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*G*m/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 4.0e7],
+    "source": "Upper bound on the physical radius of the body shaping the outer orbits, from IsBlackHole with m in [0.5, 20] Earth masses (FewEarthMasses). If the hypothesis is false, a body of the same mass is an ordinary rocky, icy or gas-enveloped planet. Its radius then lies at roughly 0.6-5 Earth radii. Sources: Zeng, Sasselov & Jacobsen 2016, ApJ 819, 127 (mass-radius relations for 0.5-20 Earth-mass solid planets, pure iron to pure water); Linder & Mordasini 2016, A&A 589, A134 ('Evolution and magnitudes of candidate Planet Nine', radius about 2.9 Earth radii for 10 Earth masses, up to about 3.7 for 20 Earth masses with an H/He envelope); Batygin et al. 2019, Phys. Rep. 805, 1. The capture and energy-loss result (W < 0) holds for any captured body, so it cannot tell the two cases apart. It is checked here only as derivation algebra, and the size is the only number that differs."
+  }
+}

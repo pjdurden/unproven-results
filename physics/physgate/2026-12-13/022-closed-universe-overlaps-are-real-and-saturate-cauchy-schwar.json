@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "G_aa": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "G_bb": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Re_z": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Im_z": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "T":    {"unit": "dimensionless", "range": [1.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "transition_probability_definition: T = |<a|b>|^2 / (<a|a><b|b>) for two closed-universe preparations a, b (norms set to 1, sign of b chosen so Re<a|b> >= 0; the hypothesis allows a real rescaling of b)",
+      "lhs": "T",
+      "rhs": "(Re_z**2 + Im_z**2)/(G_aa*G_bb)"
+    },
+    {
+      "name": "complex_gram_det_zero: hypothesis clause (ii), complex Gram rank <= 1, so det = G_aa*G_bb - |z|^2 = 0 (Hermiticity: G_ba = conj G_ab)",
+      "lhs": "G_aa*G_bb",
+      "rhs": "Re_z**2 + Im_z**2"
+    },
+    {
+      "name": "real_gram_det_zero: hypothesis clause (iii), real Gram rank <= 1, so det = Re G_aa * Re G_bb - (Re z)^2 = 0",
+      "lhs": "G_aa*G_bb",
+      "rhs": "Re_z**2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["T", "1"], "eliminate": ["T", "G_aa"]},
+    {"claim": ["Im_z", "0"], "eliminate": ["G_aa", "Im_z"]}
+  ],
+  "prediction": {
+    "expr": "(Re_z**2 + Im_z**2)/(G_aa*G_bb)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e-3],
+    "source": "Standard physics here means semiclassical/perturbative quantum gravity, i.e. QFT on the closed-universe background. In that framework, preparations with different matter insertions are orthogonal (Kronecker inner product, as in the Lean World.pert = deltaK). Their normalized transition probability is 0, with nonperturbative wormhole corrections of order exp(-S) that are far below 1e-3 in any semiclassical regime. Refs: D. Marolf & H. Maxfield, 'Transcending the ensemble: baby universes, spacetime wormholes, and the order and disorder of black hole information', JHEP 08 (2020) 044, arXiv:2002.08950; D. Harlow, M. Usatyuk, Y. Zhao, 'Quantum mechanics and observers for gravity in a closed universe', arXiv:2501.02359. CAVEAT: the observable is dimensionless and uses no measured physical constants. The contrast is between the perturbative and nonperturbative inner products, and no experiment can test it at present. If 'hypothesis false' also covers a nonperturbative Hilbert space of dimension >= 2 with generic overlaps, the honest standard range widens to [0, 1] and is no longer disjoint from the prediction."
+  }
+}

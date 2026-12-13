@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "E_P":    {"unit": "joule", "range": [1.95599e9, 1.95617e9]},
+    "Lambda": {"unit": "joule", "range": [6.18e-8, 6.20e-7]},
+    "R1":     {"unit": "meter", "range": [5.0e11, 5.2e14]},
+    "R2":     {"unit": "meter", "range": [1.6e-4, 1.7e-2]}
+  },
+  "equations": [
+    {"name": "planck_energy (observed Planck energy from G, hbar, c)", "lhs": "E_P", "rhs": "sqrt(hbar*c**5/G)"},
+    {"name": "species_bound (Dvali: Lambda^2 N = M_P^2, positive root)", "lhs": "Lambda*sqrt(N)", "rhs": "E_P"},
+    {"name": "kk_one_dim (one flat extra dimension: R1*Lambda/(hbar*c) = N)", "lhs": "R1*Lambda", "rhs": "N*hbar*c"},
+    {"name": "kk_two_dim (two flat extra dimensions: (R2*Lambda/(hbar*c))^2 = N, positive root)", "lhs": "R2*Lambda", "rhs": "sqrt(N)*hbar*c"}
+  ],
+  "derivations": [
+    {"claim": ["R2", "N*hbar*c/E_P"], "eliminate": ["Lambda"]},
+    {"claim": ["R1", "N*sqrt(N)*hbar*c/E_P"], "eliminate": ["Lambda"]},
+    {"claim": ["R2", "N*sqrt(hbar*G/c**3)"], "eliminate": ["Lambda", "E_P"]}
+  ],
+  "prediction": {
+    "expr": "N*hbar*c/E_P",
+    "unit": "meter",
+    "standard_range": [0, 3.86e-5],
+    "source": "Lee, Adelberger, Cook, Fleischer, Heckel, 'New Test of the Gravitational 1/r^2 Law at Separations down to 52 um', Phys. Rev. Lett. 124, 101101 (2020), arXiv:2002.11761: torsion-balance test finds no deviation from Newtonian gravity; for two equal-size large extra dimensions the radius must be R <= 38.6 um (95% CL). Planck energy and constants from CODATA 2018 (physics.nist.gov/constants)."
+  }
+}

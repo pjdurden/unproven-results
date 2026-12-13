@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e5, 1e9]},
+    "dt":   {"unit": "second", "range": [1.0, 3.156e7]},
+    "dm":   {"unit": "kilogram", "range": [1e5, 3.156e16]},
+    "E":    {"unit": "joule", "range": [1.797e22, 5.673e33]},
+    "L":    {"unit": "watt", "range": [5.392e21, 1.079e26]}
+  },
+  "equations": [
+    {"name": "accreted ordinary mass over interval dt (accretion floor Mdot, Bondi-Hoyle rate for ~1 Msun in warm ISM, n~0.1-10 cm^-3, v~10-100 km/s)", "lhs": "dm", "rhs": "Mdot*dt"},
+    {"name": "annihilation of accreted matter with an equal mass of antimatter at the antistar surface", "lhs": "E", "rhs": "2*dm*c**2"},
+    {"name": "gamma-ray luminosity is fraction f of annihilation power (f ~ 1/3-1/2 from pi0 decay share in p-pbar annihilation)", "lhs": "L", "rhs": "f*E/dt"}
+  ],
+  "derivations": [
+    {"claim": ["L", "2*f*Mdot*c**2"], "eliminate": ["E", "dm"]}
+  ],
+  "prediction": {
+    "expr": "2*f*Mdot*c**2",
+    "unit": "watt",
+    "standard_range": [0.0, 0.0],
+    "source": "If the hypothesis is false, there are no antistars, so no star in the Milky Way has a surface where matter annihilates. The stellar-surface annihilation gamma luminosity is therefore exactly 0, by baryon-number conservation in the model's annihilation law. Observations agree that no antimatter domains exist on galactic-to-cluster scales: Canetti, Drewes & Shaposhnikov, 'Matter and Antimatter in the Universe', New J. Phys. 14 (2012) 095012, arXiv:1204.4186; Cohen, De Rujula & Glashow, ApJ 495 (1998) 539, arXiv:astro-ph/9707087. The diffuse 511 keV positron-annihilation line (~1e30 W; Siegert et al., A&A 586 (2016) A84) does not count: it comes from interstellar positrons, not from annihilation on stellar surfaces."
+  }
+}

@@ -1,0 +1,5 @@
+FAIL algebra: derivation 1 does not follow: Y = C*45/(2*pi**2*g)*(m*c**2/(k_B*T))**3
+FAIL algebra: derivation 2 does not follow: (k_B*T)**4 = 45*m**2*c**9*hbar/(4*pi**3*G*g)
+FAIL algebra: derivation 3 does not follow: rho_DM = 45*C*s_0*c**6*m**(5/2)/(2*pi**2*g)*(4*pi**3*G*g/(45*c**9*hbar))**(3/4)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

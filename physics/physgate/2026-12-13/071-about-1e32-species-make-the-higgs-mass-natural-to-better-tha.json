@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "N":      {"unit": "dimensionless", "range": [1e31, 1e33]},
+    "M_P":    {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "m_H":    {"unit": "kilogram", "range": [2.22993e-25, 2.23385e-25]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [6.0e-8, 6.3e-7]},
+    "E_BH":   {"unit": "joule", "range": [6.0e-8, 6.3e-7]}
+  },
+  "equations": [
+    {"name": "species_bound (Dvali): cutoff^2 * N = Planck energy^2", "lhs": "Lambda**2 * N", "rhs": "(M_P*c**2)**2"},
+    {"name": "black holes form at the quantum-gravity cutoff", "lhs": "E_BH", "rhs": "Lambda"}
+  ],
+  "derivations": [
+    {"claim": ["E_BH**2", "M_P**2*c**4/N"], "eliminate": ["E_BH", "Lambda"]},
+    {"claim": ["Lambda**2/(16*pi**2*(m_H*c**2)**2)", "M_P**2/(16*pi**2*m_H**2*N)"], "eliminate": ["Lambda"]}
+  ],
+  "prediction": {
+    "expr": "M_P**2/(16*pi**2*m_H**2*N)",
+    "unit": "dimensionless",
+    "standard_range": [6.0e28, 6.1e31],
+    "source": "Tuning measure Lambda^2/(16 pi^2 m_H^2 c^4) for the one-loop Higgs correction. Without the hypothesis, the species count is the Standard Model's, N ~ 1 to 1e3 (Dvali, arXiv:0706.2050; Dvali & Redi, arXiv:0710.4344). The species bound then puts Lambda between about 3.9e17 and 1.22e19 GeV, which is the usual hierarchy problem. Constants: M_P = 2.176434(24)e-8 kg (CODATA 2018). m_H = 125.20 +/- 0.11 GeV/c^2 (PDG 2024, R.L. Workman et al./S. Navas et al., Phys. Rev. D 110, 030001), widened here to 125.09 to 125.31 GeV/c^2. Caveat: under the hypothesis, Lambda is at most about 3.9 TeV. CMS searches for microscopic black holes at 13 TeV (arXiv:1805.06013, JHEP 11 (2018) 042) exclude minimum black-hole masses below about 7 to 10 TeV, so if this cutoff really is the black-hole threshold, the hypothesis range is already experimentally disfavored."
+  }
+}
