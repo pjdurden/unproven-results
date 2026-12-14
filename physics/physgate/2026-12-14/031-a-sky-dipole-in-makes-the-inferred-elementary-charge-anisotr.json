@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":          {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":       {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":       {"unit": "coulomb**2/(joule*meter)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":     {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "A":          {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "alpha_par":  {"unit": "dimensionless", "range": [7.2970e-3, 7.2977e-3]},
+    "alpha_anti": {"unit": "dimensionless", "range": [7.2970e-3, 7.2977e-3]},
+    "alpha_perp": {"unit": "dimensionless", "range": [7.2970e-3, 7.2977e-3]},
+    "e_par":      {"unit": "coulomb", "range": [1.6020e-19, 1.6024e-19]},
+    "e_anti":     {"unit": "coulomb", "range": [1.6020e-19, 1.6024e-19]},
+    "e_perp":     {"unit": "coulomb", "range": [1.6020e-19, 1.6024e-19]}
+  },
+  "equations": [
+    {"name": "Webb dipole along the axis d (n = d, n.d = 1)", "lhs": "alpha_par", "rhs": "alpha0*(1 + A)"},
+    {"name": "Webb dipole along the anti-axis (n = -d, n.d = -1)", "lhs": "alpha_anti", "rhs": "alpha0*(1 - A)"},
+    {"name": "Webb dipole along the perpendicular direction b (b.d = 0)", "lhs": "alpha_perp", "rhs": "alpha0"},
+    {"name": "inferred charge along d, alpha = e^2/(4 pi eps0 hbar c)", "lhs": "e_par**2", "rhs": "4*pi*eps0*hbar*c*alpha_par"},
+    {"name": "inferred charge along -d", "lhs": "e_anti**2", "rhs": "4*pi*eps0*hbar*c*alpha_anti"},
+    {"name": "inferred charge along b", "lhs": "e_perp**2", "rhs": "4*pi*eps0*hbar*c*alpha_perp"}
+  ],
+  "derivations": [
+    {"claim": ["(alpha_par - alpha_anti)/alpha0", "2*A"], "eliminate": ["alpha_par", "alpha_anti"]},
+    {"claim": ["alpha_par + alpha_anti", "2*alpha_perp"], "eliminate": ["alpha_par", "alpha_anti", "alpha_perp"]},
+    {"claim": ["e_par**2*e_anti**2 - e_perp**4", "-(4*pi*eps0*hbar*c*alpha0)**2*A**2"], "eliminate": ["e_par", "e_anti", "e_perp", "alpha_par", "alpha_anti", "alpha_perp"]}
+  ],
+  "prediction": {
+    "expr": "2*A",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (GR + Standard Model, local position invariance) has alpha as a true constant, so the pole-to-antipole fractional difference Delta alpha/alpha = 0 exactly: J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. The hypothesis range for A is about 2 sigma around the Webb et al. dipole amplitude A = 0.97 (+0.22/-0.20) x 10^-5, from J. K. Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. For comparison, independent single-sightline tests agree with zero, e.g. ESPRESSO HE0515-4414 gives Delta alpha/alpha = (1.3 +/- 1.3) x 10^-6 (Murphy et al., A&A 658, A123 (2022)), so the dipole has not been independently confirmed."
+  }
+}

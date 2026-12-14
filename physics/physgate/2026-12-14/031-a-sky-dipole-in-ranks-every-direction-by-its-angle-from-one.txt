@@ -1,0 +1,3 @@
+prediction interval: [1.54e-5, 2.38e-5] dimensionless
+FAIL algebra: derivation 1 does not follow: (alpha_max - alpha_min)/alpha0 = 2*A
+PHYS GATE FAILED

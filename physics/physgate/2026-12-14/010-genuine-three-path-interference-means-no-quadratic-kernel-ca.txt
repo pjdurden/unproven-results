@@ -1,0 +1,4 @@
+prediction interval: [-0.01, 0.01] dimensionless
+FAIL algebra: derivation 2 does not follow: kappa = (P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C)/delta
+FAIL prediction [-0.01, 0.01] overlaps standard physics [-0.01, 0.01]: not testable against it
+PHYS GATE FAILED

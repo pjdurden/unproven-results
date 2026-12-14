@@ -1,0 +1,4 @@
+prediction interval: [1.32751e-10, 1.49018e-10] joule
+FAIL algebra: derivation 1 does not follow: eps = 4*B
+FAIL algebra: derivation 2 does not follow: EA = (4*pi**2)**(1/4)*3**(3/4)*(B*hbar**3*c**3)**(1/4)
+PHYS GATE FAILED

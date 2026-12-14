@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "rho":   {"unit": "kilogram/meter**3", "range": [2.20e-27, 2.30e-27]},
+    "a":     {"unit": "kilogram", "range": [1e14, 1e14]},
+    "b":     {"unit": "kilogram", "range": [1e20, 1e20]},
+    "M_N":   {"unit": "kilogram", "range": [1e14, 1e20]},
+    "M_rho": {"unit": "kilogram", "range": [1e14, 1e20]},
+    "n":     {"unit": "1/meter**3", "range": [2.20e-47, 2.30e-41]},
+    "X":     {"unit": "kilogram**2/meter**3", "range": [2.20e-13, 2.30e-7]},
+    "R":     {"unit": "dimensionless", "range": [1.0, 250000.50001]},
+    "Kmax":  {"unit": "dimensionless", "range": [250000.5, 250000.50001]}
+  },
+  "equations": [
+    {"name": "number_density_defines_number_weighted_mean_mass", "lhs": "n", "rhs": "rho/M_N"},
+    {"name": "first_mass_moment_defines_mass_weighted_mean_mass", "lhs": "X", "rhs": "rho*M_rho"},
+    {"name": "ratio_of_mean_masses", "lhs": "M_rho", "rhs": "R*M_N"},
+    {"name": "kantorovich_constant_of_window_1e17g_to_1e23g", "lhs": "Kmax", "rhs": "(a + b)**2/(4*a*b)"}
+  ],
+  "derivations": [
+    {"claim": ["n*X/rho**2", "R"], "eliminate": ["n", "X", "M_rho"]},
+    {"claim": ["n*X/rho**2", "M_rho/M_N"], "eliminate": ["n", "X"]},
+    {"claim": ["Kmax", "(a + b)**2/(4*a*b)"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "R",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Quantity is n*X/rho_DM^2 (PBH number density times PBH first mass moment, divided by the dark-matter density squared). In standard LambdaCDM the dark matter is not black holes. With the Planck-normalised, nearly scale-invariant primordial spectrum (A_s ~ 2.1e-9, n_s ~ 0.965; Planck 2018 VI, arXiv:1807.06209), the PBH collapse fraction is suppressed roughly as exp(-delta_c^2/(2*sigma^2)) with sigma^2 ~ 1e-9, so it is effectively zero. PBHs form only if small-scale perturbations are strongly enhanced beyond standard inflation (Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84 (2021) 116902, arXiv:2002.12778). So n = X = 0 and the ratio is 0. rho_DM = Omega_c h^2 * rho_crit/h^2 = 0.1200 * 1.878e-26 kg/m^3 (Planck 2018). Window 1e17-1e23 g = 1e14-1e20 kg."
+  }
+}

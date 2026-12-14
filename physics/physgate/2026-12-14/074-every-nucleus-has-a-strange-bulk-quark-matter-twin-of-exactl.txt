@@ -1,0 +1,5 @@
+FAIL units: Bodmer-Witten hypothesis: bulk ground state lies Delta>0 below 56Fe: Dimension(energy, E) vs Dimension(1)
+FAIL algebra: derivation 2 does not follow: yu_at + yd_at = 3
+FAIL algebra: derivation 3 does not follow: ye = (2*yu - yd - (3 - yu - yd))/3
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

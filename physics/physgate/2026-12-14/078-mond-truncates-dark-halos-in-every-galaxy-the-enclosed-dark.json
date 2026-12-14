@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "a0":   {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "V":    {"unit": "meter/second", "range": [1.7e5, 2.4e5]},
+    "M":    {"unit": "kilogram", "range": [9.94e40, 1.59e41]},
+    "D":    {"unit": "kilogram", "range": [0.0, 3.98e41]},
+    "Mtot": {"unit": "kilogram", "range": [8.34e40, 4.97e41]},
+    "r":    {"unit": "meter", "range": [9.26e20, 9.26e21]}
+  },
+  "equations": [
+    {"name": "deep_MOND_circular_orbit_asymptotic (v^2/r = sqrt(a0 * G*Mtot/r^2) as x -> 0+)", "lhs": "V**2/r", "rhs": "sqrt(a0*G*Mtot/r**2)"},
+    {"name": "total_enclosed_mass_baryons_plus_dark_limit", "lhs": "Mtot", "rhs": "M + D"}
+  ],
+  "derivations": [
+    {"claim": ["Mtot", "V**4/(a0*G)"], "eliminate": []},
+    {"claim": ["D", "V**4/(a0*G) - M"], "eliminate": ["Mtot"]}
+  ],
+  "prediction": {
+    "expr": "V**4/(a0*G) - M",
+    "unit": "kilogram",
+    "standard_range": [7.96e41, 3.98e42],
+    "source": "Milky Way total dark halo mass D. Standard LCDM/Newtonian value: total MW virial mass 0.5-2.0e12 Msun (Wang, Han, Cautun, Li & Ishigaki 2020, 'The mass of our Milky Way', Sci. China Phys. Mech. Astron. 63, 109801, arXiv:1912.02599). Subtracting the baryons (~0.6-0.8e11 Msun) leaves a dark halo of about 0.4-2.0e12 Msun = 7.96e41-3.98e42 kg (1 Msun = 1.989e30 kg). Inputs: outer rotation speed V of 170-240 km/s (Eilers et al. 2019, ApJ 871, 120: 229 km/s at R0; Jiao et al. 2023, A&A 678, A208: declining to about 170-200 km/s beyond 20 kpc). Baryonic mass M of 5.0-8.0e10 Msun, stars plus gas (McMillan 2017, MNRAS 465, 76). a0 uses the hypothesis window [1.0, 1.5]e-10 m/s^2. r covers 30-300 kpc, the asymptotic regime. Under the hypothesis, D = V^4/(a0 G) - M <= 3.98e41 kg (about 2.0e11 Msun), which lies below the standard range."
+  }
+}

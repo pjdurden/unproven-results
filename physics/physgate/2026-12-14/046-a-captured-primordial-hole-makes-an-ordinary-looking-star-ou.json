@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "m":     {"unit": "kilogram", "range": [2e24, 2e26]},
+    "lam":   {"unit": "dimensionless", "range": [0.5, 1.0]},
+    "L":     {"unit": "watt", "range": [3.828e26, 3.828e26]},
+    "Ledd":  {"unit": "watt", "range": [2.5e24, 2.6e27]},
+    "Lacc":  {"unit": "watt", "range": [1.2e24, 2.6e27]},
+    "f":     {"unit": "dimensionless", "range": [3e-3, 7.0]}
+  },
+  "equations": [
+    {"name": "Eddington luminosity of the core hole (Lean axiom `eddington`, rearranged)", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "accretion power as a fraction lam of the Eddington limit (Bondi inflow in a stellar core is super-Eddington, so it is capped near lam ~ 1)", "lhs": "Lacc", "rhs": "lam*Ledd"},
+    {"name": "fraction of surface luminosity not supplied by nuclear + thermal sources (Lean `energy`: L - Lnuc - Lgrav = Lacc)", "lhs": "f", "rhs": "Lacc/L"}
+  ],
+  "derivations": [
+    {"claim": ["f", "lam*4*pi*G*c*m/(kappa*L)"], "eliminate": ["Lacc", "Ledd"]},
+    {"claim": ["kappa*Lacc", "lam*4*pi*G*c*m"], "eliminate": ["Ledd"]}
+  ],
+  "prediction": {
+    "expr": "lam*4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [-0.11, 0.04],
+    "source": "With no hole, the Sun's photon luminosity should be matched by its nuclear (neutrino-inferred) luminosity. The global solar-neutrino fit gives L_nu/L_sun = 1.04 (+0.07, -0.08) at 1 sigma. So the non-nuclear fraction f = 1 - L_nu/L_sun lies in [-0.11, 0.04]. Bergstrom, Gonzalez-Garcia, Maltoni, Pena-Garay, Serenelli, Song, 'Updated determination of the solar neutrino fluxes from solar neutrino data', JHEP 03 (2016) 132, arXiv:1601.00972. Nominal L_sun = 3.828e26 W comes from IAU 2015 Resolution B3. Hole masses of 1e-6 to 1e-4 M_sun and Eddington-capped accretion follow Bellinger et al. 2023, arXiv:2312.07647."
+  }
+}

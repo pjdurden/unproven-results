@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "L":      {"unit": "watt", "range": [3.826e26, 3.830e26]},
+    "Lnuc":   {"unit": "watt", "range": [0.0, 3.830e26]},
+    "Lgrav":  {"unit": "watt", "range": [-4e25, 4e25]},
+    "Lacc":   {"unit": "watt", "range": [1e-30, 3.830e26]},
+    "eff":    {"unit": "dimensionless", "range": [1e-6, 0.42]},
+    "mdot":   {"unit": "kilogram/second", "range": [2.6e-47, 4.3e15]},
+    "M_Edd":  {"unit": "kilogram", "range": [7.9e-32, 3.1e26]},
+    "M_stop": {"unit": "kilogram", "range": [9.9e29, 1.99e30]}
+  },
+  "equations": [
+    {"name": "energy_balance (World.energy, hole in core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion_power (StellarData.Lacc)", "lhs": "Lacc", "rhs": "eff*mdot*c**2"},
+    {"name": "eddington_mass_of_accretion_power (World.eddington, Result)", "lhs": "M_Edd", "rhs": "kappa*Lacc/(4*pi*G*c)"}
+  ],
+  "derivations": [
+    {"claim": ["M_Edd", "kappa*(L - Lnuc - Lgrav)/(4*pi*G*c)"], "eliminate": ["Lacc"]},
+    {"claim": ["(L - Lnuc - Lgrav)/L", "eff*mdot*c**2/L"], "eliminate": ["Lacc"]}
+  ],
+  "prediction": {
+    "expr": "Lacc/L",
+    "unit": "dimensionless",
+    "standard_range": [-0.25, 0.20],
+    "source": "Fraction of the Sun's photon luminosity not supplied by nuclear burning, 1 - L_nuc/L. With no hole, Lacc = 0 and the Kelvin-Helmholtz term Lgrav/L is negligible, so the theoretical value is about 0. The range here is the observational one, taken from the neutrino-inferred luminosity L_nu/L_sun = 1.04 (+0.07/-0.08) at 1 sigma and widened to about 3 sigma. Sources: Bergström, Gonzalez-Garcia, Maltoni, Peña-Garay, Serenelli & Song, JHEP 03 (2016) 132, arXiv:1601.00972; consistent with Borexino Collaboration, Nature 562, 505 (2018). Symbol ranges: L uses the IAU 2015 Resolution B3 nominal L_sun = 3.828e26 W; G uses CODATA 2018; the upper efficiency bound 0.42 is the thin-disk value for a maximally spinning hole; kappa runs from electron scattering, 0.2(1+X) cm^2/g, up to solar-core opacities of about 1-2 cm^2/g. Hypothesis source: Bellinger, Caplan et al., arXiv:2312.07647. The hypothesis requires only 0 < Lacc < L, so Lacc/L can be arbitrarily small. The predicted interval therefore overlaps standard_range and the gate should fail."
+  }
+}

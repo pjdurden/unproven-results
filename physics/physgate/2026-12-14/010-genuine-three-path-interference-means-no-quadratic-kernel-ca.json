@@ -1,0 +1,51 @@
+{
+  "symbols": {
+    "P_A":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_B":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_C":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_BC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_AC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_ABC":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "I3":     {"unit": "dimensionless", "range": [-0.03, 0.03]},
+    "delta":  {"unit": "dimensionless", "range": [1e-3, 3.0]},
+    "kappa":  {"unit": "dimensionless", "range": [-0.01, 0.01]},
+    "K_AA":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K_BB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K_CC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "K_AB":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_BA":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_BC":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_CB":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_AC":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K_CA":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "Q_A":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_B":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_C":    {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AB":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_BC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_AC":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q_ABC":  {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "Sorkin third-order term (hypothesis: I3 != 0 at some outcome)", "lhs": "I3", "rhs": "P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C"},
+    {"name": "Sorkin normalised parameter kappa = I3 / delta", "lhs": "I3", "rhs": "kappa*delta"},
+    {"name": "quadratic (two-body) model, one slit A", "lhs": "Q_A", "rhs": "K_AA"},
+    {"name": "quadratic model, one slit B", "lhs": "Q_B", "rhs": "K_BB"},
+    {"name": "quadratic model, one slit C", "lhs": "Q_C", "rhs": "K_CC"},
+    {"name": "quadratic model, slits A,B", "lhs": "Q_AB", "rhs": "K_AA + K_BB + K_AB + K_BA"},
+    {"name": "quadratic model, slits B,C", "lhs": "Q_BC", "rhs": "K_BB + K_CC + K_BC + K_CB"},
+    {"name": "quadratic model, slits A,C", "lhs": "Q_AC", "rhs": "K_AA + K_CC + K_AC + K_CA"},
+    {"name": "quadratic model, slits A,B,C", "lhs": "Q_ABC", "rhs": "K_AA + K_BB + K_CC + K_AB + K_BA + K_BC + K_CB + K_AC + K_CA"}
+  ],
+  "derivations": [
+    {"claim": ["Q_ABC - Q_AB - Q_BC - Q_AC + Q_A + Q_B + Q_C", "0"], "eliminate": ["Q_A", "Q_B", "Q_C", "Q_AB", "Q_BC", "Q_AC", "Q_ABC"]},
+    {"claim": ["kappa", "(P_ABC - P_AB - P_BC - P_AC + P_A + P_B + P_C)/delta"], "eliminate": ["I3"]}
+  ],
+  "prediction": {
+    "expr": "kappa",
+    "unit": "dimensionless",
+    "standard_range": [-0.01, 0.01],
+    "source": "Ideal Born rule gives kappa = 0 exactly (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Real slits under standard QM give small nonzero kappa from nonclassical (looped) paths: Sawant et al., PRL 113, 120406 (2014), arXiv:1308.2022; observed by Magana-Loaiza et al., Nat. Commun. 7, 13987 (2016). Range [-1e-2, 1e-2] is a deliberately generous envelope for that effect plus the experimental resolution. The kappa range used for the hypothesis is the experimental bound |kappa| <~ 1e-2 from Sinha et al., Science 329, 418 (2010), arXiv:1007.4193. The hypothesis says only kappa != 0. It fixes no magnitude or sign, so with honest ranges the prediction interval overlaps standard_range and this gate is EXPECTED TO FAIL: the claim makes no quantitative prediction that standard physics rules out. Derivation 1 encodes the Lean Result: any quadratic kernel forces I3 = 0. Equation 2 is written I3 = kappa*delta so the interval arithmetic never divides by an interval containing 0. delta = |I2(A,B)| + |I2(B,C)| + |I2(A,C)| is Sinha's normalisation, given an illustrative positive range here."
+  }
+}

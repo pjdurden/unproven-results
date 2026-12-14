@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "V":       {"unit": "dimensionless", "range": [0.78, 0.93]},
+    "S":       {"unit": "dimensionless", "range": [2.20, 2.64]},
+    "S_retro": {"unit": "dimensionless", "range": [2.20, 2.64]},
+    "L":       {"unit": "meter", "range": [1279.0, 1281.0]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "tau":     {"unit": "second", "range": [4.266e-6, 4.273e-6]}
+  },
+  "equations": [
+    {"name": "quantum_chsh_value_for_singlet_with_visibility_V", "lhs": "S", "rhs": "2*sqrt(2)*V"},
+    {"name": "retrocausal_model_reproduces_born_statistics (World.agrees)", "lhs": "S_retro", "rhs": "S"},
+    {"name": "light_travel_time_between_spacelike_wings", "lhs": "tau", "rhs": "L/c"}
+  ],
+  "derivations": [
+    {"claim": ["S_retro", "2*sqrt(2)*V"], "eliminate": ["S"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Measured CHSH value S = 2.42 +/- 0.20 with 1.28 km wing separation (sets V and L ranges): B. Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949. Hypothesis: H. Price, arXiv:1002.0906. NOTE: the retrocausal model is built to reproduce the Born statistics (the World.agrees field), so its prediction for any observable must match quantum mechanics. The prediction interval [2.206, 2.630] lies inside the standard range, so this gate is expected to FAIL. That failure is correct: no distinguishing test exists, and the Lean Result (setting dependence of P(A,S) on hidden states) cannot be observed directly."
+  }
+}

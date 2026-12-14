@@ -1,0 +1,4 @@
+prediction interval: [1.17659e+35, 1.76912e+36] kilogram*meter**2/second**3
+FAIL algebra: derivation 1 does not follow: Ledd = 2*pi*c**3*Rcore/kappa
+FAIL prediction [1.17659e+35, 1.76912e+36] overlaps standard physics [1.17e+33, 1.78e+36]: not testable against it
+PHYS GATE FAILED

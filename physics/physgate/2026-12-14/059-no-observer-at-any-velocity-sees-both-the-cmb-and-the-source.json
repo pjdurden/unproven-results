@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":    {"unit": "kelvin", "range": [2.72505, 2.72591]},
+    "dT":    {"unit": "kelvin", "range": [3.3611e-3, 3.3631e-3]},
+    "vCMB":  {"unit": "meter/second", "range": [369600, 370040]},
+    "D":     {"unit": "dimensionless", "range": [0.0125, 0.0185]},
+    "x":     {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha": {"unit": "dimensionless", "range": [1.2, 1.32]},
+    "K":     {"unit": "dimensionless", "range": [5.52, 6.176]},
+    "vMat":  {"unit": "meter/second", "range": [6.0e5, 1.0e6]}
+  },
+  "equations": [
+    {"name": "cmb_kinematic_dipole", "lhs": "dT", "rhs": "T0*vCMB/c"},
+    {"name": "ellis_baldwin_factor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "counts_ellis_baldwin_dipole", "lhs": "D", "rhs": "K*vMat/c"}
+  ],
+  "derivations": [
+    {"claim": ["vCMB", "c*dT/T0"], "eliminate": []},
+    {"claim": ["vMat", "c*D/(2 + x*(1 + alpha))"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "c*D/(2 + x*(1 + alpha))",
+    "unit": "meter/second",
+    "standard_range": [369600, 370040],
+    "source": "Under the cosmological principle, matter and the CMB share a rest frame, so the observer's velocity relative to matter (from the Ellis-Baldwin count dipole) must equal the CMB kinematic dipole velocity: v = 369.82 +/- 0.11 km/s (Planck Collaboration 2020, Planck 2018 results I, A&A 641, A1, arXiv:1807.06205); T0 = 2.72548 +/- 0.00057 K (Fixsen 2009, ApJ 707, 916). Ranges for the hypothesis: CatWISE2020 quasar dipole D = 0.01554 with x = 1.7 and alpha = 1.26 (Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826). Note that DESI 2026 (A&A, aa56955-25) finds no significant excess, so whether the D range applies is contested."
+  }
+}

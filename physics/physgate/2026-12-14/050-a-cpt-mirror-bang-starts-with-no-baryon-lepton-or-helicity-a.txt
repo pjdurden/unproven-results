@@ -1,0 +1,6 @@
+prediction interval: [-2.37e+104, 2.37e+104] 1/meter**3
+FAIL units: definition: net baryon density at +tau: Dimension(length**(-3)) vs Dimension(1)
+FAIL units: definition: net baryon density at -tau: Dimension(length**(-3)) vs Dimension(1)
+FAIL units: definition: net baryon density at the Bang: Dimension(length**(-3)) vs Dimension(1)
+FAIL prediction [-2.37e+104, 2.37e+104] overlaps standard physics [-2.37e+104, 2.37e+104]: not testable against it
+PHYS GATE FAILED

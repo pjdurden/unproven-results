@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "a_s":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "a_t":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "delta": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "O":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "N":     {"unit": "dimensionless", "range": [1.0, 1.0e120]},
+    "t_P":   {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "T_rec": {"unit": "second", "range": [5.391187e-44, 5.391307e76]}
+  },
+  "equations": [
+    {"name": "overlap_basis: |<psi(s)|psi(t)>| for psi(s)=c_s b_i, psi(t)=c_t b_j, orthonormal b (|c_s|=a_s, |c_t|=a_t, delta = Kronecker delta_ij in {0,1})", "lhs": "O", "rhs": "a_s*a_t*delta"},
+    {"name": "Born rule: transition (survival) probability of the whole-universe state between ticks s and t", "lhs": "P", "rhs": "O**2"},
+    {"name": "exact recurrence: period is N = orderOf(sigma) Planck ticks", "lhs": "T_rec", "rhs": "N*t_P"}
+  ],
+  "derivations": [
+    {"claim": ["P", "a_s**2*a_t**2*delta**2"], "eliminate": ["O"]}
+  ],
+  "prediction": {
+    "expr": "a_s**2*a_t**2*delta**2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0],
+    "source": "Born rule with unitary evolution: a transition probability |<psi(s)|psi(t)>|^2 can take any value in [0,1]. J. J. Sakurai & J. Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge Univ. Press, 2020), Sec. 1.4 and Sec. 2.1. Planck time t_P = 5.391247(60)e-44 s, CODATA 2018 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). HONESTY NOTE: The hypothesis predicts P is exactly 0 or 1, a discrete set {0,1}. Interval arithmetic over delta in {0,1} gives the hull [0,1], and that hull is the same as the standard range. So this gate should FAIL. The 0-or-1 dichotomy applies to the full ontological state of the universe, and no experiment can measure that. Subsystem quantities such as particle survival probabilities stay statistical under 't Hooft's interpretation and still follow standard decay laws, e.g. exp(-t/tau). The recurrence time T_rec = N*t_P has no upper bound we can test, because N can be up to n!. No real values of the constants separate this prediction from standard physics, which matches the hypothesis's stated status: currently untestable."
+  }
+}

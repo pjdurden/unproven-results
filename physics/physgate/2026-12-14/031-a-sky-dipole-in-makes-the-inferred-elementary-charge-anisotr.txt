@@ -1,0 +1,4 @@
+prediction interval: [1.14e-5, 2.82e-5] dimensionless
+FAIL algebra: derivation 1 does not follow: (alpha_par - alpha_anti)/alpha0 = 2*A
+FAIL algebra: derivation 2 does not follow: alpha_par + alpha_anti = 2*alpha_perp
+PHYS GATE FAILED

@@ -1,0 +1,6 @@
+FAIL algebra: derivation 1 does not follow: phi_p = b/(a + b)
+FAIL algebra: derivation 2 does not follow: phi_e = -a/(a + b)
+FAIL algebra: derivation 3 does not follow: phi_p - phi_e = 1
+FAIL algebra: derivation 4 does not follow: PhiP = h/(2*q_e)/(1 + rho_e*m_p/(rho_p*m_e))
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

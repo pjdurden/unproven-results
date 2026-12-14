@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.2, 878.4]},
+    "Br": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.1384e-3, 1.1400e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.69e-6, 1.711e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [1.1213e-3, 1.1343e-3]},
+    "tau_beam": {"unit": "second", "range": [881.6, 891.8]}
+  },
+  "equations": [
+    {"name": "bottle lifetime counts all surviving neutrons (World.bottleLifetime)", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "dark branching fraction (World.darkBranching; hypothesis 1/200 <= Br < 3/200)", "lhs": "Br", "rhs": "Gamma_dark/Gamma_tot"},
+    {"name": "every non-dark channel contains a proton (baryon_cons + light_baryon), so proton rate = total - dark", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam lifetime counts emitted protons (World.beamLifetime)", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["tau_beam", "tau_bottle/(1 - Br)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle/(1 - Br)",
+    "unit": "second",
+    "standard_range": [876.9, 879.9],
+    "source": "Particle Data Group, S. Navarro et al., Phys. Rev. D 110, 030001 (2024): neutron mean life tau_n = 878.4 +/- 0.5 s. Standard physics has no invisible channel, so the beam (proton-counting) lifetime equals tau_n; range is the PDG value +/- 3 sigma. The tau_bottle input range covers the UCNtau bottle result, 877.75 +/- 0.28 (stat) +0.22/-0.16 (syst) s, F. M. Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021)."
+  }
+}

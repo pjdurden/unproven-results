@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0":     {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "T":      {"unit": "kelvin", "range": [2.7150, 2.7360]},
+    "nbar":   {"unit": "dimensionless", "range": [40, 70]},
+    "N":      {"unit": "dimensionless", "range": [35, 75]},
+    "P":      {"unit": "dimensionless", "range": [35, 75]},
+    "x":      {"unit": "dimensionless", "range": [1.6, 1.8]},
+    "alpha":  {"unit": "dimensionless", "range": [1.1, 1.4]},
+    "K":      {"unit": "dimensionless", "range": [5.36, 6.32]},
+    "vCMB_m": {"unit": "meter/second", "range": [-369930, 369930]},
+    "vMat_m": {"unit": "meter/second", "range": [-1200000, 1200000]},
+    "dv":     {"unit": "meter/second", "range": [350000, 650000]}
+  },
+  "equations": [
+    {"name": "ellis_baldwin_factor", "lhs": "K", "rhs": "2 + x*(1 + alpha)"},
+    {"name": "cmb_kinematic_along_axis", "lhs": "T", "rhs": "T0*(1 + vCMB_m/c)"},
+    {"name": "counts_ellis_baldwin_along_axis", "lhs": "N", "rhs": "nbar*(1 + K*vMat_m/c)"},
+    {"name": "cmb_predicted_counts", "lhs": "P", "rhs": "nbar*(1 + K*(T/T0 - 1))"},
+    {"name": "hypothesis_frame_offset_along_axis", "lhs": "dv", "rhs": "vMat_m - vCMB_m"}
+  ],
+  "derivations": [
+    {"claim": ["N - P", "nbar*K*(vMat_m - vCMB_m)/c"], "eliminate": ["N", "T", "P"]},
+    {"claim": ["(N - P)/nbar", "(2 + x*(1 + alpha))*dv/c"], "eliminate": ["N", "T", "P", "K", "vMat_m"]}
+  ],
+  "prediction": {
+    "expr": "(2 + x*(1 + alpha))*dv/c",
+    "unit": "dimensionless",
+    "standard_range": [0, 0.003],
+    "source": "If the cosmological principle holds, matter shares the CMB rest frame (v = 369.82 +/- 0.11 km/s, Planck 2018 results I, A&A 641, A1 (2020), arXiv:1807.06205). The CMB-predicted kinematic count dipole then cancels exactly (Ellis & Baldwin 1984, MNRAS 206, 377), so only the LCDM intrinsic clustering dipole (around 1e-3 or less for z~1 quasars) and shot noise (sqrt(3/N), about 1.5e-3 for N about 1.4e6) are left. See Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826, where the expected kinematic D = 0.0072 for x = 1.7, alpha = 1.26 and the observed D = 0.0155; also Tiwari & Nusser 2016, JCAP 03, 062. The symbol ranges assume the Secrest-type frame offset: v_mat of about 800 km/s, about 28 deg from the CMB direction, giving |v_mat - v_CMB| of about 500 km/s. A DESI 2026 analysis (A&A, aa56955-25; arXiv:2510.23769) finds no significant excess, which agrees with standard_range."
+  }
+}

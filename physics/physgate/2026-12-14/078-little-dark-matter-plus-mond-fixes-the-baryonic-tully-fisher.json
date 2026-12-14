@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb": {"unit": "kilogram", "range": [2.0e37, 4.0e41]},
+    "Md": {"unit": "kilogram", "range": [0.0, 4.0e40]},
+    "f":  {"unit": "dimensionless", "range": [0.0, 0.1]},
+    "r":  {"unit": "meter", "range": [3.0e20, 3.0e21]},
+    "v":  {"unit": "meter/second", "range": [2.0e4, 3.5e5]},
+    "gN": {"unit": "meter/second**2", "range": [1.0e-15, 1.0e-9]},
+    "q":  {"unit": "dimensionless", "range": [1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "newtonian_acceleration_from_enclosed_mass", "lhs": "gN", "rhs": "G*(Mb + Md)/r**2"},
+    {"name": "circular_orbit_deep_mond_law_with_ratio_q", "lhs": "v**2/r", "rhs": "q*sqrt(a0*gN)"},
+    {"name": "dark_mass_fraction_bound_param", "lhs": "Md", "rhs": "f*Mb"}
+  ],
+  "derivations": [
+    {"claim": ["v**4", "q**2*a0*G*(Mb + Md)"], "eliminate": ["gN"]},
+    {"claim": ["v**4/(G*Mb)", "q**2*a0*(1 + f)"], "eliminate": ["gN", "Md"]}
+  ],
+  "prediction": {
+    "expr": "q**2*a0*(1 + f)",
+    "unit": "meter/second**2",
+    "standard_range": [1.0e-11, 1.0e-9],
+    "source": "Quantity is the baryonic Tully-Fisher normalization V^4/(G M_b) in the asymptotic limit (q -> 1, f = Md/Mb <= 0.1), so the predicted interval is [1.0e-10, 1.65e-10] m/s^2. In LCDM (hypothesis false) the normalization is not fixed a priori: it depends on the retained baryon fraction and on halo response. Lower end: full retention of the cosmic baryon fraction (f_b ~ 0.157, Planck 2018, A&A 641, A6) with V200^3 = 10 G H0 M200 gives V^4/(G M_b) ~ 10 H0 V/f_b ~ 1e-11 m/s^2 at V ~ 100 km/s. Upper end: the low retention fractions inferred from abundance matching (Moster et al. 2013, MNRAS 428, 3121) raise it toward ~1e-9 m/s^2. Hydrodynamical LCDM runs with feedback reproduce the observed BTFR normalization: Santos-Santos et al. 2016, MNRAS 455, 476; Dutton et al. 2017 (NIHAO), MNRAS 467, 4937. Observed value: McGaugh 2012, AJ 143, 40, A = 47 +/- 6 Msun km^-4 s^4, i.e. 1/(G A) ~ 1.4e-10 to 1.8e-10 m/s^2. HONEST NOTE: the MOND interval lies inside the range LCDM allows, so this spec is expected to FAIL the disjointness gate. The BTFR normalization alone does not tell MOND apart from standard physics."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "e":      {"unit": "ampere*second", "range": [1.6021766e-19, 1.6021767e-19]},
+    "eps0":   {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878e-12, 8.8541879e-12]},
+    "m_e":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_H":    {"unit": "kilogram", "range": [1.67355e-27, 1.67356e-27]},
+    "e_p":    {"unit": "ampere*second", "range": [1.6021766e-19, 1.6021767e-19]},
+    "eps0_p": {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878e-12, 8.8541879e-12]},
+    "m_ep":   {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_dm":   {"unit": "kilogram", "range": [1.67355e-27, 1.67356e-27]},
+    "a_m":    {"unit": "meter", "range": [5.29177e-11, 5.29178e-11]},
+    "k":      {"unit": "dimensionless", "range": [0.1, 10]},
+    "sigma":  {"unit": "meter**2", "range": [8.7e-22, 8.8e-20]},
+    "s":      {"unit": "meter**2/kilogram", "range": [5.2e5, 5.3e7]}
+  },
+  "equations": [
+    {"name": "mass equality: dominant mirror dark matter carrier is mirror hydrogen, twin of ordinary hydrogen", "lhs": "m_dm", "rhs": "m_H"},
+    {"name": "mass equality: mirror electron has the electron mass", "lhs": "m_ep", "rhs": "m_e"},
+    {"name": "mirrored charge: mirror electron charge under mirror EM equals e", "lhs": "e_p", "rhs": "e"},
+    {"name": "mirrored coupling: mirror vacuum permittivity equals eps0 (same fine-structure constant)", "lhs": "eps0_p", "rhs": "eps0"},
+    {"name": "Bohr radius of mirror hydrogen, bound by the hidden (mirror) force", "lhs": "a_m", "rhs": "4*pi*eps0_p*hbar**2/(m_ep*e_p**2)"},
+    {"name": "atom-atom self-scattering cross-section via the hidden force; k = O(1) factor covering H-H scattering-length uncertainty (geometric k=1, low-energy triplet/singlet average k~5)", "lhs": "sigma", "rhs": "k*pi*a_m**2"},
+    {"name": "dark matter self-interaction cross-section per unit mass", "lhs": "s", "rhs": "sigma/m_dm"}
+  ],
+  "derivations": [
+    {"claim": ["a_m", "4*pi*eps0*hbar**2/(m_e*e**2)"], "eliminate": ["eps0_p", "m_ep", "e_p"]},
+    {"claim": ["s", "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_H"], "eliminate": ["sigma", "a_m", "m_dm", "m_ep", "e_p", "eps0_p"]}
+  ],
+  "prediction": {
+    "expr": "k*pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/m_H",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0, 0.125],
+    "source": "Collisionless cold dark matter (hypothesis false) has negligible self-interaction; the observational allowance is sigma/m < 1.25 cm^2/g = 0.125 m^2/kg from the Bullet Cluster 1E 0657-56: S. W. Randall, M. Markevitch, D. Clowe, A. H. Gonzalez, M. Bradac, ApJ 679, 1173 (2008), arXiv:0704.0261"
+  }
+}

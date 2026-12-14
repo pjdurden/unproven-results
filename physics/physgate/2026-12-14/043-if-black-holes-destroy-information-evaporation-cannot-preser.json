@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1.0e11, 1.0e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "r":     {"unit": "dimensionless", "range": [1.33, 1.49]},
+    "S_BH":  {"unit": "dimensionless", "range": [1.0e36, 1.0e40]},
+    "S_rad": {"unit": "dimensionless", "range": [1.0e36, 1.0e40]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy in units of k_B: S_BH = A c^3/(4 G hbar) with A = 16 pi G^2 M^2 / c^4",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (Hawking 1976 non-unitary superscattering): the final radiation is exactly the thermal state, so its fine-grained von Neumann entropy equals its coarse-grained thermal entropy, r*S_BH, where r = S_rad/S_BH is the entropy ratio for adiabatic evaporation into massless quanta (Zurek 1982: r = 4/3 for photons; Page 1976/1983: r ~ 1.48 for the Standard Model massless species)",
+      "lhs": "S_rad",
+      "rhs": "r*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "r*4*pi*G*M**2/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "r*4*pi*G*M**2/(hbar*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083: under unitary evolution, a black hole formed from a pure state evaporates to radiation whose fine-grained entropy follows the Page curve and returns to exactly 0 once evaporation is complete. Hypothesis-side ratio r: Zurek, Phys. Rev. Lett. 49, 1683 (1982); Page, Phys. Rev. D 13, 198 (1976). Caveat: the prediction is the fine-grained entropy of all the radiation from a primordial black hole of 1e11 to 1e12 kg (about the mass that is evaporating now), in units of k_B. No proposed experiment can measure this quantity, so the disjointness shown here is between two theories and is not an observable test. This matches the hypothesis's own status: currently untestable."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "Rcore": {"unit": "meter", "range": [1.39e8, 2.09e8]},
+    "rs":    {"unit": "meter", "range": [1.39e8, 2.09e8]},
+    "m":     {"unit": "kilogram", "range": [9.36e34, 1.408e35]},
+    "Ledd":  {"unit": "kilogram*meter**2/second**3", "range": [1.17e33, 1.78e36]}
+  },
+  "equations": [
+    {"name": "eddington_limit_of_core_hole", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "schwarzschild_radius_of_hole", "lhs": "rs", "rhs": "2*G*m/c**2"},
+    {"name": "horizon_at_core_edge_saturating_case", "lhs": "rs", "rhs": "Rcore"}
+  ],
+  "derivations": [
+    {"claim": ["Ledd", "2*pi*c**3*Rcore/kappa"], "eliminate": ["m", "rs"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*c**3*Rcore/kappa",
+    "unit": "kilogram*meter**2/second**3",
+    "standard_range": [1.17e33, 1.78e36],
+    "source": "Bahcall, Pinsonneault & Basu 2001, ApJ 555, 990 (standard solar model: energy-generating core within ~0.2-0.3 R_sun; central Rosseland opacity ~1-2 cm^2/g); Rybicki & Lightman 1979, Radiative Processes in Astrophysics, sec. 7 (electron-scattering opacity 0.02(1+X) m^2/kg); CODATA 2018 for G and c. NOTE: this cap uses only c, the core radius and the opacity, and all three keep the same values whether or not the hypothesis holds. So the standard-physics range for this quantity is the same interval, and the gate should fail. The bound is reached only when the hole's horizon fills the core, which needs a mass of about 1e35 kg (about 5e4 solar masses, far heavier than the star). The cap of about 1e33-1e36 W is also far above a sunlike star's own Eddington luminosity (about 1.5e31 W) and its observed luminosity (3.828e26 W). So the result is not an observable signature that tells it apart from standard physics."
+  }
+}

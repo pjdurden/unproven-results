@@ -1,0 +1,5 @@
+prediction interval: [-7.55758e+40, 3.97702e+41] kilogram
+FAIL algebra: derivation 1 does not follow: Mtot = V**4/(a0*G)
+FAIL algebra: derivation 2 does not follow: D = V**4/(a0*G) - M
+FAIL units: prediction is not in kilogram
+PHYS GATE FAILED

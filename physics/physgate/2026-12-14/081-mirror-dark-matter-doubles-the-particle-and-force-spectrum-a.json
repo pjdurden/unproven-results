@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "N_eff": {"unit": "dimensionless", "range": [3.0444, 3.0945]},
+    "N_std": {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "dN": {"unit": "dimensionless", "range": [0.00061, 0.0503]},
+    "k": {"unit": "dimensionless", "range": [6.1, 6.2]},
+    "x": {"unit": "dimensionless", "range": [0.1, 0.3]},
+    "T": {"unit": "kelvin", "range": [1.0e10, 1.2e10]},
+    "Tm": {"unit": "kelvin", "range": [1.0e9, 3.6e9]}
+  },
+  "equations": [
+    {"name": "mirror-to-ordinary temperature ratio (Berezhiani-Comelli-Villante x = T'/T; mirror baryon dark matter needs x below about 0.3 for BBN and structure formation)", "lhs": "x", "rhs": "Tm/T"},
+    {"name": "extra radiation from mirror photons and mirror neutrinos at BBN/CMB (Delta N_nu = 6.14 x^4, hep-ph/0008105)", "lhs": "dN", "rhs": "k*x**4"},
+    {"name": "total effective neutrino number = Standard Model value + mirror contribution", "lhs": "N_eff", "rhs": "N_std + dN"}
+  ],
+  "derivations": [
+    {"claim": ["N_eff", "N_std + k*x**4"], "eliminate": ["dN"]},
+    {"claim": ["N_eff", "N_std + k*(Tm/T)**4"], "eliminate": ["dN", "x"]}
+  ],
+  "prediction": {
+    "expr": "N_std + k*x**4",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard Model N_eff = 3.0440 +/- 0.0002: Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726; also Akita & Yamaguchi, JCAP 08 (2020) 012, arXiv:2005.07047. Mirror contribution Delta N_nu ~= 6.14 x^4: Berezhiani, Comelli & Villante, Phys. Lett. B 503 (2001) 362, arXiv:hep-ph/0008105. Note: the hypothesis does not fix x. The lower bound x = 0.1 is an assumption taken from the mirror-dark-matter literature. At that end Delta N_eff is about 6e-4, far below Planck 2018 sensitivity (N_eff = 2.99 +/- 0.17, arXiv:1807.06209) and CMB-S4's projected ~0.03 at 1 sigma, so only the upper end of the range can be tested."
+  }
+}

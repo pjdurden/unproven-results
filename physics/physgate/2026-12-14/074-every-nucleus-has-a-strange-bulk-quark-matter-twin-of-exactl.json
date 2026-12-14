@@ -1,0 +1,42 @@
+{
+  "symbols": {
+    "m_Fe":  {"unit": "kilogram", "range": [9.288214e-26, 9.288215e-26]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Delta": {"unit": "joule", "range": [1.602176634e-16, 1.62e-11]},
+    "E_Fe":  {"unit": "joule", "range": [1.4906835e-10, 1.4906850e-10]},
+    "E_gs":  {"unit": "joule", "range": [1.32e-10, 1.4906835e-10]},
+    "yu":    {"unit": "dimensionless", "range": [0, 3]},
+    "yd":    {"unit": "dimensionless", "range": [0, 3]},
+    "ys":    {"unit": "dimensionless", "range": [0, 2]},
+    "ye":    {"unit": "dimensionless", "range": [0, 2]},
+    "Z":     {"unit": "dimensionless", "range": [26, 26]},
+    "A":     {"unit": "dimensionless", "range": [56, 56]},
+    "yu_at": {"unit": "dimensionless", "range": [1.4642857, 1.4642858]},
+    "yd_at": {"unit": "dimensionless", "range": [1.5357142, 1.5357143]},
+    "ye_at": {"unit": "dimensionless", "range": [0.4642857, 0.4642858]},
+    "tau":   {"unit": "dimensionless", "range": [0, 1]},
+    "ys_tw": {"unit": "dimensionless", "range": [0, 2]}
+  },
+  "equations": [
+    {"name": "iron energy per baryon (neutral 56Fe atom rest energy / 56)", "lhs": "E_Fe", "rhs": "m_Fe*c**2/56"},
+    {"name": "Bodmer-Witten hypothesis: bulk ground state lies Delta>0 below 56Fe", "lhs": "E_gs", "rhs": "E_Fe - Delta"},
+    {"name": "baryon number: three quarks per baryon", "lhs": "yu + yd + ys", "rhs": "3"},
+    {"name": "charge neutrality of the ground-state composition", "lhs": "3*ye", "rhs": "2*yu - yd - ys"},
+    {"name": "atomic up-quark content", "lhs": "yu_at", "rhs": "(A + Z)/A"},
+    {"name": "atomic down-quark content", "lhs": "yd_at", "rhs": "(2*A - Z)/A"},
+    {"name": "atomic charge neutrality (ys = 0)", "lhs": "3*ye_at", "rhs": "2*yu_at - yd_at"},
+    {"name": "twin strangeness on the straight path from the atom to the ground state", "lhs": "ys_tw", "rhs": "tau*ys"}
+  ],
+  "derivations": [
+    {"claim": ["ye_at", "Z/A"], "eliminate": ["yu_at", "yd_at", "ye_at"]},
+    {"claim": ["yu_at + yd_at", "3"], "eliminate": ["yu_at", "yd_at"]},
+    {"claim": ["ye", "(2*yu - yd - (3 - yu - yd))/3"], "eliminate": ["ys", "ye"]},
+    {"claim": ["E_gs + Delta", "m_Fe*c**2/56"], "eliminate": ["E_gs", "E_Fe"]}
+  ],
+  "prediction": {
+    "expr": "m_Fe*c**2/56 - Delta",
+    "unit": "joule",
+    "standard_range": [1.4906835e-10, 1.4906850e-10],
+    "source": "Hypothesis false: the lowest energy per baryon of cold, zero-pressure baryonic matter is that of the neutral 56Fe atom, M(56Fe)c^2/56 = 930.41 MeV = 1.490684e-10 J. Inputs: M(56Fe) = 55.93493633 u from AME2020 (M. Wang et al., Chin. Phys. C 45, 030003 (2021)), with u = 1.66053906892e-27 kg and exact c from CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)). Range of Delta under the hypothesis: the upper end, about 101 MeV (E/A >= about 829 MeV), is the bound that two-flavour instability sets in the MIT bag model (Farhi & Jaffe, Phys. Rev. D 30, 2379 (1984)). The lower end, 1 keV, is only a placeholder: the hypothesis requires Delta > 0 and sets no minimum, so the gap between the two intervals comes from that choice and not from physics. The Lean Result (strangeness floor s > 0, degenerate strange twins with ys_tw = tau*ys) is qualitative and gives no further number."
+  }
+}

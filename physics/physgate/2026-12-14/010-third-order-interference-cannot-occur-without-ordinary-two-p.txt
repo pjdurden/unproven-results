@@ -1,0 +1,3 @@
+prediction interval: [9.09091e-6, 0.0111111] dimensionless
+FAIL prediction [9.09091e-6, 0.0111111] overlaps standard physics [-0.01, 0.01]: not testable against it
+PHYS GATE FAILED

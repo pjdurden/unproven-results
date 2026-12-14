@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lP2":   {"unit": "meter**2", "range": [2.6121e-70, 2.6125e-70]},
+    "sigma": {"unit": "meter**2", "range": [2.6e-72, 2.6e-71]},
+    "P":     {"unit": "1/meter**4", "range": [8.0e137, 1.0e139]},
+    "W":     {"unit": "dimensionless", "range": [0.009, 0.1]},
+    "dS":    {"unit": "dimensionless", "range": [2.0, 2.2]}
+  },
+  "equations": [
+    {"name": "Planck length squared (CODATA 2018 hbar, G, c)", "lhs": "lP2", "rhs": "hbar*G/c**3"},
+    {"name": "Hypothesis model: Carlip-type interpolating heat-kernel return probability, d_S -> 2 as sigma -> 0, d_S -> 4 as sigma -> infinity (the Lean world w1 with physical units restored; one representative of the hypothesis, not implied by it uniquely)", "lhs": "P", "rhs": "1/(16*pi**2*sigma*(sigma + lP2))"},
+    {"name": "Spectral dimension of this model, -2 sigma P'/P computed analytically", "lhs": "dS", "rhs": "2 + 2*sigma/(sigma + lP2)"},
+    {"name": "Weyl ratio: return probability normalised to the flat 4D heat kernel (4 pi sigma)^-2", "lhs": "W", "rhs": "16*pi**2*sigma**2*P"}
+  ],
+  "derivations": [
+    {"claim": ["W*(sigma + lP2)", "sigma"], "eliminate": ["P"]},
+    {"claim": ["W", "sigma/(sigma + hbar*G/c**3)"], "eliminate": ["P", "lP2"]},
+    {"claim": ["dS", "4 - 2*lP2/(sigma + lP2)"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "sigma/(sigma + hbar*G/c**3)",
+    "unit": "dimensionless",
+    "standard_range": [0.99, 1.01],
+    "source": "Leading heat-kernel (Weyl/Minakshisundaram-Pleijel) coefficient on a smooth 4-manifold: K(x,x;sigma) = (4 pi sigma)^-2 [1 + sigma R/6 + O(sigma^2)], so W = 1 + sigma R/6 + ...; D.V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138, Eqs. (4.26)-(4.27). The +/-1% band allows |sigma R| <= 0.06, which is far more curvature than any observed spacetime has. CAVEAT: this 'standard' value assumes smooth classical 4D spacetime extrapolated to sigma ~ 0.01-0.1 l_P^2, a regime that no experiment probes. Disjointness here therefore shows only that the model differs from the smooth-manifold extrapolation, not that any measurement could tell them apart. The hypothesis is still untestable (Carlip, arXiv:1705.05417)."
+  }
+}

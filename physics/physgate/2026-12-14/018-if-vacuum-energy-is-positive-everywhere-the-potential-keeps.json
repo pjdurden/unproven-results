@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "H0":    {"unit": "1/second", "range": [2.15e-18, 2.42e-18]},
+    "Omega": {"unit": "dimensionless", "range": [0.66, 0.72]},
+    "lam":   {"unit": "dimensionless", "range": [0.0, 0.6]},
+    "K":     {"unit": "joule/meter**3", "range": [0.0, 4.5e-11]},
+    "V":     {"unit": "joule/meter**3", "range": [4.5e-10, 6.7e-10]},
+    "w":     {"unit": "dimensionless", "range": [-1.0, -0.88]}
+  },
+  "equations": [
+    {"name": "equation_of_state_of_rolling_scalar", "lhs": "w", "rhs": "(K - V)/(K + V)"},
+    {"name": "scalar_dominated_attractor_for_exponential_potential_with_slope_lam_equal_to_Mpl_gradV_over_V", "lhs": "K*(6 - lam**2)", "rhs": "lam**2*V"},
+    {"name": "dark_energy_density_today_from_Friedmann", "lhs": "K + V", "rhs": "3*Omega*H0**2*c**2/(8*pi*G)"}
+  ],
+  "derivations": [
+    {"claim": ["w", "-1 + lam**2/3"], "eliminate": ["w", "K", "V"]},
+    {"claim": ["1 + w", "lam**2/3"], "eliminate": ["w", "K", "V"]}
+  ],
+  "prediction": {
+    "expr": "lam**2/3",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Quantity is 1+w for dark energy. Standard physics with the hypothesis false allows a true cosmological constant, which has w = -1 exactly, so 1+w = 0 (LCDM baseline: Planck 2018 VI, arXiv:1807.06209; DESI DR2 BAO, arXiv:2503.14738, which fits w0 > -1 at about 3 sigma in some data combinations only). Range of lam: the hypothesis as stated in Lean is qualitative. It forbids positive local minima but gives no lower bound on Mpl|grad V|/V, so lam can be arbitrarily close to 0. The upper end 0.6 is the observational bound of Agrawal, Obied, Steinhardt, Vafa, arXiv:1806.09718. The refined O(1) bound c of OOSV (arXiv:1806.08362) is not part of the formal hypothesis and is not assumed here. So the prediction interval is [0, 0.12], which touches the standard value 0, and the gate is expected to FAIL: the qualitative conjecture does not give a number that differs from LCDM at any finite precision. Only an assumed lower bound lam >= c_min > 0 would make the intervals disjoint."
+  }
+}

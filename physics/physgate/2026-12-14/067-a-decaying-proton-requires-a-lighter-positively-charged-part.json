@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "m_p":     {"unit": "kilogram", "range": [1.6726219232e-27, 1.6726219242e-27]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "alpha_U": {"unit": "dimensionless", "range": [0.0222, 0.0417]},
+    "M_X":     {"unit": "kilogram", "range": [1.78266192e-12, 1.78266192e-10]},
+    "Gamma_p": {"unit": "1/second", "range": [5.0e-48, 2.0e-39]},
+    "tau_p":   {"unit": "second", "range": [5.0e38, 2.0e47]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis (GUT, baryon number violated): dimension-6 X/Y gauge-boson exchange gives the proton a nonzero width, Gamma ~ alpha_U^2 (m_p c^2)^5 / (hbar (M_X c^2)^4)",
+      "lhs": "Gamma_p",
+      "rhs": "alpha_U**2*m_p**5*c**2/(hbar*M_X**4)"
+    },
+    {
+      "name": "Known physics: mean lifetime of an exponentially decaying state is the inverse width (Lean: survival = exp(-width*t))",
+      "lhs": "tau_p",
+      "rhs": "1/Gamma_p"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["tau_p", "hbar*M_X**4/(alpha_U**2*m_p**5*c**2)"],
+      "eliminate": ["Gamma_p"]
+    }
+  ],
+  "prediction": {
+    "expr": "alpha_U**2*m_p**5*c**2/(hbar*M_X**4)",
+    "unit": "1/second",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, baryon number is an accidental symmetry of the renormalizable Lagrangian. Its only violation is nonperturbative electroweak (sphaleron/instanton) processes with Delta B = Delta L = 3 (one unit per generation), which cannot act on a single nucleon, so the free-proton decay width is exactly zero. See 't Hooft, Phys. Rev. Lett. 37 (1976) 8; Nath & Fileviez Perez, 'Proton stability in grand unified theories, in strings and in branes', Phys. Rept. 441 (2007) 191, arXiv:hep-ph/0601023. Experimental status (hypothesis not yet excluded): Super-Kamiokande, Phys. Rev. D 102 (2020) 112011, arXiv:2010.16098, tau/B(p->e+ pi0) > 2.4e34 yr (Gamma_partial < 1.3e-42 s^-1). Prediction ranges: alpha_U in [1/45, 1/24] and M_X in [1e15, 1e17] GeV/c^2, the usual unification ranges (PDG 2024 review 'Grand Unified Theories'). Part of this parameter space (low M_X, large alpha_U) is already excluded by the Super-K bound."
+  }
+}

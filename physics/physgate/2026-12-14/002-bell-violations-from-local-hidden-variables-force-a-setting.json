@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "S": {
+      "unit": "dimensionless",
+      "range": [2.0648, 2.0846],
+      "note": "Measured CHSH value from a loophole-free Bell test: S = 2.0747 +/- 0.0033, shown here as +/- 3 sigma. Source: Storz et al., Nature 617, 265 (2023), doi:10.1038/s41586-023-05885-0"
+    },
+    "D": {
+      "unit": "dimensionless",
+      "range": [0.0, 4.0],
+      "note": "Sum of the four setting-conditioned shifts |d_ij|+|d_ij'|+|d_i'j|+|d_i'j'|. Each shift is a difference of probabilities, so it lies in [0,1]."
+    },
+    "delta_min": {
+      "unit": "dimensionless",
+      "range": [0.0, 1.0],
+      "note": "Smallest value that the largest single shift |P(lambda in s | a=k, b=l) - P(lambda in s)| can take"
+    }
+  },
+  "equations": [
+    {
+      "name": "dep_bound, saturated: |S| - 2 <= 2*sum|d|, taken at equality (S > 2)",
+      "lhs": "S - 2",
+      "rhs": "2*D"
+    },
+    {
+      "name": "pigeonhole over the four setting pairs: the largest shift is at least the mean shift",
+      "lhs": "delta_min",
+      "rhs": "D/4"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["delta_min", "(S - 2)/8"],
+      "eliminate": ["D"]
+    }
+  ],
+  "prediction": {
+    "expr": "(S - 2)/8",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics assumes measurement independence: p(lambda | a, b) = p(lambda), so every shift P(lambda in s | a,b) - P(lambda in s) is exactly 0. See J. S. Bell, Physics 1, 195 (1964); M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010), doi:10.1103/PhysRevLett.105.250404; S. Hossenfelder and T. Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462. The measured S comes from Storz et al., Nature 617, 265 (2023). Caveat: under standard physics the shift is 0 because local determinism fails, not because S <= 2. So this interval tests whether the setting dependence can be told apart from 0, not whether it differs from a quantum-mechanics prediction."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "G":  {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67445e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M":  {"unit": "kilogram", "range": [1.989e38, 1.989e42]},
+    "T":  {"unit": "kilogram", "range": [1.989e38, 2.188e42]},
+    "f":  {"unit": "dimensionless", "range": [1.0, 1.1]},
+    "V":  {"unit": "meter/second", "range": [2.0e4, 3.5e5]}
+  },
+  "equations": [
+    {"name": "deep_MOND_flat_limit (orbit v^2/r = sqrt(a0*G*T)/r as r -> inf, V = asymptotic flat speed)", "lhs": "V**4", "rhs": "a0*G*T"},
+    {"name": "little_dark_matter (T = Mb + Md, Md <= Mb/10, so T = f*M with f in [1, 1.1])", "lhs": "T", "rhs": "f*M"}
+  ],
+  "derivations": [
+    {"claim": ["V**4/(G*M)", "a0*f"], "eliminate": ["T", "f"]},
+    {"claim": ["V**4", "a0*G*f*M"], "eliminate": ["T"]}
+  ],
+  "prediction": {
+    "expr": "a0*f",
+    "unit": "meter/second**2",
+    "standard_range": [1.0e-11, 1.0e-9],
+    "source": "Normalization of the baryonic Tully-Fisher relation, V^4/(G*M_b), in standard LambdaCDM (Newtonian gravity plus a cold dark matter halo). With V ~ V200, V200^3 = 10*G*H0*M200 and M_b = f_d*M200 (Mo, Mao & White 1998, MNRAS 295, 319), you get V^4/(G*M_b) = 10*H0*V200/f_d. Over V200 ~ 50-300 km/s and galaxy baryon retention f_d ~ 0.01-0.157 (the cosmic Omega_b/Omega_m from Planck 2018, A&A 641, A6), this spans about 1e-11 to 1e-9 m/s^2. McGaugh 2012, AJ 143, 40 discusses this f_d-dependent range explicitly, and LambdaCDM galaxy-formation simulations reproduce the observed normalization (e.g. Santos-Santos et al. 2016, MNRAS 455, 476). The observed value is about 1.2-1.6e-10 m/s^2 (Lelli, McGaugh & Schombert 2016, ApJL 816, L14). HONEST NOTE: this range contains the MOND interval [1.0e-10, 1.65e-10], so the disjointness check should FAIL. The BTFR normalization does not tell MOND from LambdaCDM. The real difference is in the zero intrinsic scatter (<= 0.04 dex here) and the exact slope of 4. A scalar interval check on V^4/(G*M) cannot express those."
+  }
+}

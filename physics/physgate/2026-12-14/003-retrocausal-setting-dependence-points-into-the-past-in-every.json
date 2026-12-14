@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "dt":    {"unit": "second", "range": [4.0e-6, 5.0e-6]},
+    "dx":    {"unit": "meter", "range": [0.0, 1190.0]},
+    "beta":  {"unit": "dimensionless", "range": [0.0, 0.99]},
+    "gamma": {"unit": "dimensionless", "range": [1.0, 7.0889]},
+    "dtp":   {"unit": "second", "range": [7.0e-8, 3.6e-5]}
+  },
+  "equations": [
+    {"name": "Lorentz factor (standard SR; beta = |v|/c along the separation)", "lhs": "gamma", "rhs": "1/sqrt(1 - beta**2)"},
+    {"name": "Boosted time difference between hidden-state event and measurement event (standard SR)", "lhs": "dtp", "rhs": "gamma*(dt - beta*dx/c)"}
+  ],
+  "derivations": [
+    {"claim": ["dtp*sqrt(1 - beta**2)", "dt - beta*dx/c"], "eliminate": ["gamma"]},
+    {"claim": ["dtp", "(dt - beta*dx/c)/sqrt(1 - beta**2)"], "eliminate": ["gamma"]}
+  ],
+  "prediction": {
+    "expr": "(dt - beta*dx/c)/sqrt(1 - beta**2)",
+    "unit": "second",
+    "standard_range": [7.0e-8, 3.6e-5],
+    "source": "Special relativity: for causally connected events (dx <= c*dt, here c*dt_min = 1199 m > dx_max = 1190 m) the time order is the same in every subluminal frame, and dt' = gamma*(dt - beta*dx/c). See A. Einstein, Ann. Phys. 17, 891 (1905), and W. Rindler, Relativity: Special, General, and Cosmological, 2nd ed. (OUP 2006), ch. 2-3. The ranges for dt and dx are a generic km-scale Bell-test geometry (source to station, about 1.2 km, a few microseconds), not data from a specific experiment. NOTE: the Result is purely kinematic, and its predicted quantity is exactly the SR quantity over the same ranges, so standard_range equals the prediction's interval [~7.03e-8, ~3.54e-5] s. Retrocausal models (Price 2010, arXiv:1002.0906) are built to reproduce quantum statistics, and no distinguishing number is known. This gate should FAIL (not disjoint)."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "a1":  {"unit": "dimensionless", "range": [-1, 1]},
+    "a2":  {"unit": "dimensionless", "range": [-1, 1]},
+    "b1":  {"unit": "dimensionless", "range": [-1, 1]},
+    "b2":  {"unit": "dimensionless", "range": [-1, 1]},
+    "E11": {"unit": "dimensionless", "range": [-1, 1]},
+    "E12": {"unit": "dimensionless", "range": [-1, 1]},
+    "E21": {"unit": "dimensionless", "range": [-1, 1]},
+    "E22": {"unit": "dimensionless", "range": [-1, 1]},
+    "S":   {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "sharp pointer record, Alice setting 1 x Bob setting 1 (Result part 2: psi(t) is a simultaneous eigenvector of all commuting pointers, so the correlator factorises into definite eigenvalues)", "lhs": "E11", "rhs": "a1*b1"},
+    {"name": "sharp pointer record, Alice setting 1 x Bob setting 2", "lhs": "E12", "rhs": "a1*b2"},
+    {"name": "sharp pointer record, Alice setting 2 x Bob setting 1", "lhs": "E21", "rhs": "a2*b1"},
+    {"name": "sharp pointer record, Alice setting 2 x Bob setting 2", "lhs": "E22", "rhs": "a2*b2"},
+    {"name": "CHSH combination (Clauser, Horne, Shimony, Holt 1969)", "lhs": "S", "rhs": "E11 + E12 + E21 - E22"}
+  ],
+  "derivations": [
+    {"claim": ["S", "a1*b1 + a1*b2 + a2*b1 - a2*b2"], "eliminate": ["E11", "E12", "E21", "E22"]},
+    {"claim": ["S", "a1*(b1 + b2) + a2*(b1 - b2)"], "eliminate": ["E11", "E12", "E21", "E22"]}
+  ],
+  "prediction": {
+    "expr": "a1*(b1 + b2) + a2*(b1 - b2)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Standard QM bound on CHSH S is the Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Observed in loophole-free tests, e.g. S = 2.42 +/- 0.20, Hensen et al., Nature 526, 682 (2015), and S = 2.0747 +/- 0.0033, Storz et al., Nature 617, 265 (2023). CAVEATS: (1) The deterministic hypothesis bounds |S| <= 2 only if measurement settings are independent of the ontological state. 't Hooft explicitly rejects that assumption (superdeterminism, arXiv:1405.1548 Sec. 3.7), so this prediction is not a consequence of his full theory. (2) Interval arithmetic ignores that b1 and b2 are both +/-1, so one of (b1+b2) and (b1-b2) must be 0. It therefore gives [-4,4] instead of the true range [-2,2]. Even the true range [-2,2] lies inside the standard range, because the hypothesis only restricts what standard physics allows. This gate SHOULD FAIL, which matches the stated status that the hypothesis is currently untestable."
+  }
+}

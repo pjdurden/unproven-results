@@ -1,0 +1,5 @@
+FAIL algebra: derivation 1 does not follow: kappa = n/(m_e+m_p)
+FAIL algebra: derivation 2 does not follow: Phi_e = Phi0*m_p/(m_p+m_e)
+FAIL algebra: derivation 3 does not follow: Phi_e = h*m_p/(2*e*(m_p+m_e))
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

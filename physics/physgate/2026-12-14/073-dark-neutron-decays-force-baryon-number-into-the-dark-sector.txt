@@ -1,0 +1,3 @@
+prediction interval: [4.40854, 13.3751] second
+FAIL units: every non-dark channel contains a proton (light_baryon + baryon conservation), so proton rate is total minus dark: Dimension(1/time) vs Dimension(1)
+PHYS GATE FAILED

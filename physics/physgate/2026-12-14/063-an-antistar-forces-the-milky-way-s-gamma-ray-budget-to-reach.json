@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_p":  {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "M":    {"unit": "kilogram", "range": [1.989e29, 1.989e31]},
+    "n":    {"unit": "1/meter**3", "range": [1e3, 1e9]},
+    "v":    {"unit": "meter/second", "range": [1e4, 4e5]},
+    "f":    {"unit": "dimensionless", "range": [0.2, 0.6]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [1.67e-24, 1.68e-18]},
+    "Mdot": {"unit": "kilogram/second", "range": [0.05, 4e13]},
+    "L":    {"unit": "watt", "range": [1e15, 5e30]}
+  },
+  "equations": [
+    {"name": "ISM mass density from hydrogen number density (known physics)", "lhs": "rho", "rhs": "n*m_p"},
+    {"name": "Bondi-Hoyle-Lyttleton accretion of ISM onto a star of mass M moving at effective speed v (known physics)", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"},
+    {"name": "Antistar annihilation luminosity: accreted matter annihilates with equal antimatter mass, fraction f to gamma rays (hypothesis branch)", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["Mdot", "4*pi*G**2*M**2*n*m_p/v**3"], "eliminate": ["rho"]},
+    {"claim": ["L", "8*pi*f*G**2*M**2*n*m_p*c**2/v**3"], "eliminate": ["rho", "Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*n*m_p*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1e12],
+    "source": "If the hypothesis is false, every Milky Way star is made of matter, so the only annihilation at its surface comes from cosmic-ray antiprotons hitting it. AMS-02 measures an antiproton flux of a few per m^2 s sr above ~1 GeV (Aguilar et al., AMS Collaboration, Phys. Rev. Lett. 117, 091103 (2016)). Over a solar-type surface (~6e18 m^2) that is <~1e20 annihilations/s at ~2 GeV each, or <~1e11 W. The upper bound of 1e12 W is generous. The Bondi-accretion antistar luminosity model follows Dupourque, Tibaldo & von Ballmoos, Phys. Rev. D 103, 083016 (2021), arXiv:2103.10073."
+  }
+}

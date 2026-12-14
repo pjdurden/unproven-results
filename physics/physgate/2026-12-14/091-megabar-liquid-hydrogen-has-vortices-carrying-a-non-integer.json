@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "h":      {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "q_e":    {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_e":    {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_p":    {"unit": "kilogram", "range": [1.67262192543e-27, 1.67262192647e-27]},
+    "rho_e":  {"unit": "1/meter**3", "range": [1e27, 8.1e29]},
+    "rho_p":  {"unit": "1/meter**3", "range": [1e27, 8.1e29]},
+    "a":      {"unit": "1/(kilogram*meter**3)", "range": [1.0977e57, 8.8920e59]},
+    "b":      {"unit": "1/(kilogram*meter**3)", "range": [5.9786e53, 4.8427e56]},
+    "phi_p":  {"unit": "dimensionless", "range": [0, 1]},
+    "phi_e":  {"unit": "dimensionless", "range": [-1, 0]},
+    "Phi0":   {"unit": "weber", "range": [2.067833848e-15, 2.067833849e-15]},
+    "PhiP":   {"unit": "weber", "range": [0, 2.067833849e-15]}
+  },
+  "equations": [
+    {"name": "electron London stiffness (pair density / mass)", "lhs": "a", "rhs": "rho_e/m_e"},
+    {"name": "proton London stiffness (pair density / mass)", "lhs": "b", "rhs": "rho_p/m_p"},
+    {"name": "zero far-field current, proton-phase winding (ne=0, np=1): b*(1-phi_p) - a*phi_p = 0", "lhs": "b*(1 - phi_p)", "rhs": "a*phi_p"},
+    {"name": "zero far-field current, electron-phase winding (ne=1, np=0): -b*phi_e - a*(1+phi_e) = 0", "lhs": "-b*phi_e", "rhs": "a*(1 + phi_e)"},
+    {"name": "superconducting flux quantum", "lhs": "Phi0", "rhs": "h/(2*q_e)"},
+    {"name": "flux of elementary proton vortex in SI", "lhs": "PhiP", "rhs": "phi_p*Phi0"}
+  ],
+  "derivations": [
+    {"claim": ["phi_p", "b/(a + b)"], "eliminate": ["phi_e"]},
+    {"claim": ["phi_e", "-a/(a + b)"], "eliminate": ["phi_p"]},
+    {"claim": ["phi_p - phi_e", "1"], "eliminate": ["phi_p", "phi_e"]},
+    {"claim": ["PhiP", "h/(2*q_e)/(1 + rho_e*m_p/(rho_p*m_e))"], "eliminate": ["PhiP", "Phi0", "phi_p", "a", "b"]}
+  ],
+  "prediction": {
+    "expr": "h/(2*q_e)/(1 + rho_e*m_p/(rho_p*m_e))",
+    "unit": "weber",
+    "standard_range": [2.067833848e-15, 2.067833849e-15],
+    "source": "Standard (single-condensate) superconductivity: zero far-field current forces the flux of an elementary vortex to be exactly one flux quantum Phi0 = h/2e (Abrikosov, Sov. Phys. JETP 5, 1174 (1957); flux quantization measured by Deaver & Fairbank, PRL 7, 43 (1961) and Doll & Nabauer, PRL 7, 51 (1961)). Value: CODATA 2022 magnetic flux quantum Phi0 = 2.067833848...e-15 Wb, exact in the 2019 SI (NIST, https://physics.nist.gov/cgi-bin/cuu/Value?flxquhs2e). Ranges for the condensate densities: pair densities up to half the particle density of metallic hydrogen at r_s ~ 1.0-1.6 (n ~ 4e29-1.6e30 m^-3; McMahon et al., Rev. Mod. Phys. 84, 1607 (2012)), times any superfluid fraction down to ~1e-3. Fractional-flux prediction from Babaev, Sudbo, Ashcroft, Nature 431, 666 (2004), arXiv:cond-mat/0410408."
+  }
+}

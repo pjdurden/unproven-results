@@ -1,0 +1,5 @@
+FAIL algebra: derivation 1 does not follow: n_p/s_p = 45*alpha/(2*pi**2*g)*(u/E)**3
+FAIL algebra: derivation 2 does not follow: E**4 = 45*u**2*hbar*c**5/(4*pi**3*g*G)
+FAIL algebra: derivation 3 does not follow: u = (xi*(45/(4*pi**3*g))**(3/4)*(hbar*c**5/G)**(3/4)*2*pi**2*g/(45*alpha))**(2/5)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

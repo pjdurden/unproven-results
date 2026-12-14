@@ -1,0 +1,4 @@
+prediction interval: [1.0e-10, 1.65e-10] meter/second**2
+FAIL algebra: derivation 2 does not follow: V**4 = a0*G*f*M
+FAIL prediction [1.0e-10, 1.65e-10] overlaps standard physics [1e-11, 1e-09]: not testable against it
+PHYS GATE FAILED

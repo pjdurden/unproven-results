@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "S":         {"unit": "dimensionless", "range": [2.0000001, 2.8284272]},
+    "Smax":      {"unit": "dimensionless", "range": [2.8284271, 2.8284272]},
+    "delta":     {"unit": "dimensionless", "range": [1.6e-8, 0.13807121]},
+    "delta_max": {"unit": "dimensionless", "range": [0.13807118, 0.13807121]}
+  },
+  "equations": [
+    {"name": "dependence_lower_bound (Result: |S|-2 <= 6*|P(lam in s|i,j) - P(lam in s|k',l')|, saturated form)", "lhs": "delta", "rhs": "(S - 2)/6"},
+    {"name": "tsirelson_bound (quantum maximum of CHSH; the hypothesis assumes QuantumStatistics)", "lhs": "Smax", "rhs": "2*sqrt(2)"},
+    {"name": "dependence_bound_at_tsirelson", "lhs": "delta_max", "rhs": "(Smax - 2)/6"}
+  ],
+  "derivations": [
+    {"claim": ["delta_max", "(sqrt(2) - 1)/3"], "eliminate": ["Smax"]},
+    {"claim": ["6*delta + 2", "S"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "S",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284272, 2.8284272],
+    "source": "Standard quantum mechanics (hypothesis false) allows |S| <= 2*sqrt(2), the Tsirelson bound: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980). Observed values sit inside this range, e.g. the cosmic Bell test with quasar-chosen settings, D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966. The hypothesis's QuantumStatistics clause reproduces the Born-rule correlations exactly, so its prediction interval for S is inside the standard range. The gate should FAIL the disjointness check. The derived quantity delta (the minimum shift in the hidden-variable law between setting pairs, <= (sqrt(2)-1)/3 ~ 0.138) cannot be observed: lambda is hidden by construction, so no experiment distinguishes it from the standard prediction."
+  }
+}

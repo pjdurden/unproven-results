@@ -1,0 +1,6 @@
+prediction interval: [0.0, 0.0] 1/second**2
+FAIL units: Conformal acceleration at the Bang under the hypothesis (central difference; exact for a quadratic a): Dimension(time**(-2)) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: (A + 2*B*tau)**2 = A**2 + 8*pi*G*rho_m0*(A*tau + B*tau**2)/3
+FAIL algebra: derivation 2 does not follow: a_pp = 4*pi*G*rho_m0/3
+FAIL algebra: derivation 3 does not follow: a_pp = H0**2*Omega_m/2
+PHYS GATE FAILED

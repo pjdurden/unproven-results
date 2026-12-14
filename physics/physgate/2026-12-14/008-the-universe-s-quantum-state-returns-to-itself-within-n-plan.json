@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "t_P":     {"unit": "second", "range": [5.39118e-44, 5.39130e-44]},
+    "T_max":   {"unit": "second", "range": [5.39118e-44, 1.0e308]},
+    "N_ticks": {"unit": "dimensionless", "range": [1.0, 1.0e308]},
+    "lnn":     {"unit": "dimensionless", "range": [2.3e122, 2.9e122]}
+  },
+  "equations": [
+    {"name": "planck_time (one automaton tick)", "lhs": "t_P", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "Result: exact recurrence within n ticks, T_max = n * t_P", "lhs": "T_max", "rhs": "N_ticks*t_P"},
+    {"name": "Hilbert-space dimension of the observable universe, n = exp(S/k_B)", "lhs": "N_ticks", "rhs": "exp(lnn)"}
+  ],
+  "derivations": [
+    {"claim": ["log(T_max/t_P)", "lnn"], "eliminate": ["T_max", "N_ticks"]}
+  ],
+  "prediction": {
+    "expr": "lnn",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1.0e308],
+    "source": "The predicted quantity is the upper bound ln(T_rec/t_P) <= ln n = S/k_B on the exact (up-to-phase) recurrence time of the universe's state. The range of S comes from the cosmic-event-horizon entropy S/k_B = 2.6(3)e122 (Egan & Lineweaver, ApJ 710, 1825 (2010)). Planck constants are CODATA 2018 values. Standard unitary QM (hypothesis false) does not bound this quantity from either side. Energy eigenstates, and any state whose occupied eigenphases are commensurate, recur exactly after 1 tick (ln = 0) or after any chosen number of ticks. Generic states with incommensurate spectra never recur exactly (T = infinity); they only recur approximately (Bocchieri & Loinger, Phys. Rev. 107, 337 (1957)), with times of order exp(exp(S)) (Page, arXiv:hep-th/9411193). So standard physics allows [0, +inf); 1e308 stands in for +inf. HONEST NOTE: the predicted interval [2.3e122, 2.9e122] lies INSIDE standard_range, so this gate should FAIL. The Result is an upper bound that many standard-QM states also satisfy, and the exact recurrence of the whole universe's state over ~e^(1e122) Planck times cannot be observed. It is not a prediction that distinguishes the hypothesis from standard physics."
+  }
+}

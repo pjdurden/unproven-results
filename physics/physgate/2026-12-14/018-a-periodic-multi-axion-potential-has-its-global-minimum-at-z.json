@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "V0":        {"unit": "kilogram/(meter*second**2)", "range": [-1.0e-9, 0.0]},
+    "A":         {"unit": "kilogram/(meter*second**2)", "range": [1.0e-11, 1.0e-9]},
+    "theta":     {"unit": "dimensionless", "range": [-3.14159266, 3.14159266]},
+    "theta_min": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "V":         {"unit": "kilogram/(meter*second**2)", "range": [-1.0e-9, 3.0e-9]},
+    "Vmin":      {"unit": "kilogram/(meter*second**2)", "range": [-1.0e-9, 0.0]},
+    "rho_L":     {"unit": "kilogram/(meter*second**2)", "range": [5.1e-10, 6.4e-10]},
+    "Omega_L":   {"unit": "dimensionless", "range": [0.677, 0.692]},
+    "H0":        {"unit": "1/second", "range": [2.168e-18, 2.398e-18]},
+    "c":         {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":         {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]}
+  },
+  "equations": [
+    {"name": "axion_potential (periodic in theta with period 2*pi; V0 = constant offset, A > 0 = instanton amplitude)", "lhs": "V", "rhs": "V0 + A*(1 - cos(theta))"},
+    {"name": "global_minimum_location (A > 0, so the minimum of 1 - cos is at theta = 0 mod 2*pi)", "lhs": "theta_min", "rhs": "0"},
+    {"name": "global_minimum_value", "lhs": "Vmin", "rhs": "V0 + A*(1 - cos(theta_min))"},
+    {"name": "standard_LCDM_vacuum_energy_density (known physics, hypothesis false: ground state is de Sitter with rho_L = Omega_L * rho_crit * c^2)", "lhs": "rho_L", "rhs": "Omega_L*3*H0**2*c**2/(8*pi*G)"}
+  ],
+  "derivations": [
+    {"claim": ["Vmin", "V0"], "eliminate": ["Vmin", "theta_min"]}
+  ],
+  "prediction": {
+    "expr": "V0 + A*(1 - cos(theta_min))",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [5.1e-10, 6.4e-10],
+    "source": "Standard physics (no swampland constraint) lets the true vacuum be de Sitter, with vacuum energy density rho_L*c^2 = Omega_L*3*H0^2*c^2/(8*pi*G). Planck 2018 results VI (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209): Omega_Lambda = 0.6847 +/- 0.0073, H0 = 67.4 +/- 0.5 km/s/Mpc. The H0 range is widened to 74.0 km/s/Mpc to cover SH0ES (Riess et al., ApJL 934, L7 (2022), arXiv:2112.04510: H0 = 73.04 +/- 1.04). This gives rho_L*c^2 in [5.1e-10, 6.4e-10] J/m^3. The hypothesis (Obied, Ooguri, Spodyneiko, Vafa, arXiv:1806.08362) plus periodicity forces the global-minimum energy V0 <= 0, so a pure-axion sector cannot provide this positive ground-state energy. The V0 lower bound of -1e-9 J/m^3 is not derived. It is a conservative cosmological magnitude cap, about rho_crit*c^2. The disjointness depends only on the upper bound V0 <= 0."
+  }
+}

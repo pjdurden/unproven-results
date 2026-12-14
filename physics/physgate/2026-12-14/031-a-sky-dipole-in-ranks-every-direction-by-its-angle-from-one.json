@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "A":         {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "alpha0":    {"unit": "dimensionless", "range": [7.2973525682e-3, 7.2973525704e-3]},
+    "alpha_max": {"unit": "dimensionless", "range": [7.2970e-3, 7.2977e-3]},
+    "alpha_min": {"unit": "dimensionless", "range": [7.2970e-3, 7.2977e-3]},
+    "e":         {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "e_max":     {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]},
+    "e_min":     {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]},
+    "eps0":      {"unit": "farad/meter", "range": [8.8541878115e-12, 8.8541878141e-12]},
+    "hbar":      {"unit": "joule*second", "range": [1.05457181764e-34, 1.05457181765e-34]},
+    "c":         {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "fine-structure constant, sky-averaged (defines alpha0 via mean charge e)", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "fine-structure constant toward dipole axis p", "lhs": "alpha_max", "rhs": "e_max**2/(4*pi*eps0*hbar*c)"},
+    {"name": "fine-structure constant toward antipode -p", "lhs": "alpha_min", "rhs": "e_min**2/(4*pi*eps0*hbar*c)"},
+    {"name": "hypothesis: dipole alpha(n)=alpha0*(1+A n.p), evaluated at n=p", "lhs": "alpha_max", "rhs": "alpha0*(1 + A)"},
+    {"name": "hypothesis: dipole evaluated at n=-p", "lhs": "alpha_min", "rhs": "alpha0*(1 - A)"}
+  ],
+  "derivations": [
+    {"claim": ["(alpha_max - alpha_min)/alpha0", "2*A"], "eliminate": ["alpha_max", "alpha_min"]},
+    {"claim": ["e_max**2 - e_min**2", "2*A*e**2"], "eliminate": ["e_max", "e_min", "alpha_max", "alpha_min", "alpha0"]}
+  ],
+  "prediction": {
+    "expr": "2*A",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "With the hypothesis false, the Standard Model plus general relativity (Einstein equivalence principle, local position invariance) gives one alpha everywhere, so the antipodal difference (alpha(p)-alpha(-p))/alpha0 is exactly 0. See J.-P. Uzan, 'Varying constants, gravitation and cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. CODATA 2018 values: alpha = 7.2973525693(11)e-3, eps0 = 8.8541878128(13)e-12 F/m; e, hbar and c are exact in the 2019 SI. A range is the 1-sigma dipole amplitude A = 0.97(+0.22/-0.20)e-5 from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. That is contested evidence and may come from systematics."
+  }
+}

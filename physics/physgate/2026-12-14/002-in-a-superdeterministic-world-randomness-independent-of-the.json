@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "p_Z": {"unit": "dimensionless", "range": [0.45, 0.55]},
+    "p_a": {"unit": "dimensionless", "range": [0.45, 0.55]},
+    "p_j": {"unit": "dimensionless", "range": [0.2025, 0.3025]},
+    "p_k": {"unit": "dimensionless", "range": [0.2025, 0.3025]}
+  },
+  "equations": [
+    {
+      "name": "independence of the setting record from Z on the event Z=0 (Result, record marginalised to a=0)",
+      "lhs": "p_j",
+      "rhs": "p_Z*p_a"
+    },
+    {
+      "name": "independence of the setting record from Z on the event Z=1 (Result, complement of s)",
+      "lhs": "p_k",
+      "rhs": "(1 - p_Z)*p_a"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["p_j/p_Z", "p_a"],
+      "eliminate": ["p_j"]
+    },
+    {
+      "claim": ["p_k/(1 - p_Z)", "p_a"],
+      "eliminate": ["p_k"]
+    },
+    {
+      "claim": ["p_j/p_Z - p_k/(1 - p_Z)", "0"],
+      "eliminate": ["p_j", "p_k"]
+    }
+  ],
+  "prediction": {
+    "expr": "0",
+    "unit": "dimensionless",
+    "standard_range": [0.5, 1.0],
+    "source": "Setting-steering contrast Delta = P(a=0|Z=0) - P(a=0|Z=1), where Z is the random bit that picks the setting. In standard QM with free choice, the settings follow the RNG/quasar bit up to setting-generation error, so Delta = 1 - 2*epsilon, with epsilon (wrong-setting fraction from detector noise and local photons) well below 0.25. See Rauch et al., 'Cosmic Bell Test Using Random Measurement Settings from High-Redshift Quasars', Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966; Handsteiner et al., Phys. Rev. Lett. 118, 060401 (2017), arXiv:1611.06985. Caveat: the hypothesis predicts Delta = 0 only for a Z that is independent of the universe's initial data. Under superdeterminism, quasar photons are presumably not independent of the initial data, so an observed Delta near 1 does not refute the hypothesis by itself (Hossenfelder & Palmer, arXiv:1912.06462)."
+  }
+}

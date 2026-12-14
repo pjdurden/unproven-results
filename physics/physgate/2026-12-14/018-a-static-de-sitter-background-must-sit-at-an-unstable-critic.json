@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "V":   {"unit": "kilogram/(meter*second**2)", "range": [5.2e-10, 5.5e-10]},
+    "K":   {"unit": "kilogram/(meter*second**2)", "range": [0.0, 1.1e-10]},
+    "lam": {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "w":   {"unit": "dimensionless", "range": [-1.0, -0.66]}
+  },
+  "equations": [
+    {"name": "equation of state of a homogeneous canonical scalar: w = p/rho with p = K - V, rho = K + V (K = kinetic energy density, V = potential energy density, today's dark-energy density from Planck 2018 Omega_L*rho_c*c^2 ~ 5.3e-10 J/m^3)",
+     "lhs": "w", "rhs": "(K - V)/(K + V)"},
+    {"name": "late-time scalar-dominated attractor for slope lam = Mpl*|grad V|/V (Copeland-Liddle-Wands 1998): K/V = lam^2/(6 - lam^2). The hypothesis forbids lam = 0 at a static positive-V point but sets no lower bound on lam in this qualitative form",
+     "lhs": "K", "rhs": "V*lam**2/(6 - lam**2)"}
+  ],
+  "derivations": [
+    {"claim": ["w", "-1 + lam**2/3"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "-1 + lam**2/3",
+    "unit": "dimensionless",
+    "standard_range": [-1.0, -0.6],
+    "source": "If the hypothesis is false, standard GR plus scalar fields allows both a cosmological constant (w = -1) and ordinary rolling quintessence (w > -1). Observations allow roughly -1 <= w0 <= -0.6: Planck 2018 VI (arXiv:1807.06209), w0 = -1.03 +/- 0.03 for constant w (Planck+SNe+BAO); DESI DR2 (arXiv:2503.14738), w0 ~ -0.75 +/- 0.06 in w0waCDM fits with CMB+SNe. The qualitative Lean hypothesis only rules out exactly w = -1 at a static point and allows lam arbitrarily close to 0. So the predicted interval (-1, -2/3] lies inside the standard range, and the gate should FAIL: the result is a qualitative no-go and does not give a distinguishing number. To get a disjoint prediction you need the quantitative refined conjecture with lam >= c ~ O(1) (arXiv:1806.08362, Agrawal-Obied-Steinhardt-Vafa arXiv:1806.09718), which is not in this Lean hypothesis."
+  }
+}

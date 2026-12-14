@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "L_gamma": {"unit": "kilogram*meter**2/second**3", "range": [0.0, 2e32]},
+    "L_max":   {"unit": "kilogram*meter**2/second**3", "range": [5e31, 2e32]},
+    "Mdot":    {"unit": "kilogram/second", "range": [0.0, 1e18]},
+    "f":       {"unit": "dimensionless", "range": [0.25, 0.5]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {
+      "name": "annihilation luminosity of accreted ordinary matter on an antistar surface (matter plus equal antimatter mass, fraction f emitted as gamma rays)",
+      "lhs": "L_gamma",
+      "rhs": "2*f*Mdot*c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Mdot", "L_gamma/(2*f*c**2)"],
+      "eliminate": ["L_gamma"]
+    }
+  ],
+  "prediction": {
+    "expr": "L_max/(2*f*c**2)",
+    "unit": "kilogram/second",
+    "standard_range": [1e1, 1e18],
+    "source": "Standard physics (no antistars) puts no gamma-ray cap on stellar accretion. Milky Way stars accrete interstellar gas at Bondi-Hoyle rates Mdot = 4*pi*G^2*M^2*rho/(v^2+c_s^2)^(3/2) (Bondi 1952, MNRAS 112, 195; Edgar 2004, New Astron. Rev. 48, 843). Plugging in Galactic ISM phases, from hot ionized gas (n ~ 0.003 cm^-3) to molecular clouds (n ~ 1e4 cm^-3) (Ferriere 2001, Rev. Mod. Phys. 73, 1031), with M = 0.1 to 10 M_sun and v = 1 to 100 km/s, gives about 1e1 to 1e18 kg/s. Dupourque et al. 2021, PRD 103, 083016 (arXiv:2103.10073) use the same Bondi-Hoyle accretion to model antistar luminosities. L_max is the total Milky Way gamma-ray luminosity above 100 MeV, about 5e38 to 2e39 erg/s (Strong et al. 2010, ApJL 722, L58). f is the fraction of p-pbar annihilation energy that ends up in gamma rays via pi0 decay, about 0.25 to 0.5. NOTE: the predicted bound, about 5.6e14 to 4.5e15 kg/s, falls inside the standard range, so this spec is expected to FAIL the disjointness gate. The Result only gives an upper bound, and with real values that bound does not separate from ordinary accretion."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "m_p":    {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_a":    {"unit": "kilogram", "range": [0.0, 8.36310965e-28]},
+    "m_b":    {"unit": "kilogram", "range": [0.0, 1.67262193e-27]},
+    "m_rest": {"unit": "kilogram", "range": [0.0, 1.67262193e-27]},
+    "Q":      {"unit": "kilogram", "range": [0.0, 1.67262193e-27]},
+    "delta":  {"unit": "kilogram", "range": [0.0, 1.67262193e-27]}
+  },
+  "equations": [
+    {"name": "kinematic: decay products a, b, remainder plus released energy Q/c^2 add up to the proton mass", "lhs": "m_a + m_b + m_rest + Q", "rhs": "m_p"},
+    {"name": "ordering: a is the lighter of the two named products, b = a + delta with delta >= 0", "lhs": "m_b", "rhs": "m_a + delta"}
+  ],
+  "derivations": [
+    {"claim": ["m_a", "(m_p - Q - m_rest - delta)/2"], "eliminate": ["m_b"]}
+  ],
+  "prediction": {
+    "expr": "(m_p - Q - m_rest - delta)/2",
+    "unit": "kilogram",
+    "standard_range": [0.0, 9.1093837139e-31],
+    "source": "Mass of the lightest species. Standard physics (no proton decay) already has particles below m_p/2: photon (m = 0), neutrinos (m_nu < 0.45 eV, KATRIN, Science 388 (2025) 180, arXiv:2406.13516), and the electron/positron, m_e = 9.1093837139e-31 kg (CODATA 2022; PDG, Phys. Rev. D 110, 030001 (2024)). The Result is only an upper bound (lightest product < m_p/2 = 8.3631e-28 kg), and that bound is already met in standard physics, so the prediction interval overlaps standard_range and the gate should FAIL. The quantity that would actually tell the two apart is the proton lifetime: tau/B(p -> e+ pi0) > 2.4e34 yr (Super-Kamiokande, Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098). That limit comes from the experimental side; the Result does not derive it."
+  }
+}

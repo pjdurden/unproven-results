@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "mu":  {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":   {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "R":   {"unit": "meter", "range": [4.4e-3, 0.178]},
+    "d":   {"unit": "meter", "range": [4.45e12, 1.8e14]},
+    "f":   {"unit": "dimensionless", "range": [0, 1]}
+  },
+  "equations": [
+    {"name": "intercepted fraction of solar output by geometric cross-section pi R^2 at distance d", "lhs": "f", "rhs": "R**2/(4*d**2)"},
+    {"name": "hypothesis: body is a black hole, radius = Schwarzschild radius", "lhs": "R", "rhs": "2*G*m/c**2"},
+    {"name": "hypothesis: mass is a few Earth masses (0.5 to 20 M_E)", "lhs": "m", "rhs": "mu*M_E"}
+  ],
+  "derivations": [
+    {"claim": ["f", "(G*m/(c**2*d))**2"], "eliminate": ["R"]},
+    {"claim": ["f", "(G*mu*M_E/(c**2*d))**2"], "eliminate": ["R", "m"]}
+  ],
+  "prediction": {
+    "expr": "(G*mu*M_E/(c**2*d))**2",
+    "unit": "dimensionless",
+    "standard_range": [1e-16, 2e-11],
+    "source": "Hypothesis false = Planet Nine is an ordinary planet of the same mass (0.5-20 M_E) at the same distance (beyond Neptune, about 30 AU, out to about 1200 AU; Batygin et al. 2019, Phys. Rep. 805, 1, arXiv:1902.10103). Its radius follows the empirical mass-radius relation, which gives about 0.8-4.5 Earth radii over 0.5-20 M_E (Chen & Kipping 2017, ApJ 834, 17, arXiv:1603.08614). With R_E = 6.371e6 m, R^2/(4 d^2) then lies between about 2e-16 (0.8 R_E at 1.8e14 m) and 1e-11 (4.5 R_E at 4.45e12 m)."
+  }
+}

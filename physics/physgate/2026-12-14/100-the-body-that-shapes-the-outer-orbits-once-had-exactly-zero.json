@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Msun":   {"unit": "kilogram", "range": [1.98840e30, 1.98850e30]},
+    "Mearth": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":      {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "mu":     {"unit": "meter**3/second**2", "range": [1.32713e20, 1.32730e20]},
+    "r":      {"unit": "meter", "range": [4.5e12, 3.0e15]},
+    "v":      {"unit": "meter/second", "range": [1.0, 2.5e4]},
+    "a":      {"unit": "meter/second**2", "range": [-7.0e-6, 1.0e-9]},
+    "a_pert": {"unit": "meter/second**2", "range": [-1.0e-9, 1.0e-9]},
+    "dEdt":   {"unit": "meter**2/second**3", "range": [-1.0e-4, 1.0e-4]},
+    "E0":     {"unit": "meter**2/second**2", "range": [-1.0e9, 1.0e9]},
+    "v0":     {"unit": "meter/second", "range": [1.0, 2.5e4]},
+    "Rs":     {"unit": "meter", "range": [4.0e-3, 0.2]},
+    "R":      {"unit": "meter", "range": [1.0e-3, 0.2]}
+  },
+  "equations": [
+    {"name": "two-body gravitational parameter of Sun plus body j", "lhs": "mu", "rhs": "G*(Msun + m)"},
+    {"name": "Newtonian motion of j (radial projection): Kepler pull plus non-solar perturbation", "lhs": "a", "rhs": "a_pert - mu/r**2"},
+    {"name": "time derivative of two-body energy E = v**2/2 - mu/r along the trajectory (dr/dt = v)", "lhs": "dEdt", "rhs": "v*a + mu*v/r**2"},
+    {"name": "speed on the bound/unbound boundary (parabolic, zero energy)", "lhs": "v0", "rhs": "sqrt(2*mu/r)"},
+    {"name": "two-body energy at the crossing time t0", "lhs": "E0", "rhs": "v0**2/2 - mu/r"},
+    {"name": "Schwarzschild radius of body j", "lhs": "Rs", "rhs": "2*G*m/c**2"},
+    {"name": "hypothesis IsBlackHole: the mass lies inside its Schwarzschild radius (saturated as upper bound)", "lhs": "R", "rhs": "Rs"}
+  ],
+  "derivations": [
+    {"claim": ["dEdt", "v*a_pert"], "eliminate": ["dEdt", "a"]},
+    {"claim": ["E0", "0"], "eliminate": ["E0", "v0"]},
+    {"claim": ["R", "2*G*m/c**2"], "eliminate": ["R", "Rs"]}
+  ],
+  "prediction": {
+    "expr": "2*G*m/c**2",
+    "unit": "meter",
+    "standard_range": [4.0e6, 4.0e7],
+    "source": "If the hypothesis is false, the body is an ordinary planet of 0.5–20 Earth masses. Its physical radius then follows the empirical mass–radius relation, roughly 0.8–5 Earth radii (about 5e6–3.2e7 m; the range here is widened). Chen & Kipping 2017, ApJ 834, 17, 'Probabilistic Forecasting of the Masses and Radii of Other Worlds' (arXiv:1603.08614). See also Batygin et al. 2019, Phys. Rep. 805, 1, 'The Planet Nine Hypothesis' (arXiv:1902.10103), on Planet Nine as a super-Earth/sub-Neptune."
+  }
+}
