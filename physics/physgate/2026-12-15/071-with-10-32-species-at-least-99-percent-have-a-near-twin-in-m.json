@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "N_sp":   {"unit": "1", "range": [1e31, 1e33]},
+    "f_lone": {"unit": "1", "range": [0.01, 0.01]},
+    "P_min":  {"unit": "1", "range": [0.9, 0.9]},
+    "M_P":    {"unit": "kilogram", "range": [2.176e-8, 2.177e-8]},
+    "M_cut":  {"unit": "kilogram", "range": [6.88e-25, 6.89e-24]},
+    "n_bins": {"unit": "1", "range": [1e29, 1e31]},
+    "dm":     {"unit": "kilogram", "range": [6.88e-56, 6.89e-53]},
+    "phi":    {"unit": "1", "range": [0.6324, 0.6325]},
+    "T_twin": {"unit": "second", "range": [10.7, 10800]}
+  },
+  "equations": [
+    {"name": "Planck mass (non-reduced)", "lhs": "M_P", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "species bound, M_cut^2 * N_sp = M_P^2, positive root (M_cut is the cutoff expressed as a mass)", "lhs": "M_cut", "rhs": "M_P/sqrt(N_sp)"},
+    {"name": "pigeonhole: at most one twinless species per mass bin, so n_bins = f_lone*N_sp bins leave at most a fraction f_lone twinless", "lhs": "n_bins", "rhs": "f_lone*N_sp"},
+    {"name": "bin width when the range 0 to M_cut is split into n_bins bins (largest mass gap within a bin)", "lhs": "dm", "rhs": "M_cut/n_bins"},
+    {"name": "largest allowed phase: survival (1+cos(phi))/2 >= 1-phi^2/4, with this lower bound set equal to P_min", "lhs": "phi", "rhs": "2*sqrt(1 - P_min)"},
+    {"name": "free evolution at rest: relative phase phi = dm*c^2*T_twin/hbar, solved for time", "lhs": "T_twin", "rhs": "phi*hbar/(dm*c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["M_cut**2*N_sp", "hbar*c/G"], "eliminate": ["M_P", "M_cut", "n_bins", "dm", "phi", "T_twin"]},
+    {"claim": ["dm", "sqrt(hbar*c/G)/(f_lone*sqrt(N_sp**3))"], "eliminate": ["M_P", "M_cut", "n_bins", "dm", "phi", "T_twin"]},
+    {"claim": ["1 - (dm*c**2*T_twin/hbar)**2/4", "P_min"], "eliminate": ["M_P", "M_cut", "n_bins", "dm", "phi", "T_twin"]},
+    {"claim": ["T_twin", "2*sqrt(1 - P_min)*f_lone*sqrt(N_sp**3)*sqrt(hbar*G/c**5)"], "eliminate": ["M_P", "M_cut", "n_bins", "dm", "phi", "T_twin"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(1 - P_min)*f_lone*sqrt(N_sp**3)*sqrt(hbar*G/c**5)",
+    "unit": "second",
+    "standard_range": [0, 1.1e-41],
+    "source": "Quantity: the time for which counting alone guarantees, for every mass spectrum below the cutoff, that at least 99% of species have a twin with survival >= 0.9. It is not a measured coherence time; symmetry-related states can stay in step longer in standard physics. Standard case: known particle content plus the graviton. The Standard Model has 28 bosonic + 90 fermionic = 118 degrees of freedom (the count behind g* = 106.75; Kolb and Turner, The Early Universe, ch. 3; particle content in the Particle Data Group, Review of Particle Physics), plus 2 for the graviton. N_sp = 120 gives about 4.5e-43 s. The upper end uses N_sp = 1000, a margin chosen here to allow for modest extensions such as supersymmetric partners, and gives 1.08e-41 s. The lower end is 0 because for N_sp < 100 fewer than one bin is allowed and counting guarantees nothing. Same species bound as in Dvali, arXiv:0706.2050. Constants: CODATA 2018/2022 (G = 6.67430(15)e-11, range is 2 sigma). Caveat: this range assumes no large hidden sector. Experiment has not excluded all intermediate values of N_sp, and N_sp slightly below 1e31 would give times slightly below 10.8 s, so the gap separates the hypothesis from known particle content, not from every world in which the hypothesis is false."
+  }
+}

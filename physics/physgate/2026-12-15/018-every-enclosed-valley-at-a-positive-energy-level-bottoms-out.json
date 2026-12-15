@@ -1,0 +1,62 @@
+{
+  "symbols": {
+    "H0": {"unit": "1/second", "range": [2.16e-18, 2.40e-18]},
+    "c": {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "Omega_DE": {"unit": "1", "range": [0.64, 0.72]},
+    "w": {"unit": "1", "range": [-1.0, -0.4]},
+    "f": {"unit": "1", "range": [0.0, 1e123]},
+    "rho_c": {"unit": "kilogram/(meter*second**2)", "range": [7.4e-10, 9.3e-10]},
+    "rho_DE": {"unit": "kilogram/(meter*second**2)", "range": [4.7e-10, 6.7e-10]},
+    "K_now": {"unit": "kilogram/(meter*second**2)", "range": [0.0, 2.1e-10]},
+    "V_now": {"unit": "kilogram/(meter*second**2)", "range": [3.3e-10, 6.7e-10]},
+    "V_floor": {"unit": "kilogram/(meter*second**2)", "range": [-6.7e113, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "Friedmann constraint today: critical energy density of a flat universe",
+      "lhs": "rho_c",
+      "rhs": "3*H0**2*c**2/(8*pi*G)"
+    },
+    {
+      "name": "Definition of the dark energy fraction",
+      "lhs": "rho_DE",
+      "rhs": "Omega_DE*rho_c"
+    },
+    {
+      "name": "Scalar field energy density is kinetic plus potential",
+      "lhs": "rho_DE",
+      "rhs": "K_now + V_now"
+    },
+    {
+      "name": "Scalar field pressure is kinetic minus potential, p = w*rho",
+      "lhs": "w*rho_DE",
+      "rhs": "K_now - V_now"
+    },
+    {
+      "name": "Hypothesis via the Lean Result: an enclosed valley containing today's field value has floor V_floor <= 0, written as -f*V_now with f >= 0 (f = 0 is Minkowski, f > 0 is AdS; the depth is not predicted, so f is cut off only near the Planck energy density)",
+      "lhs": "V_floor",
+      "rhs": "-f*V_now"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["V_now", "(1 - w)*rho_DE/2"],
+      "eliminate": ["rho_c", "rho_DE", "K_now", "V_now", "V_floor"]
+    },
+    {
+      "claim": ["V_now", "3*(1 - w)*Omega_DE*H0**2*c**2/(16*pi*G)"],
+      "eliminate": ["rho_c", "rho_DE", "K_now", "V_now", "V_floor"]
+    },
+    {
+      "claim": ["V_floor", "-3*f*(1 - w)*Omega_DE*H0**2*c**2/(16*pi*G)"],
+      "eliminate": ["rho_c", "rho_DE", "K_now", "V_now", "V_floor"]
+    }
+  ],
+  "prediction": {
+    "expr": "-3*f*(1 - w)*Omega_DE*H0**2*c**2/(16*pi*G)",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [4.7e-10, 6.7e-10],
+    "source": "Standard physics is taken as flat LambdaCDM, where dark energy is a true positive vacuum and the floor energy density equals rho_Lambda = Omega_Lambda*3*H0^2*c^2/(8*pi*G). Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209: H0 = 67.4 +/- 0.5 km/s/Mpc, Omega_Lambda = 0.685 +/- 0.007, giving about 5.3e-10 J/m^3. The upper end is widened to cover the local H0 = 73.04 +/- 1.04 km/s/Mpc of Riess et al., ApJL 934, L7 (2022), arXiv:2112.04510. Caveats: (1) the range is computed from these parameters, not quoted from the papers; (2) it is the LambdaCDM value, not a bound on every model with the hypothesis false, since such models may also contain valleys with floors <= 0; (3) the prediction assumes today's field lies in a bounded valley; (4) the sign V_floor <= 0 is put in through f >= 0 from the Lean Result, so disjointness restates that result and is not independent numerical evidence; (5) the floor energy is not directly measurable today, and the observable proxy 1 + w is not used because the hypothesis sets no minimum for it, so its interval would touch the LambdaCDM value 0."
+  }
+}

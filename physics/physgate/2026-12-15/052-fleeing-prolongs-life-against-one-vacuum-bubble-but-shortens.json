@@ -1,0 +1,61 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "tau": {"unit": "second", "range": [3.15e95, 3.16e248]},
+    "K": {"unit": "1", "range": [0.89600, 0.89603]},
+    "v": {"unit": "meter/second", "range": [1.49896229e8, 2.96794534e8]},
+    "d": {"unit": "meter", "range": [9.46e15, 1.0e26]},
+    "g": {"unit": "1/second", "range": [3.16e-249, 3.18e-96]},
+    "hrest": {"unit": "1/second", "range": [3.52e-249, 3.55e-96]},
+    "hown": {"unit": "1/second", "range": [4.06e-249, 2.52e-95]},
+    "T": {"unit": "second", "range": [6.31e7, 3.34e19]},
+    "p": {"unit": "second", "range": [5.46e7, 4.71e18]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis: vacuum lifetime tau, the fourth root of Gamma*tau**4 = 1, with g = Gamma**(1/4) and Gamma the decay rate per unit four-volume (c = 1). The tau range is the 1-sigma range 10^88 to 10^241 yr around 10^139 yr from arXiv:1707.08124",
+      "lhs": "g",
+      "rhs": "1/tau"
+    },
+    {
+      "name": "Inverse mean life at rest: Poisson survival exp(-(pi/3)*(g*t)**4) for light-speed walls and nucleation starting at t = 0, so mean life = K/g with K = Integral_0^oo exp(-pi*x**4/3) dx = Gamma(5/4)*(3/pi)**(1/4) = 0.89601. K is evaluated outside this gate",
+      "lhs": "hrest",
+      "rhs": "g/K"
+    },
+    {
+      "name": "Time dilation: at constant speed v the lethal four-volume at each time equals that at rest, so mean own life is sqrt(1 - v**2/c**2) times the mean life at rest",
+      "lhs": "hown",
+      "rhs": "hrest/sqrt(1 - v**2/c**2)"
+    },
+    {
+      "name": "Single bubble: a light-speed wall nucleated at distance d catches a traveller fleeing directly away at speed v",
+      "lhs": "c*T",
+      "rhs": "d + v*T"
+    },
+    {
+      "name": "Traveller's own time when the single bubble catches up",
+      "lhs": "p",
+      "rhs": "T*sqrt(1 - v**2/c**2)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["hrest", "1/(K*tau)"],
+      "eliminate": ["g", "hrest", "hown", "T", "p"]
+    },
+    {
+      "claim": ["hown", "1/(K*tau*sqrt(1 - v**2/c**2))"],
+      "eliminate": ["g", "hrest", "hown", "T", "p"]
+    },
+    {
+      "claim": ["p**2", "d**2*(c + v)/(c**2*(c - v))"],
+      "eliminate": ["g", "hrest", "hown", "T", "p"]
+    }
+  ],
+  "prediction": {
+    "expr": "1/(K*tau*sqrt(1 - v**2/c**2))",
+    "unit": "1/second",
+    "standard_range": [0, 0],
+    "source": "Quantity: inverse mean own lifetime against vacuum decay for a traveller at constant speed 0.5c to 0.99c. If the hypothesis is false, the electroweak vacuum is the absolute minimum and has no tunnelling decay, so the rate is exactly 0: S. Coleman, Phys. Rev. D 15, 2929 (1977), 'Fate of the false vacuum'. Absolute stability is disfavoured but not conclusively excluded by the measured Higgs mass, top mass and strong coupling: Degrassi et al., JHEP 08 (2012) 098, arXiv:1205.6497; Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536. Caveats: (1) the Standard Model without new physics itself favours metastability at central values, so [0, 0] represents the stable-vacuum alternative, not the Standard Model best fit; (2) the predicted rate, at most about 1e-95 per second, is disjoint from 0 only in principle and no feasible observation could distinguish them; (3) the single-bubble Doppler factor is ordinary special relativity and does not discriminate between the two cases."
+  }
+}

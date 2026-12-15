@@ -1,0 +1,52 @@
+{
+  "symbols": {
+    "p_int": {"unit": "1", "range": [1.0, 1.0]},
+    "q_cut": {"unit": "1", "range": [0.5, 0.5]},
+    "loss_min": {"unit": "1", "range": [0.693147, 0.693148]},
+    "phi_loop": {"unit": "1", "range": [0.693147, 0.693148]},
+    "q_exp": {"unit": "1", "range": [0.693147, 0.693148]}
+  },
+  "equations": [
+    {
+      "name": "Known dynamics: the intact deterministic copying loop gives its actual next (and previous) state probability 1",
+      "lhs": "p_int",
+      "rhs": "1"
+    },
+    {
+      "name": "Known probability theory: the weakest directed cut hits exactly one listener, whose copied input becomes uniform binary noise",
+      "lhs": "q_cut",
+      "rhs": "1/2"
+    },
+    {
+      "name": "Definition: intrinsic difference in nats between intact and cut repertoires for that weakest cut",
+      "lhs": "loss_min",
+      "rhs": "p_int*log(p_int/q_cut)"
+    },
+    {
+      "name": "Definition: simplified system-level Phi is the loss at the minimum cut, for any loop size n >= 1",
+      "lhs": "phi_loop",
+      "rhs": "loss_min"
+    },
+    {
+      "name": "HYPOTHESIS (IIT identity): quantity of experience equals Phi",
+      "lhs": "q_exp",
+      "rhs": "phi_loop"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["phi_loop", "log(2)"],
+      "eliminate": ["p_int", "q_cut", "loss_min", "phi_loop"]
+    },
+    {
+      "claim": ["q_exp", "log(2)"],
+      "eliminate": ["p_int", "q_cut", "loss_min", "phi_loop", "q_exp"]
+    }
+  ],
+  "prediction": {
+    "expr": "p_int*log(p_int/q_cut)",
+    "unit": "1",
+    "standard_range": [0, 693147.1806],
+    "source": "NOT DISJOINT: the gate should FAIL on this spec. Standard physics has no law fixing a 'quantity of experience', so with the hypothesis false it excludes no value, including log 2 = 0.693 nats. The finite range given is a deliberately generous stand-in, not a measured or derived physical limit: 0 (no experience) up to n*log(2) nats, the maximum Shannon entropy of n binary elements, evaluated at n = 1e6, the loop size quoted in the result. Entropy bound: Cover & Thomas, Elements of Information Theory, 2nd ed. (Wiley, 2006), Theorem 2.6.4 (H(X) <= log|X|). Phi = log 2 for the loop is a mathematical fact that holds whether or not the hypothesis is true, so measuring it does not test the hypothesis; only the identity q_exp = Phi is new, and no instrument measures q_exp. Contested empirical status of IIT: Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature (2025), https://pubmed.ncbi.nlm.nih.gov/40307561/, which does not measure q_exp for copying loops."
+  }
+}

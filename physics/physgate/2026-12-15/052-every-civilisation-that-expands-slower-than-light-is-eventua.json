@@ -1,0 +1,80 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "tau": {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "x": {"unit": "1", "range": [10, 10]},
+    "u": {"unit": "1", "range": [0, 0.9]},
+    "R": {"unit": "meter", "range": [0, 4.4e26]},
+    "s": {"unit": "second", "range": [0, 3.15576e148]},
+    "T": {"unit": "second", "range": [3.15576e146, 3.15576e148]},
+    "F": {"unit": "meter", "range": [0, 8.52e156]},
+    "b": {"unit": "meter", "range": [0, 9.47e156]},
+    "r": {"unit": "meter", "range": [0, 9.47e156]},
+    "L": {"unit": "second", "range": [3.15e145, 3.156e148]},
+    "k": {"unit": "1/second", "range": [3.168e-148, 3.169e-146]},
+    "n_b": {"unit": "1", "range": [1.047, 10472]},
+    "p": {"unit": "1", "range": [0.649, 1]}
+  },
+  "equations": [
+    {
+      "name": "Observation time T, chosen as x claimed vacuum lifetimes tau (hypothesis: tau = 1e138 to 1e140 yr, 1 yr = 3.15576e7 s)",
+      "lhs": "T",
+      "rhs": "x*tau"
+    },
+    {
+      "name": "Hypothesis: the vacuum decays with Gamma*c**3*tau**4 = 1, written with k = (Gamma*c**3)**(1/4) to avoid numbers near 1e-600",
+      "lhs": "k",
+      "rhs": "1/tau"
+    },
+    {
+      "name": "Civilisation radius at time T: initial radius R, frontier speed u*c",
+      "lhs": "F",
+      "rhs": "R + u*c*T"
+    },
+    {
+      "name": "Radius at time T of a bubble born at time s (hypothesis: the wall approaches c; the initial acceleration time is neglected relative to tau)",
+      "lhs": "b",
+      "rhs": "c*(T - s)"
+    },
+    {
+      "name": "Engulfing condition: largest distance r from the origin at which a bubble born at time s still covers the whole civilisation at time T",
+      "lhs": "r",
+      "rhs": "b - F"
+    },
+    {
+      "name": "Length L of the window of birth times that allow engulfing (r = 0 at s = L)",
+      "lhs": "L",
+      "rhs": "(1 - u)*T - R/c"
+    },
+    {
+      "name": "Poisson mean Gamma*V4, with V4 = integral from 0 to L of (4*pi/3)*c**3*(L - s)**3 ds = (pi/3)*c**3*L**4 and Gamma = k**4/c**3 (flat static space)",
+      "lhs": "n_b",
+      "rhs": "(pi/3)*(k*L)**4"
+    },
+    {
+      "name": "Poisson probability that at least one single bubble covers the whole civilisation at time T",
+      "lhs": "p",
+      "rhs": "1 - exp(-n_b)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["r", "c*(L - s)"],
+      "eliminate": ["p", "n_b", "k", "L", "r", "b", "F", "T"]
+    },
+    {
+      "claim": ["n_b", "(pi/3)*((1 - u)*x - R/(c*tau))**4"],
+      "eliminate": ["p", "n_b", "k", "L", "r", "b", "F", "T"]
+    },
+    {
+      "claim": ["p", "1 - exp(-(pi/3)*((1 - u)*x - R/(c*tau))**4)"],
+      "eliminate": ["p", "n_b", "k", "L", "r", "b", "F", "T"]
+    }
+  ],
+  "prediction": {
+    "expr": "1 - exp(-(pi/3)*((1 - u)*x - R/(c*tau))**4)",
+    "unit": "1",
+    "standard_range": [0, 0],
+    "source": "Hypothesis false is taken to mean that the electroweak vacuum is absolutely stable. There is then no lower state to tunnel into, so Gamma = 0 and the engulfing probability is exactly 0 at all times: S. Coleman, Phys. Rev. D 15, 2929 (1977), where vacuum decay requires a lower-energy state. Absolute stability is not firmly excluded by data: Bednyakov, Kniehl, Pikelner, Veretin, Phys. Rev. Lett. 115, 201802 (2015), arXiv:1507.08833. Caveats: (1) [0, 0] does not cover a metastable vacuum with a different lifetime; Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124, give log10(tau/yr) = 139 with errors +102/-51, far wider than the 138 to 140 used here from the formal hypothesis. (2) Standard Model central values themselves favour metastability, so this compares a decaying with a stable vacuum, not new physics with the Standard Model. (3) The prediction applies at T = 10*tau, about 1e139 to 1e141 yr, so it is testable in principle only."
+  }
+}

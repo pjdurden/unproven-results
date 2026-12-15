@@ -1,0 +1,66 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "n": {"unit": "1/meter**4", "range": [1.4e138, 1.5e140]},
+    "alpha": {"unit": "kilogram/(meter*second**2)", "range": [1e111, 1e114]},
+    "t_k": {"unit": "second", "range": [1.67e17, 2.02e17]},
+    "t_b": {"unit": "second", "range": [3.94e17, 4.58e17]},
+    "C_k": {"unit": "1", "range": [0.12, 0.20]},
+    "C_b": {"unit": "1", "range": [0.12, 0.20]},
+    "V_k": {"unit": "meter**4", "range": [7.5e101, 2.7e102]},
+    "V_b": {"unit": "meter**4", "range": [2.3e103, 7.2e103]},
+    "N_k": {"unit": "1", "range": [1e240, 4.1e242]},
+    "Nbar_b": {"unit": "1", "range": [3.2e241, 1.1e244]},
+    "x_k": {"unit": "kilogram/(meter*second**2)", "range": [1e-10, 2e-9]},
+    "m_b": {"unit": "kilogram/(meter*second**2)", "range": [1e-12, 2.4e-10]},
+    "R": {"unit": "1", "range": [0.01, 0.12]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis at epoch k (z = 1): dark-energy density is alpha times the fractional Poisson fluctuation of the atom count in the causal past",
+      "lhs": "x_k",
+      "rhs": "alpha*(N_k - n*V_k)/(n*V_k)"
+    },
+    {
+      "name": "Poisson independent increments: mean count at later epoch b (today), given the record up to epoch k",
+      "lhs": "Nbar_b",
+      "rhs": "N_k + n*(V_b - V_k)"
+    },
+    {
+      "name": "Hypothesis at epoch b, averaged over histories sharing the record up to epoch k",
+      "lhs": "m_b",
+      "rhs": "alpha*(Nbar_b - n*V_b)/(n*V_b)"
+    },
+    {
+      "name": "FRW 4-volume of the causal past at epoch k (C = 36*pi/660 = 0.171 for pure matter domination)",
+      "lhs": "V_k",
+      "rhs": "C_k*(c*t_k)**4"
+    },
+    {
+      "name": "FRW 4-volume of the causal past at epoch b (C is about 0.15 today for a Planck-like expansion history)",
+      "lhs": "V_b",
+      "rhs": "C_b*(c*t_b)**4"
+    },
+    {
+      "name": "Definition: conditional mean dark-energy density at epoch b divided by its value at epoch k",
+      "lhs": "R",
+      "rhs": "m_b/x_k"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m_b", "x_k*V_k/V_b"],
+      "eliminate": ["x_k", "Nbar_b", "m_b", "V_k", "V_b", "R"]
+    },
+    {
+      "claim": ["R", "C_k*t_k**4/(C_b*t_b**4)"],
+      "eliminate": ["x_k", "Nbar_b", "m_b", "V_k", "V_b", "R"]
+    }
+  ],
+  "prediction": {
+    "expr": "C_k*t_k**4/(C_b*t_b**4)",
+    "unit": "1",
+    "standard_range": [0.93, 1.21],
+    "source": "Quantity: rho_DE(today)/rho_DE(z=1). A true cosmological constant gives exactly 1. The range is widened to the 2-sigma constant-w limit of Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209 (Planck+lensing+SNe+BAO: w = -1.028 +/- 0.031), using ratio = 2**(-3*(1+w)) with w in [-1.090, -0.966]. Caveat: the hypothesis predicts this ratio only as a mean over histories sharing the same z=1 value. A single universe scatters around that mean by an amount comparable to the ambient density, so disjoint ranges show that the predictions differ, not that one measured ratio would decide between them."
+  }
+}

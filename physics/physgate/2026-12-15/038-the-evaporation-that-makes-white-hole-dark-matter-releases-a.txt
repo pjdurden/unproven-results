@@ -1,0 +1,4 @@
+prediction interval: [999.939, 7.99493e+18] 1
+FAIL units: Mass lost to evaporation per unit present volume, not redshifted: Dimension(mass/length**3) vs Dimension(1)
+FAIL prediction [999.939, 7.99493e+18] overlaps standard physics [0, 3.3e+16]: not testable against it
+PHYS GATE FAILED

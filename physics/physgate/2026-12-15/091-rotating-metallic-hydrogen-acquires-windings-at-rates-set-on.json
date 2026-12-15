@@ -1,0 +1,87 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "m_e": {"unit": "kilogram", "range": [9.1093836e-31, 9.1093838e-31]},
+    "m_p": {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "R": {"unit": "meter", "range": [9.9e-6, 1.01e-5]},
+    "n_e": {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "n_p": {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "N_e": {"unit": "1", "range": [-10, 10]},
+    "N_p": {"unit": "1", "range": [-10, 10]},
+    "phi": {"unit": "1", "range": [-20, 20]},
+    "Omega": {"unit": "1/second", "range": [-7000, 7000]},
+    "v_e": {"unit": "meter/second", "range": [-200, 200]},
+    "v_p": {"unit": "meter/second", "range": [-1, 1]},
+    "Omega_1": {"unit": "1/second", "range": [-7000, 7000]},
+    "Omega_2": {"unit": "1/second", "range": [-7000, 7000]},
+    "dOmega": {"unit": "1/second", "range": [300, 330]}
+  },
+  "equations": [
+    {
+      "name": "electron-pair velocity in the rotating frame (pair mass 2 m_e, charge -2e, flux phi in units of h/2e)",
+      "lhs": "v_e",
+      "rhs": "hbar*(N_e + phi)/(2*m_e*R) - Omega*R"
+    },
+    {
+      "name": "proton-pair velocity in the rotating frame (pair mass 2 m_p, charge +2e)",
+      "lhs": "v_p",
+      "rhs": "hbar*(N_p - phi)/(2*m_p*R) - Omega*R"
+    },
+    {
+      "name": "flux relaxation: d/dphi of n_e*m_e*v_e**2 + n_p*m_p*v_p**2 vanishes, i.e. zero net charge current (magnetic field energy neglected)",
+      "lhs": "n_e*v_e",
+      "rhs": "n_p*v_p"
+    },
+    {
+      "name": "first threshold: relaxed energies of total winding N_e+N_p and N_e+N_p+1 are equal at Omega_1 (common positive prefactor removed, nonzero only if n_e*n_p > 0)",
+      "lhs": "n_e*n_p*(N_e + N_p - 2*(m_e + m_p)*R**2*Omega_1/hbar)**2",
+      "rhs": "n_e*n_p*(N_e + N_p + 1 - 2*(m_e + m_p)*R**2*Omega_1/hbar)**2"
+    },
+    {
+      "name": "next threshold: relaxed energies of total winding N_e+N_p+1 and N_e+N_p+2 are equal at Omega_2",
+      "lhs": "n_e*n_p*(N_e + N_p + 1 - 2*(m_e + m_p)*R**2*Omega_2/hbar)**2",
+      "rhs": "n_e*n_p*(N_e + N_p + 2 - 2*(m_e + m_p)*R**2*Omega_2/hbar)**2"
+    },
+    {
+      "name": "spacing of successive winding steps",
+      "lhs": "dOmega",
+      "rhs": "Omega_2 - Omega_1"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": [
+        "n_e*m_e*v_e**2 + n_p*m_p*v_p**2",
+        "hbar**2*n_e*n_p/(4*R**2*(n_e*m_p + n_p*m_e))*(N_e + N_p - 2*(m_e + m_p)*R**2*Omega/hbar)**2"
+      ],
+      "eliminate": ["v_e", "v_p", "phi", "Omega_1", "Omega_2", "dOmega"]
+    },
+    {
+      "claim": [
+        "Omega_1",
+        "hbar*(2*(N_e + N_p) + 1)/(4*(m_e + m_p)*R**2)"
+      ],
+      "eliminate": ["v_e", "v_p", "phi", "Omega_1", "Omega_2", "dOmega"]
+    },
+    {
+      "claim": [
+        "dOmega",
+        "hbar/(2*(m_e + m_p)*R**2)"
+      ],
+      "eliminate": ["v_e", "v_p", "phi", "Omega_1", "Omega_2", "dOmega"]
+    },
+    {
+      "claim": [
+        "1/dOmega",
+        "2*(m_e + m_p)*R**2/hbar"
+      ],
+      "eliminate": ["v_e", "v_p", "phi", "Omega_1", "Omega_2", "dOmega"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*(m_e + m_p)*R**2/hbar",
+    "unit": "second",
+    "standard_range": [0, 1.8e-6],
+    "source": "Quantity: ground-state winding steps gained per unit angular velocity (1/dOmega) for a ring of R = 9.9 to 10.1 micrometres. Standard case: liquid metallic hydrogen with superconducting electrons (N. W. Ashcroft, Phys. Rev. Lett. 21, 1748 (1968)) and normal protons. Lower bound 0: with one condensate and freely relaxing flux, rotation is fully cancelled (London moment) and no winding enters. Upper bound: if magnetic field energy is not negligible, a single electron condensate can step at the rate 2*m_e*R**2/hbar, at most 1.76e-6 s here, rounded up to 1.8e-6 s; this bound is calculated, not quoted from a paper. The Cooper-pair mass in a rotating superconducting ring was measured to be 2*m_e within about 1e-4 by J. Tate, B. Cabrera, S. B. Felch, J. T. Anderson, Phys. Rev. Lett. 62, 845 (1989). Two-condensate rotational response: E. Babaev and N. W. Ashcroft, Nature Physics 3, 530 (2007). Scope: the range excludes two other ways the hypothesis could be false: a neutral molecular H2 superfluid, which would give the same rate, and a proton-only condensate with non-negligible field energy, which would give 2*m_p*R**2/hbar, only about 0.05 percent lower. Those must be excluded separately by confirming a metallic state with superconducting electrons."
+  }
+}

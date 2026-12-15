@@ -1,0 +1,5 @@
+prediction interval: [4.07812e-249, 2.51163e-95] 1/second
+FAIL units: Time dilation: at constant speed v the lethal four-volume at each time equals that at rest, so mean own life is sqrt(1 - v**2/c**2) times the mean life at rest: Dimension(1/time) vs Dimension(1)
+FAIL units: Traveller's own time when the single bubble catches up: Dimension(time, T) vs Dimension(1)
+FAIL units: prediction is not in 1/second
+PHYS GATE FAILED

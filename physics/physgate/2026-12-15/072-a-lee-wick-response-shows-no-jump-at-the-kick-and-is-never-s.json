@@ -1,0 +1,83 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_lw": {"unit": "kilogram", "range": [1.06e-23, 2.50e-23]},
+    "alpha_w": {"unit": "1", "range": [0.030, 0.034]},
+    "N_d": {"unit": "1", "range": [12, 25]},
+    "r_light": {"unit": "1", "range": [1, 1]},
+    "r_lw": {"unit": "1", "range": [-1, -1]},
+    "Gamma_lw": {"unit": "kilogram*meter**2/second**2", "range": [2.85e-8, 1.60e-7]},
+    "ImE_lw": {"unit": "kilogram*meter**2/second**2", "range": [1.42e-8, 8.00e-8]},
+    "k_early": {"unit": "1/second", "range": [2.70e26, 1.52e27]},
+    "G_before": {"unit": "1", "range": [1, 1]},
+    "G_after": {"unit": "1", "range": [1, 1]},
+    "T_early": {"unit": "second", "range": [6.5e-28, 3.7e-27]}
+  },
+  "equations": [
+    {
+      "name": "Known physics: canonical normalisation of the ordinary light pole (residue +1)",
+      "lhs": "r_light",
+      "rhs": "1"
+    },
+    {
+      "name": "Hypothesis: UV finiteness, p^2*D(p^2) -> 0, so the residues sum to zero (minimal Lee-Wick case: exactly one partner per species)",
+      "lhs": "r_lw",
+      "rhs": "-r_light"
+    },
+    {
+      "name": "Known physics: tree-level width magnitude of a heavy W-type partner with Standard Model SU(2) coupling, alpha_w/12 * M c^2 per left-handed doublet, massless final states; N_d = 12 for SM fermion doublets (colour counted), up to 25 to allow Higgs and partner channels; M_lw spans about 6 to 14 TeV/c^2",
+      "lhs": "Gamma_lw",
+      "rhs": "N_d*alpha_w*M_lw*c**2/12"
+    },
+    {
+      "name": "Hypothesis: the partner pole sits in the upper half energy plane at M c^2 + i*Gamma/2",
+      "lhs": "ImE_lw",
+      "rhs": "Gamma_lw/2"
+    },
+    {
+      "name": "Response just before the kick, G(0-) = i*r_lw, written in units of -i",
+      "lhs": "G_before",
+      "rhs": "-r_lw"
+    },
+    {
+      "name": "Response at the kick, G(0+) = -i*r_light, written in units of -i",
+      "lhs": "G_after",
+      "rhs": "r_light"
+    },
+    {
+      "name": "Growth rate of |G(t)|^2 for t < 0, from |exp(-i*E0*t/hbar)|^2 = exp(2*Im(E0)*t/hbar)",
+      "lhs": "k_early",
+      "rhs": "2*ImE_lw/hbar"
+    },
+    {
+      "name": "Integrated early signal: integral of |G(t)|^2 over t from -infinity to 0, with |G(t)|^2 = r_lw^2*exp(k_early*t)",
+      "lhs": "T_early",
+      "rhs": "r_lw**2/k_early"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["r_lw", "-1"],
+      "eliminate": ["r_light", "r_lw", "Gamma_lw", "ImE_lw", "G_before", "G_after", "k_early", "T_early"]
+    },
+    {
+      "claim": ["G_before", "G_after"],
+      "eliminate": ["r_light", "r_lw", "Gamma_lw", "ImE_lw", "G_before", "G_after", "k_early", "T_early"]
+    },
+    {
+      "claim": ["T_early", "hbar/Gamma_lw"],
+      "eliminate": ["r_light", "r_lw", "Gamma_lw", "ImE_lw", "G_before", "G_after", "k_early", "T_early"]
+    },
+    {
+      "claim": ["T_early", "12*hbar/(N_d*alpha_w*M_lw*c**2)"],
+      "eliminate": ["r_light", "r_lw", "Gamma_lw", "ImE_lw", "G_before", "G_after", "k_early", "T_early"]
+    }
+  ],
+  "prediction": {
+    "expr": "12*hbar/(N_d*alpha_w*M_lw*c**2)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "M. Gell-Mann, M. L. Goldberger, W. E. Thirring, 'Use of Causality Conditions in Quantum Theory', Phys. Rev. 95, 1612 (1954): with microcausality the response is retarded and analytic in the upper half energy plane, so G(t) = 0 for all t < 0 and the integral of |G|^2 over t < 0 is exactly 0. This is the exact theoretical value, not an experimental limit; a signal of order 1e-27 s is far below direct timing resolution."
+  }
+}

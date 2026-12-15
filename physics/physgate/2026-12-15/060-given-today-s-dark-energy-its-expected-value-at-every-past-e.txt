@@ -1,0 +1,4 @@
+prediction interval: [0.0106061, 0.115151] 1
+FAIL units: Hypothesis at epoch k (z = 1): dark-energy density is alpha times the fractional Poisson fluctuation of the atom count in the causal past: Dimension(mass/(length*time**2)) vs Dimension(1)
+FAIL units: Hypothesis at epoch b, averaged over histories sharing the record up to epoch k: Dimension(mass/(length*time**2)) vs Dimension(1)
+PHYS GATE FAILED

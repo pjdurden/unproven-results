@@ -1,0 +1,55 @@
+{
+  "symbols": {
+    "delta": {"unit": "1", "range": [0.009, 0.011]},
+    "n": {"unit": "1", "range": [1000, 1000]},
+    "f": {"unit": "1", "range": [0, 1]},
+    "W": {"unit": "1", "range": [1.5e-5, 1.2e-4]},
+    "R": {"unit": "1", "range": [89.9, 110.2]},
+    "Phi_cap": {"unit": "1", "range": [7.0e-5, 5.6e-4]},
+    "Phi": {"unit": "1", "range": [0, 5.6e-4]},
+    "Q": {"unit": "1", "range": [0, 5.6e-4]}
+  },
+  "equations": [
+    {
+      "name": "Largest weight of any next state under noise floor delta (product of n factors, each at most 1 - delta)",
+      "lhs": "W",
+      "rhs": "(1 - delta)**n"
+    },
+    {
+      "name": "Largest intact/cut probability ratio for the single disturbed element",
+      "lhs": "R",
+      "rhs": "(1 - delta)/delta"
+    },
+    {
+      "name": "Upper bound on integrated information, in nats (mathematics only, independent of the hypothesis)",
+      "lhs": "Phi_cap",
+      "rhs": "W*log(R)"
+    },
+    {
+      "name": "Actual integrated information as an unknown fraction f of the cap (the theorem gives only 0 < Phi <= Phi_cap)",
+      "lhs": "Phi",
+      "rhs": "f*Phi_cap"
+    },
+    {
+      "name": "HYPOTHESIS (IIT): quantity of experience equals integrated information",
+      "lhs": "Q",
+      "rhs": "Phi"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Phi_cap", "(1 - delta)**n*log((1 - delta)/delta)"],
+      "eliminate": ["W", "R"]
+    },
+    {
+      "claim": ["Q", "f*(1 - delta)**n*log((1 - delta)/delta)"],
+      "eliminate": ["W", "R", "Phi_cap", "Phi"]
+    }
+  ],
+  "prediction": {
+    "expr": "f*(1 - delta)**n*log((1 - delta)/delta)",
+    "unit": "1",
+    "standard_range": [0, 1e300],
+    "source": "EXPECTED GATE RESULT: FAIL (intervals overlap). Standard physics has no law assigning a quantity of experience to a physical system, so with the hypothesis false any non-negative value is allowed, including 0; 1e300 is a finite stand-in for 'no upper bound', not a measured or published number. The absence of a physical law fixing experience is argued in D. J. Chalmers, 'Facing Up to the Problem of Consciousness', Journal of Consciousness Studies 2(3), 200-219 (1995). The identification of quantity of experience with integrated information is a postulate of IIT: L. Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Computational Biology 19(10), e1011465 (2023). Its empirical status is contested: Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642, 133-142 (2025), https://pubmed.ncbi.nlm.nih.gov/40307561/. None of these sources states a numerical range. The cap on Phi itself is a theorem that holds whether or not the hypothesis is true, so measuring Phi cannot discriminate, and no accepted instrument measures quantity of experience in nats. delta (about 1 percent noise) and n = 1000 are chosen example parameters, not physical constants; f covers the fact that the result is only an upper bound. Narrowing standard_range to exclude the prediction would be unjustified."
+  }
+}

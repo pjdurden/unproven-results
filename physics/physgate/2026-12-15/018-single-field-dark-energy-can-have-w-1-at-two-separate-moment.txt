@@ -1,0 +1,4 @@
+prediction interval: [0.0, 0.0] 1/second**2
+FAIL units: scalar field pressure at time t: Dimension(energy/length**3) vs Dimension(1)
+FAIL prediction [0.0, 0.0] overlaps standard physics [-1.2e-35, 0]: not testable against it
+PHYS GATE FAILED

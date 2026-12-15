@@ -1,0 +1,4 @@
+FAIL units: Radius at time T of a bubble born at time s (hypothesis: the wall approaches c; the initial acceleration time is neglected relative to tau): Dimension(length, L) vs Dimension(1)
+FAIL units: Engulfing condition: largest distance r from the origin at which a bubble born at time s still covers the whole civilisation at time T: Dimension(length, L) vs Dimension(1)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

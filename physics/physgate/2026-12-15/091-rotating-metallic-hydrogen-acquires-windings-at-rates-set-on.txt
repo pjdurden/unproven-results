@@ -1,0 +1,5 @@
+prediction interval: [0.0031107, 0.00323766] second
+FAIL units: electron-pair velocity in the rotating frame (pair mass 2 m_e, charge -2e, flux phi in units of h/2e): Dimension(length/time) vs Dimension(1)
+FAIL units: next threshold: relaxed energies of total winding N_e+N_p+1 and N_e+N_p+2 are equal at Omega_2: Dimension(length**(-6)) vs Dimension(1)
+FAIL units: spacing of successive winding steps: Dimension(1/time) vs Dimension(1)
+PHYS GATE FAILED

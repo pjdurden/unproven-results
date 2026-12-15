@@ -1,0 +1,84 @@
+{
+  "symbols": {
+    "me": {"unit": "kilogram", "range": [9.109383e-31, 9.109384e-31]},
+    "mp": {"unit": "kilogram", "range": [1.672621e-27, 1.672623e-27]},
+    "qe": {"unit": "coulomb", "range": [1.602176e-19, 1.602177e-19]},
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "n_p": {"unit": "1/meter**3", "range": [1e27, 1e30]},
+    "u_p": {"unit": "meter/second", "range": [0.1, 400.0]},
+    "v": {"unit": "meter/second", "range": [0.0, 400.0]},
+    "J_e": {"unit": "1/(meter**2*second)", "range": [2e29, 3e34]},
+    "a_p": {"unit": "kilogram*meter**2/second**2", "range": [5.0e-29, 8.1e-22]},
+    "xi2_p": {"unit": "meter**2", "range": [2.0e-21, 3.4e-14]},
+    "b_p": {"unit": "kilogram*meter**5/second**2", "range": [5.0e-59, 8.1e-49]},
+    "r_p": {"unit": "1/meter**3", "range": [6.6e26, 6.7e29]},
+    "J_p": {"unit": "1/(meter**2*second)", "range": [6.6e25, 2.7e32]},
+    "M_c": {"unit": "kilogram/(meter**2*second)", "range": [0.22, 9.0e5]},
+    "Q_c": {"unit": "coulomb/(meter**2*second)", "range": [6.0e10, 1.0e16]}
+  },
+  "equations": [
+    {
+      "name": "Proton depairing velocity u_p: stationarity of pair current, with a_p = -alpha_p > 0 because protons are condensed (hypothesis)",
+      "lhs": "a_p",
+      "rhs": "3*mp*u_p**2"
+    },
+    {
+      "name": "Squared Ginzburg-Landau coherence length of proton pairs (pair mass 2*mp) in terms of the depairing velocity",
+      "lhs": "xi2_p",
+      "rhs": "hbar**2/(12*mp**2*u_p**2)"
+    },
+    {
+      "name": "Rest equilibrium of the proton condensate: beta_p = -alpha_p/n_p, with n_p the rest pair density",
+      "lhs": "b_p",
+      "rhs": "a_p/n_p"
+    },
+    {
+      "name": "Proton pair density when flowing at the depairing velocity",
+      "lhs": "r_p",
+      "rhs": "(a_p - mp*u_p**2)/b_p"
+    },
+    {
+      "name": "Largest proton pair current density",
+      "lhs": "J_p",
+      "rhs": "r_p*u_p"
+    },
+    {
+      "name": "Largest charge-free mass supercurrent: equal pair currents, proton-limited case J_p <= J_e",
+      "lhs": "M_c",
+      "rhs": "2*(me + mp)*J_p"
+    },
+    {
+      "name": "Largest electric supercurrent: electron and proton pairs in counterflow",
+      "lhs": "Q_c",
+      "rhs": "2*qe*(J_e + J_p)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["a_p", "hbar**2/(4*mp*xi2_p)"],
+      "eliminate": ["a_p", "xi2_p", "b_p", "r_p", "J_p", "M_c", "Q_c"]
+    },
+    {
+      "claim": ["r_p", "2*n_p/3"],
+      "eliminate": ["a_p", "xi2_p", "b_p", "r_p", "J_p", "M_c", "Q_c"]
+    },
+    {
+      "claim": ["b_p*J_p - (a_p - mp*v**2)*v", "mp*(v - u_p)**2*(v + 2*u_p)"],
+      "eliminate": ["a_p", "xi2_p", "b_p", "r_p", "J_p", "M_c", "Q_c"]
+    },
+    {
+      "claim": ["M_c", "4*(me + mp)*n_p*u_p/3"],
+      "eliminate": ["a_p", "xi2_p", "b_p", "r_p", "J_p", "M_c", "Q_c"]
+    },
+    {
+      "claim": ["(me + mp)*Q_c/(2*qe) - M_c", "(me + mp)*(J_e - J_p)"],
+      "eliminate": ["a_p", "xi2_p", "b_p", "r_p", "J_p", "M_c", "Q_c"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*(me + mp)*n_p*u_p/3",
+    "unit": "kilogram/(meter**2*second)",
+    "standard_range": [0.0, 0.0],
+    "source": "E. Babaev, A. Sudbo, N. W. Ashcroft, 'A superconductor to superfluid phase transition in liquid metallic hydrogen', Nature 431, 666 (2004), arXiv:cond-mat/0410408: the dissipationless charge-neutral mode is co-directed flow of electronic and protonic pairs, so it needs both condensates. The zero is inferred from this, not a tabulated measurement: with at most one charged condensate, every supercurrent carries charge, so the dissipationless mass current at zero electric current is exactly 0. Ordinary viscous flow is not counted. Single-condensate depairing at 2/3 density: M. Tinkham, Introduction to Superconductivity, 2nd ed. (1996), sec. 4.4. The n_p, u_p and J_e ranges are order-of-magnitude estimates, not measurements: n_p spans about 1 percent to all of the proton pairs at r_s about 1.0-1.5, and u_p corresponds to a proton coherence length of about 5e-11 to 2e-7 m. The nonzero lower bound assumes the hypothesis and a state not arbitrarily close to the proton critical temperature."
+  }
+}

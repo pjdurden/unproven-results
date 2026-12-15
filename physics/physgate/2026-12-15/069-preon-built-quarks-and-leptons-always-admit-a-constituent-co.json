@@ -1,0 +1,54 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "GF":     {"unit": "second**4/(kilogram**2*meter**4)", "range": [4.543790e14, 4.543802e14]},
+    "E_mu":   {"unit": "kilogram*meter**2/second**2", "range": [1.6928337e-11, 1.6928339e-11]},
+    "R_f":    {"unit": "meter", "range": [1.97e-30, 2.66e-22]},
+    "eps":    {"unit": "1", "range": [0.01, 1.0]},
+    "Lam":    {"unit": "kilogram*meter**2/second**2", "range": [1.188e-4, 1.605e4]},
+    "C_eff":  {"unit": "second**4/(kilogram**2*meter**4)", "range": [4.8e-10, 8.91e8]},
+    "G_std":  {"unit": "1/second", "range": [4.55e5, 4.58e5]},
+    "G_conv": {"unit": "1/second", "range": [1.3e-43, 4.6e-7]},
+    "B_conv": {"unit": "1", "range": [2.8e-49, 1.0e-12]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis: a composite lepton of nonzero size R_f has compositeness energy scale Lam = hbar*c/R_f",
+      "lhs": "Lam",
+      "rhs": "hbar*c/R_f"
+    },
+    {
+      "name": "Hypothesis plus extra assumption (mu and e have the same constituents, as in the rishon witness): constituent regrouping gives a left-handed (e mu)(e e) contact coupling with strong preon binding g^2 = 4*pi (Eichten-Lane-Peskin convention) and flavour overlap factor eps; C_eff and GF are both divided by (hbar*c)^3",
+      "lhs": "C_eff",
+      "rhs": "4*pi*eps/Lam**2"
+    },
+    {
+      "name": "Known physics: tree-level ordinary muon decay rate, electron mass neglected, E_mu = m_mu*c^2",
+      "lhs": "G_std",
+      "rhs": "GF**2*E_mu**5/(192*pi**3*hbar)"
+    },
+    {
+      "name": "Known physics: mu -> e e e rate from a purely left-handed vector contact term, including identical-electron factors (Kuno-Okada: B = 2*g4^2 with C_eff = 4*GF*g4/sqrt(2))",
+      "lhs": "G_conv",
+      "rhs": "C_eff**2*E_mu**5/(768*pi**3*hbar)"
+    },
+    {
+      "name": "Definition: mu -> e e e rate relative to the ordinary muon decay rate",
+      "lhs": "B_conv",
+      "rhs": "G_conv/G_std"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["B_conv", "4*pi**2*eps**2*R_f**4/(GF**2*hbar**4*c**4)"],
+      "eliminate": ["Lam", "C_eff", "G_std", "G_conv", "B_conv"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi**2*eps**2*R_f**4/(GF**2*hbar**4*c**4)",
+    "unit": "1",
+    "standard_range": [0, 1e-52],
+    "source": "Standard value: the branching ratio of mu -> e e e is exactly 0 in the Standard Model with massless neutrinos, and of order 1e-55 to 1e-54 with massive neutrinos: S. T. Petcov, Sov. J. Nucl. Phys. 25 (1977) 340; G. Hernandez-Tome, G. Lopez Castro, P. Roig, Eur. Phys. J. C 79 (2019) 84, arXiv:1810.07571; M. Blackstone, M. Fael, E. Passemar, Eur. Phys. J. C 80 (2020) 506, arXiv:1912.09862. The upper end 1e-52 is a deliberately generous margin, not a published value. Rate formula: Y. Kuno, Y. Okada, Rev. Mod. Phys. 73 (2001) 151. Contact convention: E. Eichten, K. Lane, M. Peskin, Phys. Rev. Lett. 50 (1983) 811. The upper end of R_f (Lam about 7.4e5 GeV at eps = 1) is set by the experimental limit B < 1.0e-12 at 90% CL: SINDRUM, U. Bellgardt et al., Nucl. Phys. B 299 (1988) 1. CAVEATS: the lower ends of R_f (Lam about 1e14 GeV) and eps (0.01) are model assumptions, not measurements. The Lean result proves only that some constituent-conserving conversion exists; it does not single out mu -> e, give a rate, or bound R_f or eps from below. If a flavour symmetry forces eps to 0, or Lam is far above 1e14 GeV, the prediction overlaps the standard range. Disjointness therefore tests this same-content preon model, not compositeness in general."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "V_s": {"unit": "joule/meter**3", "range": [5.0e-10, 6.3e-10]},
+    "V": {"unit": "joule/meter**3", "range": [5.0e-10, 6.3e-10]},
+    "K": {"unit": "joule/meter**3", "range": [0, 0]},
+    "rho": {"unit": "joule/meter**3", "range": [5.0e-10, 6.3e-10]},
+    "rho_s": {"unit": "joule/meter**3", "range": [5.0e-10, 6.3e-10]},
+    "p": {"unit": "joule/meter**3", "range": [-6.3e-10, -5.0e-10]},
+    "H_sq": {"unit": "1/second**2", "range": [3.1e-36, 3.95e-36]},
+    "Hdot": {"unit": "1/second**2", "range": [0, 0]}
+  },
+  "equations": [
+    {"name": "scalar field energy density at time t between the two w=-1 moments", "lhs": "rho", "rhs": "K + V"},
+    {"name": "scalar field pressure at time t", "lhs": "p", "rhs": "K - V"},
+    {"name": "Friedmann constraint, flat FRW, scalar field only (H_sq = H^2)", "lhs": "H_sq", "rhs": "8*pi*G*rho/(3*c**2)"},
+    {"name": "Raychaudhuri equation, flat FRW, scalar field only", "lhs": "Hdot", "rhs": "-4*pi*G*(rho + p)/c**2"},
+    {"name": "hypothesis step: no positive-energy local minimum, so the field is at rest at the time s of lowest V", "lhs": "rho_s", "rhs": "V_s"},
+    {"name": "Gronwall step (proved in Lean, not algebraic): e = K + V - V_s = 0 on the whole interval", "lhs": "rho", "rhs": "rho_s"},
+    {"name": "e = 0 with K >= 0 and V >= V_s forces V = V_s", "lhs": "V", "rhs": "V_s"}
+  ],
+  "derivations": [
+    {"claim": ["K + V_s", "V_s"], "eliminate": ["rho", "p", "H_sq", "Hdot", "rho_s", "V", "K"]},
+    {"claim": ["p", "-rho"], "eliminate": ["rho", "p", "H_sq", "Hdot", "rho_s", "V", "K"]},
+    {"claim": ["H_sq", "8*pi*G*V_s/(3*c**2)"], "eliminate": ["rho", "p", "H_sq", "Hdot", "rho_s", "V", "K"]},
+    {"claim": ["Hdot", "-8*pi*G*K/c**2"], "eliminate": ["rho", "p", "H_sq", "Hdot", "rho_s", "V", "K"]}
+  ],
+  "prediction": {
+    "expr": "-8*pi*G*K/c**2",
+    "unit": "1/second**2",
+    "standard_range": [-1.2e-35, 0],
+    "source": "Range computed here, not quoted from a paper. Inputs: Planck 2018 results VI, arXiv:1807.06209 (H0 = 67.4 +/- 0.5 km/s/Mpc, Omega_Lambda = 0.685 +/- 0.007, giving a dark energy density of about 5.3e-10 J/m^3, widened to 5.0e-10 to 6.3e-10 to cover local H0 values near 73); Copeland, Sami and Tsujikawa, Dynamics of dark energy, arXiv:hep-th/0603057 (canonical scalar field: rho = K + V, p = K - V, -1 <= w <= 1 for V >= 0). Upper end 0: a true cosmological constant, or a field sitting in a stable positive-energy minimum, has K = 0 and Hdot = 0 exactly. Lower end: if such a minimum is allowed, the field can oscillate between two resting moments with 0 <= K <= rho, so Hdot >= -8*pi*G*rho/c^2, about -1.2e-35 s^-2. EXPECTED GATE RESULT: FAIL on disjointness. The predicted value, Hdot = 0, lies inside the standard range because LambdaCDM predicts the same thing. The result only excludes histories that standard physics also permits, so it gives no number that separates the hypothesis from standard physics. The range K = [0, 0] is the Lean conclusion, not a measurement."
+  }
+}

@@ -1,0 +1,3 @@
+prediction interval: [0.00257083, 0.00384037] second
+FAIL units: electron-pair slip velocity at rotation rate Omega (mass 2 m_e, charge -2e, flux f in units of h/2e): Dimension(length/time) vs Dimension(1)
+PHYS GATE FAILED

@@ -1,0 +1,55 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "e_J": {"unit": "kilogram*meter**2/second**2", "range": [1.602176634e-19, 1.602176634e-19]},
+    "mu": {"unit": "1", "range": [1e-22, 1e-20]},
+    "m": {"unit": "kilogram", "range": [1.7826e-58, 1.7827e-56]},
+    "n": {"unit": "1", "range": [1, 1]},
+    "dphi": {"unit": "1", "range": [6.283185, 6.283186]},
+    "f": {"unit": "1", "range": [1, 1]},
+    "v": {"unit": "meter/second", "range": [1e4, 3e5]},
+    "lam": {"unit": "meter", "range": [3.0856e18, 3.0857e20]},
+    "L_min": {"unit": "meter", "range": [3.0856e18, 3.0857e20]},
+    "Gamma_w": {"unit": "meter**2/second", "range": [3.7168e22, 3.7170e24]},
+    "Gamma_o": {"unit": "meter**2/second", "range": [-4e25, 4e25]},
+    "Gamma_tot": {"unit": "meter**2/second", "range": [3.7168e22, 3.7170e24]}
+  },
+  "equations": [
+    {"name": "hypothesis: boson rest mass, with mu the rest energy in eV (1e-22 to 1e-20)", "lhs": "m", "rhs": "mu*e_J/c**2"},
+    {"name": "hypothesis: this boson is all of the dark matter", "lhs": "f", "rhs": "1"},
+    {"name": "single-valued wave: phase change around a closed loop is 2 pi times an integer (n = 1 is the smallest nonzero case)", "lhs": "dphi", "rhs": "2*pi*n"},
+    {"name": "wave circulation: loop integral of (hbar/m) grad(phase)", "lhs": "Gamma_w", "rhs": "hbar*dphi/m"},
+    {"name": "mass-weighted total dark matter circulation", "lhs": "Gamma_tot", "rhs": "f*Gamma_w + (1 - f)*Gamma_o"},
+    {"name": "de Broglie wavelength at halo speed v", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"},
+    {"name": "shortest loop carrying this circulation when flow speed is at most v (bound saturated)", "lhs": "L_min", "rhs": "Gamma_tot/v"}
+  ],
+  "derivations": [
+    {
+      "claim": ["Gamma_w", "2*pi*hbar*n/m"],
+      "eliminate": ["m", "f", "dphi", "Gamma_w", "Gamma_tot", "lam", "L_min"]
+    },
+    {
+      "claim": ["Gamma_tot", "Gamma_w"],
+      "eliminate": ["m", "f", "dphi", "Gamma_w", "Gamma_tot", "lam", "L_min"]
+    },
+    {
+      "claim": ["Gamma_tot", "2*pi*hbar*c**2*n/(mu*e_J)"],
+      "eliminate": ["m", "f", "dphi", "Gamma_w", "Gamma_tot", "lam", "L_min"]
+    },
+    {
+      "claim": ["Gamma_tot", "n*lam*v"],
+      "eliminate": ["m", "f", "dphi", "Gamma_w", "Gamma_tot", "lam", "L_min"]
+    },
+    {
+      "claim": ["L_min", "n*lam"],
+      "eliminate": ["m", "f", "dphi", "Gamma_w", "Gamma_tot", "lam", "L_min"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(mu*e_J)",
+    "unit": "meter**2/second",
+    "standard_range": [0, 8.1e14],
+    "source": "Predicted quantity: the smallest NONZERO magnitude of dark matter circulation around a closed loop, not the circulation of a typical loop. Lower end 0: standard cold dark matter is a collisionless classical fluid with no circulation quantum, so arbitrarily small nonzero values are allowed (Bernardeau, Colombi, Gaztanaga, Scoccimarro 2002, Phys. Rept. 367, 1, arXiv:astro-ph/0112551). Upper end: h/m for the lightest conventional cold dark matter candidate, the QCD axion, with m_a = 5.70(7) microeV * (1e12 GeV / f_a) (Grilli di Cortona, Hardy, Pardo Vega, Villadoro 2016, JHEP 01, 034, arXiv:1511.02867). Taking f_a up to the Planck mass 1.22e19 GeV (an assumed cutoff) gives m_a of about 4.6e-13 eV and h/m of about 8.1e14 m^2/s; this bound is computed here from the cited mass formula, not quoted from the paper. Heavier candidates such as WIMPs give smaller values. Caveat: the range covers standard CDM and the QCD axion, not every way the hypothesis could be false. A generic ultralight boson just above 1e-20 eV would have a quantum just below the predicted interval, so disjointness does not hold against that alternative. Loops with large circulation also occur in standard CDM, so observing a large value alone does not discriminate; only the absence of nonzero values below the quantum does."
+  }
+}

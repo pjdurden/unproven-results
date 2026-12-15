@@ -1,0 +1,65 @@
+{
+  "symbols": {
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "alpha2":   {"unit": "1", "range": [0.031, 0.034]},
+    "M":        {"unit": "kilogram", "range": [5.3e-24, 2.5e-23]},
+    "r":        {"unit": "1", "range": [-1, -1]},
+    "Gamma_LW": {"unit": "joule", "range": [1.5e-8, 8.0e-8]},
+    "h_M":      {"unit": "joule", "range": [7.5e-9, 4.0e-8]},
+    "g_im":     {"unit": "joule", "range": [-1e-6, 1e-6]},
+    "y1":       {"unit": "joule", "range": [-1e-6, 1e-6]},
+    "y2":       {"unit": "joule", "range": [-1e-6, 1e-6]},
+    "y_mean":   {"unit": "joule", "range": [3.8e-9, 2.0e-8]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis (UV finiteness): p^2*D(p^2) -> 1 + r = 0 fixes the partner residue",
+      "lhs": "r",
+      "rhs": "-1"
+    },
+    {
+      "name": "Known physics: tree-level width of a heavy SU(2) W partner (mass M, assumed 3-14 TeV/c^2) with SM gauge coupling, decaying to 12 left-handed fermion doublets (colour counted) plus the Higgs doublet, final-state masses neglected and no decays to other Lee-Wick states: (12 + 1/2)*alpha2*M*c^2/12",
+      "lhs": "Gamma_LW",
+      "rhs": "25*alpha2*M*c**2/24"
+    },
+    {
+      "name": "Hypothesis (acausality): partner pole lies in the upper half energy plane at height +Gamma/2",
+      "lhs": "h_M",
+      "rhs": "Gamma_LW/2"
+    },
+    {
+      "name": "Sum of the two dressed-pole heights: imaginary part of the E^1 coefficient of (E-m)(E-M) - g*((E-M) + r*(E-m)), with m real and r real",
+      "lhs": "y1 + y2",
+      "rhs": "h_M + g_im*(1 + r)"
+    },
+    {
+      "name": "Definition: mean height of the two dressed poles, which is a lower bound on the height of the higher one",
+      "lhs": "y_mean",
+      "rhs": "(y1 + y2)/2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["y1 + y2", "h_M"],
+      "eliminate": ["r", "Gamma_LW", "h_M", "y1", "y_mean"]
+    },
+    {
+      "claim": ["y1 - y_mean", "y_mean - y2"],
+      "eliminate": ["r", "Gamma_LW", "h_M", "y1", "y_mean"]
+    },
+    {
+      "claim": ["y_mean", "Gamma_LW/4"],
+      "eliminate": ["r", "Gamma_LW", "h_M", "y1", "y_mean"]
+    },
+    {
+      "claim": ["y_mean", "25*alpha2*M*c**2/96"],
+      "eliminate": ["r", "Gamma_LW", "h_M", "y1", "y_mean"]
+    }
+  ],
+  "prediction": {
+    "expr": "25*alpha2*M*c**2/96",
+    "unit": "joule",
+    "standard_range": [-2.3e-6, 0],
+    "source": "J. S. Toll, 'Causality and the Dispersion Relation: Logical Foundations', Phys. Rev. 104, 1760 (1956): a causal (retarded) response is analytic in the upper half energy plane, so every pole, and hence the mean pole height, has Im E <= 0. The upper limit 0 is the causality bound. Causality sets no lower limit; -2.3e-6 J is a finite stand-in, about minus the largest partner rest energy considered (14 TeV)."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "symbols": {
+    "nu": {"unit": "1/second", "range": [9192631770, 9192631770]},
+    "t": {"unit": "second", "range": [5.4391e-11, 5.4392e-11]},
+    "s": {"unit": "second", "range": [2.7195e-11, 2.7196e-11]},
+    "g_aa": {"unit": "1", "range": [1, 1]},
+    "g_yy": {"unit": "1", "range": [1, 1]},
+    "g_xx": {"unit": "1", "range": [1, 1]},
+    "g_ay": {"unit": "1", "range": [-1, 1]},
+    "g_xy": {"unit": "1", "range": [-1, 1]},
+    "g_ax": {"unit": "1", "range": [-1, 1]},
+    "P_ret": {"unit": "1", "range": [0, 1]},
+    "C_f": {"unit": "1", "range": [0.9, 1.0]},
+    "P_meas": {"unit": "1", "range": [0, 1]}
+  },
+  "equations": [
+    {
+      "name": "Known physics: probe time is half a period of the Cs-133 hyperfine beat, for the clock state a = (|g>+|e>)/sqrt(2)",
+      "lhs": "t",
+      "rhs": "1/(2*nu)"
+    },
+    {
+      "name": "Time halving: t = s + s, with y = U_s a and x = U_s y = U_t a",
+      "lhs": "s",
+      "rhs": "t/2"
+    },
+    {
+      "name": "Overlap preservation: G(y,y) = G(a,a)",
+      "lhs": "g_yy",
+      "rhs": "g_aa"
+    },
+    {
+      "name": "Overlap preservation: G(x,x) = G(y,y)",
+      "lhs": "g_xx",
+      "rhs": "g_yy"
+    },
+    {
+      "name": "Overlap preservation plus reality (hypothesis): G(x,y) = G(y,a) = G(a,y)",
+      "lhs": "g_xy",
+      "rhs": "g_ay"
+    },
+    {
+      "name": "Hypothesis, real Gram rank at most 1 on {a,y}: G(a,y)^2 = G(a,a) G(y,y)",
+      "lhs": "g_ay**2",
+      "rhs": "g_aa*g_yy"
+    },
+    {
+      "name": "Hypothesis, rank-one exchange identity on {a,y,x}: G(a,x) G(y,y) = G(x,y) G(a,y)",
+      "lhs": "g_ax*g_yy",
+      "rhs": "g_xy*g_ay"
+    },
+    {
+      "name": "Born rule: probability of finding the evolved clock in its initial state",
+      "lhs": "P_ret",
+      "rhs": "g_ax**2/(g_aa*g_xx)"
+    },
+    {
+      "name": "Detection model: measured return fraction with fringe contrast C_f",
+      "lhs": "P_meas",
+      "rhs": "(1 - C_f)/2 + C_f*P_ret"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["g_ax", "g_aa"],
+      "eliminate": ["t", "s", "g_yy", "g_xx", "g_xy", "g_ay", "g_ax", "P_ret", "P_meas"]
+    },
+    {
+      "claim": ["P_ret", "1"],
+      "eliminate": ["t", "s", "g_yy", "g_xx", "g_xy", "g_ay", "g_ax", "P_ret", "P_meas"]
+    },
+    {
+      "claim": ["P_meas", "(1 + C_f)/2"],
+      "eliminate": ["t", "s", "g_yy", "g_xx", "g_xy", "g_ay", "g_ax", "P_ret", "P_meas"]
+    }
+  ],
+  "prediction": {
+    "expr": "(1 + C_f)/2",
+    "unit": "1",
+    "standard_range": [0, 0.051],
+    "source": "Standard two-level quantum mechanics: P_ret = cos(pi*nu*t)^2 (separated-field interference: N. F. Ramsey, Phys. Rev. 78, 695 (1950)), with nu = 9192631770 Hz exactly (BIPM, SI Brochure, 9th ed., 2019). At t = 1/(2*nu), P_ret = 0, so the measured fraction is (1 - C_f)/2, which lies in [0, 0.05] for C_f in [0.9, 1.0]; the upper bound is rounded up to 0.051. C_f is an assumed range for a high-contrast experiment, not a cited measurement. CAVEAT: the prediction applies the one-state hypothesis literally to the clock's prepared states, with no observer rule. That literal reading is already contradicted by working atomic clocks. With the observer prescription of Harlow, Usatyuk and Zhao (arXiv:2501.02359), standard results are recovered up to errors exponentially small in the observer's number of degrees of freedom, and this test no longer discriminates. A gate pass therefore shows only that the literal reading differs from standard physics, not that the full proposal has a viable new test."
+  }
+}

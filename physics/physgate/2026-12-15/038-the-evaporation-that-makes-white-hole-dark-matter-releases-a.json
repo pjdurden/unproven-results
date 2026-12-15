@@ -1,0 +1,56 @@
+{
+  "symbols": {
+    "m_P": {"unit": "kilogram", "range": [2.17638e-8, 2.17649e-8]},
+    "t_P": {"unit": "second", "range": [5.39112e-44, 5.39137e-44]},
+    "m0": {"unit": "kilogram", "range": [2.17638e-2, 1.74e11]},
+    "m_r": {"unit": "kilogram", "range": [2.17638e-8, 2.17649e-7]},
+    "f_rem": {"unit": "1", "range": [0.01, 1.0]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.20e-27, 2.30e-27]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.20e-29, 2.30e-27]},
+    "n_h": {"unit": "1/meter**3", "range": [1.0e-22, 1.06e-19]},
+    "L_lost": {"unit": "kilogram/meter**3", "range": [2.19e-24, 1.85e-8]},
+    "t_ev": {"unit": "second", "range": [8.66e-22, 4.37e17]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis: every evaporated hole leaves one surviving white-hole remnant of mass m_r (m_P to 10 m_P)",
+      "lhs": "rho_rem",
+      "rhs": "n_h*m_r"
+    },
+    {
+      "name": "Hypothesis: remnants are a fraction f_rem (1% to 100%) of the dark matter",
+      "lhs": "n_h*m_r",
+      "rhs": "f_rem*rho_DM"
+    },
+    {
+      "name": "Mass lost to evaporation per unit present volume, not redshifted",
+      "lhs": "L_lost",
+      "rhs": "n_h*(m0 - m_r)"
+    },
+    {
+      "name": "Hawking evaporation time",
+      "lhs": "t_ev",
+      "rhs": "5120*pi*t_P*(m0/m_P)**3"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L_lost", "rho_rem*(m0/m_r - 1)"],
+      "eliminate": ["rho_rem", "n_h", "L_lost", "t_ev"]
+    },
+    {
+      "claim": ["L_lost/rho_DM", "f_rem*(m0/m_r - 1)"],
+      "eliminate": ["rho_rem", "n_h", "L_lost", "t_ev"]
+    },
+    {
+      "claim": ["(m_r*(L_lost/(f_rem*rho_DM) + 1))**3", "m_P**3*t_ev/(5120*pi*t_P)"],
+      "eliminate": ["rho_rem", "n_h", "L_lost", "t_ev"]
+    }
+  ],
+  "prediction": {
+    "expr": "f_rem*(m0/m_r - 1)",
+    "unit": "1",
+    "standard_range": [0, 3.3e16],
+    "source": "Quantity: L(today)/rho_DM, the unredshifted mass lost by fully evaporated primordial black holes (PBHs) per unit present volume, over the present dark-matter density. Lower end 0: standard cosmology needs no PBHs. Upper end: Carr, Kohri, Sendouda and Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, whose evaporation limits from nucleosynthesis and later epochs apply mainly above about 1e9 g, so lighter holes that leave no remnant may even have dominated the early universe. The number 3.3e16 is NOT quoted in that paper; it is an estimate made for this spec: holes of 1e6 m_P (the model's minimum mass) dominate until t_ev = 8.7e-22 s, rho = 1/(6*pi*G*t_ev**2) = 1.05e51 kg/m^3, reheating to about 1.9e7 GeV with g* = 106.75, then entropy-conserving dilution to T0 = 2.725 K gives L = 7.3e-11 kg/m^3. Divided by rho_DM = 2.25e-27 kg/m^3 (Omega_c h^2 = 0.120, Planck 2018 VI, arXiv:1807.06209). EXPECTED GATE OUTCOME: FAIL on disjointness. The prediction interval is about [1e3, 8e18], which overlaps this range, because PBHs that evaporate completely without remnants can also release more than 999 rho_DM. Setting standard_range to [0, 0] would pass only by assuming that no PBHs ever existed, which is not implied by the hypothesis being false."
+  }
+}

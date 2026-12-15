@@ -1,0 +1,70 @@
+{
+  "symbols": {
+    "p": {"unit": "1", "range": [0.0, 0.1]},
+    "q": {"unit": "1", "range": [0.5, 0.9]},
+    "r_p": {"unit": "1", "range": [0.909, 1.0]},
+    "r_q": {"unit": "1", "range": [0.5263, 0.6667]},
+    "Phi_p": {"unit": "1", "range": [0.5434, 0.6932]},
+    "Phi_q": {"unit": "1", "range": [0.0269, 0.1918]},
+    "X_p": {"unit": "1", "range": [0.5434, 0.6932]},
+    "X_q": {"unit": "1", "range": [0.0269, 0.1918]},
+    "D": {"unit": "1", "range": [0.3516, 0.6663]}
+  },
+  "equations": [
+    {
+      "name": "Bayes, uniform prior: probability that latch p was ON given that it is ON now",
+      "lhs": "r_p",
+      "rhs": "1/(1 + p)"
+    },
+    {
+      "name": "Bayes, uniform prior: probability that latch q was ON given that it is ON now",
+      "lhs": "r_q",
+      "rhs": "1/(1 + q)"
+    },
+    {
+      "name": "Integrated information of latch p in nats: cause loss r_p*log(r_p/(1/2)). It is the minimum because the effect loss is log(2/(1+p)) and r_p <= 1",
+      "lhs": "Phi_p",
+      "rhs": "r_p*log(2*r_p)"
+    },
+    {
+      "name": "Integrated information of latch q in nats: cause loss r_q*log(r_q/(1/2)). It is the minimum because the effect loss is log(2/(1+q)) and r_q <= 1",
+      "lhs": "Phi_q",
+      "rhs": "r_q*log(2*r_q)"
+    },
+    {
+      "name": "HYPOTHESIS: amount of experience of latch p equals its integrated information",
+      "lhs": "X_p",
+      "rhs": "Phi_p"
+    },
+    {
+      "name": "HYPOTHESIS: amount of experience of latch q equals its integrated information",
+      "lhs": "X_q",
+      "rhs": "Phi_q"
+    },
+    {
+      "name": "Definition: difference in amount of experience between two latches with identical lives",
+      "lhs": "D",
+      "rhs": "X_p - X_q"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Phi_p", "log(2/(1 + p))/(1 + p)"],
+      "eliminate": ["r_p", "r_q", "Phi_p", "Phi_q", "X_p", "X_q", "D"]
+    },
+    {
+      "claim": ["Phi_q", "log(2/(1 + q))/(1 + q)"],
+      "eliminate": ["r_p", "r_q", "Phi_p", "Phi_q", "X_p", "X_q", "D"]
+    },
+    {
+      "claim": ["D", "log(2/(1 + p))/(1 + p) - log(2/(1 + q))/(1 + q)"],
+      "eliminate": ["r_p", "r_q", "Phi_p", "Phi_q", "X_p", "X_q", "D"]
+    }
+  ],
+  "prediction": {
+    "expr": "log(2/(1 + p))/(1 + p) - log(2/(1 + q))/(1 + q)",
+    "unit": "1",
+    "standard_range": [-0.6931471806, 0.6931471806],
+    "source": "EXPECTED GATE RESULT: FAIL (ranges overlap). The predicted interval is about [0.352, 0.666] nats, inside standard_range. Standard physics has no law for amount of experience, so with the hypothesis false this difference is unconstrained; the Lean file likewise leaves 'quantity' a free real field. The bounds +/- ln 2 are not a published measurement: they are my normalisation, assuming each amount lies in [0, ln 2] nats, the capacity of one binary element (Shannon 1948, Bell Syst. Tech. J. 27, 379-423). Dropping that assumption only widens the range. A range of [0, 0] would pass the gate but would be dishonest: it assumes experience depends on behaviour alone, which is a philosophical premise and not standard physics. The observable difference between the latches is exactly 0 with or without the hypothesis, because their lives are identical, so no behavioural measurement tests this result. Related literature: Doerig, Schurger, Hess & Herzog 2019, 'The unfolding argument', Consciousness and Cognition 72, 49-59 (systems with the same input-output function can differ in Phi, so input-output experiments cannot test the theory); Albantakis et al. 2023, 'Integrated information theory (IIT) 4.0', PLoS Comput. Biol. 19(10), e1011465 (definition of Phi; the simplified version is used here). The p and q ranges are design choices for the two latches, not measured constants; no dimensional SI constant enters the derivation."
+  }
+}

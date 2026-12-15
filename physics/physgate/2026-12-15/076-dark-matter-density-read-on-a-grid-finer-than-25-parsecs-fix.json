@@ -1,0 +1,58 @@
+{
+  "symbols": {
+    "h": {"unit": "joule*second", "range": [6.62607014e-34, 6.62607016e-34]},
+    "c": {"unit": "meter/second", "range": [299792457.9, 299792458.1]},
+    "E_dm": {"unit": "joule", "range": [1.602176634e-41, 1.602176634e-39]},
+    "v": {"unit": "meter/second", "range": [1.0e4, 6.0e5]},
+    "m": {"unit": "kilogram", "range": [1.7826e-58, 1.7827e-56]},
+    "lam": {"unit": "meter", "range": [6.19e16, 3.72e20]},
+    "q": {"unit": "1/meter", "range": [5.37e-21, 3.24e-17]},
+    "a_c": {"unit": "meter", "range": [1.54e16, 9.31e19]}
+  },
+  "equations": [
+    {
+      "name": "rest energy of the dark matter boson (hypothesis: E_dm between 1e-22 eV and 1e-20 eV, all of the dark matter)",
+      "lhs": "E_dm",
+      "rhs": "m*c**2"
+    },
+    {
+      "name": "non-relativistic de Broglie wavelength at the maximum halo speed v (10 km/s for dwarf galaxies to 600 km/s, about the Milky Way escape speed)",
+      "lhs": "lam",
+      "rhs": "h/(m*v)"
+    },
+    {
+      "name": "highest spatial frequency (cycles per metre) in the density: interference of two opposite streams at speed v",
+      "lhs": "q",
+      "rhs": "2/lam"
+    },
+    {
+      "name": "critical grid spacing: two samples per cycle of the highest density frequency",
+      "lhs": "a_c",
+      "rhs": "1/(2*q)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["lam", "h*c**2/(E_dm*v)"],
+      "eliminate": ["m", "lam", "q", "a_c"]
+    },
+    {
+      "claim": ["q", "2*E_dm*v/(h*c**2)"],
+      "eliminate": ["m", "lam", "q", "a_c"]
+    },
+    {
+      "claim": ["a_c", "lam/4"],
+      "eliminate": ["m", "lam", "q", "a_c"]
+    },
+    {
+      "claim": ["a_c", "h*c**2/(4*E_dm*v)"],
+      "eliminate": ["m", "lam", "q", "a_c"]
+    }
+  ],
+  "prediction": {
+    "expr": "h*c**2/(4*E_dm*v)",
+    "unit": "meter",
+    "standard_range": [0, 1.0e11],
+    "source": "Standard physics is taken as conventional cold dark matter: WIMPs or the QCD axion. The lower limit 0 is the classical collisionless particle limit, where no finite grid spacing fixes the density. The upper limit is calculated here, not quoted from a paper: the QCD axion mass relation m_a = 5.70 micro-eV * (1e12 GeV / f_a) (Grilli di Cortona, Hardy, Pardo Vega, Villadoro, JHEP 01 (2016) 034, https://arxiv.org/abs/1511.02867) with f_a no larger than the Planck mass 1.22e19 GeV gives m_a >= 4.7e-13 eV. At v >= 1e4 m/s this gives lambda/4 <= 2.0e10 m, rounded up to 1e11 m. Heavier candidates such as WIMPs give far smaller values. Non-standard ultralight bosons between 1e-20 eV and 4.7e-13 eV are not included in this range."
+  }
+}

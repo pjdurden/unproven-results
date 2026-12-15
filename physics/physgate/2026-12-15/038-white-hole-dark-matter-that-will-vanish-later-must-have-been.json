@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "t_P": {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "m_P": {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "m_0": {"unit": "kilogram", "range": [2.17e-2, 1.74e11]},
+    "t_F": {"unit": "second", "range": [8.6e-22, 4.358e17]},
+    "tau": {"unit": "second", "range": [5.3e-20, 2.2e32]},
+    "t_U": {"unit": "second", "range": [4.344e17, 4.358e17]}
+  },
+  "equations": [
+    {
+      "name": "Hawking evaporation time: formation time of the remnant, counted from formation of the parent hole (known physics, photon-only coefficient as in the Lean statement)",
+      "lhs": "t_F",
+      "rhs": "5120*pi*t_P*(m_0/m_P)**3"
+    },
+    {
+      "name": "White-hole lifetime law at its minimum value (hypothesis, Rovelli-Vidotto scaling)",
+      "lhs": "tau",
+      "rhs": "t_P*(m_0/m_P)**4"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["(t_F/(5120*pi*t_P))**4", "(tau/t_P)**3"],
+      "eliminate": ["t_F", "tau"]
+    }
+  ],
+  "prediction": {
+    "expr": "5120*pi*t_P*(2*t_U/t_P)**(3/4)",
+    "unit": "second",
+    "standard_range": [0, 4.358e17],
+    "source": "Quantity: latest formation time of any of today's dark matter that disappears by T = 2*t_U. The hypothesis gives an upper bound of about 7.0e6 s. If the hypothesis is false, no law links formation time to lifetime, so dark matter that exists today and is later lost could have formed at any time from 0 to the present age, 13.787 +/- 0.020 Gyr (Planck 2018 results VI, arXiv:1807.06209, Table 2; upper end is +1 sigma). Decaying dark-matter components are constrained in abundance and lifetime but not excluded: Poulin, Serpico and Lesgourgues 2016, arXiv:1606.02073. The 0 to t_U range is inferred from the absence of such a law, not quoted from either paper. EXPECTED GATE RESULT: FAIL on disjointness, because the predicted value lies inside the standard range. The result is a one-sided bound: observing late-formed dark matter that also decays by 2*t_U would refute it, but observing no such component would not distinguish it from standard physics. Narrowing this range to force a pass would be incorrect."
+  }
+}

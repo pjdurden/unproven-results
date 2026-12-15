@@ -1,0 +1,62 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "m_P":    {"unit": "kilogram", "range": [2.1763e-8, 2.1766e-8]},
+    "l_P":    {"unit": "meter", "range": [1.6161e-35, 1.6164e-35]},
+    "t_P":    {"unit": "second", "range": [5.3910e-44, 5.3915e-44]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.1e-27, 2.4e-27]},
+    "x":      {"unit": "1", "range": [1e6, 7.96e18]},
+    "mu":     {"unit": "1", "range": [1, 10]},
+    "f":      {"unit": "1", "range": [0.01, 1]},
+    "k":      {"unit": "1", "range": [1, 1e6]},
+    "m_0":    {"unit": "kilogram", "range": [2.17e-2, 1.74e11]},
+    "M_rem":  {"unit": "kilogram", "range": [2.17e-8, 2.18e-7]},
+    "n_rem":  {"unit": "1/meter**3", "range": [9.6e-23, 1.11e-19]},
+    "V_rem":  {"unit": "meter**3", "range": [4.2e-81, 1.71e-23]},
+    "R":      {"unit": "1", "range": [999, 7.96e18]},
+    "W":      {"unit": "1", "range": [4.0e-112, 1.9e-42]},
+    "t_evap": {"unit": "second", "range": [8.6e-22, 4.38e17]}
+  },
+  "equations": [
+    {"name": "Planck mass definition, hbar*c = G*m_P^2", "lhs": "hbar", "rhs": "G*m_P**2/c"},
+    {"name": "Planck length in terms of Planck mass", "lhs": "l_P", "rhs": "G*m_P/c**2"},
+    {"name": "Planck time", "lhs": "t_P", "rhs": "l_P/c"},
+    {"name": "initial hole mass in Planck units (x = m0/m_P, single species)", "lhs": "m_0", "rhs": "x*m_P"},
+    {"name": "hypothesis: Planck-scale remnant mass, 1 <= mu <= 10", "lhs": "M_rem", "rhs": "mu*m_P"},
+    {"name": "hypothesis: remnants supply a fraction f of dark matter, 0.01 <= f <= 1", "lhs": "n_rem", "rhs": "f*rho_DM/M_rem"},
+    {"name": "hypothesis: huge interior volume, k >= 1", "lhs": "V_rem", "rhs": "k*x**4*l_P**3"},
+    {"name": "burn ratio: radiated mass density over dark-matter density, no redshift loss", "lhs": "R", "rhs": "n_rem*(m_0 - M_rem)/rho_DM"},
+    {"name": "remnant interior volume per unit volume of space", "lhs": "W", "rhs": "n_rem*V_rem"},
+    {"name": "Hawking evaporation time", "lhs": "t_evap", "rhs": "5120*pi*t_P*x**3"}
+  ],
+  "derivations": [
+    {
+      "claim": ["R", "f*(x - mu)/mu"],
+      "eliminate": ["hbar", "l_P", "t_P", "m_0", "M_rem", "n_rem", "V_rem", "R", "W", "t_evap"]
+    },
+    {
+      "claim": ["x", "mu*(R + f)/f"],
+      "eliminate": ["hbar", "l_P", "t_P", "m_0", "M_rem", "n_rem", "V_rem", "R", "W", "t_evap"]
+    },
+    {
+      "claim": ["t_evap", "5120*pi*t_P*(mu*(R + f)/f)**3"],
+      "eliminate": ["hbar", "l_P", "t_P", "m_0", "M_rem", "n_rem", "V_rem", "R", "W", "t_evap"]
+    },
+    {
+      "claim": ["W", "(rho_DM/m_P)*l_P**3*k*mu**3*(R + f)**4/f**3"],
+      "eliminate": ["hbar", "l_P", "t_P", "m_0", "M_rem", "n_rem", "V_rem", "R", "W", "t_evap"]
+    },
+    {
+      "claim": ["W", "k*mu**3*(R + f)**4/f**3*rho_DM*hbar*G**2/c**5"],
+      "eliminate": ["hbar", "l_P", "t_P", "m_0", "M_rem", "n_rem", "V_rem", "R", "W", "t_evap"]
+    }
+  ],
+  "prediction": {
+    "expr": "k*mu**3*(R + f)**4/f**3*rho_DM*hbar*G**2/c**5",
+    "unit": "1",
+    "standard_range": [0, 0],
+    "source": "S. W. Hawking, 'Black hole explosions?', Nature 248, 30 (1974), and 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975): in the standard semiclassical picture an evaporating hole radiates away completely and leaves no remnant, so the interior volume of end-state objects of evaporated holes, per unit volume of space, is exactly 0. CAVEATS: (1) This zero is a theoretical baseline, not a measurement. The final Planck-scale stage is not established, and interior volume is not observable from outside, so a pass shows a difference in principle, not a practical test. (2) The burn ratio R was not used as the prediction because standard physics does not exclude R >= 999 for holes that evaporated early enough, so its ranges would overlap. (3) The equations treat one species; the multi-species convexity bound is proved only in Lean. (4) The upper limit on k is an assumed allowance, since the hypothesis only gives k >= 1; it does not affect disjointness. Other inputs: CODATA 2018 for G, hbar, c and Planck units; Planck 2018 results VI, A&A 641, A6 (2020) for rho_DM (Omega_c h^2 = 0.120) and cosmic age 13.8 Gyr (upper limit on x); Rovelli and Vidotto, arXiv:1805.03872, for the hypothesis."
+  }
+}

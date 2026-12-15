@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "M": {"unit": "kilogram", "range": [1.78e-24, 2.50e-23]},
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "omega": {"unit": "1/second", "range": [1.51e27, 2.14e28]},
+    "tau": {"unit": "second", "range": [1.47e-28, 2.08e-27]}
+  },
+  "equations": [
+    {
+      "name": "Rest-frame oscillation frequency of the Lee-Wick partner pole, from the real part of its energy (known physics applied to the hypothesised partner; M assumed to be about 1 to 14 TeV/c^2, the LHC scale)",
+      "lhs": "hbar*omega",
+      "rhs": "M*c**2"
+    },
+    {
+      "name": "Shortest one-signed push that can cancel the acausal upper-half-plane pole: first and last kicks are half a partner period apart (Lean Result, parts 1 and 2)",
+      "lhs": "omega*tau",
+      "rhs": "pi"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["tau", "pi*hbar/(M*c**2)"],
+      "eliminate": ["omega", "tau"]
+    },
+    {
+      "claim": ["cos(omega*tau)", "-1"],
+      "eliminate": ["omega", "tau"]
+    }
+  ],
+  "prediction": {
+    "expr": "pi*hbar/(M*c**2)",
+    "unit": "second",
+    "standard_range": [0, 0],
+    "source": "J. S. Toll, 'Causality and the Dispersion Relation: Logical Foundations', Phys. Rev. 104, 1760 (1956): a strictly causal linear response is analytic in the upper half energy plane. The predicted quantity is the minimum duration of a one-signed push that leaves no upper-half-plane singularity (no output before the push). With no such pole in standard physics, a single instantaneous kick already suffices, so the minimum is exactly 0. This zero is our inference from Toll's theorem, not a number quoted in the paper or a measured bound. The partner mass range is an assumption, since no partner has been observed, and times of 1e-28 to 2e-27 s are far below direct experimental time resolution."
+  }
+}
