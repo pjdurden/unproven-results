@@ -1,0 +1,64 @@
+{
+  "symbols": {
+    "P1": {"unit": "1", "range": [0.0, 1.0]},
+    "P2": {"unit": "1", "range": [0.0, 1.0]},
+    "P3": {"unit": "1", "range": [0.0, 1.0]},
+    "P12": {"unit": "1", "range": [0.0, 1.0]},
+    "P23": {"unit": "1", "range": [0.0, 1.0]},
+    "P13": {"unit": "1", "range": [0.0, 1.0]},
+    "P123": {"unit": "1", "range": [0.0, 1.0]},
+    "eps3": {"unit": "1", "range": [0.0, 0.00667]},
+    "kappa3": {"unit": "1", "range": [0.0, 0.01]},
+    "delta2": {"unit": "1", "range": [0.01, 0.6667]},
+    "w_odd": {"unit": "1", "range": [0.0, 4.0]},
+    "w_even": {"unit": "1", "range": [0.0, 3.0]},
+    "score": {"unit": "1", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "Sorkin third-order term at a single detector outcome, no background slits (D empty, P_empty = 0)",
+      "lhs": "eps3",
+      "rhs": "P123 - P12 - P23 - P13 + P1 + P2 + P3"
+    },
+    {
+      "name": "hypothesis: third-order term is a fraction kappa3 of the summed pairwise interference delta2 = |I12| + |I23| + |I13| (sign made nonnegative by choice of guessing rule)",
+      "lhs": "eps3",
+      "rhs": "kappa3*delta2"
+    },
+    {
+      "name": "click weight summed over the four odd-parity shutter settings",
+      "lhs": "w_odd",
+      "rhs": "P1 + P2 + P3 + P123"
+    },
+    {
+      "name": "click weight summed over the four even-parity shutter settings (all-closed contributes 0)",
+      "lhs": "w_even",
+      "rhs": "P12 + P23 + P13"
+    },
+    {
+      "name": "parity score for the rule click -> odd, no click -> even, with fair coins",
+      "lhs": "score",
+      "rhs": "(w_odd + (4 - w_even))/8"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["w_odd - w_even", "eps3"],
+      "eliminate": ["w_odd", "w_even", "eps3"]
+    },
+    {
+      "claim": ["score", "1/2 + (P123 - P12 - P23 - P13 + P1 + P2 + P3)/8"],
+      "eliminate": ["score", "w_odd", "w_even"]
+    },
+    {
+      "claim": ["score", "1/2 + kappa3*delta2/8"],
+      "eliminate": ["score", "w_odd", "w_even", "eps3", "P123"]
+    }
+  ],
+  "prediction": {
+    "expr": "1/2 + kappa3*delta2/8",
+    "unit": "1",
+    "standard_range": [0.5, 0.500084],
+    "source": "Lower end: the Born rule with additive path amplitudes gives eps3 = 0, so the score is exactly 1/2 (R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Upper end: in real slit experiments, standard quantum mechanics and electromagnetism allow a small nonzero Sorkin parameter from looped (non-classical) paths, strongly geometry dependent and about 1e-3 for microwave-scale slits (R. Sawant et al., Phys. Rev. Lett. 113, 120406 (2014), arXiv:1308.2022); 1/2 + 1e-3*0.6667/8 = 0.500084. Range of kappa3: U. Sinha et al., Science 329, 418 (2010), arXiv:1007.4193, bounds third-order interference below 1e-2 of the expected second-order interference and is consistent with zero. Range of delta2: an assumed design range, with maximum 2/3 for three equal in-phase paths with P123 = 1. CAVEAT: the hypothesis says only eps3 != 0 and gives no minimum size, so kappa3 honestly extends down to 0. The predicted interval [0.5, 0.500834] therefore overlaps standard_range, and the gate is EXPECTED TO FAIL the disjointness test. Any positive lower bound on kappa3 chosen to make it pass would be invented."
+  }
+}

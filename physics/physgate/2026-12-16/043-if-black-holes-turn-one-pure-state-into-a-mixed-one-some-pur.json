@@ -1,0 +1,62 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "k_B": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [1.380649e-23, 1.380649e-23]},
+    "M": {"unit": "kilogram", "range": [4e11, 6e11]},
+    "b_rad": {"unit": "1", "range": [1.0, 2.0]},
+    "r_s": {"unit": "meter", "range": [5.9e-16, 9.0e-16]},
+    "A_h": {"unit": "meter**2", "range": [4.3e-30, 1.02e-29]},
+    "T_H": {"unit": "kelvin", "range": [2.0e11, 3.1e11]},
+    "S_BH": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [5.8e16, 1.33e17]},
+    "S_rad": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [5.8e16, 2.66e17]}
+  },
+  "equations": [
+    {
+      "name": "Schwarzschild radius of the hole formed from matter in a pure state (known physics)",
+      "lhs": "r_s",
+      "rhs": "2*G*M/c**2"
+    },
+    {
+      "name": "Horizon area (known physics)",
+      "lhs": "A_h",
+      "rhs": "4*pi*r_s**2"
+    },
+    {
+      "name": "Hawking temperature (semiclassical physics)",
+      "lhs": "T_H",
+      "rhs": "hbar*c**3/(8*pi*G*M*k_B)"
+    },
+    {
+      "name": "Bekenstein-Hawking entropy of the initial hole (semiclassical physics)",
+      "lhs": "S_BH",
+      "rhs": "k_B*c**3*A_h/(4*G*hbar)"
+    },
+    {
+      "name": "HYPOTHESIS: information is destroyed, so the semiclassical mixed state is the exact final state and its fine-grained entropy equals the thermal entropy emitted, b_rad times the initial hole entropy",
+      "lhs": "S_rad",
+      "rhs": "b_rad*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_BH", "4*pi*G*k_B*M**2/(hbar*c)"],
+      "eliminate": ["r_s", "A_h", "T_H", "S_BH", "S_rad"]
+    },
+    {
+      "claim": ["T_H*S_BH", "M*c**2/2"],
+      "eliminate": ["r_s", "A_h", "T_H", "S_BH", "S_rad"]
+    },
+    {
+      "claim": ["S_rad", "4*pi*b_rad*G*k_B*M**2/(hbar*c)"],
+      "eliminate": ["r_s", "A_h", "T_H", "S_BH", "S_rad"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*b_rad*G*k_B*M**2/(hbar*c)",
+    "unit": "kilogram*meter**2/(second**2*kelvin)",
+    "standard_range": [0, 0],
+    "source": "Quantity: fine-grained (von Neumann) entropy of ALL radiation after complete evaporation of a hole formed from a pure state. If the hypothesis is false, evolution is unitary, the final state is pure and this entropy is exactly 0: D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; review: A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, A. Tajdini, 'The entropy of Hawking radiation', Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. Unitarity here is the standard quantum-mechanical assumption, not an observed fact about black holes. Basis for b_rad: D. N. Page, 'Time dependence of Hawking radiation entropy', JCAP 09 (2013) 028, arXiv:1301.4995, gives about 1.48 for photons and gravitons only; [1, 2] is a deliberately wide assumed range because a hole of this mass also emits other species. M is the approximate initial mass of a primordial hole finishing evaporation today. Caveats: the coarse-grained thermal entropy is nonzero whether or not the hypothesis holds, so ordinary calorimetry or spectra cannot test this; correlations across the whole radiation would be needed, which is currently infeasible. The number follows from the hypothesis plus semiclassical physics, not from the Lean result alone, which only proves that some pure final state is unreachable and gives no magnitude. If every infalling state leaves this nonzero entropy, no pure final state is reachable, which is consistent with that result."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "a0":    {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "Mb":    {"unit": "kilogram", "range": [1.59e41, 2.49e41]},
+    "f":     {"unit": "1", "range": [0.0, 0.1]},
+    "mu":    {"unit": "1", "range": [0.59, 0.62]},
+    "mp":    {"unit": "kilogram", "range": [1.67262e-27, 1.67263e-27]},
+    "k":     {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [1.380649e-23, 1.380649e-23]},
+    "r":     {"unit": "meter", "range": [1.5e21, 1.0e22]},
+    "x":     {"unit": "meter/second**2", "range": [1.0e-13, 8.2e-12]},
+    "g":     {"unit": "meter/second**2", "range": [3.2e-12, 3.6e-11]},
+    "V":     {"unit": "meter/second", "range": [1.80e5, 2.30e5]},
+    "n":     {"unit": "1", "range": [3.0, 3.0]},
+    "sigma": {"unit": "meter/second", "range": [1.04e5, 1.33e5]},
+    "T":     {"unit": "kelvin", "range": [7.7e5, 1.32e6]}
+  },
+  "equations": [
+    {
+      "name": "Newtonian acceleration from baryons plus dark mass fraction f (hypothesis: f <= 0.1)",
+      "lhs": "x",
+      "rhs": "G*Mb*(1 + f)/r**2"
+    },
+    {
+      "name": "deep-MOND response, leading order for x << a0 (hypothesis)",
+      "lhs": "g**2",
+      "rhs": "a0*x"
+    },
+    {
+      "name": "circular orbit",
+      "lhs": "g",
+      "rhs": "V**2/r"
+    },
+    {
+      "name": "isothermal hydrostatic equilibrium: n = -dln(rho)/dln(r) = g*r/sigma**2 = V**2/sigma**2",
+      "lhs": "n",
+      "rhs": "V**2/sigma**2"
+    },
+    {
+      "name": "marginal finite mass: integral of r**2*rho switches from convergent to divergent at slope 3",
+      "lhs": "n",
+      "rhs": "3"
+    },
+    {
+      "name": "one-dimensional thermal speed of ionized gas",
+      "lhs": "sigma**2",
+      "rhs": "k*T/(mu*mp)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["V**4", "a0*G*Mb*(1 + f)"],
+      "eliminate": ["x", "g", "V", "n", "sigma", "T"]
+    },
+    {
+      "claim": ["sigma**4", "a0*G*Mb*(1 + f)/9"],
+      "eliminate": ["x", "g", "V", "n", "sigma", "T"]
+    },
+    {
+      "claim": ["T", "mu*mp*sqrt(a0*G*Mb*(1 + f))/(3*k)"],
+      "eliminate": ["x", "g", "V", "n", "sigma", "T"]
+    }
+  ],
+  "prediction": {
+    "expr": "mu*mp*sqrt(a0*G*Mb*(1 + f))/(3*k)",
+    "unit": "kelvin",
+    "standard_range": [0.0, 2.2e6],
+    "source": "Standard physics = Newtonian gravity plus cold dark matter, for a galaxy of about 1e11 solar masses in baryons. Lower end 0 K: for an NFW halo (Navarro, Frenk & White 1997, ApJ 490, 493, arXiv:astro-ph/9611107) v**2 falls as ln(r)/r, so strictly no temperature gives a finite-mass isothermal atmosphere. Upper end 2.2e6 K: if the rotation curve is treated as flat, the ceiling is mu*mp*V**2/(3*k), evaluated at V = 300 km/s and mu = 0.6; 300 km/s is my own generous upper bound, not a number quoted from a paper. LCDM galaxy models reproduce the observed baryonic Tully-Fisher relation approximately (Dutton 2012, MNRAS 424, 3123), so they allow V near 200 km/s at this mass. NOTE: the predicted interval, about 7.8e5 to 1.31e6 K, lies inside this range, so the gate is expected to FAIL on disjointness. The ceiling temperature of a single galaxy does not separate MOND from dark matter; the distinctive claim is the universality of A across galaxies (little scatter at fixed baryonic mass), which a single-number interval test does not capture."
+  }
+}

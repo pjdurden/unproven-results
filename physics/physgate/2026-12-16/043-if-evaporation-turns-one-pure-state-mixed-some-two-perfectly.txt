@@ -1,0 +1,4 @@
+prediction interval: [5.86015e+16, 2.63723e+17] kilogram*meter**2/(second**2*kelvin)
+FAIL units: Holevo bound: maximum information (times k_B) recoverable from the radiation about which orthogonal state fell in. S_dim = k_B ln(n) for an n-dimensional space with the same n before and after, as in the Lean model; every output has entropy S_rad: Dimension(length**2*mass/(temperature*time**2)) vs Dimension(1)
+FAIL units: Minimum information lost: n orthogonal infalling states carry S_dim = k_B ln(n) before collapse, of which at most I_acc is recoverable afterwards: Dimension(length**2*mass/(temperature*time**2)) vs Dimension(1)
+PHYS GATE FAILED

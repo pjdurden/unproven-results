@@ -1,0 +1,3 @@
+prediction interval: [3.86799, 71.5644] 1
+FAIL units: Hypothesis: squared frame mismatch Dsq = |vCMB - vMat|^2 is nonzero (law of cosines, cpsi = cosine of the angle between our two dipoles): Dimension(length**2/time**2) vs Dimension(1)
+PHYS GATE FAILED

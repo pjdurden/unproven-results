@@ -1,0 +1,109 @@
+{
+  "symbols": {
+    "P_A": {"unit": "1/second", "range": [900, 1100]},
+    "P_B": {"unit": "1/second", "range": [900, 1100]},
+    "P_C": {"unit": "1/second", "range": [900, 1100]},
+    "P_AB": {"unit": "1/second", "range": [3600, 4400]},
+    "P_BC": {"unit": "1/second", "range": [3600, 4400]},
+    "P_AC": {"unit": "1/second", "range": [3600, 4400]},
+    "P_ABC": {"unit": "1/second", "range": [7400, 10600]},
+    "D2": {"unit": "1/second", "range": [4200, 7800]},
+    "kappa": {"unit": "1", "range": [0, 1e-2]},
+    "q": {"unit": "1", "range": [0.99, 1.0]},
+    "j_0": {"unit": "1/second", "range": [0, 110]},
+    "j_A": {"unit": "1/second", "range": [-110, 110]},
+    "j_B": {"unit": "1/second", "range": [-110, 110]},
+    "j_C": {"unit": "1/second", "range": [-110, 110]},
+    "j_AB": {"unit": "1/second", "range": [-220, 220]},
+    "j_BC": {"unit": "1/second", "range": [-220, 220]},
+    "j_AC": {"unit": "1/second", "range": [-220, 220]},
+    "F_0": {"unit": "1/second", "range": [0, 110]},
+    "F_A": {"unit": "1/second", "range": [890, 1210]},
+    "F_B": {"unit": "1/second", "range": [890, 1210]},
+    "F_C": {"unit": "1/second", "range": [890, 1210]},
+    "F_AB": {"unit": "1/second", "range": [3560, 4510]},
+    "F_BC": {"unit": "1/second", "range": [3560, 4510]},
+    "F_AC": {"unit": "1/second", "range": [3560, 4510]},
+    "F_ABC": {"unit": "1/second", "range": [7320, 10710]},
+    "m": {"unit": "1/second", "range": [0, 10]},
+    "R": {"unit": "1", "range": [0, 1.25e-3]}
+  },
+  "equations": [
+    {
+      "name": "total two-path interference at the central maximum, I2(A,B)+I2(B,C)+I2(A,C)",
+      "lhs": "D2",
+      "rhs": "P_AB + P_BC + P_AC - 2*(P_A + P_B + P_C)"
+    },
+    {
+      "name": "hypothesis: third-order term I3 = kappa*D2 (Born rule with ideal slits: kappa = 0; kappa is the magnitude, path labels and sign convention chosen so that I3 >= 0)",
+      "lhs": "P_ABC",
+      "rhs": "P_AB + P_BC + P_AC - P_A - P_B - P_C + kappa*D2"
+    },
+    {
+      "name": "faulty rate, all slits requested closed (j terms: particles meeting at least one jammed shutter, which can depend on at most two of the three settings)",
+      "lhs": "F_0",
+      "rhs": "j_0"
+    },
+    {
+      "name": "faulty rate, A requested open",
+      "lhs": "F_A",
+      "rhs": "q*P_A + j_0 + j_A"
+    },
+    {
+      "name": "faulty rate, B requested open",
+      "lhs": "F_B",
+      "rhs": "q*P_B + j_0 + j_B"
+    },
+    {
+      "name": "faulty rate, C requested open",
+      "lhs": "F_C",
+      "rhs": "q*P_C + j_0 + j_C"
+    },
+    {
+      "name": "faulty rate, A and B requested open",
+      "lhs": "F_AB",
+      "rhs": "q*P_AB + j_0 + j_A + j_B + j_AB"
+    },
+    {
+      "name": "faulty rate, B and C requested open",
+      "lhs": "F_BC",
+      "rhs": "q*P_BC + j_0 + j_B + j_C + j_BC"
+    },
+    {
+      "name": "faulty rate, A and C requested open",
+      "lhs": "F_AC",
+      "rhs": "q*P_AC + j_0 + j_A + j_C + j_AC"
+    },
+    {
+      "name": "faulty rate, A, B and C requested open",
+      "lhs": "F_ABC",
+      "rhs": "q*P_ABC + j_0 + j_A + j_B + j_C + j_AB + j_BC + j_AC"
+    },
+    {
+      "name": "smallest achievable worst-case misfit of any pairwise rule over the 8 settings (alternating sum divided by 2**3)",
+      "lhs": "m",
+      "rhs": "(F_ABC - F_AB - F_BC - F_AC + F_A + F_B + F_C - F_0)/8"
+    },
+    {
+      "name": "misfit normalised to ordinary two-path interference",
+      "lhs": "R",
+      "rhs": "m/D2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m", "q*kappa*(P_AB + P_BC + P_AC - 2*(P_A + P_B + P_C))/8"],
+      "eliminate": ["D2", "P_ABC", "F_0", "F_A", "F_B", "F_C", "F_AB", "F_BC", "F_AC", "F_ABC", "m", "R"]
+    },
+    {
+      "claim": ["R", "q*kappa/8"],
+      "eliminate": ["D2", "P_ABC", "F_0", "F_A", "F_B", "F_C", "F_AB", "F_BC", "F_AC", "F_ABC", "m", "R"]
+    }
+  ],
+  "prediction": {
+    "expr": "q*kappa/8",
+    "unit": "1",
+    "standard_range": [0, 1.25e-6],
+    "source": "Standard value: the Born rule with ideal independent slits gives exactly 0 (Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003). Real slits have non-classical (looped) path corrections giving a Sorkin parameter of order 1e-6 for optical triple slits (Sawant et al., PRL 113, 120406 (2014), arXiv:1308.2022). The upper limit here is my conservative allowance |kappa| <= 1e-5, divided by 8 with q = 1; it is not a number quoted in that paper. Hypothesis range: kappa <= 1e-2 of the expected two-path interference is the experimental bound of Sinha et al., Science 329, 418 (2010), arXiv:1007.4193; the hypothesis only says kappa != 0 and gives no lower bound, so the range starts at 0. Count rates and q are illustrative values for a photon-counting triple-slit setup, not measured data. EXPECTED GATE OUTCOME: FAIL on disjointness, because the predicted interval [0, 1.25e-3] contains the standard range. Passing would require a kappa floor above about 1e-5, which neither the hypothesis nor any experiment supplies."
+  }
+}

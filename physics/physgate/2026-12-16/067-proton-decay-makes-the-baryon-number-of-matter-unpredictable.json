@@ -1,0 +1,67 @@
+{
+  "symbols": {
+    "Np": {"unit": "1", "range": [6.1e34, 6.4e34]},
+    "t": {"unit": "second", "range": [6.2e8, 6.4e8]},
+    "tau": {"unit": "second", "range": [2.8e37, 3.2e52]},
+    "b": {"unit": "1", "range": [1, 1]},
+    "guess": {"unit": "1", "range": [6.1e34, 6.4e34]},
+    "width": {"unit": "1/second", "range": [3.1e-53, 3.6e-38]},
+    "surv": {"unit": "1", "range": [0.999999, 1]},
+    "mean1": {"unit": "1", "range": [0.999999, 1]},
+    "msq1": {"unit": "1", "range": [0.999999, 1]},
+    "var1": {"unit": "1", "range": [1.9e-44, 2.4e-29]},
+    "mse": {"unit": "1", "range": [0, 1e67]}
+  },
+  "equations": [
+    {
+      "name": "hypothesis: the proton has a finite mean lifetime tau, so a nonzero total width",
+      "lhs": "width",
+      "rhs": "1/tau"
+    },
+    {
+      "name": "survival probability exp(-width*t) to first order; here width*t < 2.4e-29, so the neglected relative correction is of that order",
+      "lhs": "surv",
+      "rhs": "1 - width*t"
+    },
+    {
+      "name": "mean baryon number per initial proton: 1 if it survives, 1 - b if it decayed (b = 1 because no baryon is lighter than the proton)",
+      "lhs": "mean1",
+      "rhs": "surv + (1 - surv)*(1 - b)"
+    },
+    {
+      "name": "mean squared baryon number per initial proton",
+      "lhs": "msq1",
+      "rhs": "surv + (1 - surv)*(1 - b)**2"
+    },
+    {
+      "name": "one-proton variance of baryon number",
+      "lhs": "var1",
+      "rhs": "msq1 - mean1**2"
+    },
+    {
+      "name": "mean-square error of any guess for Np independently decaying protons (Lean lemma lump_quad)",
+      "lhs": "mse",
+      "rhs": "Np*var1 + (Np*mean1 - guess)**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["var1", "b**2*surv*(1 - surv)"],
+      "eliminate": ["width", "surv", "mean1", "msq1", "var1", "mse"]
+    },
+    {
+      "claim": ["mse - (Np*mean1 - guess)**2", "Np*b**2*surv*(1 - surv)"],
+      "eliminate": ["width", "surv", "mean1", "msq1", "var1", "mse"]
+    },
+    {
+      "claim": ["mse - (Np*mean1 - guess)**2", "Np*b**2*(t/tau)*(1 - t/tau)"],
+      "eliminate": ["width", "surv", "mean1", "msq1", "var1", "mse"]
+    }
+  ],
+  "prediction": {
+    "expr": "sqrt(Np*b**2*(t/tau)*(1 - t/tau))",
+    "unit": "1",
+    "standard_range": [0, 1e-30],
+    "source": "Predicted quantity: minimum root-mean-square error of any prediction of the baryon number of the protons in a closed Hyper-Kamiokande-size water target (about 187 kt fiducial, 10 protons per H2O) after about 20 years. Standard physics: baryon number is conserved perturbatively in the Standard Model, so the error is 0. The only known Standard Model violation is the electroweak instanton effect, G. 't Hooft, Phys. Rev. Lett. 37, 8 (1976), suppressed by exp(-4*pi/alpha_W), roughly 1e-160, and it changes B by 3 units, so a lone proton stays stable. The upper edge 1e-30 is a deliberately generous order-of-magnitude allowance for this effect in nuclei, not a published number. Inputs: the lower edge of tau (about 9e29 yr) is set just below the limit on proton decay to invisible modes, SNO+ Collaboration, Phys. Rev. D 105, 112012 (2022), because the Super-Kamiokande bound tau/B > 2.4e34 yr (arXiv:2010.16098) constrains only the positron plus neutral pion channel. The upper edge of tau (about 1e45 yr) is an assumed cutoff at the scale of gravity-mediated decay estimates, F. C. Adams and G. Laughlin, Rev. Mod. Phys. 69, 337 (1997); the hypothesis itself gives no upper bound on tau. At the long-lifetime end the predicted error is about 3e-5, nonzero but not observable in practice."
+  }
+}

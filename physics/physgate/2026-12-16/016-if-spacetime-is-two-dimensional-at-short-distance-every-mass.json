@@ -1,0 +1,67 @@
+{
+  "symbols": {
+    "p": {
+      "unit": "1",
+      "range": [1.5, 1.5],
+      "note": "Total propagator power s = d/2 of the chosen massless loop. Exact by choice of observable (critical dimension d = 3, inside the window 2 < d < 4), not a measured constant."
+    },
+    "I0": {
+      "unit": "1/meter",
+      "range": [1.2e32, 1.3e34],
+      "note": "Integral of sigma^(p-1) P(sigma) over all sigma, at p = 3/2, with sigma in m^2 and P in m^-4. Illustrative range from P = 1/(16 pi^2 sigma (sigma + L^2)), which gives I0 = 1/(16 pi L), with L between 0.1 and 10 Planck lengths (Planck length 1.616e-35 m). L is not measured, and the prediction does not depend on I0."
+    },
+    "I1": {
+      "unit": "1/meter",
+      "range": [3.6e32, 3.8e34],
+      "note": "Integral of sigma^(p-1) P(sigma) d_S(sigma) over all sigma, at p = 3/2. Same illustrative profile and L range, giving I1 = 3/(16 pi L)."
+    },
+    "Btop": {
+      "unit": "1/meter",
+      "range": [0, 0],
+      "note": "Limit of sigma^p P(sigma) as sigma -> infinity. Zero because d_S -> 4 > 2p at long distance."
+    },
+    "Bbot": {
+      "unit": "1/meter",
+      "range": [0, 0],
+      "note": "Limit of sigma^p P(sigma) as sigma -> 0+. Zero because d_S -> 2 < 2p under the hypothesis. In standard 4D it is sigma^(-1/2)/(16 pi^2), which diverges."
+    },
+    "dS_avg": {
+      "unit": "1",
+      "range": [2, 4],
+      "note": "Spectral dimension averaged over diffusion scale with the loop integrand as weight. The range spans the short-distance and long-distance values and is not used to compute the prediction."
+    }
+  },
+  "equations": [
+    {
+      "name": "Integrated scaling identity: d/dsigma[sigma^p P] = sigma^(p-1) P (p - d_S/2), integrated over all sigma (follows from the definition of d_S)",
+      "lhs": "Btop - Bbot",
+      "rhs": "p*I0 - I1/2"
+    },
+    {
+      "name": "Boundary terms agree because both vanish: the upper one from d_S -> 4 (known physics), the lower one from d_S -> 2 (the hypothesis). This limit is proved in Lean and is an input here",
+      "lhs": "Btop",
+      "rhs": "Bbot"
+    },
+    {
+      "name": "Definition of the loop-weighted average spectral dimension (I0 is finite and positive only because of the hypothesis)",
+      "lhs": "dS_avg",
+      "rhs": "I1/I0"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["I1", "2*p*I0"],
+      "eliminate": ["I1", "Btop", "dS_avg"]
+    },
+    {
+      "claim": ["dS_avg", "2*p"],
+      "eliminate": ["I1", "Btop", "dS_avg"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*p",
+    "unit": "1",
+    "standard_range": [3.99, 4.01],
+    "source": "D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138: the flat n-dimensional heat kernel at coincident points is (4 pi sigma)^(-n/2), so d_S = n. For the definition of spectral dimension see S. Carlip, 'Dimension and Dimensional Reduction in Quantum Gravity', arXiv:1705.05417. With n = 4 at every scale, d_S = 4 everywhere, so any positive-weight average is exactly 4. The +/-0.01 is a padding allowance chosen here, not a published error bar. Caveats: in standard 4D the p = 3/2 loop integral diverges at small sigma, so the average exists only with a short-distance cutoff, and it equals 4 for any such cutoff. This is a theoretical comparison: no current experiment measures this quantity."
+  }
+}

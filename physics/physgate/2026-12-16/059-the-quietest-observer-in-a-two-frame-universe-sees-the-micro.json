@@ -1,0 +1,66 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "vC": {"unit": "meter/second", "range": [369490, 370150]},
+    "d_obs": {"unit": "1", "range": [0.0104, 0.0207]},
+    "x": {"unit": "1", "range": [1.6, 1.8]},
+    "alpha": {"unit": "1", "range": [1.1, 1.4]},
+    "mu": {"unit": "1", "range": [0.6, 1.0]},
+    "vM": {"unit": "meter/second", "range": [490000, 1160000]},
+    "Delta": {"unit": "meter/second", "range": [120000, 1000000]},
+    "a": {"unit": "meter/second", "range": [100000, 870000]},
+    "m": {"unit": "meter/second", "range": [16000, 160000]},
+    "F": {"unit": "1", "range": [0.00034, 0.0029]}
+  },
+  "equations": [
+    {
+      "name": "Ellis-Baldwin: observed source-count dipole amplitude d_obs (CatWISE quasars, 0.01554, range about 3 sigma; contested by later analyses) gives our speed vM relative to the matter frame",
+      "lhs": "d_obs",
+      "rhs": "(2 + x*(1 + alpha))*vM/c"
+    },
+    {
+      "name": "Hypothesis: relative speed Delta = |vCMB - vMat| of the two frames is nonzero, computed from components parallel and perpendicular to vCMB; vM is inlined via Ellis-Baldwin, mu is the cosine of the angle between the two dipoles (about 28 degrees observed)",
+      "lhs": "Delta",
+      "rhs": "sqrt((c*d_obs/(2 + x*(1 + alpha)) - vC*mu)**2 + vC**2*(1 - mu**2))"
+    },
+    {
+      "name": "Quietest observer lies on the segment between the frames (triangle equality): speed a relative to the CMB frame plus speed m relative to the matter frame",
+      "lhs": "a + m",
+      "rhs": "Delta"
+    },
+    {
+      "name": "CMB temperature contrast amplitude seen by the quietest observer equals the floor F",
+      "lhs": "F",
+      "rhs": "a/c"
+    },
+    {
+      "name": "Source-count contrast amplitude seen by the quietest observer equals the same floor F",
+      "lhs": "F",
+      "rhs": "(2 + x*(1 + alpha))*m/c"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Delta**2", "vM**2 + vC**2 - 2*vM*vC*mu"],
+      "eliminate": ["vM", "Delta", "a", "m", "F"]
+    },
+    {
+      "claim": ["a", "(2 + x*(1 + alpha))*m"],
+      "eliminate": ["vM", "Delta", "a", "m", "F"]
+    },
+    {
+      "claim": ["F", "(2 + x*(1 + alpha))/(3 + x*(1 + alpha))*Delta/c"],
+      "eliminate": ["vM", "Delta", "a", "m", "F"]
+    },
+    {
+      "claim": ["F", "sqrt((c*d_obs/(2 + x*(1 + alpha)) - vC*mu)**2 + vC**2*(1 - mu**2))/(c*(1 + 1/(2 + x*(1 + alpha))))"],
+      "eliminate": ["vM", "Delta", "a", "m", "F"]
+    }
+  ],
+  "prediction": {
+    "expr": "sqrt((c*d_obs/(2 + x*(1 + alpha)) - vC*mu)**2 + vC**2*(1 - mu**2))/(c*(1 + 1/(2 + x*(1 + alpha))))",
+    "unit": "1",
+    "standard_range": [0, 0.0002],
+    "source": "If matter and the CMB share a rest frame, the floor is exactly 0 at first order in v/c (Ellis & Baldwin 1984, MNRAS 206, 377). The nonzero upper limit is a conservative allowance estimated for this spec, not a number quoted from a paper: an intrinsic LCDM clustering dipole d_cl in the counts mimics a floor d_cl/(1+D), and d_cl <= 1e-3 (generous for quasars at z~1) with D >= 5.36 gives F <= 1.6e-4, rounded up to 2e-4. Clustering dipole context and the inputs d_obs, x, alpha and dipole direction: Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826. vC = 369.82 +/- 0.11 km/s: Planck 2018 results I, A&A 641, A1, arXiv:1807.06205. Shot noise is treated as measurement error in the d_obs range, not as part of standard_range. The ranges of d_obs, x, alpha and mu are estimated allowances around the published central values. The prediction is conditional on the CatWISE dipole being real and free of systematics; this is contested."
+  }
+}

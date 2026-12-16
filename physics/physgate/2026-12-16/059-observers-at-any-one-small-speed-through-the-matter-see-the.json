@@ -1,0 +1,67 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "dip": {"unit": "1", "range": [0.0110, 0.0200]},
+    "x": {"unit": "1", "range": [1.65, 1.75]},
+    "alpha": {"unit": "1", "range": [1.2, 1.3]},
+    "vC": {"unit": "meter/second", "range": [369710, 369930]},
+    "cpsi": {"unit": "1", "range": [0.707, 0.982]},
+    "delta": {"unit": "meter/second", "range": [99900, 100100]},
+    "vM": {"unit": "meter/second", "range": [5.4e5, 1.07e6]},
+    "Dsq": {"unit": "meter**2/second**2", "range": [3.8e10, 7.2e11]},
+    "wsq": {"unit": "meter**2/second**2", "range": [4.7e10, 7.4e11]},
+    "C2": {"unit": "1", "range": [0.013, 0.22]},
+    "T2": {"unit": "1", "range": [3.8, 73]}
+  },
+  "equations": [
+    {
+      "name": "Ellis-Baldwin: our quasar count dipole amplitude dip fixes our speed vM relative to the matter frame",
+      "lhs": "dip",
+      "rhs": "(2 + x*(1 + alpha))*vM/c"
+    },
+    {
+      "name": "Hypothesis: squared frame mismatch Dsq = |vCMB - vMat|^2 is nonzero (law of cosines, cpsi = cosine of the angle between our two dipoles)",
+      "lhs": "Dsq",
+      "rhs": "vM**2 + vC**2 - 2*vM*vC*cpsi"
+    },
+    {
+      "name": "Squared CMB-frame speed of an observer moving at speed delta through the matter, perpendicular to the mismatch D (first-order velocity addition, b.D = 0)",
+      "lhs": "wsq",
+      "rhs": "delta**2 + Dsq"
+    },
+    {
+      "name": "Squared cosine of the angle theta between that observer's quasar dipole (along b) and CMB dipole (along b + D), using b.(b + D) = delta^2",
+      "lhs": "C2",
+      "rhs": "delta**4/(delta**2*wsq)"
+    },
+    {
+      "name": "Squared tangent of theta",
+      "lhs": "T2",
+      "rhs": "1/C2 - 1"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["vM", "dip*c/(2 + x*(1 + alpha))"],
+      "eliminate": ["vM", "Dsq", "wsq", "C2", "T2"]
+    },
+    {
+      "claim": ["Dsq", "(dip*c/(2 + x*(1 + alpha)) - vC*cpsi)**2 + vC**2*(1 - cpsi**2)"],
+      "eliminate": ["vM", "Dsq", "wsq", "C2", "T2"]
+    },
+    {
+      "claim": ["T2*delta**2", "Dsq"],
+      "eliminate": ["vM", "Dsq", "wsq", "C2", "T2"]
+    },
+    {
+      "claim": ["T2", "((dip*c/(2 + x*(1 + alpha)) - vC*cpsi)**2 + vC**2*(1 - cpsi**2))/delta**2"],
+      "eliminate": ["vM", "Dsq", "wsq", "C2", "T2"]
+    }
+  ],
+  "prediction": {
+    "expr": "((dip*c/(2 + x*(1 + alpha)) - vC*cpsi)**2 + vC**2*(1 - cpsi**2))/delta**2",
+    "unit": "1",
+    "standard_range": [0, 1.21],
+    "source": "Quantity: tan^2 of the angle between the CMB and quasar-count dipoles for an observer moving at 100 km/s through the matter frame, perpendicular to the frame mismatch. Standard physics: Ellis & Baldwin 1984, MNRAS 206, 377: with a shared rest frame both dipoles point along the observer's velocity, so the kinematic value is exactly 0. The upper limit 1.21 is our own conservative allowance, not a published number: an assumed intrinsic LCDM clustering dipole of up to 2e-3 in the quasar counts mimics a mismatch of at most 2e-3*c/5.63 = 107 km/s, giving tan^2 of about 1.14, rounded up. Inputs: Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826 (dipole 0.01554, 27.8 degrees from the CMB dipole, x about 1.7, alpha about 1.26; ranges for dip and cpsi are our approximate 3 sigma shot-noise estimate for about 1.36 million sources, and the x and alpha ranges are our estimates); Planck 2018 results I, A&A 641, A1, arXiv:1807.06205 (369.82 +/- 0.11 km/s). Caveat: the prediction assumes the Secrest et al. excess is a real frame mismatch and not a survey systematic, which is contested (A&A 2026, aa56955-25, reports no significant deviation)."
+  }
+}

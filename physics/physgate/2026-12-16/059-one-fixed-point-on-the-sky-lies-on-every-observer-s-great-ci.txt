@@ -1,0 +1,3 @@
+prediction interval: [0.0019133, 0.00753586] kelvin
+FAIL units: Hypothesis: frames differ, so an observer at rest in the matter frame sees a residual CMB dipole of amplitude Tres pointing at the radiant e: Dimension(temperature**2) vs Dimension(1)
+PHYS GATE FAILED

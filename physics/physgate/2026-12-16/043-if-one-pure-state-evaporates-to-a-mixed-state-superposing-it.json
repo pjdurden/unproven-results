@@ -1,0 +1,73 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kB": {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "M": {"unit": "kilogram", "range": [4e11, 6e11]},
+    "t": {"unit": "1", "range": [0.01, 1.0]},
+    "b_rad": {"unit": "1", "range": [1.0, 2.0]},
+    "T_H": {"unit": "kelvin", "range": [2.04e11, 3.07e11]},
+    "S_BH": {"unit": "joule/kelvin", "range": [5.85e16, 1.32e17]},
+    "S_chi": {"unit": "joule/kelvin", "range": [5.85e16, 2.64e17]},
+    "p_chi": {"unit": "1", "range": [9.99e-5, 0.5]},
+    "S_mix": {"unit": "joule/kelvin", "range": [5.84e12, 1.33e17]},
+    "S_low": {"unit": "joule/kelvin", "range": [5.84e12, 1.33e17]}
+  },
+  "equations": [
+    {
+      "name": "Known physics: Hawking temperature of a Schwarzschild black hole of initial mass M (M chosen as a primordial hole finishing evaporation at about the present epoch)",
+      "lhs": "T_H",
+      "rhs": "hbar*c**3/(8*pi*G*M*kB)"
+    },
+    {
+      "name": "Known physics: Smarr relation for Schwarzschild, M*c**2 = 2*T_H*S_BH",
+      "lhs": "S_BH",
+      "rhs": "M*c**2/(2*T_H)"
+    },
+    {
+      "name": "HYPOTHESIS: the pure infalling state chi evaporates completely to genuinely mixed Hawking radiation, with fine-grained entropy b_rad*S_BH. Page's calculations give b_rad of about 1.5 for massless emission; [1, 2] is a deliberately wide assumed range",
+      "lhs": "S_chi",
+      "rhs": "b_rad*S_BH"
+    },
+    {
+      "name": "Born weight of chi in the normalised states (phi + t*chi) and (phi - t*chi), for phi normalised and orthogonal to chi",
+      "lhs": "p_chi",
+      "rhs": "t**2/(1 + t**2)"
+    },
+    {
+      "name": "Lower bound on output entropy of the equal mixture of the +t and -t states: the input cross terms cancel, then linearity of evaporation and concavity of entropy apply, with phi assumed to stay pure (S_phi = 0, the least favourable case)",
+      "lhs": "S_mix",
+      "rhs": "p_chi*S_chi"
+    },
+    {
+      "name": "Lower bound on the mean output entropy of the +t and -t states: mixing two states equally adds at most kB*log(2)",
+      "lhs": "S_low",
+      "rhs": "S_mix - kB*log(2)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_BH", "4*pi*kB*G*M**2/(hbar*c)"],
+      "eliminate": ["T_H", "S_BH", "S_chi", "p_chi", "S_mix", "S_low"]
+    },
+    {
+      "claim": ["S_chi", "4*pi*b_rad*kB*G*M**2/(hbar*c)"],
+      "eliminate": ["T_H", "S_BH", "S_chi", "p_chi", "S_mix", "S_low"]
+    },
+    {
+      "claim": ["S_mix", "4*pi*b_rad*kB*G*M**2*t**2/(hbar*c*(1 + t**2))"],
+      "eliminate": ["T_H", "S_BH", "S_chi", "p_chi", "S_mix", "S_low"]
+    },
+    {
+      "claim": ["S_low", "4*pi*b_rad*kB*G*M**2/(hbar*c*(1 + 1/t**2)) - kB*log(2)"],
+      "eliminate": ["T_H", "S_BH", "S_chi", "p_chi", "S_mix", "S_low"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*b_rad*kB*G*M**2/(hbar*c*(1 + 1/t**2)) - kB*log(2)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083: if formation and evaporation are unitary, the complete final radiation from a pure initial state is pure, so its fine-grained von Neumann entropy is exactly 0. Here 'standard physics' means unitary quantum evolution with complete evaporation and no remnant. The predicted quantity is a lower bound on the mean fine-grained entropy of all the radiation from the inputs phi + t*chi and phi - t*chi; a positive value means at least one of the two outputs is mixed (purity < 1). The b_rad range is motivated by D. N. Page, 'Time dependence of Hawking radiation entropy', JCAP 09 (2013) 028, arXiv:1301.4995. Caveat: the coarse-grained thermal entropy is large in both cases and does not discriminate; the test needs the fine-grained state of all the radiation, which is not currently measurable."
+  }
+}

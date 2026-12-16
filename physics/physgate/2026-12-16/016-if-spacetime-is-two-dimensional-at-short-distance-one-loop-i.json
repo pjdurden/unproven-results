@@ -1,0 +1,83 @@
+{
+  "symbols": {
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "xi": {"unit": "1", "range": [0.1, 10]},
+    "L": {"unit": "meter", "range": [1e-38, 1e-37]},
+    "l2": {"unit": "meter**2", "range": [2.6e-72, 2.62e-68]},
+    "sigma": {"unit": "meter**2", "range": [1e-76, 1e-74]},
+    "P": {"unit": "1/meter**4", "range": [2.4e139, 2.5e145]},
+    "dP": {"unit": "1/meter**6", "range": [-2.5e221, -2.4e213]},
+    "dS": {"unit": "1", "range": [2.0, 2.008]},
+    "B": {"unit": "1", "range": [2.4e-11, 2.5e-5]},
+    "B4": {"unit": "1", "range": [0.00633, 0.00634]},
+    "R": {"unit": "1", "range": [3.8e-9, 0.0039]}
+  },
+  "equations": [
+    {
+      "name": "crossover area: dimensional reduction sets in at xi Planck lengths (xi is not fixed by the hypothesis, so it is varied over two decades)",
+      "lhs": "l2",
+      "rhs": "xi**2*hbar*G/c**3"
+    },
+    {
+      "name": "proper-time cutoff (an area) corresponding to probe length L",
+      "lhs": "sigma",
+      "rhs": "L**2"
+    },
+    {
+      "name": "hypothesis: return probability with d_S -> 2 for sigma << l2 and the ordinary 4D value 1/(16 pi^2 sigma^2) for sigma >> l2 (illustrative interpolation, the Lean world w1 with units restored; the hypothesis does not fix this form)",
+      "lhs": "P",
+      "rhs": "1/(16*pi**2*sigma*(sigma + l2))"
+    },
+    {
+      "name": "derivative of P with respect to sigma",
+      "lhs": "dP",
+      "rhs": "-(2*sigma + l2)/(16*pi**2*sigma**2*(sigma + l2)**2)"
+    },
+    {
+      "name": "definition of spectral dimension",
+      "lhs": "dS",
+      "rhs": "-2*sigma*dP/P"
+    },
+    {
+      "name": "logarithmic cutoff slope of the two-propagator loop, -d I2/d ln(sigma) = sigma*(sigma*P); the common factor exp(-M*sigma) is omitted because it cancels in R",
+      "lhs": "B",
+      "rhs": "sigma**2*P"
+    },
+    {
+      "name": "the same slope in ordinary 4D spacetime, where P = 1/(16 pi^2 sigma^2)",
+      "lhs": "B4",
+      "rhs": "1/(16*pi**2)"
+    },
+    {
+      "name": "slope of the two-propagator loop relative to its 4D value",
+      "lhs": "R",
+      "rhs": "B/B4"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["dS", "2 + 2*sigma/(sigma + l2)"],
+      "eliminate": ["l2", "sigma", "P", "dP", "dS", "B", "B4", "R"]
+    },
+    {
+      "claim": ["R", "sigma/(sigma + l2)"],
+      "eliminate": ["l2", "sigma", "P", "dP", "dS", "B", "B4", "R"]
+    },
+    {
+      "claim": ["dS", "2 + 2*R"],
+      "eliminate": ["l2", "sigma", "P", "dP", "dS", "B", "B4", "R"]
+    },
+    {
+      "claim": ["R", "1/(1 + xi**2*hbar*G/(c**3*L**2))"],
+      "eliminate": ["l2", "sigma", "P", "dP", "dS", "B", "B4", "R"]
+    }
+  ],
+  "prediction": {
+    "expr": "1/(1 + xi**2*hbar*G/(c**3*L**2))",
+    "unit": "1",
+    "standard_range": [0.9, 1.1],
+    "source": "D. V. Vassilevich, 'Heat kernel expansion: user's manual', Phys. Rept. 388 (2003) 279, arXiv:hep-th/0306138: the leading short-time heat kernel in n dimensions is (4 pi sigma)^(-n/2), so in smooth 4D spacetime P = 1/(16 pi^2 sigma^2) and R = 1 as sigma -> 0. This is the one-loop logarithm behind beta(lambda) = 3 lambda^2/(16 pi^2) in phi^4 theory (Peskin and Schroeder, An Introduction to Quantum Field Theory, ch. 12). The +/-10% band is a padding chosen here, not a published or measured uncertainty. 'Standard' means quantum field theory on a fixed smooth 4D background extrapolated below the Planck length; gravity is not under perturbative control there. The probe lengths 1e-38 to 1e-37 m are far beyond any experiment, so this is a difference in principle and not a currently testable one."
+  }
+}

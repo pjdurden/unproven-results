@@ -1,0 +1,75 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "T0": {"unit": "kelvin", "range": [2.72434, 2.72662]},
+    "vC": {"unit": "meter/second", "range": [369600, 370040]},
+    "Dq": {"unit": "1", "range": [0.0121, 0.0190]},
+    "x": {"unit": "1", "range": [1.6, 1.8]},
+    "alpha": {"unit": "1", "range": [1.16, 1.36]},
+    "h": {"unit": "1", "range": [0.0, 0.42]},
+    "ux": {"unit": "meter/second", "range": [-30000, 30000]},
+    "uz": {"unit": "meter/second", "range": [-30000, 30000]},
+    "vM": {"unit": "meter/second", "range": [580000, 1045000]},
+    "Ax": {"unit": "meter/second", "range": [-30000, 30000]},
+    "Az": {"unit": "meter/second", "range": [339000, 401000]},
+    "Bx": {"unit": "meter/second", "range": [-30000, 780000]},
+    "Bz": {"unit": "meter/second", "range": [370000, 1080000]},
+    "Tres": {"unit": "kelvin", "range": [0.0019, 0.0076]}
+  },
+  "equations": [
+    {
+      "name": "Ellis-Baldwin: observed quasar count dipole amplitude Dq fixes our speed vM relative to the matter frame",
+      "lhs": "Dq",
+      "rhs": "(2 + x*(1 + alpha))*vM/c"
+    },
+    {
+      "name": "CMB dipole velocity seen by an observer moving at (ux, uz) relative to us, component transverse to our CMB pole (z axis = our CMB pole)",
+      "lhs": "Ax",
+      "rhs": "ux"
+    },
+    {
+      "name": "CMB dipole velocity seen by that observer, component along our CMB pole",
+      "lhs": "Az",
+      "rhs": "vC + uz"
+    },
+    {
+      "name": "Matter dipole velocity seen by that observer, transverse component (h = tan(theta/2), theta = angle between our CMB and quasar poles)",
+      "lhs": "Bx",
+      "rhs": "vM*2*h/(1 + h**2) + ux"
+    },
+    {
+      "name": "Matter dipole velocity seen by that observer, component along our CMB pole",
+      "lhs": "Bz",
+      "rhs": "vM*(1 - h**2)/(1 + h**2) + uz"
+    },
+    {
+      "name": "Hypothesis: frames differ, so an observer at rest in the matter frame sees a residual CMB dipole of amplitude Tres pointing at the radiant e",
+      "lhs": "Tres**2",
+      "rhs": "T0**2*((Bx - Ax)**2 + (Bz - Az)**2)/c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Bx - Ax", "vM*2*h/(1 + h**2)"],
+      "eliminate": ["vM", "Ax", "Az", "Bx", "Bz", "Tres"]
+    },
+    {
+      "claim": ["Bz - Az", "vM*(1 - h**2)/(1 + h**2) - vC"],
+      "eliminate": ["vM", "Ax", "Az", "Bx", "Bz", "Tres"]
+    },
+    {
+      "claim": ["Tres**2", "T0**2*((vM - vC)**2 + 4*vC*vM*(1 - 1/(1 + h**2)))/c**2"],
+      "eliminate": ["vM", "Ax", "Az", "Bx", "Bz", "Tres"]
+    },
+    {
+      "claim": ["Tres**2", "T0**2*((Dq/(2 + x*(1 + alpha)) - vC/c)**2 + 4*(vC/c)*(Dq/(2 + x*(1 + alpha)))*(1 - 1/(1 + h**2)))"],
+      "eliminate": ["vM", "Ax", "Az", "Bx", "Bz", "Tres"]
+    }
+  ],
+  "prediction": {
+    "expr": "T0*sqrt((Dq/(2 + x*(1 + alpha)) - vC/c)**2 + 4*(vC/c)*(Dq/(2 + x*(1 + alpha)))*(1 - 1/(1 + h**2)))",
+    "unit": "kelvin",
+    "standard_range": [0.0, 0.0005],
+    "source": "Quantity: true CMB dipole amplitude in the rest frame of the distant quasars. Standard physics: Ellis & Baldwin 1984, MNRAS 206, 377 (the matter and CMB dipoles are both kinematic with one common velocity, so the ideal value is 0). The upper end is our own conservative allowance, not a published limit: a real clustering dipole in the counts of up to about 1e-3 (local-structure dipoles are treated in Gibelyou & Huterer 2012, MNRAS 427, 1994, arXiv:1205.6476) mimics a velocity of about 1e-3*c/5.46 = 55 km/s, i.e. T0*v/c = 0.5 mK. Shot noise is not in this range; it is carried by the approximate 2-sigma range of Dq. Inputs: Dq = 0.01554, x about 1.7, alpha about 1.26 and pole offset about 28 deg from Secrest et al. 2021, ApJL 908, L51, arXiv:2009.14826 (the ranges around these values are our estimates); vC = 369.82 +/- 0.11 km/s from Planck 2018 results I, arXiv:1807.06205; T0 = 2.72548 +/- 0.00057 K from Fixsen 2009, ApJ 707, 916. Caveat: the size of the prediction is set by the contested CatWISE dipole; the hypothesis alone only requires a nonzero value."
+  }
+}

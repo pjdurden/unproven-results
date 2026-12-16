@@ -1,0 +1,63 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6741e-11, 6.6745e-11]},
+    "c": {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar": {"unit": "kilogram*meter**2/second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "k_B": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [1.380649e-23, 1.380649e-23]},
+    "M": {"unit": "kilogram", "range": [4.0e11, 6.0e11]},
+    "r_ent": {"unit": "1", "range": [1.0, 2.0]},
+    "T_H": {"unit": "kelvin", "range": [2.0e11, 3.1e11]},
+    "S_BH": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [5.8e16, 1.33e17]},
+    "S_rad": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [5.8e16, 2.66e17]},
+    "S_dim": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [3.0e17, 1.0e18]},
+    "I_acc": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [3.0e16, 9.5e17]},
+    "I_lost": {"unit": "kilogram*meter**2/(second**2*kelvin)", "range": [5.8e16, 2.66e17]}
+  },
+  "equations": [
+    {
+      "name": "Known physics: Hawking temperature of a Schwarzschild black hole of initial mass M (a primordial hole with lifetime near the age of the universe)",
+      "lhs": "T_H",
+      "rhs": "hbar*c**3/(8*pi*G*M*k_B)"
+    },
+    {
+      "name": "Known physics: Smarr relation for a Schwarzschild black hole, M c^2 = 2 T_H S_BH",
+      "lhs": "S_BH",
+      "rhs": "M*c**2/(2*T_H)"
+    },
+    {
+      "name": "HYPOTHESIS, with Hawking's semiclassical calculation fixing its size: each pure infalling state ends as mixed radiation whose fine-grained entropy equals the thermal entropy r_ent*S_BH. r_ent >= 1 by the generalised second law; Page finds about 1.48 for photons and gravitons; 2 is a conservative assumed upper limit",
+      "lhs": "S_rad",
+      "rhs": "r_ent*S_BH"
+    },
+    {
+      "name": "Holevo bound: maximum information (times k_B) recoverable from the radiation about which orthogonal state fell in. S_dim = k_B ln(n) for an n-dimensional space with the same n before and after, as in the Lean model; every output has entropy S_rad",
+      "lhs": "I_acc",
+      "rhs": "S_dim - S_rad"
+    },
+    {
+      "name": "Minimum information lost: n orthogonal infalling states carry S_dim = k_B ln(n) before collapse, of which at most I_acc is recoverable afterwards",
+      "lhs": "I_lost",
+      "rhs": "S_dim - I_acc"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_BH", "4*pi*G*k_B*M**2/(hbar*c)"],
+      "eliminate": ["T_H", "S_BH", "S_rad", "I_acc", "I_lost"]
+    },
+    {
+      "claim": ["I_lost", "S_rad"],
+      "eliminate": ["T_H", "S_BH", "S_rad", "I_acc", "I_lost"]
+    },
+    {
+      "claim": ["I_lost", "4*pi*G*k_B*r_ent*M**2/(hbar*c)"],
+      "eliminate": ["T_H", "S_BH", "S_rad", "I_acc", "I_lost"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*G*k_B*r_ent*M**2/(hbar*c)",
+    "unit": "kilogram*meter**2/(second**2*kelvin)",
+    "standard_range": [0.0, 0.0],
+    "source": "Hypothesis false means unitary evaporation: a pure initial state gives pure final radiation with fine-grained entropy exactly 0, and orthogonal infalling states stay orthogonal, so the information lost is exactly 0. D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; review: A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, A. Tajdini, 'The entropy of Hawking radiation', Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. The value r_ent about 1.48 is from D. N. Page, 'Time dependence of Hawking radiation entropy', JCAP 09 (2013) 028, arXiv:1301.4995. Caveats: the 0 is a theoretical consequence of unitarity, not a measurement; the Lean hypothesis alone implies only a nonzero loss, and its size here comes from the added semiclassical assumption; the quantity is testable in principle only, since no evaporating black hole has been observed and measuring it needs the full quantum state of the radiation."
+  }
+}

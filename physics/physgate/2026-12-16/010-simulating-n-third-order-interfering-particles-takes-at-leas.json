@@ -1,0 +1,49 @@
+{
+  "symbols": {
+    "k_order": {"unit": "1", "range": [3, 3]},
+    "b_born": {"unit": "1", "range": [2, 2]},
+    "n_copies": {"unit": "1", "range": [1, 1000000]},
+    "n_switch": {"unit": "1", "range": [3, 3000000]},
+    "n_sensed": {"unit": "1", "range": [3, 3000000]},
+    "m_min": {"unit": "1", "range": [1.5, 1500000]},
+    "r_overhead": {"unit": "1", "range": [1.5, 1.5]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis: irreducible interference of order k_order = 3 (I3 != 0), so the signed sum I3^N depends on one on/off switch per slit group, k_order per copy",
+      "lhs": "n_switch",
+      "rhs": "k_order*n_copies"
+    },
+    {
+      "name": "Known physics (Born rule): a rate is a double sum over pairs of joint routes (b_born = 2), and each particle meets one slit per route, so a pair senses at most b_born*M switches",
+      "lhs": "n_sensed",
+      "rhs": "b_born*m_min"
+    },
+    {
+      "name": "Threshold: I3^N != 0 requires sensed switches >= total switches; equality defines the lower bound on M (treated as continuous; integer M is ceil(3N/2))",
+      "lhs": "n_sensed",
+      "rhs": "n_switch"
+    },
+    {
+      "name": "Definition: lower bound on quantum particles needed per simulated particle",
+      "lhs": "r_overhead",
+      "rhs": "m_min/n_copies"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m_min", "k_order*n_copies/b_born"],
+      "eliminate": ["n_switch", "n_sensed", "m_min", "r_overhead"]
+    },
+    {
+      "claim": ["r_overhead", "k_order/b_born"],
+      "eliminate": ["n_switch", "n_sensed", "m_min", "r_overhead"]
+    }
+  ],
+  "prediction": {
+    "expr": "k_order/b_born",
+    "unit": "1",
+    "standard_range": [0, 1],
+    "source": "R. D. Sorkin, Mod. Phys. Lett. A 9, 3119 (1994), arXiv:gr-qc/9401003: under the Born rule I3 = 0 and interference is at most pairwise. The range is inferred from this, not quoted: N independent quantum particles, each meeting one slit, are reproduced exactly by N quantum particles, so the minimum M/N is at most 1, and it is 0 for trivial rates (e.g. a pixel that always clicks or never clicks). Caveats: (1) The prediction 3/2 is a lower bound on M/N for EXACT simulation, not a directly measured value, and it does not depend on the size of I3. (2) Experiment has not established I3 != 0: U. Sinha et al., Science 329, 418 (2010), arXiv:1007.4193, bound third-order interference to less than 1e-2 of the expected second-order interference, consistent with zero. Passing this gate therefore shows a difference from standard theory, not a conflict with data. (3) The range assumes one slit per particle route; looped paths through several slits give a small nonzero apparent I3 within standard quantum mechanics (R. Sawant et al., Phys. Rev. Lett. 113, 120406 (2014)) and lie outside this model."
+  }
+}

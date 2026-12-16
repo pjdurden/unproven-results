@@ -1,0 +1,66 @@
+{
+  "symbols": {
+    "G": {"unit": "meter**3/(kilogram*second**2)", "range": [6.6741e-11, 6.6745e-11]},
+    "a0": {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "M": {"unit": "kilogram", "range": [1.8e41, 2.2e41]},
+    "r": {"unit": "meter", "range": [9.0e21, 1.0e22]},
+    "n_gal": {"unit": "1", "range": [100, 100]},
+    "f_k": {"unit": "1", "range": [0.0, 0.1]},
+    "f_i": {"unit": "1", "range": [0.0, 0.1]},
+    "q_k": {"unit": "1", "range": [1.0, 1.05]},
+    "q_i": {"unit": "1", "range": [1.0, 1.05]},
+    "Vsq_k": {"unit": "meter**2/second**2", "range": [3.4e10, 5.2e10]},
+    "Vsq_i": {"unit": "meter**2/second**2", "range": [3.4e9, 5.2e9]},
+    "H_k": {"unit": "kilogram", "range": [4.4e42, 7.8e42]},
+    "H_i": {"unit": "kilogram", "range": [4.6e41, 7.8e41]}
+  },
+  "equations": [
+    {
+      "name": "Big galaxy k, baryonic mass M: circular orbit v^2 = r*law(x), with x = G*M*(1+f_k)/r^2 and law(x) = q_k*sqrt(a0*x). f_k is the real dark-to-baryonic mass ratio (at most 0.1 by hypothesis); q_k is the finite-radius correction to the deep-MOND limit (tends to 1). Isolated galaxy, no external field effect.",
+      "lhs": "Vsq_k",
+      "rhs": "r*q_k*sqrt(a0*G*M*(1 + f_k)/r**2)"
+    },
+    {
+      "name": "Each of n_gal equal small galaxies, baryonic mass M/n_gal: same orbit equation, same law and same a0",
+      "lhs": "Vsq_i",
+      "rhs": "r*q_i*sqrt(a0*G*(M/n_gal)*(1 + f_i)/r**2)"
+    },
+    {
+      "name": "Apparent dark mass of galaxy k inferred by a Newtonian observer",
+      "lhs": "H_k",
+      "rhs": "r*Vsq_k/G - M"
+    },
+    {
+      "name": "Apparent dark mass of one small galaxy inferred by a Newtonian observer at the same radius",
+      "lhs": "H_i",
+      "rhs": "r*Vsq_i/G - M/n_gal"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Vsq_k**2", "q_k**2*a0*G*M*(1 + f_k)"],
+      "eliminate": ["Vsq_k", "Vsq_i", "H_k", "H_i"]
+    },
+    {
+      "claim": ["Vsq_i**2", "q_i**2*a0*G*M*(1 + f_i)/n_gal"],
+      "eliminate": ["Vsq_k", "Vsq_i", "H_k", "H_i"]
+    },
+    {
+      "claim": ["Vsq_k/(n_gal*Vsq_i)", "q_k*sqrt(1 + f_k)/(q_i*sqrt(n_gal)*sqrt(1 + f_i))"],
+      "eliminate": ["Vsq_k", "Vsq_i", "H_k", "H_i"]
+    },
+    {
+      "claim": [
+        "H_k/(n_gal*H_i)",
+        "(q_k*sqrt(1 + f_k) - sqrt(G*M/a0)/r)/(q_i*sqrt(n_gal)*sqrt(1 + f_i) - sqrt(G*M/a0)/r)"
+      ],
+      "eliminate": ["Vsq_k", "Vsq_i", "H_k", "H_i"]
+    }
+  ],
+  "prediction": {
+    "expr": "(q_k*sqrt(1 + f_k) - sqrt(G*M/a0)/r)/(q_i*sqrt(n_gal)*sqrt(1 + f_i) - sqrt(G*M/a0)/r)",
+    "unit": "1",
+    "standard_range": [0.2, 2.0],
+    "source": "Quantity: mean apparent dark mass within r ~ 300 kpc of isolated galaxies with M_b ~ 1e11 Msun, divided by 100 times that of isolated galaxies with M_b ~ 1e9 Msun. The range is an estimate made for this spec from the cited relations, not a number quoted in either paper. (1) Population comparison: the stellar-to-halo mass relation of Moster, Naab & White 2013, MNRAS 428, 3121 (arXiv:1205.5807) gives M_halo ~ 7e12 Msun and ~ 6e10 Msun for these galaxies after a rough allowance for gas, so the halo-mass ratio is ~ 1.2. Evaluating NFW halos at a common 300 kpc lowers it to ~ 0.5. The range is widened to 0.2-2 for lower-mass halos of late-type galaxies, gas fractions and calibration uncertainty. It applies to sample means, not single galaxies, whose scatter can go lower. (2) Merger comparison: collisionless dark mass is additive, so the ratio is ~ 1, or >~ 0.6 if only mass inside the remnant's virial radius is counted, since up to ~ 40% can lie beyond it: Kazantzidis, Zentner & Kravtsov 2006, ApJ 641, 647 (arXiv:astro-ph/0510583). Caveat: a ratio near 1/sqrt(N) is not excluded in LCDM for every mass pair or radius, because LCDM galaxies also roughly follow the baryonic Tully-Fisher relation at smaller radii."
+  }
+}

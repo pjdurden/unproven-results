@@ -1,0 +1,55 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6741e-11, 6.6745e-11]},
+    "a0":    {"unit": "meter/second**2", "range": [1.0e-10, 1.5e-10]},
+    "r":     {"unit": "meter", "range": [1.0e23, 3.0e23]},
+    "n_p":   {"unit": "1", "range": [100, 100]},
+    "eps_i": {"unit": "1", "range": [0.0, 0.1]},
+    "eps_k": {"unit": "1", "range": [0.0, 0.1]},
+    "M_i":   {"unit": "kilogram", "range": [2.0e39, 2.0e41]},
+    "M_k":   {"unit": "kilogram", "range": [2.0e41, 2.0e43]},
+    "x_i":   {"unit": "meter/second**2", "range": [1.4e-18, 1.5e-15]},
+    "x_k":   {"unit": "meter/second**2", "range": [1.4e-16, 1.5e-13]},
+    "V_i":   {"unit": "meter/second", "range": [6.0e4, 2.2e5]},
+    "V_k":   {"unit": "meter/second", "range": [1.9e5, 7.0e5]},
+    "D_i":   {"unit": "kilogram/meter", "range": [5.3e19, 7.3e20]},
+    "D_k":   {"unit": "kilogram/meter", "range": [5.4e20, 7.4e21]}
+  },
+  "equations": [
+    {"name": "Newtonian acceleration of one progenitor (baryons plus at most 10% dark mass)", "lhs": "x_i", "rhs": "G*M_i*(1 + eps_i)/r**2"},
+    {"name": "Newtonian acceleration of the remnant (baryons plus at most 10% dark mass)", "lhs": "x_k", "rhs": "G*M_k*(1 + eps_k)/r**2"},
+    {"name": "Hypothesis: circular orbit with deep-MOND law, squared, progenitor", "lhs": "(V_i**2/r)**2", "rhs": "a0*x_i"},
+    {"name": "Hypothesis: circular orbit with deep-MOND law, squared, remnant", "lhs": "(V_k**2/r)**2", "rhs": "a0*x_k"},
+    {"name": "Baryonic mass adds for n_p equal progenitors", "lhs": "M_k", "rhs": "n_p*M_i"},
+    {"name": "Newton-inferred mass per unit radius, progenitor", "lhs": "D_i", "rhs": "V_i**2/G"},
+    {"name": "Newton-inferred mass per unit radius, remnant", "lhs": "D_k", "rhs": "V_k**2/G"}
+  ],
+  "derivations": [
+    {
+      "claim": ["V_i**4", "a0*G*M_i*(1 + eps_i)"],
+      "eliminate": ["x_i", "x_k", "M_i", "M_k", "n_p", "D_i", "D_k"]
+    },
+    {
+      "claim": ["V_k**4", "a0*G*M_k*(1 + eps_k)"],
+      "eliminate": ["x_i", "x_k", "M_i", "M_k", "n_p", "D_i", "D_k"]
+    },
+    {
+      "claim": ["D_i**2", "a0*M_i*(1 + eps_i)/G"],
+      "eliminate": ["x_i", "x_k", "M_i", "M_k", "n_p", "D_i", "D_k"]
+    },
+    {
+      "claim": ["D_k**2*(1 + eps_i)", "n_p*D_i**2*(1 + eps_k)"],
+      "eliminate": ["x_i", "x_k", "M_i", "M_k", "n_p", "D_i", "D_k"]
+    },
+    {
+      "claim": ["D_k**2/(n_p*D_i)**2", "(1 + eps_k)/(n_p*(1 + eps_i))"],
+      "eliminate": ["x_i", "x_k", "M_i", "M_k", "n_p", "D_i", "D_k"]
+    }
+  ],
+  "prediction": {
+    "expr": "(1 + eps_k)/(n_p*(1 + eps_i))",
+    "unit": "1",
+    "standard_range": [0.0144, 1.0],
+    "source": "Quantity: [M_dyn,k(r) / sum_i M_dyn,i(r)]^2 at the same large r, for a remnant of 100 equal progenitors that merged together with their dark halos. The range is my own estimate from cited inputs, not a number quoted in a paper. Upper limit 1.0: Newtonian mass conservation, with all mass enclosed. Lower limit 0.0144 = 0.12^2: NFW profiles (Navarro, Frenk & White 1997, ApJ 490, 493) with remnant concentration as low as 3, evaluated as far in as one progenitor virial radius, with about 40% of the mass lying outside the remnant virial radius (virial mass is not additive in mergers: Kazantzidis, Zentner & Kravtsov 2006, ApJ 641, 647, arXiv:astro-ph/0506583), give a linear ratio of about 0.127, rounded down to 0.12. At the r used here (3 to 10 Mpc) the standard ratio should be closer to 1. Caveat: the range applies only to true mergers that keep their halos. For unrelated galaxies matched only by baryonic mass, standard cosmology can also approximate the V^4 baryonic Tully-Fisher relation, so this range would not apply and the test would not discriminate."
+  }
+}

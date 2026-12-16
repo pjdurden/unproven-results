@@ -1,0 +1,45 @@
+{
+  "symbols": {
+    "m_p": {"unit": "kilogram", "range": [1.6726219e-27, 1.6726220e-27]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "n_deb": {"unit": "1", "range": [2, 100]},
+    "x_kin": {"unit": "1", "range": [0, 1]},
+    "s_light": {"unit": "1", "range": [0, 1]},
+    "m_avg": {"unit": "kilogram", "range": [0, 8.363110e-28]},
+    "m_light": {"unit": "kilogram", "range": [0, 8.363110e-28]},
+    "T_kin": {"unit": "kilogram*meter**2/second**2", "range": [0, 1.503278e-10]}
+  },
+  "equations": [
+    {
+      "name": "Energy conservation for a proton decaying at rest: n_deb stable debris particles of mean rest mass m_avg plus total kinetic energy T_kin (hypothesis: decay occurs, so n_deb >= 2)",
+      "lhs": "m_p*c**2",
+      "rhs": "n_deb*m_avg*c**2 + T_kin"
+    },
+    {
+      "name": "Definition of x_kin, the fraction of the proton rest energy released as kinetic energy",
+      "lhs": "T_kin",
+      "rhs": "x_kin*m_p*c**2"
+    },
+    {
+      "name": "Lightest debris particle is no heavier than the mean (s_light between 0 and 1)",
+      "lhs": "m_light",
+      "rhs": "s_light*m_avg"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["n_deb*m_avg", "m_p*(1 - x_kin)"],
+      "eliminate": ["m_avg", "T_kin", "m_light"]
+    },
+    {
+      "claim": ["m_light", "m_p*(1 - x_kin)*s_light/n_deb"],
+      "eliminate": ["m_avg", "T_kin", "m_light"]
+    }
+  ],
+  "prediction": {
+    "expr": "m_p*(1 - x_kin)*s_light/n_deb",
+    "unit": "kilogram",
+    "standard_range": [1.6726219e-27, 1.6726220e-27],
+    "source": "Quantity: rest mass of the lightest stable particle in the final state of one isolated free proton. If the hypothesis is false, the proton is stable and is its own only final-state particle, so this equals the proton mass: CODATA 2022, m_p = 1.67262192595(52)e-27 kg (https://physics.nist.gov/cgi-bin/cuu/Value?mp). Standard Model basis: baryon number is conserved perturbatively, and the nonperturbative electroweak anomaly changes it only in multiples of 3, so a single free proton cannot decay ('t Hooft, Phys. Rev. Lett. 37, 8 (1976)). Experimental status: no decay has been observed; Super-Kamiokande, arXiv:2010.16098, gives lifetime/branching > 2.4e34 years for p -> e+ pi0. Caveat: the predicted value applies only to a proton that has decayed; the hypothesis as stated does not fix the decay rate."
+  }
+}

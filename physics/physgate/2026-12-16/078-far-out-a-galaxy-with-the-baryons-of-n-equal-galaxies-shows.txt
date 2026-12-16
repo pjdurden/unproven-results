@@ -1,0 +1,4 @@
+prediction interval: [0.0871637, 0.107754] 1
+FAIL units: Apparent dark mass of galaxy k inferred by a Newtonian observer: Dimension(mass, M) vs Dimension(1)
+FAIL units: Apparent dark mass of one small galaxy inferred by a Newtonian observer at the same radius: Dimension(mass, M) vs Dimension(1)
+PHYS GATE FAILED
