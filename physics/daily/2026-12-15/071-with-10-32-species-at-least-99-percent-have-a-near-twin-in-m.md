@@ -2,7 +2,7 @@
 
 - Hypothesis: #71 10^32 particle species weaken gravity ([file](../../hypotheses/071-10-32-particle-species-weaken-gravity.md), [Lean](../../formal/H071.lean))
 - Date: 2026-12-15
-- Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human
+- Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean](071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean)
 
 ## Result
@@ -102,3 +102,146 @@ NOTES:
 - None of these, as far as I could see, states that an arbitrary sub-cutoff spectrum must contain near-degenerate twins for at least 99% of species, or gives a coherence time for them.
 
 **Verdict:** worth keeping, as a simple but real consequence of the hypothesis. Keep the "masses below the cutoff" and "free evolution at rest" qualifiers with the headline.
+
+## 9pm verification (clean Lean rebuild + separate agent)
+Clean rebuild, axiom gate and kernel replay passed.
+
+Blind reading:
+I read this by hand and did not compile it.
+
+## Bottom line
+
+The file proves only two things:
+
+1. Some `World` has between 10³¹ and 10³³ species (witness: N = 10³²).
+2. Some `World` does not (witness: N = 1).
+
+**`Result` is only defined, never proved.** No theorem says `Hypothesis w → Result w`, `Result w` or `¬ Result w`, and nothing asserts that our universe satisfies `Hypothesis`.
+
+## `World`
+
+A `World` consists of four numbers with constraints:
+- `planckMass` is a real equal to exactly 1.22 × 10¹⁹.
+- `numSpecies` is a natural number N ≥ 1.
+- `cutoff` is a real Λ > 0 with Λ²·N = `planckMass`².
+- `bhThreshold` is a real equal to Λ.
+
+Since Λ > 0, these force Λ = 1.22 × 10¹⁹ / √N. A `World` therefore has one free parameter, and there is exactly one for each N ≥ 1. The species bound is an exact equality assumed as a field, not derived. Units exist only in comments.
+
+`bhThreshold` is just another name for Λ. Neither `Hypothesis` nor `Result` uses it, so nothing here says anything about black holes.
+
+## `Hypothesis w`
+
+It says 10³¹ ≤ N ≤ 10³³, with both ends included. It restricts only N. The "near 1 TeV" remark is not stated in Lean, but the fields imply Λ between about 386 GeV and 3,858 GeV.
+
+## `mkWorld`, `sat`, `notAlways`
+
+`mkWorld N hN` builds the unique world with N species, given a proof that N > 0. The two theorems show that `Hypothesis` is neither contradictory nor automatic. They give no evidence that it is true, and neither mentions `Result`.
+
+## `tenSeconds` and `survival`
+
+`tenSeconds` is the real number T = 1.52 × 10²⁵. With the stated ħ, that is about 10.002 seconds.
+
+`survival a b t` is defined for all real a, b and t, including negative ones. It simplifies to
+
+(1 + cos((a − b)t)) / 2 = cos²((a − b)t / 2).
+
+It depends only on the mass difference and time. It is 1 when t = 0 or a = b. It measures only dephasing between two states at rest: no decay, interaction, momentum or gravity is modelled.
+
+## `IsSpectrum w m`
+
+Every species i has 0 ≤ m(i) ≤ Λ.
+- Both endpoints are allowed, so "below the cutoff" really means "at or below".
+- Masses may repeat, and all may be equal or zero.
+- No ordering, distribution or physical plausibility is required.
+
+## `HasTwin w m i`
+
+There is at least one species j ≠ i such that, for **every** real t with 0 ≤ t ≤ T, survival is at least 9/10.
+
+This is equivalent to some other species having a mass within
+
+ε = arccos(0.8) / T ≈ 4.23 × 10⁻²⁶ GeV (inclusive).
+
+- Later revivals of the oscillation cannot rescue a larger gap, because the bound must hold throughout the interval.
+- j must be a different index, not a different mass. Equal-mass species are perfect twins.
+- One j must work for all t.
+- Being twins is symmetric but not transitive, and many species can share the same twin. This is not a pairing.
+
+## `Result w`
+
+For **every** mass assignment m with all masses in [0, Λ], 100 × (number of species with no twin) ≤ N.
+
+- This is a worst-case statement over all spectra, not one about typical or actual spectra.
+- The bound is non-strict: exactly 1% twinless is allowed.
+- For N < 100, it requires that no species is ever twinless.
+- For N = 1, it is false: the only species has no possible twin, and 100 ≤ 1 fails.
+
+**When it is true (my calculation, not in the file):** twinless species must be more than ε apart, so there are fewer than Λ/ε + 1 of them. An adversarial spectrum essentially attains this limit when N is large enough. `Result` therefore depends only on N, and holds roughly when N ≥ 9.4 × 10³⁰:
+
+| N | Maximum twinless (approx.) | Allowed (N/100) | `Result` |
+|---|---|---|---|
+| 1 | 1 | 0.01 | false |
+| 10³¹ | 9.1 × 10²⁸ | 10²⁹ | true, narrowly |
+| 10³² | 2.9 × 10²⁸ | 10³⁰ | true |
+| 10³³ | 9.1 × 10²⁷ | 10³¹ | true |
+
+So `∀ w, Hypothesis w → Result w` is mathematically true, but the file neither states nor proves it. It is a pigeonhole fact: too many masses in too short an interval. Only the lower bound on N matters; the upper bound 10³³ is unnecessary.
+
+## Junk values and degenerate cases
+
+- **Division by zero:** never occurs. The only variable denominator is √N, and N > 0. The others are the literals 2 and 10, in real division.
+- **Square root of a negative:** never occurs, since N ≥ 0.
+- **Natural subtraction:** none is used.
+- **Empty type:** `Fin 0` is excluded by N > 0. Without that field, N = 0 would make `Result` trivially true (0 ≤ 0), though the species bound would also rule it out.
+- **`Nat.card` of an infinite type is 0:** not triggered, because the subtype of `Fin N` is finite. The count is genuine.
+- **Vacuity:** `Result` is never vacuous over spectra, since the all-zero spectrum always qualifies. The time interval is also nonempty.
+- **Default values:** none are used.
+
+## Compilation caveat
+
+As pasted, there are no imports. `mkWorld` and `survival` also use noncomputable real operations, so they need `noncomputable` or an enclosing `noncomputable section`. Without one, Lean should reject those definitions. This does not affect their mathematical meaning.
+
+Referee:
+MATCH: YES
+FROM_WILD: YES
+NOVELTY: NOT FOUND
+NOTES:
+
+**Verdict:** Worth keeping, as a modest but real consequence. The mathematics is elementary pigeonhole. The physical content is that crowding alone forces near-degeneracy, with no symmetry assumed.
+
+**MATCH**
+- `Result` quantifies over every mass assignment in [0, Λ] and bounds the twinless species by N/100. That is "at least 99 percent have a twin, whatever the spectrum".
+- "In quantum step for ten seconds" is defined in the text as survival of at least 0.9 at every moment of 0 ≤ t ≤ 10 s, which is what `HasTwin` says. `tenSeconds` is about 10.002 s.
+- The headline leaves out three things that the body states:
+  - Masses are capped at the cutoff.
+  - "In step" means at least 90 percent survival.
+  - The evolution is free and at rest, with no decay or interactions.
+- The headline should say "any mass spectrum below the cutoff". "Twin" also does not mean a one-to-one pairing, since many species can share the same twin.
+- The blind reader's complaint that `Result` is never proved concerns only the excerpt they saw. You state that Lean has checked Hypothesis → Result. Their reading of what `Result` means agrees with the English.
+- The quoted numbers hold up:
+  - Λ ≤ 3858 GeV at N = 10^31.
+  - About 9.6e28 bins of width 4e-26 GeV, which is below 10^29.
+  - Phase at most 0.608 rad, so survival is at least about 0.907.
+  - The kaon splitting is about 9e10 times larger.
+
+**FROM_WILD**
+- The modelling assumptions alone do not give the result. It fails for every world with N ≤ 10^29, and the blind reader puts the true threshold near 9.4e30. The hypothesis floor of 10^31 is therefore close to what is needed.
+- N does two jobs: it lowers the mass ceiling through the species bound, and it supplies the crowd that must fit under it. With the ceiling left at M_P, 10^31 species could be spaced about 1.2e-12 GeV apart, so no twins would be forced.
+- It is not a restatement or special case, because the conclusion concerns mass gaps and phase coherence, neither of which appears in the hypothesis.
+- Strongest objections, none fatal:
+  - Only the lower bound on N is used. The 10^33 upper bound is idle.
+  - The 10 s, 90 percent and 99 percent figures are chosen to fit the 10^31 floor, so they are not natural scales.
+  - Physical reach is limited. Most species may be unstable or unable to be superposed with one another, so this is a statement about mass gaps, not a predicted oscillation signal.
+  - In the exact-copies version of the scenario, twins are trivial because the copies are degenerate by symmetry. The result adds something only for generic spectra.
+
+**NOVELTY**
+
+I searched for near-degeneracy from crowding, Λ/N or M_P/N^(3/2) mass spacing, pigeonhole arguments, and coherence or oscillation among 10^32 species. I found no statement of this result. "Not found" reflects a limited search, not proof of novelty. Closest work:
+- https://arxiv.org/abs/0710.4344 (Dvali–Redi): I read only the abstract page. It caps each species' mass near M_P/√N, which is the ceiling used here, and says nothing about splittings.
+- https://arxiv.org/abs/0706.2050 (Dvali): the source of the species bound. It appeared in search results, and I did not read the full text.
+- https://arxiv.org/abs/0905.1709 ("Phenomenology of 10^32 Dark Sectors"): the nearest in topic. It treats neutron oscillation into dark copies, but its degeneracy comes from an assumed exact permutation symmetry and its splittings from operator coefficients, not from crowding. The last part of the text was not read.
+- https://arxiv.org/abs/2008.06505 (Davoudiasl–Denton, ultralight fermionic dark matter): considers many quasi-degenerate species and notes a possible limit of N ≲ 10^32. From search summaries, the near-degeneracy looks assumed, not derived. The PDF did not extract, so I could not check the full text. **Check this one by hand before claiming novelty.**
+- https://arxiv.org/abs/2102.01111 (swampland lectures): uses N = Λ_QG/Δm for towers of states. This is the same counting relation, but for regular towers. It is not a worst-case statement over arbitrary spectra and has no coherence claim.
+
+The average spacing Λ/N is a one-line estimate that an expert would find obvious. Any claim of novelty should rest on the worst-case 99 percent statement and the failure below 10^29, not on the spacing formula.

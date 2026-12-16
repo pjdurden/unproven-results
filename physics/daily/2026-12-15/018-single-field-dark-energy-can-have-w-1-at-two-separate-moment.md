@@ -2,7 +2,7 @@
 
 - Hypothesis: #18 Stable dark energy is forbidden ([file](../../hypotheses/018-stable-dark-energy-is-forbidden.md), [Lean](../../formal/H018.lean))
 - Date: 2026-12-15
-- Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human
+- Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; Lean rebuild passed at 9pm but the referee DISPUTES its meaning, origin or novelty
 - Lean: [018-single-field-dark-energy-can-have-w-1-at-two-separate-moment.lean](018-single-field-dark-energy-can-have-w-1-at-two-separate-moment.lean)
 
 ## Result
@@ -91,3 +91,138 @@ None returned this statement. The closest results were:
 - https://arxiv.org/abs/2407.08793 (trans-Planckian censorship and rolling scalars). From the search summary, it is about how long quasi-de Sitter phases last, not about zeros of the field velocity.
 
 NOT FOUND means these searches did not turn it up. The argument is simple enough that it may exist as an unstated remark or as folklore.
+
+## 9pm verification (clean Lean rebuild + separate agent)
+Clean rebuild, axiom gate and kernel replay passed.
+
+Blind reading:
+I read this by hand and haven't compiled it. I'll go through the definitions, then the two theorems, then what is missing.
+
+## Bottom line
+
+The file proves only two things: some `World` satisfies `Hypothesis`, and some `World` does not. Both witnesses have zero scalar fields. `Result` is only a definition. **Nothing here asserts or proves `Result w`, or `Hypothesis w → Result w`.**
+
+## `World`
+
+A `World` consists of:
+
+- **Number of fields:** a natural number `n`, with 0 allowed.
+- **Potential:** a function `V : ℝⁿ → ℝ` that is C² everywhere. It need not be bounded below, positive or nonconstant.
+- **Planck mass:** a real `Mpl > 0`. It is a free parameter, not set to 1.
+- **Trajectory:** one C² function `φ : ℝ → ℝⁿ`, defined for **all** real times.
+- **Hubble rate:** an arbitrary function `H : ℝ → ℝ`. It is not assumed continuous, differentiable, positive or nonzero.
+- **Klein–Gordon:** for every real `t` and every `i`, `φᵢ'' + 3Hφᵢ' + ∂ᵢV(φ) = 0`.
+- **Friedmann:** for every real `t`, `3 Mpl² H² = ½ Σᵢ(φᵢ')² + V(φ)`.
+
+Consequences and gaps:
+
+- **No junk derivatives.** `φ` and `V` are C², so every `deriv` and `fderiv` in the structure is a genuine derivative.
+- **The sign of `H` is loosely constrained.** Friedmann fixes only `H²`. Where `φ' ≠ 0`, Klein–Gordon determines `H` and makes it locally continuous. Where `φ' = 0`, the sign of `H` is free, so `H` may jump between `+h` and `−h`. Contracting universes are allowed.
+- **The second Einstein equation is absent.** `Ḣ = −|φ'|²/(2Mpl²)` is not a field. It follows where `H` is differentiable and nonzero, but not across sign jumps.
+- **There is no scale factor.** "Flat FRW" appears only through the form of the equations.
+- **Solutions must exist for all time.** Solutions with a singularity at finite time, such as an ordinary Big Bang, are excluded.
+- **The background restricts `V`.** Friedmann forces `½|φ'|² + V(φ) ≥ 0` along the trajectory. For `n = 0` it forces `V ≥ 0` at the only point.
+- **"Quantum gravity" appears only in comments.** No field encodes it.
+
+## `Hypothesis w`
+
+There is no point `p ∈ ℝⁿ` such that `V(p) > 0` and `V(q) ≥ V(p)` for all `q` in some neighbourhood of `p`.
+
+- **It concerns only `n` and `V`.** It ignores `φ`, `H` and `Mpl`, and covers all of field space, including points the trajectory never visits.
+- **Local minima are non-strict.** It therefore also forbids `V` from being constant and positive on any nonempty open set. Global minima count too, so "metastable" is not expressed.
+- **It allows** minima with `V ≤ 0`, positive local maxima, saddles and inflection points that are not local minima, and positive potentials that decrease towards an unattained infimum.
+- **It holds trivially** if `V ≤ 0` everywhere.
+- **For `n = 0`,** field space is a single point, which is automatically a local minimum. `Hypothesis` then says `V ≤ 0` there. With Friedmann, this means `V = 0` and `H = 0` at all times.
+
+Two comments are inaccurate:
+
+- **"Any positive potential energy must therefore roll" is false.** A field can sit forever at a critical point that is not a local minimum. For example, take `n = 1`, `V(x) = 1 − x²`, `φ = 0` and `H² = 1/(3Mpl²)`.
+- **"Qualitative form" of the 2018 conjecture is generous.** The original bound `|∇V| ≥ cV/Mpl`, with `c > 0`, forbids every critical point with `V > 0`. This hypothesis forbids only local minima and contains no gradient bound or constant `c`, so it is strictly weaker.
+
+## The two theorems
+
+- **`sat`:** there exists a `World` satisfying `Hypothesis`. The witness has `n = 0`, `V = 0`, `Mpl = 1`, `H = 0`: no fields, and empty static space.
+- **`notAlways`:** there exists a `World` violating `Hypothesis`. The witness has `n = 0`, `V = 3`, `Mpl = 1`, `H = 1`: no fields, and a pure positive cosmological constant.
+
+In both, Klein–Gordon is vacuous because there is no index `i`. Neither shows anything about a world with an actual scalar field. `Result` is vacuously true in both, so they do not test it either.
+
+## `kin` and `eos`
+
+- **`kin φ t`** is `½ Σᵢ(φᵢ'(t))²`. It is 0 when `n = 0`. The definition accepts any `φ`, and a component not differentiable at `t` contributes 0. That cannot happen for a `World`'s `φ`.
+- **`eos V φ t`** is `(K − V)/(K + V)`, with Lean's convention `x/0 = 0`. In a `World`, `K + V = 3Mpl²H²`, so the denominator vanishes exactly when `H(t) = 0`. There `eos` is 0, which falsely reads as pressureless matter.
+- **When `V > 0`,** the denominator is positive, and `eos = −1` holds exactly when `K = 0`, that is, when every `φᵢ' = 0`.
+
+## `Result w`
+
+**If `n = 1`**, then for all real `t1 < t2`, if
+
+1. `V(φ(t)) > 0` for every `t` in the closed interval `[t1, t2]`, and
+2. `eos = −1` at `t1` and at `t2`,
+
+then for every `t` in `[t1, t2]`: `eos(t) = −1`, `φ(t) = φ(t1)`, and `H(t)² = H(t1)²`.
+
+- **For `n ≠ 1`** it is vacuously true, including for `n = 0` and all multi-field worlds.
+- **Division by zero never matters,** because premise 1 makes the denominator positive throughout the interval.
+- **In plain terms:** if the single field is momentarily at rest at two times, with positive potential throughout, then it never moved between them.
+- **The three conclusions are not independent.** Given the premises, each one holding throughout the interval implies the other two.
+- **Only `H²` is constant, not `H`.** While the field is frozen, `H` may switch sign arbitrarily.
+- **It says nothing about times outside `[t1, t2]`,** and it does not say that such a pair of times exists.
+
+## How `Result` relates to `Hypothesis`
+
+`Result` does not mention `Hypothesis`, and its docstring doesn't say it is needed. **As a claim about every `World`, `Result` is false.** Take `V(x) = 1 + 50x²` and `Mpl = 1`. The field oscillates with damping about the positive minimum, so it is at rest at successive turning points but moves between them. To get a solution for all time, start at a turning point and reflect it in time, flipping the sign of `H` there. The structure permits that jump.
+
+With `Hypothesis` added, the implication appears to be true, by this paper argument:
+
+1. If the field moved, choose a maximal interval on which `φ' ≠ 0`. The field is at rest at both ends.
+2. Klein–Gordon at the ends shows that `V` does not increase going inward from either endpoint, to first order.
+3. If the minimum of `V` over the traversed range were at an endpoint, that endpoint would be an equilibrium. ODE uniqueness would then prevent the field from leaving or reaching it in finite time.
+4. So the minimum is in the interior, giving a local minimum with `V > 0`, which contradicts `Hypothesis`.
+
+That theorem, `∀ w, Hypothesis w → Result w`, is the substantive claim, and it is neither stated nor proved in this file.
+
+Referee:
+MATCH: NO
+FROM_WILD: YES
+NOVELTY: NOT FOUND
+NOTES:
+
+**MATCH.** The three bullets and the sentence "touches -1, departs, and returns to -1 is excluded" translate `Result` correctly. The prose around them claims more than `Result` does, in two places:
+
+1. **Spatial flatness is never stated.**
+   - The English says "a universe driven by one scalar field" and lists its limits as "only the scalar field and gravity, with no matter". `World` hard-codes the flat Friedmann constraint, 3Mpl²H² = K + V.
+   - This matters. With curvature, a frozen field gives H² = V/(3Mpl²) - k/a², which is not constant in general. The third bullet (H² does not change) is therefore false for the broader class the English describes.
+2. **"At most once in such an era" is stronger than `Result`.**
+   - `Result` constrains only the times between t1 and t2. Taken alone, it allows a field that is frozen on [t1, t2] and evolves before or after, so w = -1 throughout an interval within an evolving era.
+   - Excluding that needs a further ODE-uniqueness argument: a field at rest at a critical point stays there. That appears true in `World`, but it is neither in `Result` nor mentioned in the English.
+
+Smaller points:
+- `World` requires the solution to exist for all real t, which excludes ordinary Big Bang solutions. The English mentions this only in passing, in the counterexample section.
+- The remark that acceleration requires V > 2K is correct, but it is not in the Lean.
+
+Both main problems can be fixed by rewording. Add "spatially flat", and replace "at most once" with "cannot be -1 at two moments and differ from -1 in between".
+
+**FROM_WILD.**
+- `Result` is false for a general `World`. A field oscillating in a positive-energy well is at rest at successive turning points and moves between them. The stated cosh(2φ)/2 example is of this kind, and I did not recheck its algebra.
+- The modelling assumptions alone therefore do not give `Result`. The ban on positive local minima is what removes these cases.
+- The hypothesis is applied at a point the dynamics produces, the lowest V along the trajectory. It is not used vacuously or as a restatement. Positivity also matters, since the hypothesis allows minima with V ≤ 0.
+- Main reservation: the core is elementary. It is close to the contrapositive of "a field that stops twice has crossed a well". The remaining work is the endpoint case, handled by the Gronwall step.
+- The hypothesis is also only the weak "no positive local minimum" form. It is not the 2018 gradient bound |∇V| ≥ cV/Mpl, so the result should not be presented as a consequence specific to that bound.
+
+**NOVELTY.** I found no statement of this result. This was a limited search: six queries and two page fetches, mostly read through search summaries and not full papers. The ingredients are standard, so it could exist as an unindexed remark or as folklore.
+
+Searches covered:
+- w = -1 at two moments, turning points and a positive minimum
+- the swampland conjecture with field velocity vanishing at most once
+- hilltop or turning-point quintessence histories
+- rigorous scalar-field FRW theorems (Miritzis, Rendall)
+- oscillating w(z) without a de Sitter minimum
+- climbing scalars with a single reversal
+
+Closest related work:
+- https://arxiv.org/abs/1806.08362 : the source conjecture.
+- https://arxiv.org/abs/2506.19053 : phantom-crossing evidence. Its abstract says nothing about repeated w = -1 or turning points.
+- https://arxiv.org/abs/gr-qc/0303014 : Miritzis, flat and negatively curved FRW with an arbitrary non-negative potential. This is the likeliest place for a related lemma. The PDF text could not be read, so I have not ruled it out.
+- https://arxiv.org/pdf/0908.3452 : asymptotic stability of equilibria at non-negative local minima of V.
+- https://arxiv.org/pdf/1009.0874 : climbing scalars, where the field climbs an exponential potential, reverses and descends. This is a special case consistent with the claim, with no general theorem found.
+- https://arxiv.org/pdf/1811.00554 and https://arxiv.org/pdf/2503.19428 : swampland quintessence. The search summaries showed no such statement.
