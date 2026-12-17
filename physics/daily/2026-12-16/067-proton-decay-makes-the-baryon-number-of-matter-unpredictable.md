@@ -2,7 +2,7 @@
 
 - Hypothesis: #67 Protons decay ([file](../../hypotheses/067-protons-decay.md), [Lean](../../formal/H067.lean))
 - Date: 2026-12-16
-- Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; Lean also proves the converse, so result and hypothesis are equivalent; not reviewed by a human
+- Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; Lean also proves the converse, so result and hypothesis are equivalent; not reviewed by a human; Lean rebuild passed at 9pm but the referee DISPUTES its meaning, origin or novelty
 - Lean: [067-proton-decay-makes-the-baryon-number-of-matter-unpredictable.lean](067-proton-decay-makes-the-baryon-number-of-matter-unpredictable.lean)
 
 ## Result
@@ -104,3 +104,169 @@ Closest related work:
 - **Proton decay in white dwarfs, including a Monte Carlo treatment:** https://arxiv.org/pdf/0808.1301 and https://arxiv.org/pdf/astro-ph/9701131. The summaries mention no variance bound.
 
 **Overall:** marginal keep. The claim is correct, stated accurately and depends on the hypothesis, but a physicist would regard it as a short exercise. Its only distinctive content is the uniform bound that survives cancellation of the mean. It should be presented as a simple consequence, not a discovery.
+
+## 9pm verification (clean Lean rebuild + separate agent)
+Clean rebuild, axiom gate and kernel replay passed.
+
+Blind reading:
+I'll read this by hand: first what is proved, then each definition, then what `Result` amounts to. I have not compiled it.
+
+## Bottom line
+
+- **Only two theorems are stated**, and neither mentions `Result`:
+  - `sat`: at least one `World` satisfies `Hypothesis`.
+  - `notAlways`: at least one `World` does not.
+- **`Result` is only a definition.** The file never asserts `Result w` for any `w`, nor `Hypothesis w → Result w`.
+- **On paper, `Result w ↔ Hypothesis w` holds for every `w`** (argument below). The file neither states nor proves this.
+- **Nothing here says real protons decay.**
+
+## `World`
+
+A `World` consists of the following data and constraints.
+
+- **Species:** a natural number `n`, with species `Fin n`. Since `proton : Fin n` must exist, `n ≥ 1`, so the empty-species case is impossible.
+- **Labels:** each species has a real mass ≥ 0, an integer charge and an arbitrary rational baryon number (not restricted to multiples of 1/3).
+- **Proton:** one designated species has mass exactly 938.272, charge 1 and baryon number 1. "MeV" appears only in the comment. Other species may have identical labels.
+- **Channels:** `channels` is one finite set of product multisets **shared by all parents**, not a set of pairs `a → F`. It may be empty, and may contain zero-rate, empty, one-body or charge-violating multisets.
+- **Rates:** `rate a F` is a real number ≥ 0 for every species and every finite multiset, and is 0 when `F ∉ channels`.
+- **Physical constraints, only where `rate a F > 0`:**
+  - `F` has at least 2 members, counted with multiplicity.
+  - The charges in `F` sum to the charge of `a`.
+  - The masses in `F` sum to **strictly** less than the mass of `a`.
+
+Consequences:
+- Massless species cannot decay.
+- No species appears among its own decay products.
+
+Baryon conservation is not assumed. Lepton number, spin and antiparticles are not modelled. The docstring's list of assumptions omits nonnegative masses and the fixed proton values.
+
+## `width` and `survival`
+
+- `width w a` is the finite sum of `rate a F` over `channels`. It is ≥ 0, and is 0 if `channels` is empty or all the rates are 0.
+- `survival w a t = exp(−width·t)` for **every real** `t`. Exponential decay is put in by definition, not derived.
+  - It is always > 0.
+  - It equals 1 at `t = 0`.
+  - If the width is 0, it is 1 at all times.
+  - If the width is positive and `t < 0`, it exceeds 1, so it is not a probability there.
+
+## `Hypothesis w`
+
+This is the conjunction of two claims:
+
+1. The proton's survival function tends to 0 as `t → +∞`. This is equivalent to width > 0.
+2. There is an `F ∈ channels` with strictly positive proton rate whose baryon numbers do not sum to 1.
+
+**The first conjunct is redundant.** One positive rate plus nonnegative others gives positive width. `F ∈ channels` is also redundant, by `rate_supp`. So `Hypothesis w` says exactly: *some positive-rate proton channel has total baryon number ≠ 1.*
+
+- Only one violating channel is needed. Others may conserve baryon number.
+- The size and sign of the violation are unrestricted, and the rate may be arbitrarily small.
+- "Every proton eventually decays" is formalized only as a limit of a function. There is no statement about individual protons or random decay times.
+
+## The example and the two theorems
+
+`exWorld r`, for `r ≥ 0`, has three species:
+
+| Index | Species | Mass | Charge | Baryon number |
+|---|---|---|---|---|
+| 0 | proton | 938.272 | 1 | 1 |
+| 1 | positron | 0.511 | 1 | 0 |
+| 2 | neutral pion | 134.977 | 0 | 0 |
+
+Its one listed channel is `{1, 2}`. The proton decays to it at rate `r`, and all other rates are 0, so the pion is stable here.
+
+- **`sat`** uses `r = 1`: width 1, survival `exp(−t)`, and product baryon number 0 ≠ 1.
+- **`notAlways`** uses `r = 0`: the channel is still listed but has rate 0. Both conjuncts fail, and the proof uses the failure of the second.
+
+## `baryonOf`, `branching`, `decayProb`, `avg`
+
+- **`baryonOf F`** is the rational baryon sum cast to ℝ. It is 0 for the empty multiset.
+- **`branching F`** is `rate / width`. **Division by zero:** if the width is 0, Lean gives 0/0 = 0, so the branching ratios sum to 0, not 1.
+- **`decayProb t F`** is `(1 − survival) · branching F`. If the width is positive and `t < 0`, it is ≤ 0, and strictly negative for positive-rate channels.
+- **`avg t f`** is `s·f(1) + Σ_F decayProb(t,F)·f(baryonOf F)`, where `s` is the proton's survival at `t`.
+  - For `t ≥ 0` it is a genuine expectation.
+  - If the width is 0, then `s = 1` and the sum vanishes, so `avg t f = f(1)`. The 0/0 value is therefore harmless.
+  - For `t < 0` with positive width, the weights still sum to 1 but are not all nonnegative.
+
+**Decay products never decay further in this model**, even if the `World` gives them positive widths. "Baryon number at time `t`" therefore means first-generation products only.
+
+## `lumpAvg`
+
+- For `N = 0` it is `f(0)`.
+- For `N + 1` it averages over one proton's contribution `x`, then over the remaining `N` protons with `f` shifted by `x`.
+
+For `t ≥ 0` this is the expectation of `f(X₁ + … + X_N)`, with the `Xᵢ` independent and distributed as in `avg`. Independence is built into the recursion. There is no probability space.
+
+## `Result w`
+
+There exists a real `κ > 0` such that for every real `t > 0`, writing `s = survival w proton t`:
+
+1. `s < 1`, and
+2. for every natural `N` and every real `c`, `κ·N·s·(1−s) ≤ lumpAvg w t N (b ↦ (b − c)²)`.
+
+**Quantifiers**
+- `κ` is chosen before `t`, `N` and `c`, so it is uniform in them. It **may depend on `w`**, and no value or lower bound is given.
+- `c` comes last, so it may be tuned to `t`, `N` and `w`. It is a constant guess, not an estimator that uses observations.
+
+**Edge cases**
+- **`s < 1` is a claim, not an assumption.** It is equivalent to width > 0, so `Result w` is false when the proton is stable.
+- **`t ≤ 0`:** nothing is claimed.
+- **`N = 0`:** the inequality is `0 ≤ c²`, which is trivial.
+- **`N ≥ 1`:** the left side is strictly positive, since `0 < s < 1`.
+- **`t → 0⁺` or `t → ∞`, with `N` fixed:** the left side tends to 0, so the bound becomes weak.
+
+There is no natural-number subtraction anywhere. All the subtractions are in ℝ.
+
+## Why `Result` is equivalent to `Hypothesis`
+
+Assume width > 0, which both sides imply. Let `m` and `v` be the mean and variance of the product baryon number under the branching ratios. For `t > 0`:
+
+- `lumpAvg (b−c)² = N·Var(X) + (N·E[X] − c)²`, which is minimized at `c = N·E[X]`.
+- `Var(X) = s(1−s)(1−m)² + (1−s)v`.
+
+So the inequality holds for all `N` and `c` exactly when `κ ≤ (1−m)² + v/s`. As `t` ranges over all positive times, `s` ranges over (0,1), so the largest allowed constant is
+
+**`κ_max = (1−m)² + v = Σ_F branching(F)·(baryonOf F − 1)²`.**
+
+This is positive exactly when some positive-rate channel has baryon number ≠ 1, which is `Hypothesis w`.
+
+So `Result` is a **variance lower bound for a sum of independent variables**, and it carries no more information than the hypothesis. The bound can also be loose: if `v > 0`, the minimum error tends to `N·v > 0` as `t → ∞`, while the stated lower bound tends to 0.
+
+Referee:
+MATCH: YES
+FROM_WILD: NO
+NOVELTY: KNOWN
+NOTES:
+
+**Verdict:** not worth keeping. It is correct and honestly described, but it is the textbook variance of a sum of independent decays with baryon number as the label.
+
+**MATCH**
+- The quantifiers agree with the Lean. κ is chosen before t, N and c, and may depend on the world. s < 1 is a conclusion, and c is a constant guess.
+- The English discloses the main limits: protons decay independently, and only primary decay products are counted.
+- "No sharp prediction" is correctly limited to a nonempty lump, since N ≥ 1 and 0 < s < 1 make the bound strictly positive.
+- The star example checks out: √(10^57 × 1/4) ≈ 1.6 × 10^28.
+- κ = 1 for positron plus pion comes from the proof, not from `Result`, which only says some κ > 0 exists. The English says so.
+- Two minor overreaches:
+  - The headline says "matter", but the model covers only a lump of independent free protons.
+  - The √N growth holds at fixed t. The bound itself goes to 0 as t → 0 or t → ∞.
+
+**FROM_WILD**
+- **In its favour:** baryon violation is logically necessary. If every open channel had baryon number 1, the guess c = N would have zero error. The hypothesis is therefore not idle, and this is the closest of the calls.
+- **It is used only to make one constant nonzero.** The best constant is κ = Σ_F branching(F)·(ΔB_F)². It is positive exactly when some open channel has ΔB ≠ 0, which is the hypothesis itself. The rest is E[(B − c)²] = N·Var + (N·m − c)² plus Jensen's inequality (μ² ≤ κ).
+- **It is close to a restatement.** `Result` is equivalent to `Hypothesis` in every world. In this model it says "the total of a label is random if and only if random decays can change that label".
+- **The randomness is put in by the model.** Exponential survival, branching ratios and independence are all definitions. Unpredictability follows from them for any label a decay can change.
+- **Nothing specific to proton decay is used.** Masses, charge conservation, kinematics, the two-body condition and the proton's identity play no role in the argument. The same proof covers any unstable species and any additive label its decays change.
+- The "cannot hide in the average" remark is the best part, but it only says that a nonzero random variable with zero mean has positive variance.
+
+**NOVELTY**
+- I ran four web searches and judged from result listings and summaries. I did not open the sources in full.
+- **Searches:**
+  1. Proton decay with baryon number variance and √N.
+  2. Binomial variance of surviving nuclei.
+  3. Baryon violation with conserved mean but growing variance.
+  4. Compound-sum variance with branching ratios.
+- **Known core:** with one channel to baryon number 0, B is the number of surviving protons. Its variance is the binomial N·s·(1 − s), which is the claimed bound with κ = 1. Several channels give a standard compound sum, handled by the law of total variance.
+  - Binomial treatment of decay, MSU notes: https://www2.chemistry.msu.edu/courses/cem988nuclear/lectures/Chem988_S09-Ch3.pdf
+  - Each nucleus as a Bernoulli trial, Illinois NPRE 441: https://courses.grainger.illinois.edu/npre441/sp2020/lctr%20notes/lecture_chapter6_2020_part1.pdf
+  - Law of total variance: https://en.wikipedia.org/wiki/Law_of_total_variance
+- **Related idea:** net baryon number arising from a random walk with no average bias appears in "Random-walk baryogenesis via primordial black holes": https://arxiv.org/pdf/1604.00468. The mechanism is different (black-hole absorption, not proton decay).
+- **Not found:** no source states this exact bound for proton decay with general channels. I still mark it KNOWN because the content is a direct instance of textbook decay statistics, and the missing wording is only a relabelling.
