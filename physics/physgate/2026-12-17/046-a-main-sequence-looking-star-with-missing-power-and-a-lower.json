@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "L":      {"unit": "watt", "range": [3.0e26, 4.5e26]},
+    "f":      {"unit": "dimensionless", "range": [0.01, 0.5]},
+    "Lnuc":   {"unit": "watt", "range": [1.4e26, 4.5e26]},
+    "Lgrav":  {"unit": "watt", "range": [-1.0e24, 1.0e24]},
+    "Lacc":   {"unit": "watt", "range": [3.0e24, 2.25e26]},
+    "m_min":  {"unit": "kilogram", "range": [1.0e23, 2.0e26]}
+  },
+  "equations": [
+    {"name": "energy_balance (L = Lnuc + Lgrav + accretion power of holes in the core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "hypothesis: a fraction f of the surface luminosity comes from accretion onto a captured core hole", "lhs": "Lacc", "rhs": "f*L"},
+    {"name": "Eddington bound saturated: smallest total core hole mass able to supply Lacc", "lhs": "Lacc", "rhs": "4*pi*G*c*m_min/kappa"}
+  ],
+  "derivations": [
+    {"claim": ["m_min", "kappa*f*L/(4*pi*G*c)"], "eliminate": ["Lacc", "m_min", "Lgrav"]},
+    {"claim": ["m_min", "kappa*(L - Lnuc - Lgrav)/(4*pi*G*c)"], "eliminate": ["Lacc", "m_min", "f"]}
+  ],
+  "prediction": {
+    "expr": "kappa*f*L/(4*pi*G*c)",
+    "unit": "kilogram",
+    "standard_range": [0, 0],
+    "source": "Standard stellar structure has no black hole in a main-sequence core: luminosity is entirely nuclear plus thermal/gravitational power, L = L_nuc + L_grav (Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed., Springer 2012, ch. 4). So there is no missing power and the core black-hole mass is 0. For the Sun this is checked directly: Borexino Collaboration, Nature 562, 505 (2018) finds the neutrino-inferred nuclear luminosity matches the photon luminosity. Nominal L_sun = 3.828e26 W (IAU 2015 Resolution B3). For comparison with the hypothesis: Bellinger et al., ApJ 959, 113 (2023), arXiv:2312.07647."
+  }
+}

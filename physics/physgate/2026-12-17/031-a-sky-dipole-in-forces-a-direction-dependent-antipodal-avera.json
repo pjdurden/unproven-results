@@ -1,0 +1,48 @@
+{
+  "symbols": {
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":     {"unit": "farad/meter", "range": [8.8541878e-12, 8.8541879e-12]},
+    "alpha0":   {"unit": "dimensionless", "range": [7.2973525e-3, 7.2973526e-3]},
+    "A":        {"unit": "dimensionless", "range": [0.57e-5, 1.41e-5]},
+    "alpha_d":  {"unit": "dimensionless", "range": [7.2971e-3, 7.2975e-3]},
+    "alpha_md": {"unit": "dimensionless", "range": [7.2971e-3, 7.2975e-3]},
+    "alpha_m":  {"unit": "dimensionless", "range": [7.2971e-3, 7.2975e-3]},
+    "e_d":      {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]},
+    "e_md":     {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]},
+    "e_m":      {"unit": "coulomb", "range": [1.6021e-19, 1.6023e-19]},
+    "R_d":      {"unit": "meter**2/second**2", "range": [2.3926e12, 2.3934e12]},
+    "R_md":     {"unit": "meter**2/second**2", "range": [2.3926e12, 2.3934e12]},
+    "R_m":      {"unit": "meter**2/second**2", "range": [2.3926e12, 2.3934e12]},
+    "S_d":      {"unit": "meter**2/second**2", "range": [4.7852e12, 4.7868e12]},
+    "S_m":      {"unit": "meter**2/second**2", "range": [4.7852e12, 4.7868e12]},
+    "eta":      {"unit": "dimensionless", "range": [3.0e-11, 2.1e-10]}
+  },
+  "equations": [
+    {"name": "hypothesis: dipole along +d (n.d = 1)", "lhs": "alpha_d", "rhs": "alpha0*(1 + A)"},
+    {"name": "hypothesis: dipole along -d (n.d = -1)", "lhs": "alpha_md", "rhs": "alpha0*(1 - A)"},
+    {"name": "hypothesis: axis m perpendicular to d (m.d = 0)", "lhs": "alpha_m", "rhs": "alpha0"},
+    {"name": "charge from alpha along +d", "lhs": "e_d**2", "rhs": "4*pi*eps0*hbar*c*alpha_d"},
+    {"name": "charge from alpha along -d", "lhs": "e_md**2", "rhs": "4*pi*eps0*hbar*c*alpha_md"},
+    {"name": "charge from alpha along m (and -m)", "lhs": "e_m**2", "rhs": "4*pi*eps0*hbar*c*alpha_m"},
+    {"name": "Rydberg energy per electron mass along +d", "lhs": "R_d", "rhs": "e_d**4/(32*pi**2*eps0**2*hbar**2)"},
+    {"name": "Rydberg energy per electron mass along -d", "lhs": "R_md", "rhs": "e_md**4/(32*pi**2*eps0**2*hbar**2)"},
+    {"name": "Rydberg energy per electron mass along +m and -m", "lhs": "R_m", "rhs": "e_m**4/(32*pi**2*eps0**2*hbar**2)"},
+    {"name": "antipodal sum along d", "lhs": "S_d", "rhs": "R_d + R_md"},
+    {"name": "antipodal sum along m", "lhs": "S_m", "rhs": "2*R_m"},
+    {"name": "fractional anisotropy of antipodal sum", "lhs": "eta", "rhs": "S_d/S_m - 1"}
+  ],
+  "derivations": [
+    {"claim": ["R_d", "c**2*alpha_d**2/2"], "eliminate": ["e_d"]},
+    {"claim": ["R_m", "c**2*alpha0**2/2"], "eliminate": ["e_m", "alpha_m"]},
+    {"claim": ["S_d", "c**2*alpha0**2*(1 + A**2)"], "eliminate": ["R_d", "R_md", "e_d", "e_md", "alpha_d", "alpha_md"]},
+    {"claim": ["S_m", "c**2*alpha0**2"], "eliminate": ["R_m", "e_m", "alpha_m"]},
+    {"claim": ["eta", "A**2"], "eliminate": ["S_d", "S_m", "R_d", "R_md", "R_m", "e_d", "e_md", "e_m", "alpha_d", "alpha_md", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, alpha is the same in every direction, so e(n), R(n) and every antipodal sum are identical and eta = 0 exactly. Constant alpha follows from local position invariance in the Einstein equivalence principle; see J.-P. Uzan, 'Varying constants, gravitation and cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. Constant values: CODATA 2018 (alpha = 7.2973525693e-3, eps0 = 8.8541878128e-12 F/m; c and hbar exact). The dipole amplitude range is about 2 sigma around A = 0.97(+0.22/-0.20)e-5 from King et al., MNRAS 422, 3370 (2012), arXiv:1202.4758, and Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. That dipole is contested and may come from instrumental systematics. The predicted eta is about 1e-10, which is far below any current test of isotropy in atomic spectra."
+  }
+}

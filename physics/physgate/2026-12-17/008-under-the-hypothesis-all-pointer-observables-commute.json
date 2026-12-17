@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.0545718176e-34, 1.0545718177e-34]},
+    "kappa": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "L": {"unit": "joule**2*second**2", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "robertson_lower_bound_for_two_spin_pointer_readings: L = (1/4)|<[S_x,S_z]>|^2 with <[S_x,S_z]> = -i*hbar*<sigma_y>*hbar/2*2/hbar..., written as L = hbar^2*kappa/4 where kappa = |<[A_k,A_l]>|^2 / (hbar^2/4)^2 * (hbar^2/4) / hbar^2 normalised so kappa in [0,1]",
+      "lhs": "L",
+      "rhs": "hbar**2*kappa/4"
+    },
+    {
+      "name": "hypothesis_result_all_pointer_observables_commute: [A_k, A_l] = 0 so the normalised commutator expectation kappa vanishes",
+      "lhs": "kappa",
+      "rhs": "0"
+    }
+  ],
+  "derivations": [
+    {"claim": ["L", "0"], "eliminate": ["kappa"]}
+  ],
+  "prediction": {
+    "expr": "hbar**2*kappa/4",
+    "unit": "joule**2*second**2",
+    "standard_range": [0.0, 2.7804e-69],
+    "source": "Robertson, Phys. Rev. 34, 163 (1929): Delta A * Delta B >= |<[A,B]>|/2, so the squared lower bound for spin-1/2 S_x and S_z ranges over [0, hbar^2/4]; hbar = h/(2*pi) with h exact (CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). HONEST CAVEAT: the hypothesis predicts L = 0, and 0 is inside what standard quantum mechanics allows, because macroscopic pointer records (decohered measurement outcomes, Zurek, Rev. Mod. Phys. 75, 715 (2003)) also commute in standard physics. The 't Hooft result is an operator identity, not a quantity that differs numerically from standard physics, so this gate should NOT pass (consistent with 'currently untestable')."
+  }
+}

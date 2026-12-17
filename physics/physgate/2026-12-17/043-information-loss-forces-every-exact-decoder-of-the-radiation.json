@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e11, 1e12]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.3, 1.7]},
+    "r_s":   {"unit": "meter", "range": [1.4e-16, 1.6e-15]},
+    "A":     {"unit": "meter**2", "range": [2.4e-31, 3.3e-29]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [3.6e15, 3.7e17]},
+    "S_rad": {"unit": "joule/kelvin", "range": [4.6e15, 6.3e17]}
+  },
+  "equations": [
+    {"name": "Schwarzschild radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "horizon area", "lhs": "A", "rhs": "4*pi*r_s**2"},
+    {"name": "Bekenstein-Hawking entropy", "lhs": "S_BH", "rhs": "k_B*c**3*A/(4*G*hbar)"},
+    {"name": "hypothesis: final radiation is exactly thermal (mixed), so its fine-grained entropy equals its thermal entropy, beta times the initial S_BH (Zurek 1982; Page 1983)", "lhs": "S_rad", "rhs": "beta*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_BH", "4*pi*G*k_B*M**2/(hbar*c)"], "eliminate": ["A", "r_s"]},
+    {"claim": ["S_rad", "beta*4*pi*G*k_B*M**2/(hbar*c)"], "eliminate": ["S_BH", "A", "r_s"]}
+  ],
+  "prediction": {
+    "expr": "beta*4*pi*G*k_B*M**2/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Quantity: the fine-grained (von Neumann) entropy of all the radiation left after a black hole formed from a pure state evaporates completely. Unitary evolution (hypothesis false) requires this to equal the entropy of the initial pure state, which is exactly 0. This is the end point of the Page curve: D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. If information is lost, the radiation is thermal with entropy beta*S_BH, where beta is about 4/3 for photons (W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982)) and about 1.48 for Standard Model massless emission (D. N. Page, Phys. Rev. D 13, 198 (1976); Page, Phys. Rev. Lett. 50, 1013 (1983)). The beta range [1.3, 1.7] brackets these values. The M range covers primordial black holes evaporating today. Caveat: this fine-grained entropy cannot be measured in practice, since that would require full quantum tomography of all the Hawking quanta. The numbers being disjoint does not make the hypothesis testable, which matches its status as currently untestable. The Lean Result (exact decoders must be non-positive) has no numerical content of its own. This prediction comes from the hypothesis, not from the Result."
+  }
+}

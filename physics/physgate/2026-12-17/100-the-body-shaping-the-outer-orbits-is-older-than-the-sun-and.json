@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "M_E":     {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m_max":   {"unit": "kilogram", "range": [1.1943e26, 1.1946e26]},
+    "r_s":     {"unit": "meter", "range": [0.1772, 0.1776]},
+    "rho_min": {"unit": "kilogram/meter**3", "range": [5.0e27, 5.2e27]}
+  },
+  "equations": [
+    {"name": "upper mass limit of the proposal (FewEarthMasses, m <= 20 M_E)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "horizon condition at its limit (IsBlackHole, r <= 2 G m / c^2)", "lhs": "r_s", "rhs": "2*G*m_max/c**2"},
+    {"name": "mean density of the region holding the mass", "lhs": "rho_min", "rhs": "m_max/(4*pi*r_s**3/3)"}
+  ],
+  "derivations": [
+    {"claim": ["rho_min", "3*m_max*c**6/(32*pi*G**3*m_max**3)"], "eliminate": ["r_s"]},
+    {"claim": ["rho_min", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["r_s", "m_max"]}
+  ],
+  "prediction": {
+    "expr": "3*c**6/(12800*pi*G**3*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [1.0e2, 1.0e18],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of about 5–10 Earth masses. Its expected radius and density are those of a super-Earth or mini-Neptune, roughly 1e3–2e4 kg/m^3; see Batygin, Adams, Brown & Becker, 'The Planet Nine Hypothesis', Phys. Rep. 805, 1 (2019), arXiv:1902.10103, Sec. 6, and the planetary mass–radius relations in Chen & Kipping, ApJ 834, 17 (2017), arXiv:1603.08614. The upper end of the range is generously set at nuclear saturation density, ~2.3–2.8e17 kg/m^3, which no matter in ordinary physics exceeds outside a horizon; see Lattimer & Prakash, Phys. Rep. 442, 109 (2007), arXiv:astro-ph/0612440. The lower end, 1e2 kg/m^3, sits below any icy or gaseous planetary body."
+  }
+}

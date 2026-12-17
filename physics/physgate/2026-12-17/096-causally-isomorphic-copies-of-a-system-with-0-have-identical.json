@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "p1":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "p0":  {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "P":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.69314718, 0.69314719]}
+  },
+  "equations": [
+    {"name": "intact repertoire: probability the copy element is ON next, given it is ON now (p1) and given it is OFF now (p0); intact P = p(ON | ON)", "lhs": "P", "rhs": "p1"},
+    {"name": "cut repertoire: the severed self-loop input is replaced by uniform noise over its 2 states (causal marginalisation)", "lhs": "Q", "rhs": "(p1 + p0)/2"},
+    {"name": "intrinsic difference at the actual state, in nats (IIT 4.0 system-level phi; cause and effect losses coincide for the self-loop)", "lhs": "Phi", "rhs": "P*log(P/Q)"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "p1*log(2*p1/(p1 + p0))"], "eliminate": ["P", "Q"]},
+    {"claim": ["Q", "(p1 + p0)/2"], "eliminate": ["P"]}
+  ],
+  "prediction": {
+    "expr": "p1*log(2*p1/(p1 + p0))",
+    "unit": "dimensionless",
+    "standard_range": [0.6931, 0.6932],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput. Biol. 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465 (Phi is defined purely from the TPM, and an ideal 1-bit self-copying element has Phi = ln 2 nats ~ 0.693147). Shannon C.E., Bell Syst. Tech. J. 27, 379 (1948) (1 bit = ln 2 nats). Phi is a mathematical function of the physical transition matrix, so standard physics with the hypothesis false gives exactly the same value. IIT adds a phenomenal identification (experience quantity = Phi) and no new physical observable. The Result (causal twins are phenomenal twins) concerns unmeasured phenomenal fields only. Melloni L. et al. (Cogitate Consortium), Nature 642, 133-142 (2025), PMID 40307561, tested IIT only through neural correlates, not through any physical quantity that departs from standard physics. So this interval honestly overlaps the prediction, and the gate is expected to FAIL: the hypothesis makes no physical prediction that differs from standard physics."
+  }
+}

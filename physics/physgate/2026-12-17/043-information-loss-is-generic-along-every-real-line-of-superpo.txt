@@ -1,0 +1,4 @@
+prediction interval: [2.65283e+38, 3.97942e+40] dimensionless
+FAIL algebra: derivation 1 does not follow: S_BH = 4*pi*G*M**2/(hbar*c)
+FAIL algebra: derivation 2 does not follow: S_rad = kappa*4*pi*G*M**2/(hbar*c)
+PHYS GATE FAILED

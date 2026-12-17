@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: tEvap = 5120*pi*10**18*tP
+FAIL algebra: derivation 2 does not follow: S = rhoDM/(1000*mP)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

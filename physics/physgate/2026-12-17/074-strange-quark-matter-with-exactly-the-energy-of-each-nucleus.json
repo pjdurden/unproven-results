@@ -1,0 +1,49 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "B":    {"unit": "joule/meter**3", "range": [9.21e33, 1.205e34]},
+    "mu":   {"unit": "joule", "range": [3.0e-11, 6.0e-11]},
+    "n":    {"unit": "1/meter**3", "range": [2.0e44, 4.0e44]},
+    "eps":  {"unit": "joule/meter**3", "range": [3.6e34, 4.9e34]},
+    "EA":   {"unit": "joule", "range": [1.3e-10, 1.45e-10]}
+  },
+  "equations": [
+    {
+      "name": "zero_pressure_bulk_SQM_MIT_bag: three massless flavours x 3 colours x 2 spins give quark pressure 3 mu^4/(4 pi^2 (hbar c)^3), which balances the bag constant B at the surface of a self-bound lump",
+      "lhs": "3*mu**4/(4*pi**2*hbar**3*c**3)",
+      "rhs": "B"
+    },
+    {
+      "name": "energy_density: free massless quark gas (eps_q = 3 P_q) plus vacuum energy B",
+      "lhs": "eps",
+      "rhs": "9*mu**4/(4*pi**2*hbar**3*c**3) + B"
+    },
+    {
+      "name": "baryon_density: quark number density 3 mu^3/(pi^2 (hbar c)^3) shared equally by u,d,s; 3 quarks per baryon",
+      "lhs": "n",
+      "rhs": "mu**3/(pi**2*hbar**3*c**3)"
+    },
+    {
+      "name": "energy_per_baryon of bulk strange quark matter at zero pressure",
+      "lhs": "EA",
+      "rhs": "eps/n"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["EA", "(9*mu**4/(4*pi**2*hbar**3*c**3) + B)*pi**2*hbar**3*c**3/mu**3"],
+      "eliminate": ["eps", "n"]
+    },
+    {
+      "claim": ["EA", "sqrt(2*pi)*3**(3/4)*B**(1/4)*(hbar*c)**(3/4)"],
+      "eliminate": ["eps", "n", "mu"]
+    }
+  ],
+  "prediction": {
+    "expr": "sqrt(2*pi)*3**(3/4)*B**(1/4)*(hbar*c)**(3/4)",
+    "unit": "joule",
+    "standard_range": [1.49068e-10, 1.0e-9],
+    "source": "If the Bodmer-Witten hypothesis is false, no bulk quark matter lies below the most bound nucleus, so the strange-quark-matter energy per baryon is at least that of the 56Fe atom: M(56Fe) = 55.93493633 u (AME2020: M. Wang et al., Chin. Phys. C 45, 030003 (2021)) x 931.49410242 MeV/u (CODATA 2018) / 56 = 930.41 MeV = 1.49068e-10 J. The upper value 1.0e-9 J (about 6.2 GeV) is only a loose cap, not a physical bound. The bag-model formula and the range of B come from E. Farhi & R. L. Jaffe, Phys. Rev. D 30, 2379 (1984), and E. Witten, Phys. Rev. D 30, 272 (1984). B^(1/4) runs from 145 MeV (the lower edge of the stability window, where two-flavour matter becomes unbound) to 155 MeV (the upper edge with m_s around 150 MeV). The massless-quark, alpha_c = 0 formula gives E/A = 828 to 886 MeV for those values. A strange-quark mass and QCD corrections raise E/A by tens of MeV, so this is a lower estimate of the hypothesis's prediction."
+  }
+}

@@ -1,0 +1,2 @@
+prediction interval: [3.04454, 3.34778] dimensionless
+PHYS GATE OK

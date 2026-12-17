@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6740e-11, 6.6746e-11]},
+    "t":     {"unit": "second", "range": [1.15e13, 1.21e13]},
+    "kappa": {"unit": "dimensionless", "range": [0.5, 2.0]},
+    "beta":  {"unit": "dimensionless", "range": [0.0298, 0.0531]},
+    "alpha": {"unit": "dimensionless", "range": [0.0021, 0.751]},
+    "lP":    {"unit": "meter", "range": [1.61620e-35, 1.61630e-35]},
+    "V4":    {"unit": "meter**4", "range": [7.0e85, 3.5e86]},
+    "N":     {"unit": "dimensionless", "range": [1.0e225, 6.0e225]},
+    "rhoP":  {"unit": "kilogram/(meter*second**2)", "range": [4.632e113, 4.634e113]},
+    "rhoM":  {"unit": "kilogram/(meter*second**2)", "range": [0.25, 0.6]},
+    "rhoL":  {"unit": "kilogram/(meter*second**2)", "range": [0.013, 11.0]}
+  },
+  "equations": [
+    {"name": "Planck length", "lhs": "lP", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "4-volume of causal past at cosmic time t (FRW, order-unity shape factor kappa)", "lhs": "V4", "rhs": "kappa*c**4*t**4"},
+    {"name": "expected number of causal-set atoms = 4-volume in Planck units (Poisson mean)", "lhs": "N", "rhs": "V4/lP**4"},
+    {"name": "Planck energy density", "lhs": "rhoP", "rhs": "c**7/(hbar*G**2)"},
+    {"name": "hypothesis clauses (1)+(2): r.m.s. dark energy = alpha * Poisson fluctuation 1/sqrt(N), in Planck units", "lhs": "rhoL", "rhs": "alpha*rhoP/sqrt(N)"},
+    {"name": "Friedmann ambient energy density, beta = 3/(32 pi) radiation era to 1/(6 pi) matter era", "lhs": "rhoM", "rhs": "beta*c**2/(G*t**2)"}
+  ],
+  "derivations": [
+    {"claim": ["rhoL", "alpha*c**2/(sqrt(kappa)*G*t**2)"], "eliminate": ["lP", "V4", "N", "rhoP"]},
+    {"claim": ["rhoL/rhoM", "alpha/(sqrt(kappa)*beta)"], "eliminate": ["lP", "V4", "N", "rhoP", "rhoL", "rhoM"]}
+  ],
+  "prediction": {
+    "expr": "alpha/(sqrt(kappa)*beta)",
+    "unit": "dimensionless",
+    "standard_range": [1.0e-9, 2.0e-9],
+    "source": "Quantity: r.m.s. dark-energy density / total (matter+radiation) density at recombination (t ~ 3.7e5 yr, z* = 1089.9). Under the hypothesis, clause (2) holds at every epoch, so this ratio must be O(1) (alpha range = clause-2 bound 0.1..10 times beta*sqrt(kappa)). The Lean Result itself (P(rho_L=0)>0 iff V in N) is not directly observable, so this is the testable consequence of the same hypothesis. Standard LambdaCDM (constant Lambda): (Omega_L/Omega_m)/(1+z*)^3/(1+rho_r/rho_m), with Omega_m = 0.3111 +/- 0.0056, Omega_L = 0.6889 +/- 0.0056, z* = 1089.92, z_eq = 3387, giving about 1.26e-9 to 1.75e-9. Planck Collaboration 2018, 'Planck 2018 results. VI. Cosmological parameters', A&A 641, A6 (2020), arXiv:1807.06209, Table 2 (TT,TE,EE+lowE+lensing+BAO)."
+  }
+}

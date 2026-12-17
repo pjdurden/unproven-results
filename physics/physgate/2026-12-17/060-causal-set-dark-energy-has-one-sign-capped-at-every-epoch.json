@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "rho_m0": {"unit": "kilogram/meter**3", "range": [2.64e-27, 2.73e-27]},
+    "z_rec":  {"unit": "dimensionless", "range": [1089.0, 1091.0]},
+    "rho_rec": {"unit": "kilogram/meter**3", "range": [3.4e-18, 3.6e-18]},
+    "N_rec":  {"unit": "dimensionless", "range": [1e224, 1e227]},
+    "kappa":  {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "rho_rms": {"unit": "kilogram/meter**3", "range": [3e-19, 4e-17]},
+    "alpha":  {"unit": "kilogram/meter**3", "range": [3e93, 2e97]}
+  },
+  "equations": [
+    {"name": "matter dilution to recombination (standard FRW, rho_m ~ a^-3)", "lhs": "rho_rec", "rhs": "rho_m0*(1 + z_rec)**3"},
+    {"name": "hypothesis: rhoL = alpha*(N - V)/V with Poisson N, so r.m.s. dark energy = alpha/sqrt(V) (V = causal-past 4-volume in Planck units, alpha > 0 by sign convention)", "lhs": "rho_rms", "rhs": "alpha/sqrt(N_rec)"},
+    {"name": "hypothesis comparability clause: r.m.s. dark energy within a factor 10 of ambient density (kappa in [0.1, 10])", "lhs": "rho_rms", "rhs": "kappa*rho_rec"}
+  ],
+  "derivations": [
+    {"claim": ["rho_rms", "kappa*rho_m0*(1 + z_rec)**3"], "eliminate": ["rho_rec"]},
+    {"claim": ["alpha**2", "kappa**2*rho_rec**2*N_rec"], "eliminate": ["alpha", "rho_rms"]}
+  ],
+  "prediction": {
+    "expr": "kappa*rho_m0*(1 + z_rec)**3",
+    "unit": "kilogram/meter**3",
+    "standard_range": [5.3e-27, 6.4e-27],
+    "source": "Planck 2018 results VI, Cosmological parameters, A&A 641, A6 (2020), arXiv:1807.06209, Table 2 (TT,TE,EE+lowE+lensing): Omega_Lambda = 0.6847 +/- 0.0073, H0 = 67.36 +/- 0.54 km/s/Mpc, Omega_m h^2 = 0.1430 +/- 0.0011, z_* = 1089.92 +/- 0.25. In LambdaCDM (hypothesis false) Lambda is constant, so rho_Lambda at recombination equals its present value 3 H0^2 Omega_Lambda/(8 pi G) = 5.84e-27 kg/m^3; the range is widened to cover the 1-sigma uncertainties in H0 and Omega_Lambda."
+  }
+}

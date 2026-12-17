@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "pi":  {"unit": "dimensionless", "range": [3.14159265358979, 3.14159265358980]},
+    "tau": {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "T":   {"unit": "second", "range": [3.15576e157, 3.15576e157]},
+    "N":   {"unit": "dimensionless", "range": [1.0471e40, 1.0473e48]}
+  },
+  "equations": [
+    {
+      "name": "expected number of true-vacuum bubbles nucleated in the past light cone of depth T: N = Gamma*(pi/3)*c^3*T^4, with the lifetime defined by Gamma*c^3*tau^4 = 1 (Gamma and c^3 cancel; Gamma ~ 1e-612 m^-3 s^-1 is below double precision, so it is eliminated analytically here); survival probability S = exp(-N)",
+      "lhs": "N",
+      "rhs": "pi/3*(T/tau)**4"
+    }
+  ],
+  "derivations": [
+    {"claim": ["N*(tau/T)**4", "pi/3"], "eliminate": ["N"]},
+    {"claim": ["3*N/pi", "(T/tau)**4"], "eliminate": ["N"]}
+  ],
+  "prediction": {
+    "expr": "pi/3*(T/tau)**4",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Prediction: expected bubble count N at T = 1e150 Julian yr (3.15576e157 s) with lifetime tau in [1e138, 1e140] yr (Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124). N >= 1.047e40 means survival S = exp(-N) < 1e-40. 'Hypothesis false' is taken to mean an absolutely stable electroweak vacuum (Gamma = 0, so N = 0 and S = 1 for all T). That holds if the Higgs quartic stays positive up to the Planck scale, for example with M_t below about 171 GeV or with stabilizing new physics. Stability boundary: Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536; Degrassi et al., JHEP 08 (2012) 098, arXiv:1205.6497. Caveat: the hypothesis is also false if the vacuum is metastable with tau outside [1e138, 1e140] yr. AFS's own 95% band runs from about 1e58 to 1e549 yr. Those worlds allow N anywhere in [0, infinity), which overlaps the prediction. So disjointness holds only against the stable-vacuum alternative, not against the full SM parameter uncertainty."
+  }
+}

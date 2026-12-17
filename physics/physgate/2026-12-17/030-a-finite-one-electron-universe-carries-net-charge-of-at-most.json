@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "e":        {"unit": "coulomb",       "range": [1.602176634e-19, 1.602176634e-19]},
+    "q_mag":    {"unit": "coulomb",       "range": [1.602176634e-19, 1.602176634e-19]},
+    "P":        {"unit": "dimensionless", "range": [0, 1]},
+    "m":        {"unit": "dimensionless", "range": [1, 1e90]},
+    "Q_abs":    {"unit": "coulomb",       "range": [0, 1.602176634e-19]},
+    "Q_closed": {"unit": "coulomb",       "range": [-1.602176634e-19, 1.602176634e-19]}
+  },
+  "equations": [
+    {"name": "segment charge magnitude: each link flips the charge sign and keeps its magnitude (Joined), so every segment has magnitude |G(0)| = e", "lhs": "q_mag", "rhs": "e"},
+    {"name": "open finite line: total |charge| = |G(0)| times the absolute value of the alternating sum of (-1)^k for k < m", "lhs": "Q_abs", "rhs": "q_mag*P"},
+    {"name": "alternating geometric sum over m segments (geom_alt): 0 if m is even, 1 if m is odd", "lhs": "P", "rhs": "(1 - (-1)**m)/2"},
+    {"name": "closed line: shifting the ZMod n index permutes the sum and negates every term, so Q = -Q", "lhs": "Q_closed", "rhs": "-Q_closed"}
+  ],
+  "derivations": [
+    {"claim": ["Q_abs", "e*(1 - (-1)**m)/2"], "eliminate": ["Q_abs", "q_mag", "P"]},
+    {"claim": ["Q_closed", "0"], "eliminate": ["Q_closed"]}
+  ],
+  "prediction": {
+    "expr": "q_mag*P",
+    "unit": "coulomb",
+    "standard_range": [1.0e61, 1.6e61],
+    "source": "Magnitude of the net electron-plus-positron charge in the observable universe under standard cosmology: N_e*e, with N_e = (1 - Y_p/2)*N_b. Positrons are negligible (no annihilation-line signature of antimatter domains: Cohen, De Rujula & Glashow, ApJ 495, 539 (1998)). N_b = (Omega_b h^2 * rho_crit/h^2 / m_p) * (4/3)*pi*R^3, with Omega_b h^2 = 0.02237 +/- 0.00015 (Planck 2018 VI, A&A 641, A6 (2020), Table 2), rho_crit/h^2 = 1.87834e-26 kg/m^3 and Y_p ~ 0.245 (PDG 2024, Big-Bang Nucleosynthesis review), and comoving particle-horizon radius R ~ 4.4e26 m (~46.5 Gly; Gott et al., ApJ 624, 463 (2005)). This gives N_b ~ 9e79 and N_e ~ 7.9e79, so |Q| ~ 1.3e61 C. The range allows for uncertainty in R^3, Omega_b and Y_p."
+  }
+}

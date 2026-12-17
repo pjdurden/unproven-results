@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "kilogram*meter**2/second**2", "range": [3.204e-6, 1.956e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 1.0e-20]}
+  },
+  "equations": [
+    {
+      "name": "compositeness_radius: the size of a composite quark or lepton is set by the inverse compositeness scale (Lean: radius ~ 1/Lambda; Result says radius > 0). Lambda ranges from about 20 TeV (LHC contact-interaction lower limit) up to the Planck energy 1.22e19 GeV",
+      "lhs": "r",
+      "rhs": "hbar*c/Lambda"
+    }
+  ],
+  "derivations": [
+    {"claim": ["r*Lambda", "hbar*c"], "eliminate": []},
+    {"claim": ["r", "hbar*c/Lambda"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "In the Standard Model, quarks and leptons are elementary pointlike fields, so their radius is exactly 0 (no form factor, contact scale Lambda -> infinity): PDG, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, review 'Searches for Quark and Lepton Compositeness'. The lower end of the Lambda range comes from experiment: ATLAS, JHEP 11 (2020) 005 (dilepton contact interactions, 139 fb^-1, Lambda > ~20-35 TeV depending on the model), and CMS, JHEP 07 (2021) 208. 20 TeV = 3.204e-6 J; Planck energy = 1.956e9 J."
+  }
+}

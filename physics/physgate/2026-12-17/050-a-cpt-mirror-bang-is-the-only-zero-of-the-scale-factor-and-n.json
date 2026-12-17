@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "a_p":      {"unit": "dimensionless", "range": [1e-32, 1e-26]},
+    "a_m":      {"unit": "dimensionless", "range": [-1e-26, -1e-32]},
+    "s_p":      {"unit": "dimensionless", "range": [1e-32, 1e-26]},
+    "s_m":      {"unit": "dimensionless", "range": [1e-32, 1e-26]},
+    "g_p":      {"unit": "dimensionless", "range": [1e-6, 1e6]},
+    "g_m":      {"unit": "dimensionless", "range": [-1e6, -1e-6]},
+    "gl_p":     {"unit": "dimensionless", "range": [-1e6, 1e6]},
+    "gl_m":     {"unit": "dimensionless", "range": [-1e6, 1e6]},
+    "c_lim":    {"unit": "dimensionless", "range": [-1e6, 1e6]},
+    "c_light":  {"unit": "meter/second", "range": [299792458, 299792458]},
+    "GeV":      {"unit": "joule", "range": [1.602176634e-10, 1.602176634e-10]},
+    "E_ratio":  {"unit": "dimensionless", "range": [4.6e8, 5.0e8]},
+    "E_chi":    {"unit": "joule", "range": [7.37e-2, 8.02e-2]},
+    "m_chi":    {"unit": "kilogram", "range": [8.20e-19, 8.92e-19]}
+  },
+  "equations": [
+    {"name": "cpt_odd_scale_factor (hypothesis clause 1 at tau and -tau)", "lhs": "a_m", "rhs": "-a_p"},
+    {"name": "abs_even (|-tau|^p = |tau|^p)", "lhs": "s_m", "rhs": "s_p"},
+    {"name": "ratio_after_bang g(tau) = a(tau)/|tau|^p", "lhs": "g_p", "rhs": "a_p/s_p"},
+    {"name": "ratio_before_bang g(-tau) = a(-tau)/|-tau|^p", "lhs": "g_m", "rhs": "a_m/s_m"},
+    {"name": "limit of g on punctured nbhd", "lhs": "gl_p", "rhs": "c_lim"},
+    {"name": "limit of g(-tau) on punctured nbhd (negation preserves the filter)", "lhs": "gl_m", "rhs": "c_lim"},
+    {"name": "oddness passes to the limit", "lhs": "gl_m", "rhs": "-gl_p"},
+    {"name": "BFT dark-matter neutrino rest energy (arXiv:1803.08928)", "lhs": "E_chi", "rhs": "E_ratio*GeV"},
+    {"name": "mass-energy", "lhs": "E_chi", "rhs": "m_chi*c_light**2"}
+  ],
+  "derivations": [
+    {"claim": ["g_m", "-g_p"], "eliminate": ["a_m", "s_m"]},
+    {"claim": ["2*c_lim", "0"], "eliminate": ["gl_p", "gl_m"]},
+    {"claim": ["m_chi", "E_ratio*GeV/c_light**2"], "eliminate": ["E_chi"]}
+  ],
+  "prediction": {
+    "expr": "E_ratio*GeV/c_light**2",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 2.2e-8],
+    "source": "Standard physics without the hypothesis does not pin the dark-matter particle mass. Allowed particle-DM masses run from about 1e-22 eV/c^2 for fuzzy/ultralight DM (Hu, Barkana & Gruzinov, PRL 85, 1158 (2000); see Rogers & Peiris, PRL 126, 071302 (2021)) up to about the Planck mass for gravitationally produced superheavy 'WIMPzilla' DM (Chung, Kolb & Riotto, PRD 59, 023501 (1998)). Review: Baudis & Profumo, 'Dark Matter', in Particle Data Group, Navas et al., PRD 110, 030001 (2024). HONESTY NOTE: the Lean Result (an odd scale factor with no two-sided |tau|^p limit) is purely qualitative and gives no number. The only number tied to the hypothesis is BFT's m_chi ~ 4.8e8 GeV ~ 8.6e-19 kg, and that falls inside the standard range, so this gate should FAIL the disjointness test. The value is not excluded by standard physics. It is a model-specific point inside the allowed window."
+  }
+}

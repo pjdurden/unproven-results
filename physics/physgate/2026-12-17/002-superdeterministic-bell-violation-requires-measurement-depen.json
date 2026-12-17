@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "S": {"unit": "dimensionless", "range": [2.45, 2.8285]},
+    "K": {"unit": "dimensionless", "range": [0.05, 0.11]},
+    "delta_min": {"unit": "dimensionless", "range": [0.05, 0.11]},
+    "P_kl": {"unit": "dimensionless", "range": [0.2, 0.3]},
+    "dev_min": {"unit": "dimensionless", "range": [0.01, 0.033]}
+  },
+  "equations": [
+    {"name": "required_shift_per_violation (Result: K = (S - 2)/8)", "lhs": "K", "rhs": "(S - 2)/8"},
+    {"name": "conditional_shift_of_lambda_event = |dev(s,k,l)| / P(a=k,b=l) at the bound", "lhs": "delta_min", "rhs": "K"},
+    {"name": "absolute_deviation_from_setting_independence at the bound", "lhs": "dev_min", "rhs": "K*P_kl"}
+  ],
+  "derivations": [
+    {"claim": ["delta_min", "(S - 2)/8"], "eliminate": ["K"]},
+    {"claim": ["dev_min", "P_kl*(S - 2)/8"], "eliminate": ["K", "delta_min"]},
+    {"claim": ["dev_min/P_kl", "delta_min"], "eliminate": ["K"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/8",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Prediction is the minimum shift |P(lambda in s | a=k,b=l) - P(lambda in s)| that the settings must induce on some hidden-variable event. Standard physics (hypothesis false) assumes statistical independence of settings and hidden variables (measurement independence), so every such shift is exactly 0: J. S. Bell, Physics 1, 195 (1964); Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); see also M. J. W. Hall, PRL 105, 250404 (2010), which quantifies the measurement dependence needed to reproduce singlet correlations. The S range comes from the measured CHSH value in the cosmic (quasar-setting) Bell test, Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966 (reported S of about 2.65 to 2.75, violating CHSH by 9 sigma or more). It is widened conservatively to [2.45, 2.8285] and capped at the Tsirelson bound 2*sqrt(2) = 2.8284..., Cirel'son, Lett. Math. Phys. 4, 93 (1980). P_kl is about 1/4 for near-uniform random setting choice."
+  }
+}

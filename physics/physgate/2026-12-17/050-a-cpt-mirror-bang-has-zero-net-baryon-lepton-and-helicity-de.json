@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "E_N": {"unit": "kilogram*meter**2/second**2", "range": [7.5302e-2, 7.8507e-2]},
+    "m_N": {"unit": "kilogram", "range": [8.378e-19, 8.735e-19]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "BFT dark-matter right-handed neutrino rest energy (hypothesis: m_N c^2 ~ 4.8e8 GeV, taken as [4.7e8, 4.9e8] GeV, 1 GeV = 1.602176634e-10 J)", "lhs": "E_N", "rhs": "m_N*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_N", "E_N/c**2"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "E_N/c**2",
+    "unit": "kilogram",
+    "standard_range": [2.317e-34, 2.176e-8],
+    "source": "In standard LCDM the dark-matter particle mass is a free parameter. For fermionic dark matter the Tremaine-Gunn/phase-space lower bound is m > 0.13 keV = 2.317e-34 kg (Tremaine & Gunn, PRL 42, 407 (1979); Alvey et al., MNRAS 501, 1188 (2021)). Non-thermally produced superheavy dark matter is allowed up to about the Planck mass, 2.176e-8 kg (Chung, Kolb & Riotto, PRD 59, 023501 (1998); Planck mass from CODATA 2018). The BFT prediction of about 8.6e-19 kg lies INSIDE this range, so the honest outcome is that this gate FAILS: the mass value alone does not tell the hypothesis apart from standard physics. To discriminate, use BFT's neutrino-sector predictions instead, e.g. a lightest active neutrino that is exactly massless and no dark-matter decay or annihilation signal."
+  }
+}

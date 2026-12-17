@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":           {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":        {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":        {"unit": "farad/meter", "range": [8.8541878115e-12, 8.8541878141e-12]},
+    "e":           {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "alpha0":      {"unit": "dimensionless", "range": [7.2973525682e-3, 7.2973525704e-3]},
+    "A":           {"unit": "dimensionless", "range": [0.60e-5, 1.44e-5]},
+    "alpha_plus":  {"unit": "dimensionless", "range": [7.2973e-3, 7.2975e-3]},
+    "alpha_minus": {"unit": "dimensionless", "range": [7.2972e-3, 7.2974e-3]}
+  },
+  "equations": [
+    {"name": "fine-structure constant definition (mean over sky)", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole hypothesis along the axis d (cos theta = +1)", "lhs": "alpha_plus", "rhs": "alpha0*(1 + A)"},
+    {"name": "dipole hypothesis along the antipode -d (cos theta = -1)", "lhs": "alpha_minus", "rhs": "alpha0*(1 - A)"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_plus + alpha_minus", "2*alpha0"], "eliminate": ["alpha_plus", "alpha_minus"]},
+    {"claim": ["(alpha_plus - alpha_minus)/alpha0", "2*A"], "eliminate": ["alpha_plus", "alpha_minus"]},
+    {"claim": ["2*(alpha_plus - alpha_minus)/(alpha_plus + alpha_minus)", "2*A"], "eliminate": ["alpha_plus", "alpha_minus"]}
+  ],
+  "prediction": {
+    "expr": "2*A",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics treats alpha as a universal constant with the same value in every direction (CODATA 2018: alpha = 7.2973525693(11)e-3; E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). So the fractional difference between alpha along the dipole axis and its antipode, (alpha(d) - alpha(-d))/alpha0, is exactly 0. Hypothesis amplitude A = (1.02 +/- 0.21)e-5, 2-sigma range used here (J. A. King, J. K. Webb et al., MNRAS 422, 3370 (2012); J. K. Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907). Caveat: ESPRESSO measures Delta alpha/alpha = (1.3 +/- 1.3)e-6 toward HE 0515-4414 (M. T. Murphy et al., A&A 658, A123 (2022)), and other high-precision single-absorber results also show no dipole, so the hypothesis is disfavored but still falsifiable by this quantity."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "symbols": {
+    "G":        {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":        {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lP":       {"unit": "meter", "range": [1.616255e-35, 1.616256e-35]},
+    "H0":       {"unit": "1/second", "range": [2.1713e-18, 2.3982e-18]},
+    "Omega_L":  {"unit": "dimensionless", "range": [0.68, 0.70]},
+    "Omega_m":  {"unit": "dimensionless", "range": [0.30, 0.32]},
+    "t0":       {"unit": "second", "range": [4.3360e17, 4.3644e17]},
+    "trec":     {"unit": "second", "range": [1.136e13, 1.231e13]},
+    "z":        {"unit": "dimensionless", "range": [1089.5, 1090.4]},
+    "kappa":    {"unit": "dimensionless", "range": [0.1, 10]},
+    "s":        {"unit": "dimensionless", "range": [0.2, 3]},
+    "rho_c":    {"unit": "kilogram/meter**3", "range": [8.4e-27, 1.03e-26]},
+    "rho_L0":   {"unit": "kilogram/meter**3", "range": [5.7e-27, 7.3e-27]},
+    "rho_M0":   {"unit": "kilogram/meter**3", "range": [2.5e-27, 3.3e-27]},
+    "N0":       {"unit": "dimensionless", "range": [4.1e242, 4.4e244]},
+    "Nrec":     {"unit": "dimensionless", "range": [1.9e224, 2.8e226]},
+    "alpha":    {"unit": "kilogram/meter**3", "range": [3e94, 1e97]},
+    "rms_rec":  {"unit": "kilogram/meter**3", "range": [1e-19, 1e-15]},
+    "rhoM_rec": {"unit": "kilogram/meter**3", "range": [3.2e-18, 4.3e-18]},
+    "R":        {"unit": "dimensionless", "range": [0.5, 15]}
+  },
+  "equations": [
+    {"name": "critical density today (Friedmann)", "lhs": "rho_c", "rhs": "3*H0**2/(8*pi*G)"},
+    {"name": "observed dark-energy density today", "lhs": "rho_L0", "rhs": "Omega_L*rho_c"},
+    {"name": "observed matter density today", "lhs": "rho_M0", "rhs": "Omega_m*rho_c"},
+    {"name": "hypothesis clause (1): today's dark energy is an s-sigma Poisson fluctuation alpha*(N-V)/V with rms alpha/sqrt(N0); fixes the single coupling alpha", "lhs": "rho_L0", "rhs": "s*alpha/sqrt(N0)"},
+    {"name": "spacetime atoms in causal past today, V ~ t^4 (World.scaling), Planck-volume units", "lhs": "N0", "rhs": "kappa*(c*t0/lP)**4"},
+    {"name": "spacetime atoms in causal past at recombination, same scaling constant", "lhs": "Nrec", "rhs": "kappa*(c*trec/lP)**4"},
+    {"name": "hypothesis: rms dark energy at recombination with the same fixed alpha", "lhs": "rms_rec", "rhs": "alpha/sqrt(Nrec)"},
+    {"name": "matter density at recombination (dust redshifting)", "lhs": "rhoM_rec", "rhs": "rho_M0*(1+z)**3"},
+    {"name": "dark-to-matter density ratio at recombination", "lhs": "R", "rhs": "rms_rec/rhoM_rec"}
+  ],
+  "derivations": [
+    {
+      "claim": ["R", "Omega_L*(t0/trec)**2/(s*Omega_m*(1+z)**3)"],
+      "eliminate": ["R", "rms_rec", "rhoM_rec", "alpha", "N0", "Nrec", "rho_L0", "rho_M0", "rho_c"]
+    }
+  ],
+  "prediction": {
+    "expr": "Omega_L*(t0/trec)**2/(s*Omega_m*(1+z)**3)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0.01],
+    "source": "Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209: Omega_Lambda = 0.6847 +/- 0.0073, Omega_m = 0.3153 +/- 0.0073, z* = 1089.92 +/- 0.25, age 13.787 +/- 0.020 Gyr. In LCDM (cosmological constant, hypothesis false) rho_Lambda/rho_M at recombination = Omega_Lambda/(Omega_m (1+z*)^3) ~ 1.7e-9. The CMB limits on an early dark-energy fraction at recombination give Omega_e < ~0.007 (95%), from Planck 2015 results XIV, Ade et al., A&A 594, A14 (2016), arXiv:1502.01590, and tighter in Planck 2018 VI sec. 7. Since rho_r/rho_M ~ 0.3 at z*, this means rho_DE/rho_M(z*) < ~0.01. The upper end 0.01 is a generous bound that covers every data-allowed early-dark-energy fraction. Caveat: the prediction is the rms of the fluctuation, while the CMB constrains the realized value. A ~1-sigma rms of order unity is ruled out unless the realized value is a rare draw below 1% of rho_M."
+  }
+}

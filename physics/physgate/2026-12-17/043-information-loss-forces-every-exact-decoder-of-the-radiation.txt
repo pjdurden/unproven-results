@@ -1,0 +1,2 @@
+prediction interval: [4.76141e+15, 6.22674e+17] joule/kelvin
+PHYS GATE OK

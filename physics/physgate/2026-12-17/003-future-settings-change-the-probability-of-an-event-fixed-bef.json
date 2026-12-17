@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "theta": {"unit": "radian", "range": [0.78539816, 0.78539817]},
+    "S":     {"unit": "dimensionless", "range": [2.8284271, 2.8284272]}
+  },
+  "equations": [
+    {
+      "name": "Optimal CHSH angles for a spin-1/2 singlet: relative analyser angle pi/4 for three setting pairs and 3*pi/4 for the fourth",
+      "lhs": "theta",
+      "rhs": "pi/4"
+    },
+    {
+      "name": "CHSH value from Born-rule singlet correlations E(a,b) = -cos(a-b). By the 'agrees' field of World, any retrocausal hidden-state account must reproduce these exact statistics",
+      "lhs": "S",
+      "rhs": "3*cos(theta) - cos(3*theta)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S", "2*sqrt(2)"],
+      "eliminate": ["S", "theta"]
+    }
+  ],
+  "prediction": {
+    "expr": "3*cos(theta) - cos(3*theta)",
+    "unit": "dimensionless",
+    "standard_range": [2.8284271, 2.8284272],
+    "source": "Standard quantum mechanics (hypothesis false) gives the Tsirelson value S = 2*sqrt(2) for the singlet at optimal angles: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969). The retrocausal model (H. Price, arXiv:1002.0906; Wharton & Argaman, Rev. Mod. Phys. 92, 021002 (2020)) is built to reproduce Born statistics exactly, as the Lean 'agrees' constraint requires. Its prediction is therefore the same interval. This gate is EXPECTED TO FAIL the disjointness check: no observable number distinguishes this hypothesis from standard physics. The Lean Result is about the joint law of (past, hidden state), which is not operationally accessible."
+  }
+}

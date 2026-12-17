@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "S":  {"unit": "dimensionless", "range": [2.67, 2.79]},
+    "d":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d1": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d2": {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "d3": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "key_inequality_saturated: |S| - 2 <= 2(|d_ij'| + |d_i'j| + |d_i'j'|), taken at equality (S > 2 here)", "lhs": "S - 2", "rhs": "2*(d1 + d2 + d3)"},
+    {"name": "equal_split_1: smallest worst-case shift spreads the deficit evenly", "lhs": "d1", "rhs": "d"},
+    {"name": "equal_split_2", "lhs": "d2", "rhs": "d"},
+    {"name": "equal_split_3", "lhs": "d3", "rhs": "d"}
+  ],
+  "derivations": [
+    {"claim": ["d", "(S - 2)/6"], "eliminate": ["d1", "d2", "d3"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Measured S: Weihs et al., Phys. Rev. Lett. 81, 5039 (1998), S = 2.73 +/- 0.02 with fast random setting switching; the range is +/-3 sigma and stays below the Tsirelson bound 2*sqrt(2) = 2.828 (Cirel'son, Lett. Math. Phys. 4, 93 (1980)). Standard physics: quantum mechanics with free choice of settings (measurement independence, rho(lambda|a,b) = rho(lambda)) gives zero setting dependence of any hidden-variable event, so the required shift is exactly 0. See Bell, Physics 1, 195 (1964), and Hall, Phys. Rev. Lett. 105, 250404 (2010), whose measurement-dependence measure M is 0 when measurement independence holds. Cosmic Bell test pushing any such correlation back about 7.8 Gyr: Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966."
+  }
+}

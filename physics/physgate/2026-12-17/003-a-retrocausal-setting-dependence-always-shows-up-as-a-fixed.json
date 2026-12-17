@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "V":     {"unit": "dimensionless", "range": [0.90, 1.0]},
+    "theta": {"unit": "radian", "range": [0.3926990816, 0.3926990817]},
+    "E1":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E3":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":     {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "hidden-state model reproduces the Born correlation (the World.agrees field) at analyzer offset theta", "lhs": "E1", "rhs": "V*cos(2*theta)"},
+    {"name": "hidden-state model reproduces the Born correlation at analyzer offset 3*theta", "lhs": "E3", "rhs": "V*cos(6*theta)"},
+    {"name": "CHSH combination for the symmetric setting choice (three pairs at offset theta, one pair at 3*theta)", "lhs": "S", "rhs": "3*E1 - E3"}
+  ],
+  "derivations": [
+    {"claim": ["S", "3*V*cos(2*theta) - V*cos(6*theta)"], "eliminate": ["E1", "E3"]}
+  ],
+  "prediction": {
+    "expr": "3*V*cos(2*theta) - V*cos(6*theta)",
+    "unit": "dimensionless",
+    "standard_range": [-2.8285, 2.8285],
+    "source": "Standard quantum mechanics bounds the CHSH value by |S| <= 2*sqrt(2) (B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980)). The CHSH form is from J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969). Loophole-free experiments agree with QM, e.g. S = 2.42 +/- 0.20 in B. Hensen et al., Nature 526, 682 (2015). The retrocausal model (H. Price, arXiv:1002.0906; Price and Wharton, Entropy 17, 7752 (2015)) is constrained by its `agrees` field to reproduce the Born statistics exactly. So its predicted S, at most 2*sqrt(2) ~ 2.8284 for V <= 1, falls inside the standard range by construction. That overlap is intended: the gate should FAIL, because the hypothesis makes no prediction that differs from standard physics. The Lean Result is a statement about the unobservable hidden-state law, not about any measured quantity."
+  }
+}

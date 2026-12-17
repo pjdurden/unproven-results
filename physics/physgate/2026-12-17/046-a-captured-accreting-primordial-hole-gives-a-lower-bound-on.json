@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.5]},
+    "Lacc":   {"unit": "watt", "range": [3.8e23, 3.9e26]},
+    "eff":    {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "mdot":   {"unit": "kilogram/second", "range": [1.0e6, 4.4e11]},
+    "m_E":    {"unit": "kilogram", "range": [1.0e22, 1.0e27]},
+    "m_stop": {"unit": "kilogram", "range": [1.0e18, 2.4e30]},
+    "M_stop": {"unit": "kilogram", "range": [1.0e30, 2.4e30]},
+    "q":      {"unit": "dimensionless", "range": [1.0e-12, 1.0]}
+  },
+  "equations": [
+    {"name": "accretion_power (Lacc = eff * acc * c^2)", "lhs": "Lacc", "rhs": "eff*mdot*c**2"},
+    {"name": "eddington_mass_of_accretion_power (kappa*Lacc = 4 pi G c m_E)", "lhs": "m_E", "rhs": "kappa*Lacc/(4*pi*G*c)"},
+    {"name": "remnant_hole_is_fraction_of_final_star_mass (m_lt at stop: m_stop < M_stop, q <= 1)", "lhs": "m_stop", "rhs": "q*M_stop"}
+  ],
+  "derivations": [
+    {"claim": ["m_E", "kappa*eff*mdot*c/(4*pi*G)"], "eliminate": ["Lacc"]},
+    {"claim": ["kappa*eff*mdot*c**2", "4*pi*G*c*m_E"], "eliminate": ["Lacc"]},
+    {"claim": ["m_stop", "q*M_stop"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "q*M_stop",
+    "unit": "kilogram",
+    "standard_range": [3.98e30, 1.0e42],
+    "source": "Mass of the black hole left when a sunlike (0.5-1.2 Msun) Hawking star dies. The hypothesis requires m_stop < M_stop <= 1.2 Msun (Bellinger, Caplan et al. 2023, arXiv:2312.07647). In standard physics (no primordial holes), black holes form only from collapse above the maximum neutron-star mass. That limit is at least about 2.0 Msun = 3.98e30 kg: PSR J0740+6620 has 2.08 +/- 0.07 Msun (Fonseca et al. 2021, ApJL 915, L12), and M_TOV is about 2.0-2.2 Msun (Rezzolla, Most & Weih 2018, ApJL 852, L25). The upper end, about 1e42 kg (~5e11 Msun), covers the heaviest known supermassive black holes. A sunlike star in standard physics leaves a white dwarf, not a sub-solar-mass black hole."
+  }
+}

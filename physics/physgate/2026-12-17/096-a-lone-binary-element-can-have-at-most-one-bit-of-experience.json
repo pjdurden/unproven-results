@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]},
+    "quantity": {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]}
+  },
+  "equations": [
+    {"name": "intact cause/effect repertoire of the self-copying bit in its current state (deterministic copy, so P = 1)", "lhs": "P", "rhs": "1"},
+    {"name": "cut repertoire: the self-loop is severed and the input replaced by uniform noise over 2 states", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic difference at the maximising state, in nats (IIT 4.0)", "lhs": "Phi", "rhs": "P*log(P/Q)"},
+    {"name": "hypothesis (Tononi 2004): quantity of experience equals integrated information", "lhs": "quantity", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P", "Q"]},
+    {"claim": ["quantity", "log(2)"], "eliminate": ["P", "Q", "Phi"]}
+  ],
+  "prediction": {
+    "expr": "quantity",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.6931471805599453],
+    "source": "Standard physics has no measurable observable called 'quantity of experience', so if the hypothesis is false nothing about the physical system fixes this number. The nearest standard physical quantity is the information content of one binary element, which ranges from 0 to ln 2 nats (one bit): C. E. Shannon, 'A Mathematical Theory of Communication', Bell System Technical Journal 27, 379-423 (1948); R. Landauer, 'Irreversibility and Heat Generation in the Computing Process', IBM J. Res. Dev. 5, 183-191 (1961), which sets the minimum erasure cost of one bit at k_B T ln 2. The predicted value ln 2 is the top of that range. It is not disjoint from what standard physics allows, so the gate should fail: this result is not an empirically distinguishing physical prediction."
+  }
+}

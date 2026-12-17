@@ -1,0 +1,5 @@
+FAIL algebra: derivation 1 does not follow: rho_DM/s0 = kappa*(m*c**2)**(5/2)/E_P**(3/2)
+FAIL algebra: derivation 2 does not follow: 3*omega_c*H100**2*c**2/(8*pi*G*s0) = kappa*(m*c**2)**(5/2)*(8*pi*G/(hbar*c**5))**(3/4)
+FAIL algebra: derivation 3 does not follow: m = (3*omega_c*H100**2*c**2/(8*pi*G*s0)*(hbar*c**5/(8*pi*G))**(3/4)/kappa)**(2/5)/c**2
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

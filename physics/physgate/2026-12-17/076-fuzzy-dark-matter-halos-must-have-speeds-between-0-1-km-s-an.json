@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "mu":   {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "m":    {"unit": "kilogram", "range": [1.782661921e-58, 1.782661921e-56]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":    {"unit": "meter/second", "range": [1.0, 299792458]}
+  },
+  "equations": [
+    {"name": "rest mass from mass in eV (hypothesis: 1e-22 <= mu <= 1e-20)", "lhs": "m", "rhs": "mu*eV/c**2"},
+    {"name": "non-relativistic de Broglie wavelength in the halo (hypothesis: 0.1 kpc <= lam <= 10 kpc)", "lhs": "lam", "rhs": "2*pi*hbar/(m*v)"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(mu*eV*lam)"], "eliminate": ["m", "v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(mu*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [1.0e3, 2.0e6],
+    "source": "Observed dark-matter halo velocity dispersions in standard LCDM, from ultra-faint dwarf galaxies (sigma ~ 2-3 km/s; Simon 2019, ARA&A 57, 375, arXiv:1901.05465) to rich galaxy clusters (sigma ~ 1000-1500 km/s; Binney & Tremaine, Galactic Dynamics 2nd ed., 2008, Table 1.1 and Ch. 8). Caveat: the prediction interval is about [12, 1.2e5] m/s. That overlaps this range, so the gate should FAIL. The Result's arithmetic is also off by 10x in both bounds: the true lower bound is about 11.5 m/s, not 115 m/s, so '100 m/s < v' does not follow. The true upper bound is about 1.2e5 m/s, not 1.5e6 m/s."
+  }
+}

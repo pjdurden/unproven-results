@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":     {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "pi":     {"unit": "dimensionless", "range": [3.141592653, 3.141592654]},
+    "m_eV":   {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lambda": {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":      {"unit": "meter/second", "range": [100, 2e6]}
+  },
+  "equations": [
+    {
+      "name": "non-relativistic de Broglie wavelength of a dark-matter particle of mass m_eV*eV/c^2 moving at halo speed v",
+      "lhs": "lambda",
+      "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lambda)"],
+      "eliminate": ["v"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(m_eV*eV*lambda)",
+    "unit": "meter/second",
+    "standard_range": [2.0e3, 1.5e6],
+    "source": "Observed velocity dispersions of dark-matter-dominated halos in standard (CDM) physics range from about 2-4 km/s in ultra-faint dwarf galaxies (Simon 2019, ARA&A 57, 375, arXiv:1901.05465, Table 1) to about 1000-1500 km/s in the most massive galaxy clusters (Girardi et al. 1993, ApJ 404, 38; Rines et al. 2013, ApJ 767, 15, arXiv:1209.3786). Taking ranges honestly: with m in [1e-22, 1e-20] eV and lambda in [0.1, 10] kpc, the predicted speed spans about 1.2e2 to 1.2e6 m/s, which largely overlaps the standard halo-speed range, so this gate is expected to FAIL. The Result restates the known galactic velocity scale. It does not give an observable that tells fuzzy dark matter apart from CDM."
+  }
+}

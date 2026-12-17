@@ -1,0 +1,4 @@
+prediction interval: [3.70844e-14, 2.79744e+13] kilogram/second
+FAIL algebra: derivation 1 does not follow: acc = f*4*pi*G*m/(kappa*c*eff)
+FAIL algebra: derivation 2 does not follow: mdot = (1 - eff)*f*4*pi*G*m/(kappa*c*eff)
+PHYS GATE FAILED

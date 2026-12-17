@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525621e-3, 7.2973525665e-3]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878160e-12, 8.8541878216e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "A":      {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "u1":     {"unit": "dimensionless", "range": [-1, 1]},
+    "u2":     {"unit": "dimensionless", "range": [-1, 1]},
+    "u3":     {"unit": "dimensionless", "range": [-1, 1]},
+    "delta1": {"unit": "dimensionless", "range": [-3e-7, 3e-7]},
+    "delta2": {"unit": "dimensionless", "range": [-3e-7, 3e-7]},
+    "delta3": {"unit": "dimensionless", "range": [-3e-7, 3e-7]},
+    "K":      {"unit": "dimensionless", "range": [0, 1e-13]}
+  },
+  "equations": [
+    {"name": "fine_structure_definition (mean value alpha0 = e^2/(4 pi eps0 hbar c))", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole_antipodal_difference_1 (alpha(e1)-alpha(-e1) = 2 alpha0 A (e1.d), u1 = e1.d)", "lhs": "delta1", "rhs": "2*alpha0*A*u1"},
+    {"name": "dipole_antipodal_difference_2", "lhs": "delta2", "rhs": "2*alpha0*A*u2"},
+    {"name": "dipole_antipodal_difference_3", "lhs": "delta3", "rhs": "2*alpha0*A*u3"},
+    {"name": "parseval_orthonormal_triad (sum_i (e_i.d)^2 = d.d = 1)", "lhs": "u1**2 + u2**2 + u3**2", "rhs": "1"},
+    {"name": "total_squared_antipodal_asymmetry", "lhs": "K", "rhs": "delta1**2 + delta2**2 + delta3**2"}
+  ],
+  "derivations": [
+    {"claim": ["K", "4*alpha0**2*A**2"], "eliminate": ["K", "delta1", "delta2", "delta3", "u3"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard physics (alpha a universal constant, local position invariance in the Einstein equivalence principle; Will, Living Rev. Relativ. 17, 4 (2014), arXiv:1403.7377) requires alpha(n) = alpha(-n) in every direction, so K = 0 exactly. alpha0 is CODATA 2022 alpha = 7.2973525643(11)e-3 (+/-2 sigma); e, c exact SI; hbar = h/2pi with h exact; eps0 CODATA 2022 8.8541878188(14)e-12 F/m (+/-2 sigma). A is the Webb et al. dipole amplitude 0.97(+0.22/-0.20)e-5 (1 sigma), King et al., MNRAS 422, 3370 (2012), arXiv:1202.4758; Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. Caveat: [0,0] is the theoretical null with no measurement noise. A real survey under the null would get K > 0 from noise, about 4 alpha0^2 sigma^2 with sigma of order 1e-6 per sightline. That overlaps the predicted K of about 1.3e-14 to 3.0e-14, so passing this gate does not mean the effect can be detected or that the claim is established."
+  }
+}

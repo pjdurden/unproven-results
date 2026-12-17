@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "P_int": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_cut": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi":   {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]},
+    "E_q":   {"unit": "dimensionless", "range": [0.6931471805599452, 0.6931471805599454]}
+  },
+  "equations": [
+    {"name": "intact repertoire of the self-copying bit in state ON (certain: p = 1)", "lhs": "P_int", "rhs": "1"},
+    {"name": "cut repertoire after the self-loop is severed (inputs become uniform noise: p = 1/2)", "lhs": "Q_cut", "rhs": "1/2"},
+    {"name": "intrinsic difference at the maximizing state (cause and effect losses are equal, so the min over them and over the single admissible cut is the same value)", "lhs": "Phi", "rhs": "P_int*log(P_int/Q_cut)"},
+    {"name": "HYPOTHESIS (IIT): the quantity of experience equals integrated information", "lhs": "E_q", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P_int", "Q_cut"]},
+    {"claim": ["E_q", "log(2)"], "eliminate": ["Phi", "P_int", "Q_cut"]}
+  ],
+  "prediction": {
+    "expr": "E_q",
+    "unit": "dimensionless",
+    "standard_range": [-1e308, 1e308],
+    "source": "There is no standard-physics value for this. Standard physics (quantum mechanics, QFT, the Standard Model, GR) has no variable for the quantity of experience, so when the hypothesis is false the phenomenal 'quantity' field is unconstrained. The Lean witness world wNo shows this: Phi > 0 there, yet the quantity is 0. See D. J. Chalmers, 'Facing Up to the Problem of Consciousness', J. Consciousness Studies 2(3):200-219 (1995): physical theory leaves experience undetermined. On empirical status, see Cogitate Consortium, 'Adversarial testing of global neuronal workspace and integrated information theories of consciousness', Nature 642:133-142 (2025), PMID 40307561: no physical measurement fixes the quantity of experience. The predicted value is ln 2 nats = 1 bit, which falls inside this range. The gate should therefore FAIL. The result is a claim about phenomenal facts with no Planck, Boltzmann or other SI constant in it, and it does not give a physical prediction that conflicts with standard physics."
+  }
+}

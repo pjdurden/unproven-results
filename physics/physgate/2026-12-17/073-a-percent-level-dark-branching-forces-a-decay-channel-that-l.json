@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "b":          {"unit": "dimensionless",  "range": [0.005, 0.015]},
+    "tau_bottle": {"unit": "second",         "range": [877.31, 878.25]},
+    "Gamma_tot":  {"unit": "1/second",       "range": [1.13863e-3, 1.13985e-3]},
+    "Gamma_dark": {"unit": "1/second",       "range": [5.69e-6, 1.710e-5]},
+    "Gamma_p":    {"unit": "1/second",       "range": [1.12155e-3, 1.13416e-3]},
+    "tau_beam":   {"unit": "second",         "range": [881.71, 891.63]},
+    "Delta_tau":  {"unit": "second",         "range": [4.40, 13.38]}
+  },
+  "equations": [
+    {"name": "total rate = proton-producing rate + dark rate (hypothesis: the only non-proton channel is dark)", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "dark branching fraction (Hypothesis: 1/200 <= b < 3/200)", "lhs": "b", "rhs": "Gamma_dark/Gamma_tot"},
+    {"name": "bottle method counts surviving neutrons", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "beam minus bottle lifetime", "lhs": "Delta_tau", "rhs": "tau_beam - tau_bottle"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "Gamma_tot*(1 - b)"], "eliminate": ["Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p"]},
+    {"claim": ["Delta_tau", "tau_bottle*b/(1 - b)"], "eliminate": ["Gamma_tot", "Gamma_dark", "Gamma_p", "tau_beam"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*b/(1 - b)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "With no dark decays, every free-neutron decay yields a proton, so tau_beam = tau_bottle. The only SM channel a proton-counting beam misses is two-body bound beta decay n -> H + antineutrino, branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009); Bahcall, Phys. Rev. 124, 495 (1961)). That gives Delta_tau <= 878.25 s * 1e-5 ≈ 0.009 s. The tau_bottle range is UCNtau: Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), 877.75 ± 0.28 (stat) +0.22/-0.16 (syst) s. The b range is the Hypothesis interval [1/200, 3/200] (Fornal & Grinstein, PRL 120, 191801 (2018), arXiv:1801.01124)."
+  }
+}

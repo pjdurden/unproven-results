@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":   {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E": {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":   {"unit": "kilogram", "range": [1.1943e26, 1.1946e26]},
+    "r":   {"unit": "meter", "range": [0.1772, 0.1776]},
+    "g":   {"unit": "meter/second**2", "range": [2.530e17, 2.536e17]},
+    "rho": {"unit": "kilogram/meter**3", "range": [5.0e27, 5.2e27]}
+  },
+  "equations": [
+    {"name": "black hole condition at its limiting case (radius equals Schwarzschild radius); smaller radius only raises g and rho", "lhs": "r", "rhs": "2*G*m/c**2"},
+    {"name": "upper end of FewEarthMasses (twenty Earth masses), which sets the lower bounds", "lhs": "m", "rhs": "20*M_E"},
+    {"name": "Newtonian surface gravity at the edge of the mass region", "lhs": "g", "rhs": "G*m/r**2"},
+    {"name": "mean density of the region holding the mass", "lhs": "rho", "rhs": "3*m/(4*pi*r**3)"}
+  ],
+  "derivations": [
+    {"claim": ["g", "c**4/(80*G*M_E)"], "eliminate": ["r", "m"]},
+    {"claim": ["m/r**3", "c**6/(3200*G**3*M_E**2)"], "eliminate": ["r", "m"]},
+    {"claim": ["rho", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["r", "m"]}
+  ],
+  "prediction": {
+    "expr": "c**4/(80*G*M_E)",
+    "unit": "meter/second**2",
+    "standard_range": [1, 100],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of about 5-10 Earth masses (Batygin, Adams, Brown & Becker 2019, 'The Planet Nine Hypothesis', Physics Reports 805, 1-53, arXiv:1902.10103). The probabilistic mass-radius relation of Chen & Kipping 2017 (ApJ 834, 17, arXiv:1603.08614) puts its radius at about 1.5-4 Earth radii. Then g = G m / r^2 is about 3-45 m/s^2, widened here to 1-100 m/s^2."
+  }
+}

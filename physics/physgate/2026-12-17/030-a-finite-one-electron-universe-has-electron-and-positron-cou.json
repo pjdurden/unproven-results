@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "Delta": {"unit": "dimensionless", "range": [-1, 1]},
+    "N_e":   {"unit": "dimensionless", "range": [0, 1e100]},
+    "N_p":   {"unit": "dimensionless", "range": [0, 1e100]},
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q":     {"unit": "coulomb", "range": [-1.602176634e-19, 1.602176634e-19]}
+  },
+  "equations": [
+    {"name": "net_electron_number (Lean Result: |N_e - N_p| <= 1 for a finite one-electron universe, so Delta in [-1, 1])", "lhs": "Delta", "rhs": "N_e - N_p"},
+    {"name": "net_lepton_charge (electron charge -e, positron charge +e)", "lhs": "Q", "rhs": "e*(N_p - N_e)"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "-e*Delta"], "eliminate": ["N_e"]}
+  ],
+  "prediction": {
+    "expr": "Delta",
+    "unit": "dimensionless",
+    "standard_range": [5e79, 1e300],
+    "source": "Standard physics: the net electron count (electrons minus positrons) equals the free-plus-bound electron number fixed by charge neutrality with baryons. Planck 2018 results VI (Planck Collaboration, A&A 641, A6, 2020): Omega_b h^2 = 0.02237 +/- 0.00015, so rho_b = 0.02237 * 1.878e-26 kg/m^3 = 4.20e-28 kg/m^3 and n_b = rho_b / m_p = 0.251 m^-3. With primordial helium mass fraction Y_p = 0.245 (Particle Data Group, Review of Particle Physics, Big-Bang Nucleosynthesis, 2024), there are (1 - Y_p/2) = 0.88 electrons per baryon, so n_e = 0.22 m^-3. Over the comoving observable-universe radius of about 4.4e26 m (V of about 3.6e80 m^3), that gives about 8e79 net electrons; 5e79 is a conservative lower bound. The positron count is negligible: no antimatter domains are seen out to the observable scale (Cohen, De Rujula & Glashow, ApJ 495, 539, 1998). The whole universe contains at least this excess. Standard physics sets no finite upper bound, so 1e300 is a placeholder."
+  }
+}

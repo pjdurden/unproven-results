@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "a1": {"unit": "dimensionless", "range": [-1, 1]},
+    "a2": {"unit": "dimensionless", "range": [-1, 1]},
+    "a3": {"unit": "dimensionless", "range": [-1, 1]},
+    "C12": {"unit": "dimensionless", "range": [-1, 1]},
+    "C23": {"unit": "dimensionless", "range": [-1, 1]},
+    "C13": {"unit": "dimensionless", "range": [-1, 1]},
+    "K": {"unit": "dimensionless", "range": [-3, 3]}
+  },
+  "equations": [
+    {"name": "hypothesis_sharp_records_12: psi(t) is a joint eigenvector of A(t1), A(t2), so the two-time correlator factorises into eigenvalues", "lhs": "C12", "rhs": "a1*a2"},
+    {"name": "hypothesis_sharp_records_23", "lhs": "C23", "rhs": "a2*a3"},
+    {"name": "hypothesis_sharp_records_13", "lhs": "C13", "rhs": "a1*a3"},
+    {"name": "leggett_garg_K3_definition (pointer = sigma_z with eigenvalues +-1, measured at t1<t2<t3)", "lhs": "K", "rhs": "C12 + C23 - C13"}
+  ],
+  "derivations": [
+    {"claim": ["K", "a1*a2 + a2*a3 - a1*a3"], "eliminate": ["C12", "C23", "C13"]}
+  ],
+  "prediction": {
+    "expr": "a1*a2 + a2*a3 - a1*a3",
+    "unit": "dimensionless",
+    "standard_range": [-3, 1.5],
+    "source": "Standard QM (hypothesis false): for a two-level pointer the three-time Leggett-Garg parameter K3 = C12 + C23 - C13 satisfies -3 <= K3 <= 3/2 (Temporal Tsirelson/Lueders bound; for precession at angular frequency w with spacing tau, K3 = 2cos(w*tau) - cos(2*w*tau), max 3/2 at w*tau = pi/3). Refs: A. J. Leggett & A. Garg, Phys. Rev. Lett. 54, 857 (1985); C. Emary, N. Lambert, F. Nori, Rep. Prog. Phys. 77, 016001 (2014), Sec. 3; experimental violation K3 > 1: A. Palacios-Laloy et al., Nature Phys. 6, 442 (2010). HONESTY NOTE: with a_i = +-1 the hypothesis gives K3 in {-3, 1}, and over the continuous ranges it gives [-3, 3] by naive interval arithmetic. Both lie inside or overlap the QM range [-3, 1.5], so this spec is expected to FAIL the disjointness gate. The result only restricts outcomes (K3 <= 1, zero dispersion) to a subset of what QM allows. It does not predict a value that QM forbids, and no physical constant (hbar, G, c, Planck time) appears in the Lean result, so there is no SI-valued shift to test. The discriminating observation is K3 > 1. That has been seen, but it rules out the hypothesis only if measurements are non-invasive, an assumption 't Hooft's superdeterministic reading rejects."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "b":          {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "tau_bottle": {"unit": "second", "range": [876.6, 878.9]},
+    "tau_beam":   {"unit": "second", "range": [881.0, 892.3]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.13778e-3, 1.14079e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.6889e-6, 1.71119e-5]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.12067e-3, 1.13510e-3]}
+  },
+  "equations": [
+    {"name": "total rate = proton-emitting rate + dark rate (Lean: accounting)", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "dark branching fraction (hypothesis: b ~ 1%)", "lhs": "b", "rhs": "Gamma_dark/Gamma_tot"},
+    {"name": "bottle method counts surviving neutrons", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p/Gamma_tot", "1 - b"], "eliminate": ["Gamma_dark"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["Gamma_p", "Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle/(1 - b)",
+    "unit": "second",
+    "standard_range": [876.6, 878.9],
+    "source": "In standard physics every free-neutron decay emits a proton (n -> p e- anti-nu_e, including its radiative mode). The only proton-loss channel is bound beta decay to hydrogen, with a branching ratio of about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009)), which shifts the lifetime by about 0.004 s. So the beam lifetime must equal the total lifetime. The total lifetime comes from the UCNtau bottle measurement, 877.75 +/- 0.28 (stat) +0.22/-0.16 (sys) s (Gonzalez et al., Phys. Rev. Lett. 127, 162501 (2021), arXiv:2106.10375), widened to about +/-3 sigma. That total lifetime agrees with the Standard Model value from |V_ud| and g_A/g_V = -1.2754(13) (Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); PDG 2024). For comparison, the measured beam lifetime is 887.7 +/- 2.2 s (Yue et al., Phys. Rev. Lett. 111, 222501 (2013)), which falls inside the predicted interval [881.0, 892.3] s and outside standard_range."
+  }
+}

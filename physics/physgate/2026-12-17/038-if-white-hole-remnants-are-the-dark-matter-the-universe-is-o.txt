@@ -1,0 +1,4 @@
+prediction interval: [999.99, 7.94891e+18] dimensionless
+FAIL units: comoving mass density radiated as Hawking radiation (radiatedDens): Dimension(mass/length**3) vs Dimension(1)
+FAIL prediction [999.99, 7.94891e+18] overlaps standard physics [0, 4e+16]: not testable against it
+PHYS GATE FAILED

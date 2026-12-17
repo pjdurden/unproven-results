@@ -1,0 +1,6 @@
+prediction interval: [5.52862e-7, 5.46e-6] second
+FAIL units: Boosted time separation, hidden-state event to measurement event (obsTime difference): Dimension(time, T) vs Dimension(1)
+FAIL units: Boosted spatial separation, hidden-state event to measurement event: Dimension(length, L) vs Dimension(1)
+FAIL units: prediction is not in second
+FAIL prediction [5.52862e-7, 5.46e-6] overlaps standard physics [1e-06, 3e-06]: not testable against it
+PHYS GATE FAILED

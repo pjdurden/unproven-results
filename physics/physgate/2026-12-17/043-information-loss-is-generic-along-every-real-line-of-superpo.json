@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "M":      {"unit": "kilogram", "range": [1e11, 1e12]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "pi":     {"unit": "dimensionless", "range": [3.141592653589793, 3.141592653589793]},
+    "lP":     {"unit": "meter", "range": [1.61620e-35, 1.61630e-35]},
+    "A":      {"unit": "meter**2", "range": [2.7e-31, 2.8e-29]},
+    "S_BH":   {"unit": "dimensionless", "range": [2.6e38, 2.7e40]},
+    "kappa":  {"unit": "dimensionless", "range": [1.0, 1.5]},
+    "S_rad":  {"unit": "dimensionless", "range": [2.6e38, 4.1e40]}
+  },
+  "equations": [
+    {"name": "planck_length_sq", "lhs": "lP**2", "rhs": "hbar*G/c**3"},
+    {"name": "schwarzschild_horizon_area", "lhs": "A", "rhs": "16*pi*G**2*M**2/c**4"},
+    {"name": "bekenstein_hawking_entropy_in_kB", "lhs": "S_BH", "rhs": "A/(4*lP**2)"},
+    {"name": "hypothesis_information_loss_final_radiation_thermal", "lhs": "S_rad", "rhs": "kappa*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_BH", "4*pi*G*M**2/(hbar*c)"], "eliminate": ["A", "lP"]},
+    {"claim": ["S_rad", "kappa*4*pi*G*M**2/(hbar*c)"], "eliminate": ["A", "lP", "S_BH"]}
+  ],
+  "prediction": {
+    "expr": "kappa*4*pi*G*M**2/(hbar*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Quantity: fine-grained (von Neumann) entropy of the complete radiation from a black hole that has fully evaporated, in units of k_B. If the hypothesis is false, evolution is unitary, so a pure infalling state ends as pure radiation with entropy exactly 0, following the Page curve: D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. If the hypothesis is true, the final radiation is thermal (Hawking, Phys. Rev. D 14, 2460 (1976)), and its coarse-grained entropy is kappa*S_BH with kappa ~ 4/3 for photons (W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982)) and ~1.48 for Standard Model emission (D. N. Page, Phys. Rev. D 13, 198 (1976)). The range [1, 1.5] covers both. M = 1e11 to 1e12 kg covers primordial black holes that would be finishing evaporation now. G is from CODATA 2018 (+/- 1 sigma). hbar and c are exact SI values. CAVEATS: (1) The Lean Result says only that p(t) has finitely many zeros. It has no physical constants and makes no numerical prediction. This spec instead checks the standard physical consequence of the Hypothesis (pure state in, mixed state out, with maximally thermal Hawking radiation). (2) The Lean hypothesis allows any amount of mixing, so a lower bound of kappa = 1 assumes complete information loss. Partial loss would allow any S_rad > 0, which still does not overlap [0,0]. (3) Nobody can measure this today. No evaporating black hole has been observed, and fine-grained entropy of the radiation cannot be measured in practice."
+  }
+}

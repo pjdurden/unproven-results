@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [5.966e30, 1.989e32]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67400e-11, 6.67460e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "zeta":  {"unit": "dimensionless", "range": [1.3, 1.5]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1e53, 1e59]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1e53, 1e59]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the initial black hole (Schwarzschild, S = k_B c^3 A / (4 G hbar), A = 16 pi G^2 M^2 / c^4)",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis: evolution is non-unitary, so after complete evaporation the fine-grained (von Neumann) entropy of the radiation equals its thermal entropy, zeta*S_BH, with zeta the emitted-to-horizon entropy ratio for Hawking emission into vacuum (Zurek 1982: 4/3 for a single massless boson; Page 1983: ~1.3-1.5 for the Standard Model massless species)",
+      "lhs": "S_rad",
+      "rhs": "zeta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "zeta*4*pi*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "zeta*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083: unitary evaporation of a black hole formed from a pure state leaves the radiation in a pure state, so its fine-grained entropy returns to exactly 0 (Page curve); see also Penington, JHEP 09 (2020) 002, arXiv:1905.08255 and Almheiri et al., Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. Caveat: this quantity (the fine-grained entropy of all radiation from a stellar black hole after ~1e67+ yr) cannot be measured with any foreseeable experiment, so passing the gate shows only that the two theories differ in principle, not that the difference can be tested. Hypothesis-side values: Zurek, PRL 49, 1683 (1982); Page, PRD 13, 198 (1976). M range is 3 to 100 solar masses; G is from CODATA 2018 (6.67430(15)e-11, +/-2 sigma); hbar, c and k_B are exact SI values."
+  }
+}

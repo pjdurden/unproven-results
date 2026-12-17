@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f": {"unit": "dimensionless", "range": [0.25, 0.55]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e3, 1e12]},
+    "L_gamma": {"unit": "watt", "range": [4e19, 1e29]},
+    "eps_gamma": {"unit": "meter**2/second**2", "range": [4e16, 1.1e17]}
+  },
+  "equations": [
+    {"name": "annihilation of accreted matter on an antistar (hypothesis): L = f * 2 * Mdot * c^2", "lhs": "L_gamma", "rhs": "2*f*Mdot*c**2"},
+    {"name": "gamma-ray energy released per unit accreted mass", "lhs": "eps_gamma", "rhs": "L_gamma/Mdot"}
+  ],
+  "derivations": [
+    {"claim": ["eps_gamma", "2*f*c**2"], "eliminate": ["L_gamma"]},
+    {"claim": ["L_gamma", "eps_gamma*Mdot"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*f*c**2",
+    "unit": "meter**2/second**2",
+    "standard_range": [0, 3.80e16],
+    "source": "If there is no antimatter, a source can release at most its accretion efficiency per kilogram of accreted gas, and gamma rays are only part of that energy. The largest standard value is the radiative efficiency of a disk around a maximally spinning Kerr black hole, eta = 1 - 1/sqrt(3) ≈ 0.4226, giving eta*c^2 ≈ 3.80e16 J/kg. Novikov & Thorne 1973, in 'Black Holes' (Les Houches), pp. 343-450; Thorne 1974, ApJ 191, 507 (spin limit a ≈ 0.998, eta ≈ 0.32); Shapiro & Teukolsky 1983, 'Black Holes, White Dwarfs, and Neutron Stars', ch. 14. Ordinary stars release GM/R ≈ 1.9e11 J/kg (Sun), and neutron stars about 1.5e16 J/kg, both well inside this range. The f range comes from p-pbar annihilation at rest, where about 1/3 to 1/2 of the energy comes out as gamma rays through pi0 decay plus secondary electron radiation (Klempt, Bradamante & Richter 2002, Phys. Rep. 368, 119). The antistar gamma-ray model is from Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073."
+  }
+}

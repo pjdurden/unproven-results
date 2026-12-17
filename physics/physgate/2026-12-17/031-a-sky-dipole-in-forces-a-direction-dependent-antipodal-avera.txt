@@ -1,0 +1,7 @@
+prediction interval: [3.249e-11, 1.9881e-10] dimensionless
+FAIL algebra: derivation 1 does not follow: R_d = c**2*alpha_d**2/2
+FAIL algebra: derivation 2 does not follow: R_m = c**2*alpha0**2/2
+FAIL algebra: derivation 3 does not follow: S_d = c**2*alpha0**2*(1 + A**2)
+FAIL algebra: derivation 4 does not follow: S_m = c**2*alpha0**2
+FAIL algebra: derivation 5 does not follow: eta = A**2
+PHYS GATE FAILED

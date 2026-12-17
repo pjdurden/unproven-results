@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "rhoDM":  {"unit": "kilogram/meter**3", "range": [2.186e-27, 2.322e-27]},
+    "mP":     {"unit": "kilogram", "range": [2.176427e-8, 2.176441e-8]},
+    "tP":     {"unit": "second", "range": [5.391241e-44, 5.391253e-44]},
+    "pi":     {"unit": "dimensionless", "range": [3.14159265, 3.14159266]},
+    "m0":     {"unit": "kilogram", "range": [2.176427e-2, 2.176441e-2]},
+    "tEvap":  {"unit": "second", "range": [8.67e-22, 8.68e-22]},
+    "Mrem":   {"unit": "kilogram", "range": [2.176427e-8, 2.176441e-7]},
+    "rhoRem": {"unit": "kilogram/meter**3", "range": [2.18e-29, 2.33e-27]},
+    "S":      {"unit": "1/meter**3", "range": [1.0e-23, 1.0e-2]}
+  },
+  "equations": [
+    {"name": "hawking_evaporation_time_smallest_allowed_hole", "lhs": "tEvap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "macroscopic_floor_m0_equals_1e6_planck_masses", "lhs": "m0", "rhs": "10**6*mP"},
+    {"name": "remnant_density_from_evaporated_population", "lhs": "rhoRem", "rhs": "S*Mrem"},
+    {"name": "remnant_mass_at_hypothesis_cap_10_mP", "lhs": "Mrem", "rhs": "10*mP"},
+    {"name": "remnant_share_at_hypothesis_floor_1_percent", "lhs": "rhoRem", "rhs": "rhoDM/100"}
+  ],
+  "derivations": [
+    {"claim": ["tEvap", "5120*pi*10**18*tP"], "eliminate": ["m0"]},
+    {"claim": ["S", "rhoDM/(1000*mP)"], "eliminate": ["rhoRem", "Mrem"]}
+  ],
+  "prediction": {
+    "expr": "rhoDM/(1000*mP)",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 1.0e-2],
+    "source": "Standard physics, where Hawking evaporation is complete and leaves no remnant, puts no lower bound on today's number density of already-evaporated primordial black holes: zero PBHs is allowed. Holes this light (m0 >= 1e6 m_P, about 0.02 kg) evaporate long before BBN, and without relics they are essentially unconstrained. See Carr, Kohri, Sendouda & Yokoyama, 'Constraints on primordial black holes', Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Sec. 3 and Fig. 7 (the only limits below ~1e9 g come from relics). The upper end is an order-of-magnitude entropy bound: each hole emits Hawking radiation with entropy of about 4*pi*(m0/m_P)**2 >= 1.3e13, and that cannot exceed today's entropy density s0 of about 2.9e9 m^-3 (Planck 2018, A&A 641, A6, arXiv:1807.06209, for T_CMB and Omega_c h^2 = 0.1200 +/- 0.0012). This gives n <~ 2e-4 m^-3; it is rounded up to 1e-2 to be conservative. rhoDM is taken as Omega_c h^2 (+/-3 sigma) times rho_crit/h^2 = 1.87834e-26 kg/m^3. m_P and t_P are CODATA 2018. Honest expectation: the predicted floor of about 1.0e-22 m^-3 falls INSIDE the standard range, so this gate should FAIL. The Result is a consistency requirement on the hypothesis, not an observable that differs from standard physics, which matches the literature's own status of 'currently untestable'."
+  }
+}

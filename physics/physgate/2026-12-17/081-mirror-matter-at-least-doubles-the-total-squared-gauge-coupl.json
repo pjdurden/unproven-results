@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "x":    {"unit": "dimensionless", "range": [0.1, 0.45]},
+    "Nsm":  {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "dN":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Neff": {"unit": "dimensionless", "range": [3.0, 4.0]}
+  },
+  "equations": [
+    {
+      "name": "mirror dark radiation: one mirror photon at temperature T' = x*T plus three mirror neutrinos at (4/11)^(1/3)*T', written as extra effective neutrino species after e+e- annihilation in both sectors",
+      "lhs": "dN",
+      "rhs": "((8/7)*(11/4)**(4/3) + 3)*x**4"
+    },
+    {
+      "name": "total effective number of relativistic species at recombination = Standard Model value + mirror contribution",
+      "lhs": "Neff",
+      "rhs": "Nsm + dN"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Neff", "Nsm + ((8/7)*(11/4)**(4/3) + 3)*x**4"],
+      "eliminate": ["dN"]
+    }
+  ],
+  "prediction": {
+    "expr": "Nsm + ((8/7)*(11/4)**(4/3) + 3)*x**4",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard Model N_eff = 3.0440 +/- 0.0002: Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726 (also Froustey, Pitrou, Volpe, arXiv:2008.01074). Mirror sector: an exact mirror copy of the SM gauge content (the doubling in the Lean Result) brings a mirror photon and mirror neutrinos at temperature ratio x = T'/T, so Delta N_eff = [ (8/7)(11/4)^(4/3) + 3 ] x^4 ~ 7.4 x^4 (Berezhiani, Comelli, Villante, Phys. Lett. B 503 (2001) 362, hep-ph/0008105; Foot, arXiv:1401.3965). Upper bound x <= 0.45 comes from Planck 2018 N_eff = 2.99 +/- 0.17 (Aghanim et al., A&A 641 (2020) A6, arXiv:1807.06209). The lower bound x >= 0.1 is NOT fixed by the hypothesis. It is the range commonly used in mirror-baryon dark-matter scenarios (Berezhiani, hep-ph/0508233). For x below ~0.07 the prediction overlaps the SM range and the gate should fail."
+  }
+}

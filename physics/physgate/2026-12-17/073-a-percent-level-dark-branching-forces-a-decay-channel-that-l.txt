@@ -1,0 +1,3 @@
+prediction interval: [4.40859, 13.3744] second
+FAIL units: beam minus bottle lifetime: Dimension(time, T) vs Dimension(1)
+PHYS GATE FAILED

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "Gamma":  {"unit": "1/(meter**3*second)", "range": [3.7e-616, 3.8e-608]},
+    "tau":    {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "tau_yr": {"unit": "dimensionless", "range": [1e138, 1e140]},
+    "yr":     {"unit": "second", "range": [3.15576e7, 3.15576e7]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "lifetime_in_years (hypothesis: tau ~ 10^139 yr within one order of magnitude, Julian year)", "lhs": "tau", "rhs": "tau_yr*yr"},
+    {"name": "one_bubble_in_past_lightcone (Gamma * four-volume c^3 tau^4 = 1)", "lhs": "Gamma*c**3*tau**4", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma", "1/(c**3*tau**4)"], "eliminate": ["Gamma"]},
+    {"claim": ["Gamma", "1/(c**3*tau_yr**4*yr**4)"], "eliminate": ["Gamma", "tau"]}
+  ],
+  "prediction": {
+    "expr": "1/(c**3*tau_yr**4*yr**4)",
+    "unit": "1/(meter**3*second)",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false and the electroweak vacuum is the absolute minimum (no lower state), no bounce solution exists and the tunnelling rate is exactly zero: S. Coleman, Phys. Rev. D 15, 2929 (1977). Absolute stability is still allowed within about 3 sigma of the top-quark pole mass (m_t below about 171 GeV) or with new physics below the instability scale: D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536. Caveat: the hypothesis is the Standard Model's own central prediction (Andreassen, Frost, Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124, which gives 10^139 yr with uncertainty bands spanning many orders of magnitude). So the 'hypothesis false' branch used here is the absolute-stability or new-physics case (Gamma = 0), not a different metastable lifetime. A metastable lifetime outside 10^138 to 10^140 yr would also make the hypothesis false, and in that case Gamma > 0 too, so the gap from this standard range would no longer hold."
+  }
+}
