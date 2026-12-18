@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: dt_min = t_P**4/(4*c_V*t**3)
+FAIL algebra: derivation 2 does not follow: dt_min = t/(4*V)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

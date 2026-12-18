@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "L":    {"unit": "kilogram*meter**2/second**3", "range": [1.0e17, 1.0e31]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0, 1.0e14]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.55]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "lam":  {"unit": "dimensionless", "range": [0.25, 1.12]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M":    {"unit": "kilogram", "range": [1.99e29, 3.98e30]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [5.0e-24, 2.3e-20]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]}
+  },
+  "equations": [
+    {
+      "name": "Bondi-Hoyle accretion of ordinary ISM onto the antistar (v = effective sqrt(c_s^2 + v_rel^2), lam = Bondi eigenvalue/efficiency factor; as used for antistar accretion by Dupourque et al. 2021)",
+      "lhs": "Mdot",
+      "rhs": "4*pi*lam*G**2*M**2*rho/v**3"
+    },
+    {
+      "name": "Annihilation gamma luminosity (hypothesis: accreted matter annihilates with an equal mass of the antistar's antimatter; f = fraction of the 2*Mdot*c^2 that comes out as gamma rays, mostly from pi0 decay)",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L", "8*pi*f*lam*G**2*M**2*rho*c**2/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*lam*G**2*M**2*rho*c**2/v**3",
+    "unit": "kilogram*meter**2/second**3",
+    "standard_range": [0.0, 1.0e13],
+    "source": "If the hypothesis is false, no star contains antibaryons, so no matter-antimatter annihilation luminosity comes from the stellar surface. The only stellar annihilation gamma rays in standard physics are transient 511 keV positron-annihilation lines from flares. For the Sun, the largest measured flare line flux is about 1e-2 photons/cm^2/s at 1 AU (Share et al. 2004, ApJ 615, L169, 'High-resolution observation of the solar positron-electron annihilation line' with RHESSI, 2002 July 23 flare). That gives about 2e12 W at peak. The upper bound of 1e13 W allows for more active stars at flare peak. Inputs: 0.1 to 2 solar-mass stars (Msun = 1.989e30 kg). ISM density spans the hot ionized medium (n ~ 0.003 cm^-3) up to dense cold gas (n ~ 1e4 cm^-3), using a mass of 1.4 m_p per H (Draine 2011, Physics of the Interstellar and Intergalactic Medium, Table 1.3). Effective velocity is 10 to 100 km/s. G is CODATA 2018, with c exact. The gamma fraction f is 0.3 to 0.55 for N-Nbar annihilation (pi0 multiplicity; Dupourque et al. 2021, arXiv:2103.10073)."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.034, 0.2]},
+    "m":     {"unit": "kilogram", "range": [2.0e24, 2.0e26]},
+    "L":     {"unit": "watt", "range": [1.0e26, 1.0e27]},
+    "eff":   {"unit": "dimensionless", "range": [0.057, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [6.0e7, 3.0e11]},
+    "Lacc":  {"unit": "watt", "range": [2.5e24, 1.5e27]},
+    "Lnuc":  {"unit": "watt", "range": [0, 1.0e27]},
+    "Lgrav": {"unit": "watt", "range": [-1.0e24, 1.0e24]}
+  },
+  "equations": [
+    {"name": "accretion power onto the core hole (Lean: Lacc = eff*acc*c^2)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "hole accretes at the Eddington limit (the Bondi rate in a solar-type core exceeds it by many orders of magnitude for m >= 1e-6 Msun, so the Lean eddington axiom is saturated)", "lhs": "eff*acc*c**2", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "energy balance with one hole in the core (Lean axiom `energy`)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"}
+  ],
+  "derivations": [
+    {"claim": ["Lacc", "4*pi*G*c*m/kappa"], "eliminate": ["acc"]},
+    {"claim": ["(L - Lnuc - Lgrav)/L", "4*pi*G*c*m/(kappa*L)"], "eliminate": ["Lacc", "acc"]}
+  ],
+  "prediction": {
+    "expr": "4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [-0.001, 0.001],
+    "source": "Standard stellar structure has exact energy conservation, L = Lnuc + Lgrav, so the fractional unexplained luminosity (L - Lnuc - Lgrav)/L is 0. Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed. (Springer 2012), Ch. 4 (energy equation). Standard solar models meet the luminosity constraint far below 1e-3 (Vinyoles et al. 2017, ApJ 835, 202). The band of +/-1e-3 is a generous allowance for numerical and modelling error. Hypothesis parameters (hole masses 1e-6 to 1e-4 Msun in a solar-type star, Eddington-limited accretion) follow Bellinger, Caplan et al. 2023, arXiv:2312.07647."
+  }
+}

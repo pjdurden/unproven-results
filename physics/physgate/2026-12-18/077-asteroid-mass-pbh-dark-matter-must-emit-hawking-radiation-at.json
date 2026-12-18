@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67385e-11, 6.67475e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "tau":  {"unit": "second", "range": [8.3e25, 8.5e43]},
+    "P":    {"unit": "watt/kilogram", "range": [3.5e-28, 3.6e-10]}
+  },
+  "equations": [
+    {
+      "name": "Hawking evaporation lifetime of a PBH of mass M (photon-only Page/Hawking estimate, as in the Lean file)",
+      "lhs": "tau",
+      "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"
+    },
+    {
+      "name": "Hawking luminosity per unit black-hole mass: L/M = c^2/(3 tau), from dM/dt = -M/(3 tau) for tau proportional to M^3",
+      "lhs": "P",
+      "rhs": "c**2/(3*tau)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["P", "hbar*c**6/(15360*pi*G**2*M**3)"],
+      "eliminate": ["tau"]
+    }
+  ],
+  "prediction": {
+    "expr": "hbar*c**6/(15360*pi*G**2*M**3)",
+    "unit": "watt/kilogram",
+    "standard_range": [0, 0],
+    "source": "Standard (null) cosmology: dark matter is non-baryonic particles (e.g. WIMPs or axions) with no event horizons, so its Hawking power per unit mass is exactly zero. Hawking, Commun. Math. Phys. 43, 199 (1975): Hawking radiation comes only from horizons. Bertone, Hooper & Silk, Phys. Rep. 405, 279 (2005), hep-ph/0404175, covers particle dark matter. Caveat: some worlds where the hypothesis is false still have a PBH fraction f below 1 inside the window. They give f times the predicted value, which overlaps this interval. Carr, Kohri, Sendouda & Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, review the evaporation limits on f."
+  }
+}

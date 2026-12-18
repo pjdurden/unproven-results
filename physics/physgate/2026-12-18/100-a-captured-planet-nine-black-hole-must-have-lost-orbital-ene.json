@@ -1,0 +1,32 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_sun": {"unit": "kilogram", "range": [1.98837e30, 1.98845e30]},
+    "m":     {"unit": "kilogram", "range": [2.9861e24, 1.19444e26]},
+    "R_s":   {"unit": "meter", "range": [4.0e-3, 0.18]},
+    "r":     {"unit": "meter", "range": [3.0e13, 1.8e14]},
+    "v":     {"unit": "meter/second", "range": [1.0e2, 5.0e3]},
+    "E":     {"unit": "meter**2/second**2", "range": [-4.5e6, 1.25e7]},
+    "E_s":   {"unit": "meter**2/second**2", "range": [1.0e3, 1.25e7]},
+    "E_c":   {"unit": "meter**2/second**2", "range": [-4.5e6, -1.0e3]},
+    "dt":    {"unit": "second", "range": [3.156e9, 1.442e17]},
+    "Pw":    {"unit": "meter**2/second**3", "range": [-6.0e-3, -1.0e-14]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius_bound (IsBlackHole: body radius <= 2Gm/c^2; m in [0.5, 20] Earth masses, M_earth = 5.9722e24 kg)", "lhs": "R_s", "rhs": "2*G*m/c**2"},
+    {"name": "two_body_specific_kepler_energy (mu = G*(M_sun + m)); r spans 200-1200 au, v spans 0.1-5 km/s", "lhs": "E", "rhs": "v**2/2 - G*(M_sun + m)/r"},
+    {"name": "mean_value_power (dE/dt = v.P; Captured: E_s > 0 at s, E_c < 0 at tc, dt = tc - s within the Sun's 4.57 Gyr age)", "lhs": "Pw", "rhs": "(E_c - E_s)/dt"}
+  ],
+  "derivations": [
+    {"claim": ["E", "v**2/2 - G*(M_sun + m)/r"], "eliminate": []},
+    {"claim": ["Pw*dt", "E_c - E_s"], "eliminate": []},
+    {"claim": ["R_s*c**2", "2*G*m"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*G*m/c**2",
+    "unit": "meter",
+    "standard_range": [4.5e6, 3.2e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of 0.5-20 Earth masses. Its physical radius then follows the empirical mass-radius relation of Chen & Kipping 2017, ApJ 834, 17 (arXiv:1603.08614), which gives about 0.8 to 4.5 Earth radii (about 5e6 to 3e7 m) over that mass range. The Planet Nine mass and orbit priors come from Batygin et al. 2019, Phys. Rep. 805, 1 (arXiv:1902.10103). Under the hypothesis the body's radius is at most 2Gm/c^2, about 4.4e-3 to 0.18 m, so the expr is an upper bound on the radius of the region holding the mass. The capture energy-drain result (Pw < 0) is qualitative and has no standard-physics number to compare against, so it is checked only through units and algebra."
+  }
+}

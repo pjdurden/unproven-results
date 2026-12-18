@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "n_b":   {"unit": "1/meter**3", "range": [0.248, 0.254]},
+    "V":     {"unit": "meter**3", "range": [3.2e80, 3.7e80]},
+    "f_e":   {"unit": "dimensionless", "range": [0.875, 0.880]},
+    "N_e":   {"unit": "dimensionless", "range": [6.9e79, 8.3e79]},
+    "N_p_min": {"unit": "dimensionless", "range": [6.9e79, 8.3e79]},
+    "R_min": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "electron count on one time slice of the observable universe: electrons per baryon (f_e = 1 - Y_p/2, Y_p = 0.24-0.25 primordial helium mass fraction) times present baryon number density (Planck 2018 Omega_b h^2 = 0.02237 -> n_b ~ 0.251 m^-3) times comoving volume (radius 45-47 Gly)",
+      "lhs": "N_e",
+      "rhs": "f_e*n_b*V"
+    },
+    {
+      "name": "one-electron-universe bound: the proven walking lemma (positron_between) gives, for each pair of electrons that are consecutive along the zigzag line and both exist at t, a positron whose segment index lies strictly between theirs and that exists at t; these index intervals are disjoint, so the positrons are distinct and N_p >= N_e - 1",
+      "lhs": "N_p_min",
+      "rhs": "N_e - 1"
+    },
+    {
+      "name": "minimum positron-to-electron number ratio on that time slice",
+      "lhs": "R_min",
+      "rhs": "N_p_min/N_e"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["R_min", "1 - 1/(f_e*n_b*V)"],
+      "eliminate": ["N_e", "N_p_min"]
+    }
+  ],
+  "prediction": {
+    "expr": "1 - 1/(f_e*n_b*V)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 1e-6],
+    "source": "In standard physics (hypothesis false), the positron/electron number ratio at the present epoch is set by the baryon asymmetry. Thermal e+e- pairs annihilated at T ~ 20 keV, leaving electrons equal to protons for charge neutrality (Planck Collaboration 2018 VI, A&A 641, A6; Kolb & Turner, The Early Universe, 1990, ch. 3). Today's positrons are short-lived and come from beta+ decay, pulsars and cosmic rays. In the Milky Way the 511 keV line implies an annihilation rate of about 5e43 per second with positron lifetimes of at most about 1e7 yr. That is a standing population of about 1e58 against about 1e67-1e68 electrons, a ratio of about 1e-10 to 1e-9 (Prantzos et al. 2011, Rev. Mod. Phys. 83, 1001; Siegert et al. 2016, A&A 586, A84). The upper bound 1e-6 is a generous ceiling. The cosmic-ray positron fraction of about 0.1 (AMS-02, Aguilar et al. 2019, PRL 122, 041102) covers only a negligible share of all electrons."
+  }
+}

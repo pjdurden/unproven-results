@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "thA0": {"unit": "radian", "range": [-0.01, 0.01]},
+    "thA1": {"unit": "radian", "range": [1.5608, 1.5808]},
+    "thB0": {"unit": "radian", "range": [0.7754, 0.7954]},
+    "thB1": {"unit": "radian", "range": [-0.7954, -0.7754]},
+    "E00": {"unit": "dimensionless", "range": [-1, 1]},
+    "E01": {"unit": "dimensionless", "range": [-1, 1]},
+    "E10": {"unit": "dimensionless", "range": [-1, 1]},
+    "E11": {"unit": "dimensionless", "range": [-1, 1]},
+    "S": {"unit": "dimensionless", "range": [-4, 4]}
+  },
+  "equations": [
+    {"name": "QuantumStatistics (hypothesis): superdeterministic correlation equals Born correlation for |Phi+>, settings (A0,B0)", "lhs": "E00", "rhs": "cos(thA0 - thB0)"},
+    {"name": "QuantumStatistics (hypothesis): settings (A0,B1)", "lhs": "E01", "rhs": "cos(thA0 - thB1)"},
+    {"name": "QuantumStatistics (hypothesis): settings (A1,B0)", "lhs": "E10", "rhs": "cos(thA1 - thB0)"},
+    {"name": "QuantumStatistics (hypothesis): settings (A1,B1)", "lhs": "E11", "rhs": "cos(thA1 - thB1)"},
+    {"name": "CHSH combination, same sign pattern as BellViolation in the Lean", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"}
+  ],
+  "derivations": [
+    {"claim": ["S", "cos(thA0 - thB0) + cos(thA0 - thB1) + cos(thA1 - thB0) - cos(thA1 - thB1)"], "eliminate": ["E00", "E01", "E10", "E11"]}
+  ],
+  "prediction": {
+    "expr": "cos(thA0 - thB0) + cos(thA0 - thB1) + cos(thA1 - thB0) - cos(thA1 - thB1)",
+    "unit": "dimensionless",
+    "standard_range": [2.77, 2.8285],
+    "source": "Standard QM CHSH value for a maximally entangled pair at these settings (+/-0.01 rad), bounded above by the Tsirelson bound 2*sqrt(2) = 2.8284: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980); CHSH form: Clauser, Horne, Shimony, Holt, PRL 23, 880 (1969); cosmic Bell test of setting independence: Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966. HONEST NOTE: the hypothesis includes QuantumStatistics, so its predicted CHSH value is identical to standard QM by construction, and the Lean Result (outcomes fixed by initial data but not by settings) is a structural statement with no numerical consequence. The prediction interval therefore overlaps standard_range and this gate is expected to FAIL; no measurable deviation from standard physics follows from this result."
+  }
+}

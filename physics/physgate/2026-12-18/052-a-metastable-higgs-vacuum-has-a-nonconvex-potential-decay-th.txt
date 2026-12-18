@@ -1,0 +1,4 @@
+prediction interval: [-516.0, -508.0] dimensionless
+FAIL algebra: derivation 1 does not follow: lgN = 4*(n_T - n_tau)
+FAIL prediction [-516.0, -508.0] overlaps standard physics [-1e+300, 3.44]: not testable against it
+PHYS GATE FAILED

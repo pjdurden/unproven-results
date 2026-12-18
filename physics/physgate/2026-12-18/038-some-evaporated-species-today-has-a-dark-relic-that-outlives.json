@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "mP":      {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "tP":      {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "lP":      {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "m0":      {"unit": "kilogram", "range": [2.18e-2, 1.7e11]},
+    "k_life":  {"unit": "dimensionless", "range": [1, 1000]},
+    "k_vol":   {"unit": "dimensionless", "range": [1, 1000]},
+    "k_mass":  {"unit": "dimensionless", "range": [1, 10]},
+    "t_evap":  {"unit": "second", "range": [8.6e-22, 4.4e17]},
+    "tau":     {"unit": "second", "range": [5.3e-20, 2.1e35]},
+    "V":       {"unit": "meter**3", "range": [4.2e-81, 1.6e-26]},
+    "Mrem":    {"unit": "kilogram", "range": [2.17641e-8, 2.176458e-7]}
+  },
+  "equations": [
+    {"name": "Planck mass (CODATA definition)", "lhs": "mP", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "Planck time (CODATA definition)", "lhs": "tP", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "Planck length (CODATA definition)", "lhs": "lP", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "Hawking evaporation time (photon-only Page/Hawking law, as in the Lean model)", "lhs": "t_evap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "Hypothesis: Rovelli-Vidotto remnant lifetime ~ m0^4 in Planck units", "lhs": "tau", "rhs": "k_life*tP*(m0/mP)**4"},
+    {"name": "Hypothesis: remnant interior volume ~ m0^4 Planck volumes", "lhs": "V", "rhs": "k_vol*(m0/mP)**4*lP**3"},
+    {"name": "Hypothesis: remnant mass is Planck scale (between mP and 10 mP)", "lhs": "Mrem", "rhs": "k_mass*mP"}
+  ],
+  "derivations": [
+    {"claim": ["tau/t_evap", "k_life*m0/(5120*pi*mP)"], "eliminate": ["tau", "t_evap"]},
+    {"claim": ["V*mP/(Mrem*lP**3)", "k_vol*(m0/mP)**4/k_mass"], "eliminate": ["V", "Mrem"]}
+  ],
+  "prediction": {
+    "expr": "k_life*m0/(5120*pi*mP)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Predicted quantity: how long the dark end-state object of an evaporated primordial black hole lasts, divided by that hole's Hawking evaporation time (tau/t_evap). If the hypothesis is false, standard semiclassical physics has the hole evaporate completely and leave no remnant, so the remnant lifetime is 0 and the ratio is 0. Sources: S. W. Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199-220 (1975); D. N. Page, 'Particle emission rates from a black hole', Phys. Rev. D 13, 198 (1976). Caveat: semiclassical physics breaks down near the Planck mass, so this zero comes from the no-remnant assumption, matching EndState.noRemnant in the Lean model, not from an observation. Hypothesis: C. Rovelli and F. Vidotto, arXiv:1805.03872 (2018). Constants: CODATA 2018 (Planck mass, time and length; G = 6.67430(15)e-11). The m0 range runs from the Lean 'macroscopic' floor of 1e6 mP up to the largest mass whose bare 5120*pi*tP*(m0/mP)^3 lifetime is below the age of the universe, 4.35e17 s (Planck 2018, A&A 641, A6). The k_life and k_vol upper bounds of 1e3 are arbitrary caps, since the hypothesis gives only lower bounds. The prediction's lower bound, about 62, depends only on their lower bound of 1."
+  }
+}

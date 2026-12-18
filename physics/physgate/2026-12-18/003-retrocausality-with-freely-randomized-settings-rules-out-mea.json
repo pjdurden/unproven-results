@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "V": {"unit": "dimensionless", "range": [0.9, 1.0]},
+    "S": {"unit": "dimensionless", "range": [2.54, 2.8285]},
+    "S_retro": {"unit": "dimensionless", "range": [2.54, 2.8285]}
+  },
+  "equations": [
+    {
+      "name": "Standard QM CHSH value for a maximally entangled two-qubit state mixed with white noise of visibility V, at the optimal settings (Tsirelson-saturating)",
+      "lhs": "S",
+      "rhs": "2*sqrt(2)*V"
+    },
+    {
+      "name": "Retrocausal hidden-state model (the World.agrees field): its observed statistics equal the Born-rule statistics for every setting pair, so its CHSH value equals the quantum one",
+      "lhs": "S_retro",
+      "rhs": "S"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_retro", "2*sqrt(2)*V"],
+      "eliminate": ["S"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Standard QM allows CHSH values |S| <= 2*sqrt(2) ≈ 2.8284 (Tsirel'son bound: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980); CHSH form: Clauser, Horne, Shimony, Holt, Phys. Rev. Lett. 23, 880 (1969)). Measured loophole-free values sit inside it, e.g. S = 2.42 ± 0.20 (Hensen et al., Nature 526, 682 (2015)) and S = 2.0747 ± 0.0033 (Storz et al., Nature 617, 265 (2023)). HONEST NOTE: the retrocausal model's 'agrees' field forces its observable statistics to equal the Born rule exactly (Price, arXiv:1002.0906, says it is built to agree with QM). The derived Result (measurement independence fails under free settings) is about the hidden-variable structure and gives no new observable number. So the predicted interval [2.546, 2.828] lies INSIDE standard_range, and this gate SHOULD FAIL. No disjoint prediction exists, and none has been made up to force a pass."
+  }
+}

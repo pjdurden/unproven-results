@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "m_N":   {"unit": "kilogram", "range": [8.02e-19, 9.09e-19]},
+    "x_GeV": {"unit": "dimensionless", "range": [4.5e8, 5.1e8]},
+    "E_GeV": {"unit": "joule", "range": [1.602176634e-10, 1.602176634e-10]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {
+      "name": "BFT 2018 dark matter: a stable right-handed neutrino with rest energy x_GeV GeV (x_GeV ~ 4.8e8 is the paper's value; range widened for its dependence on Omega_DM)",
+      "lhs": "m_N",
+      "rhs": "x_GeV*E_GeV/c**2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["m_N*c**2", "x_GeV*E_GeV"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "x_GeV*E_GeV/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 2.18e-8],
+    "source": "Standard LCDM does not fix the mass of a particle dark matter candidate. Lower end: ultralight/fuzzy DM, m >~ 1e-22 eV = 1.78e-58 kg (Hui, Ostriker, Tremaine, Witten, Phys. Rev. D 95, 043541 (2017), arXiv:1610.08297). Upper end: non-thermal superheavy DM (WIMPzillas) up to about the Planck mass, 2.18e-8 kg (Chung, Kolb, Riotto, Phys. Rev. D 59, 023501 (1998), arXiv:hep-ph/9802238; PDG 2024 Review 'Dark Matter', Baudis & Profumo). The predicted 4.8e8 GeV (~8.6e-19 kg) lies INSIDE this window, so the gate should FAIL: the mass alone does not tell this hypothesis apart from standard physics. The Lean Result (zero net B and L at the Bang, entropy minimum at the Bang) gives no number that standard physics forbids, because standard cosmology says nothing about tau<0. The paper's distinctive tests are elsewhere: the lightest active neutrino is massless (so no neutrinoless double-beta signal from the lightest state), and there are no primordial tensor modes (r ~ 0)."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "Phi": {"unit": "dimensionless", "range": [0.6931471805, 0.6931471806]},
+    "P": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "m_cut": {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "m_off": {"unit": "dimensionless", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {"name": "intact repertoire: OFF self-copy reproduces OFF with probability 1 - mech = 1", "lhs": "P", "rhs": "1 - m_off"},
+    {"name": "cut repertoire: severed self-loop gives probability 1/2 (cause: (1/2)/(1/2+1/2), effect: 1 - 1/2)", "lhs": "Q", "rhs": "1 - m_cut"},
+    {"name": "intrinsic difference at the OFF state, min over cause/effect (both equal) and over the single admissible cut", "lhs": "Phi", "rhs": "P*log(P/Q)"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "(1 - m_off)*log((1 - m_off)/(1 - m_cut))"], "eliminate": ["P", "Q"]},
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P", "Q", "m_off", "m_cut"]}
+  ],
+  "prediction": {
+    "expr": "P*log(P/Q)",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805, 0.6931471806],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023), doi:10.1371/journal.pcbi.1011465; Cover & Thomas, Elements of Information Theory, 2nd ed. (Wiley, 2006), ch. 2. Phi is a function of the transition matrix alone, so it equals ln 2 nats for a deterministic self-copying bit whether or not IIT's identity claim holds. Only the mapping Phi -> experience depends on the hypothesis, and no physical observable measures that. The ranges are therefore expected to overlap, so the gate should FAIL: this result makes no prediction that differs from standard physics."
+  }
+}

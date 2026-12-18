@@ -1,0 +1,39 @@
+{
+  "symbols": {
+    "t_H": {
+      "unit": "second",
+      "range": [4.3445e17, 4.3571e17]
+    },
+    "t_ex": {
+      "unit": "second",
+      "range": [2.4299e17, 2.4930e17]
+    },
+    "f": {
+      "unit": "dimensionless",
+      "range": [0.0, 1.0]
+    },
+    "t_c": {
+      "unit": "second",
+      "range": [2.4299e17, 4.3571e17]
+    }
+  },
+  "equations": [
+    {
+      "name": "superdeterministic correlation source: the setting/initial-data correlation required by Result must originate no later than the lookback time excluded by the cosmic Bell test (t_ex) and no earlier than the Big Bang (t_H); f parametrises where in that window it lies",
+      "lhs": "t_c",
+      "rhs": "t_ex + f*(t_H - t_ex)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["t_c - t_ex", "f*(t_H - t_ex)"],
+      "eliminate": ["t_c"]
+    }
+  ],
+  "prediction": {
+    "expr": "t_ex + f*(t_H - t_ex)",
+    "unit": "second",
+    "standard_range": [0.0, 4.3571e17],
+    "source": "Standard physics (hypothesis false) sets no lower bound on how far back any correlation between setting choices and past events originates: in ordinary deterministic or quantum physics, settings may share a common past with anything inside their past light cone, up to the age of the universe. Age of the universe t_H = 13.787 +/- 0.020 Gyr (Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209). Excluded lookback window t_ex of about 7.8 Gyr comes from the cosmic Bell test with quasars at z = 3.911 and z = 0.250 (Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966). Superdeterminism framework: Hossenfelder & Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462. The hypothesis reproduces the quantum statistics (CHSH S up to 2*sqrt(2)), so it gives no different number from standard QM. This predicted interval sits inside standard_range and is not disjoint from it, so the gate should FAIL: the result does not predict a number that differs from standard physics."
+  }
+}

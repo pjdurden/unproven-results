@@ -1,0 +1,40 @@
+{
+  "symbols": {
+    "m_p": {
+      "unit": "kilogram",
+      "range": [1.6726219254e-27, 1.6726219265e-27]
+    },
+    "m_pp": {
+      "unit": "kilogram",
+      "range": [1.0e-28, 1.0e-26]
+    },
+    "m_dm": {
+      "unit": "kilogram",
+      "range": [1.0e-28, 1.0e-26]
+    }
+  },
+  "equations": [
+    {
+      "name": "twin_mass: the mirror twin of the proton has exactly the proton mass (Hypothesis clause mass(sigma p) = mass p)",
+      "lhs": "m_pp",
+      "rhs": "m_p"
+    },
+    {
+      "name": "dm_constituent: the abundant dark species that couples to no ordinary force (Result part 3) is taken to be mirror hydrogen, so its mass is the mirror proton mass (mirror electron mass is neglected, a 5e-4 relative correction)",
+      "lhs": "m_dm",
+      "rhs": "m_pp"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m_dm", "m_p"],
+      "eliminate": ["m_pp"]
+    }
+  ],
+  "prediction": {
+    "expr": "m_p",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 2.2e-8],
+    "source": "With the hypothesis false, standard physics does not pin down the mass of the dark-matter particle. Viable particle dark matter runs from about 1e-22 eV (ultralight/fuzzy dark matter, about 1.8e-58 kg) to about the Planck mass (about 2.2e-8 kg): Particle Data Group, R.L. Workman et al. (S. Navas et al. 2024 update), 'Dark Matter' review, Phys. Rev. D 110, 030001 (2024); G. Bertone & T.M.P. Tait, 'A new era in the search for dark matter', Nature 562, 51-56 (2018), Fig. 1. The proton mass is the CODATA 2022 value, 1.67262192595(52)e-27 kg (NIST). This range contains about 1 GeV, so the gate is expected to FAIL on purpose: the Result predicts a dark constituent with the mass of an ordinary particle, and standard physics already allows that mass. Mirror matter's distinctive signals (n to n' oscillation, a positive Delta N_eff from mirror photons and neutrinos, dissipative dark disks) depend on free parameters (kinetic-mixing epsilon, the mirror-to-ordinary temperature ratio T'/T, delta m) that can be taken to the standard-physics limit, so no honest interval of those quantities is disjoint from the standard one either."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [3.0e30, 3.0e31]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "beta":  {"unit": "dimensionless", "range": [1.3, 1.5]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [3.2e54, 3.4e56]},
+    "S_rad": {"unit": "joule/kelvin", "range": [4.1e54, 5.1e56]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the initial black hole of mass M (Schwarzschild, 4*pi*G*M^2*k_B/(hbar*c))",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (non-unitary superscattering): after complete evaporation the radiation's fine-grained (von Neumann) entropy equals its thermal entropy, beta*S_BH, where beta ~ 4/3 to 1.5 is the ratio of emitted thermal entropy to Bekenstein-Hawking entropy for evaporation into vacuum (Zurek 1982; Page 1976/1983). The infalling matter starts in a pure state.",
+      "lhs": "S_rad",
+      "rhs": "beta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "beta*4*pi*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "beta*4*pi*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Hypothesis false means unitary evolution: a pure infalling state gives a pure final radiation state, so its fine-grained entropy goes back to exactly 0 at the end of evaporation (the Page curve). See D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083. The hypothesis value uses W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982) and D. N. Page, Phys. Rev. D 13, 198 (1976) for beta. HONESTY NOTE: this is a statement about the fine-grained entropy of the full final radiation state for stellar-mass black holes (M = 1.5 to 15 solar masses), whose Hawking temperature is about 4e-9 to 4e-8 K and whose lifetimes are around 1e67 years or more. No feasible experiment can measure it. The two intervals are disjoint only in principle, and the hypothesis stays empirically untestable (Unruh and Wald 2017, arXiv:1703.02140)."
+  }
+}

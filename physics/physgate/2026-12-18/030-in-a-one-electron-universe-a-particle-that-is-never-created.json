@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "J_future": {"unit": "dimensionless", "range": [0, 1]},
+    "J_past":   {"unit": "dimensionless", "range": [0, 1]},
+    "J":        {"unit": "dimensionless", "range": [1, 2]},
+    "N_forced": {"unit": "dimensionless", "range": [1, 2]}
+  },
+  "equations": [
+    {"name": "joins_of_segment: a segment in a line with >=2 segments has 1 or 2 joins (to successor via MeetFuture/MeetPast, from predecessor)", "lhs": "J", "rhs": "J_future + J_past"},
+    {"name": "joined_left/joined_right: each join pins one endpoint of the segment at a real (finite) time", "lhs": "N_forced", "rhs": "J"}
+  ],
+  "derivations": [
+    {"claim": ["N_forced", "J_future + J_past"], "eliminate": ["J"]}
+  ],
+  "prediction": {
+    "expr": "N_forced",
+    "unit": "dimensionless",
+    "standard_range": [0, 2],
+    "source": "Minimum number of finite-time creation/annihilation events on an electron world line in a universe with >=2 electrons/positrons. Standard physics allows 0 (stable eternal electrons: Borexino Collaboration, Phys. Rev. Lett. 115, 231802 (2015), electron lifetime > 6.6e28 yr at 90% CL; the Lean twoElectrons model is a valid World), and also 1 or 2 (pair creation and annihilation, QED). The hypothesis only removes the value 0, so the prediction interval [1,2] overlaps the standard range. No real-world observation can certify that a particle has no creation event (birth = bottom), so the Result has no measurable consequence that differs from standard physics, and the gate should fail. This matches the source's status: 'currently untestable' (https://en.wikipedia.org/wiki/One-electron_universe)."
+  }
+}

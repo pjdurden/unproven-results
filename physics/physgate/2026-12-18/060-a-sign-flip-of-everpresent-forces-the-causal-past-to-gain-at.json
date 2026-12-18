@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "t":      {"unit": "second", "range": [4.3445e17, 4.3572e17]},
+    "t_P":    {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "c_V":    {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "V":      {"unit": "dimensionless", "range": [4.0e241, 4.4e243]},
+    "dVdt":   {"unit": "1/second", "range": [3.7e225, 4.0e227]},
+    "dt_min": {"unit": "second", "range": [2.4e-228, 2.7e-226]}
+  },
+  "equations": [
+    {"name": "FRW causal-past 4-volume in Planck units (Lean field `scaling`: a <= V/t^4 <= A)", "lhs": "V", "rhs": "c_V*(t/t_P)**4"},
+    {"name": "growth rate of the causal-past 4-volume, d/dt of the line above", "lhs": "dVdt", "rhs": "4*c_V*t**3/t_P**4"},
+    {"name": "Result: the past gains about one whole atom between epochs where the sign can flip (V_k < n < V_{k+1}, linearised)", "lhs": "dt_min*dVdt", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["dt_min", "t_P**4/(4*c_V*t**3)"], "eliminate": ["dVdt"]},
+    {"claim": ["dt_min", "t/(4*V)"], "eliminate": ["dVdt", "c_V"]}
+  ],
+  "prediction": {
+    "expr": "t_P**4/(4*c_V*t**3)",
+    "unit": "second",
+    "standard_range": [0.0, 4.3572e17],
+    "source": "Standard LambdaCDM has a constant Lambda (w = -1) on a continuum spacetime with no discreteness scale, so it puts no positive lower bound on the time between epochs: any spacing from 0 up to the age of the universe is allowed. Planck Collaboration 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209 (age 13.787 +/- 0.020 Gyr, w consistent with -1). t_P is from CODATA 2022 (5.391247(60)e-44 s). Note: the predicted interval (~1e-227 s) lies INSIDE this range, so this gate is expected to FAIL. The Result only constrains the model's internal sampling of epochs and gives no observable that differs from standard physics."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9715e24, 5.9729e24]},
+    "m_max": {"unit": "kilogram", "range": [1.1943e26, 1.1946e26]},
+    "r_s":   {"unit": "meter", "range": [0.1773, 0.1775]},
+    "q_min": {"unit": "kilogram/meter**3", "range": [2.12e28, 2.16e28]}
+  },
+  "equations": [
+    {"name": "upper end of the few-Earth-mass range (FewEarthMasses: m <= 20 M_E)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "Schwarzschild radius at the maximal mass (IsBlackHole saturated: r = 2 G m / c^2)", "lhs": "r_s", "rhs": "2*G*m_max/c**2"},
+    {"name": "smallest mass-to-radius-cubed ratio of a black hole in the allowed mass range", "lhs": "q_min", "rhs": "m_max/r_s**3"}
+  ],
+  "derivations": [
+    {"claim": ["r_s", "40*G*M_E/c**2"], "eliminate": ["m_max"]},
+    {"claim": ["q_min", "c**6/(3200*G**3*M_E**2)"], "eliminate": ["r_s", "m_max"]}
+  ],
+  "prediction": {
+    "expr": "c**6/(3200*G**3*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [1e3, 1e5],
+    "source": "If Planet Nine is an ordinary planet of 0.5-20 Earth masses (super-Earth / mini-Neptune), its mean density is about 0.5-15 g/cm^3 and its radius about 0.8-5 Earth radii (Batygin et al. 2019, Phys. Rep. 805, 1, arXiv:1902.10103; Linder & Mordasini 2016, A&A 589, A134, arXiv:1602.07465; Zeng et al. 2019, PNAS 116, 9723). Mass-to-radius-cubed m/r^3 = (4*pi/3)*rho is therefore about 2e3-6e4 kg/m^3. Earth has 5.97e24/(6.371e6)^3 = 2.3e4 kg/m^3. The range is widened to [1e3, 1e5]."
+  }
+}

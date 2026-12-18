@@ -1,0 +1,3 @@
+prediction interval: [0.0, 0.0] joule**2*second**2
+FAIL units: hypothesis_result_two_time_correlation_real (Lean Result, d=0: Im<psi|A_k A_l|psi> = 0 for pointer observables A_k=S_x, A_l=S_y): Dimension(energy**2*time**2) vs Dimension(1)
+PHYS GATE FAILED

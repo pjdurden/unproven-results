@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "S":    {"unit": "dimensionless", "range": [2.02, 2.82]},
+    "Dtot": {"unit": "dimensionless", "range": [0.01, 0.41]},
+    "Dmax": {"unit": "dimensionless", "range": [0.0033, 0.1367]}
+  },
+  "equations": [
+    {"name": "chsh_shift_lower_bound (Result: total conditional-law shift of lambda across the three setting changes is at least (|S|-2)/2)", "lhs": "Dtot", "rhs": "(S - 2)/2"},
+    {"name": "pigeonhole (largest single shift is at least a third of the total)", "lhs": "Dmax", "rhs": "Dtot/3"}
+  ],
+  "derivations": [
+    {"claim": ["Dmax", "(S - 2)/6"], "eliminate": ["Dtot"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Measurement independence P(lambda|a,b)=P(lambda), the assumption superdeterminism drops, forces every conditional-law shift to be exactly 0: J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969). S range is the 2-sigma interval of the loophole-free CHSH value S = 2.42 +/- 0.20, B. Hensen et al., Nature 526, 682 (2015), capped near the Tsirelson bound 2*sqrt(2) (B. S. Tsirelson, Lett. Math. Phys. 4, 93 (1980)).",
+    "note": "The predicted quantity is a lower bound on a shift in the distribution of an unobserved hidden variable lambda. It is not directly measurable. The disjointness from [0,0] restates the Bell/CHSH theorem quantitatively and is not an independent experimental signature. Cosmic Bell tests (Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966) only push back the time by which such a correlation must have been set."
+  }
+}

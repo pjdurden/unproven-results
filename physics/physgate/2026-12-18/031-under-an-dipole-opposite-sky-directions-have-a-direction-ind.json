@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":    {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":       {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "alpha_p": {"unit": "dimensionless", "range": [7.29730e-3, 7.29745e-3]},
+    "alpha_m": {"unit": "dimensionless", "range": [7.29725e-3, 7.29740e-3]},
+    "Q_p":     {"unit": "coulomb**2", "range": [2.56690e-38, 2.56705e-38]},
+    "Q_m":     {"unit": "coulomb**2", "range": [2.56689e-38, 2.56704e-38]}
+  },
+  "equations": [
+    {"name": "dipole law along +d (n = d, n.d = 1)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "dipole law along -d (n = -d, n.d = -1)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "squared elementary charge inferred toward +d, from alpha = e^2/(4 pi eps0 hbar c)", "lhs": "Q_p", "rhs": "4*pi*eps0*hbar*c*alpha_p"},
+    {"name": "squared elementary charge inferred toward -d, from alpha = e^2/(4 pi eps0 hbar c)", "lhs": "Q_m", "rhs": "4*pi*eps0*hbar*c*alpha_m"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_p + alpha_m", "2*alpha0"], "eliminate": ["alpha_p", "alpha_m"]},
+    {"claim": ["Q_p + Q_m", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["Q_p", "Q_m", "alpha_p", "alpha_m"]},
+    {"claim": ["Q_p - Q_m", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["Q_p", "Q_m", "alpha_p", "alpha_m"]},
+    {"claim": ["Q_p/Q_m - 1", "2*A/(1 - A)"], "eliminate": ["Q_p", "Q_m", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "2*A/(1 - A)",
+    "unit": "dimensionless",
+    "standard_range": [-4e-6, 4e-6],
+    "source": "Standard physics (no dipole, so alpha is the same in every direction) predicts e(d)^2/e(-d)^2 - 1 = 0 exactly. The allowed band reflects current measurement resolution, not any physical spread. The best single-absorber quasar measurement is ESPRESSO/VLT: Murphy et al. 2022, A&A 658, A123 (arXiv:2112.05819), which gives Delta-alpha/alpha = (1.3 +/- 1.3_stat +/- 0.4_sys) x 10^-6. Comparing two such sightlines in opposite directions gives a combined 1-sigma error of about 2e-6, so +/-4e-6 is roughly 2 sigma around the null. Whitmore & Murphy 2015, MNRAS 447, 446 (arXiv:1409.4467) found that uncorrected long-range wavelength distortions in older Keck/UVES spectra could mimic a dipole at the ~1e-5 level, so an older-instrument null band could be wider and overlap the prediction. The dipole amplitude A = 0.97 (+0.22/-0.20) x 10^-5, taken here at its 1-sigma range, is from Webb et al. 2011, PRL 107, 191101 (arXiv:1008.3907). The constants c, hbar, eps0 and alpha0 are CODATA 2022 values (Tiesinga et al., NIST)."
+  }
+}

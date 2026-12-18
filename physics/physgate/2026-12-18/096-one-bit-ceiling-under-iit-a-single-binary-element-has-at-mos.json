@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "Q":   {"unit": "dimensionless", "range": [0.69314718055994, 0.69314718055995]},
+    "Phi": {"unit": "dimensionless", "range": [0.69314718055994, 0.69314718055995]}
+  },
+  "equations": [
+    {"name": "IIT identity (hypothesis): quantity of experience equals integrated information", "lhs": "Q", "rhs": "Phi"},
+    {"name": "Phi of the self-copying binary element (bigPhi_self plus the one-element ceiling), in nats", "lhs": "Phi", "rhs": "log(2)"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "log(2)"], "eliminate": ["Phi"]}
+  ],
+  "prediction": {
+    "expr": "Q",
+    "unit": "dimensionless",
+    "standard_range": [0.69314718055994, 0.69314718055995],
+    "source": "Shannon, C. E. (1948), 'A Mathematical Theory of Communication', Bell System Technical Journal 27, 379-423 and 623-656: a noiseless binary channel (a bit that copies itself) carries exactly log 2 nats (1 bit) per use. Standard physics has no observable called 'quantity of experience'. The only number the derivation produces is this information-theoretic value, ln 2 nats, and it holds whether or not IIT is true. The hypothesis changes how the number is interpreted, not the number, so this interval is not disjoint from the prediction and the gate should correctly FAIL. No SI physical constant enters the result, so none is listed."
+  }
+}

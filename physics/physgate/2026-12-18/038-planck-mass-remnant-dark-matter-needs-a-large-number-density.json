@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "mP": {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "rhoDM": {"unit": "kilogram/meter**3", "range": [2.2e-27, 2.3e-27]},
+    "remMax": {"unit": "kilogram", "range": [2.17641e-7, 2.17646e-7]},
+    "rhoRem": {"unit": "kilogram/meter**3", "range": [2.2e-29, 2.3e-29]},
+    "Nevap": {"unit": "1/meter**3", "range": [1.0e-22, 1.06e-22]}
+  },
+  "equations": [
+    {"name": "remnant_mass_cap (hypothesis: each white-hole remnant has mass <= 10 m_P, taken at the cap)", "lhs": "remMax", "rhs": "10*mP"},
+    {"name": "remnant_density_extremal (rho_rem <= remMax * N_evap, taken at equality)", "lhs": "rhoRem", "rhs": "Nevap*remMax"},
+    {"name": "dm_fraction_min (hypothesis: remnants carry >= 1% of dark matter, taken at the minimum)", "lhs": "rhoRem", "rhs": "rhoDM/100"}
+  ],
+  "derivations": [
+    {"claim": ["Nevap", "rhoDM/(1000*mP)"], "eliminate": ["rhoRem", "remMax", "Nevap"]}
+  ],
+  "prediction": {
+    "expr": "rhoDM/(1000*mP)",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 1.0],
+    "source": "This is a LOWER BOUND on the present number density of fully evaporated primordial black holes (about 1e-22 m^-3), not a point value. If the hypothesis is false, standard physics allows anything from N_evap = 0 (no PBHs at all) up to about 0.1 m^-3. That upper figure is the beta <= 1 formation limit for m0 >= 1e6 m_P, with n/s conserved and s0 ~ 2.9e9 m^-3. Holes that evaporate before BBN (m0 < ~1e9 g) are essentially unconstrained: Carr, Kohri, Sendouda & Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297, Sec. VI and Fig. 9. rho_DM comes from Planck 2018 Omega_c h^2 = 0.120 +/- 0.001 (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209) times rho_crit = 1.878e-26 h^2 kg/m^3. m_P comes from CODATA 2018. The predicted interval [1.0e-22, 1.06e-22] lies inside the standard range, so an honest gate should FAIL: this result does not tell the hypothesis apart from standard physics."
+  }
+}

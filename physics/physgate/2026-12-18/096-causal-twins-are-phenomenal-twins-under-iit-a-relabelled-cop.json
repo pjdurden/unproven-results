@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "m1":    {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "m0":    {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "P":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":     {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi_e": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "phi_c": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "Phi":   {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "intact repertoire of the self-copying bit at its actual state (mech = 1 if input ON)", "lhs": "P", "rhs": "m1"},
+    {"name": "cut repertoire: the input is replaced by uniform noise (causal marginalisation over 2 input states)", "lhs": "Q", "rhs": "(m1 + m0)/2"},
+    {"name": "effect-side intrinsic difference at the maximising state", "lhs": "phi_e", "rhs": "P*log(P/Q)"},
+    {"name": "cause-side intrinsic difference (uniform prior, same values for the one-element system)", "lhs": "phi_c", "rhs": "P*log(P/Q)"},
+    {"name": "system Phi = min over cuts of min(cause, effect); only one admissible cut and phi_c = phi_e", "lhs": "Phi", "rhs": "phi_e"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "m1*log(2*m1/(m1 + m0))"], "eliminate": ["phi_e", "P", "Q"]},
+    {"claim": ["phi_c", "phi_e"], "eliminate": ["P", "Q"]}
+  ],
+  "prediction": {
+    "expr": "m1*log(2*m1/(m1 + m0))",
+    "unit": "dimensionless",
+    "standard_range": [0.6931, 0.6932],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10):e1011465 (2023), doi:10.1371/journal.pcbi.1011465. Here Phi is a purely mathematical function of the TPM, so it equals ln 2 nats for the self-copying bit whether or not IIT is true. The Result ('causal twins are phenomenal twins') only constrains phenomenal fields (conscious, quantity, quality) and has no physical observable. So no honest standard_range can be disjoint from the prediction, and this gate is expected to FAIL: the hypothesis makes no prediction that standard physics distinguishes (cf. Cogitate Consortium, Nature 642:133-142 (2025), PMID 40307561). No physical constants (G, h, k_B, etc.) enter the derivation."
+  }
+}

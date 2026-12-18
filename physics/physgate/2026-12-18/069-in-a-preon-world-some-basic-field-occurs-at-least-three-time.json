@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "N_f":   {"unit": "dimensionless", "range": [12, 12]},
+    "n_min": {"unit": "dimensionless", "range": [2, 2]},
+    "n_S":   {"unit": "dimensionless", "range": [2, 11]},
+    "T":     {"unit": "dimensionless", "range": [24, 24]},
+    "k_max": {"unit": "dimensionless", "range": [2.1818181818, 12]}
+  },
+  "equations": [
+    {"name": "total constituent count, minimal case: N_f = 3 generations x 4 types = 12 fermions, each with n_min >= 2 constituents (first conjunct)", "lhs": "T", "rhs": "N_f*n_min"},
+    {"name": "pigeonhole average: T constituent slots spread over n_S <= N_f - 1 = 11 used basic species (second conjunct); k_max is that average, and the largest occurrence count is at least k_max", "lhs": "k_max", "rhs": "T/n_S"}
+  ],
+  "derivations": [
+    {"claim": ["k_max", "N_f*n_min/n_S"], "eliminate": ["T"]}
+  ],
+  "prediction": {
+    "expr": "N_f*n_min/n_S",
+    "unit": "dimensionless",
+    "standard_range": [1, 1],
+    "source": "Standard Model: each of the 12 quark/lepton flavour states (3 generations x {u-type, d-type, charged lepton, neutrino}) is its own pointlike elementary field, so every basic species occurs exactly once in the spectrum. See Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024), Review 10, 'Electroweak Model and Constraints on New Physics' (J. Erler, A. Freitas). NOTE: this is a structural count, not a directly measurable observable. The Lean Result is purely combinatorial (pigeonhole: 24 > 2*11) and says nothing about the compositeness scale Lambda. The experimental test of compositeness is the bound on the contact-interaction scale, e.g. ATLAS, JHEP 11 (2020) 005, arXiv:2006.12946, which gives Lambda > ~35 TeV. That bound is not derived here, so a gate pass on this spec shows only that the count differs from the SM's, not a falsifiable numerical prediction."
+  }
+}

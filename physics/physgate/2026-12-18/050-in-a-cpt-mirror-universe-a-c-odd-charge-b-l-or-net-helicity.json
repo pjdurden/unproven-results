@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "a_p":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "a_m":     {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q_p":     {"unit": "meter**-3", "range": [-1.0, 1.0]},
+    "Q_m":     {"unit": "meter**-3", "range": [-1.0, 1.0]},
+    "Qc_p":    {"unit": "meter**-3", "range": [-1.0, 1.0]},
+    "Qc_m":    {"unit": "meter**-3", "range": [-1.0, 1.0]},
+    "Delta":   {"unit": "meter**-3", "range": [0.0, 0.0]},
+    "n_B":     {"unit": "meter**-3", "range": [-1.0, 1.0]},
+    "n_gamma": {"unit": "meter**-3", "range": [4.104e8, 4.110e8]},
+    "eta_B":   {"unit": "dimensionless", "range": [-1e-8, 1e-8]}
+  },
+  "equations": [
+    {"name": "comoving B-L charge after the Bang (tau>0, today, a normalised to 1): |a|^3 times net density", "lhs": "Qc_p", "rhs": "a_p**3 * Q_p"},
+    {"name": "comoving B-L charge at the mirrored time before the Bang (-tau)", "lhs": "Qc_m", "rhs": "a_m**3 * Q_m"},
+    {"name": "hypothesis T/P part: a(-tau) = -a(tau), so |a| is even", "lhs": "a_m", "rhs": "a_p"},
+    {"name": "hypothesis C part: n_s(-tau) = n_conj(s)(tau) with q C-odd, so the net B-L density is odd", "lhs": "Q_m", "rhs": "-Q_p"},
+    {"name": "jump of comoving B-L across the Bang (Delta = 0 if B-L is conserved, as in the Standard Model incl. sphalerons)", "lhs": "Delta", "rhs": "Qc_p - Qc_m"},
+    {"name": "SM sphaleron equilibrium at the electroweak crossover: B = (28/79)(B-L) (Harvey & Turner 1990)", "lhs": "n_B", "rhs": "28*Q_p/79"},
+    {"name": "baryon-to-photon ratio today", "lhs": "eta_B", "rhs": "n_B / n_gamma"}
+  ],
+  "derivations": [
+    {"claim": ["Q_p", "Delta/(2*a_p**3)"], "eliminate": ["Qc_p", "Qc_m", "a_m", "Q_m"]},
+    {"claim": ["eta_B", "28*Delta/(158*a_p**3*n_gamma)"], "eliminate": ["n_B", "Q_p", "Qc_p", "Qc_m", "a_m", "Q_m"]}
+  ],
+  "prediction": {
+    "expr": "28*Delta/(158*a_p**3*n_gamma)",
+    "unit": "dimensionless",
+    "standard_range": [5.8e-10, 6.5e-10],
+    "source": "Observed baryon-to-photon ratio eta = n_B/n_gamma. Planck 2018 results VI (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209) gives Omega_b h^2 = 0.02237 +/- 0.00015, so eta = 273.9e-10 * Omega_b h^2 = 6.12e-10. BBN from D/H and He-4 (PDG 2024 Big-Bang Nucleosynthesis review, Fields, Molaro & Sarkar) gives 5.8e-10 to 6.5e-10. n_gamma = 410.7 cm^-3 from T_CMB = 2.72548 +/- 0.00057 K (Fixsen 2009, ApJ 707, 916). B = (28/79)(B-L) from Harvey & Turner, PRD 42, 3344 (1990)."
+  }
+}

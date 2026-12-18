@@ -1,0 +1,4 @@
+prediction interval: [0.00251435, 14.791] dimensionless
+FAIL algebra: derivation 1 does not follow: Lacc = 4*pi*G*c*m/kappa
+FAIL algebra: derivation 2 does not follow: (L - Lnuc - Lgrav)/L = 4*pi*G*c*m/(kappa*L)
+PHYS GATE FAILED

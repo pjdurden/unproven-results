@@ -1,0 +1,37 @@
+{
+  "symbols": {
+    "T":           {"unit": "kelvin", "range": [2.7249, 2.7261]},
+    "a_rad":       {"unit": "joule/(meter**3*kelvin**4)", "range": [7.56572e-16, 7.56574e-16]},
+    "x":           {"unit": "dimensionless", "range": [0.1, 0.3]},
+    "N_sm":        {"unit": "dimensionless", "range": [3.0438, 3.0442]},
+    "rho_gamma":   {"unit": "joule/meter**3", "range": [4.17e-14, 4.18e-14]},
+    "rho_mgamma":  {"unit": "joule/meter**3", "range": [4.17e-18, 3.39e-16]},
+    "rho_mnu":     {"unit": "joule/meter**3", "range": [2.84e-18, 2.31e-16]},
+    "DeltaN":      {"unit": "dimensionless", "range": [7.39e-4, 6.0e-2]},
+    "N_eff":       {"unit": "dimensionless", "range": [3.0445, 3.1043]}
+  },
+  "equations": [
+    {"name": "ordinary CMB photon energy density (2 polarisations, Stefan-Boltzmann)",
+     "lhs": "rho_gamma", "rhs": "a_rad*T**4"},
+    {"name": "hypothesis: mirror photon is the exact twin of the photon (same 2 dof), thermalised at mirror temperature x*T",
+     "lhs": "rho_mgamma", "rhs": "a_rad*(x*T)**4"},
+    {"name": "hypothesis: 3 mirror neutrino twins, heated relative to mirror photons by mirror e+e- annihilation exactly as in the visible sector",
+     "lhs": "rho_mnu", "rhs": "3*(7/8)*(4/11)**(4/3)*a_rad*(x*T)**4"},
+    {"name": "definition of extra effective neutrino number from extra radiation",
+     "lhs": "DeltaN", "rhs": "(8/7)*(11/4)**(4/3)*(rho_mgamma + rho_mnu)/rho_gamma"},
+    {"name": "total effective number of relativistic species",
+     "lhs": "N_eff", "rhs": "N_sm + DeltaN"}
+  ],
+  "derivations": [
+    {"claim": ["DeltaN", "((8/7)*(11/4)**(4/3) + 3)*x**4"],
+     "eliminate": ["DeltaN", "rho_gamma", "rho_mgamma", "rho_mnu"]},
+    {"claim": ["N_eff", "N_sm + ((8/7)*(11/4)**(4/3) + 3)*x**4"],
+     "eliminate": ["N_eff", "DeltaN", "rho_gamma", "rho_mgamma", "rho_mnu"]}
+  ],
+  "prediction": {
+    "expr": "N_sm + ((8/7)*(11/4)**(4/3) + 3)*x**4",
+    "unit": "dimensionless",
+    "standard_range": [3.0438, 3.0442],
+    "source": "Standard-Model N_eff = 3.0440 +/- 0.0002: Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726; Froustey, Pitrou & Volpe, JCAP 12 (2020) 015, arXiv:2008.01074. Range of x = T'/T in [0.1, 0.3] comes from mirror-dark-matter fits (Berezhiani, Comelli & Villante, PLB 503 (2001) 362, hep-ph/0008105: x < ~0.3 from structure formation; Planck 2018 N_eff = 2.99 +/- 0.17, arXiv:1807.06209, requires x < ~0.45). The lower bound 0.1 is a modelling choice, not an experimental bound: as x -> 0 the prediction approaches the standard value, and that limit is not excluded. T_CMB from Fixsen, ApJ 707 (2009) 916; a_rad = 4*sigma_SB/c from CODATA 2018."
+  }
+}

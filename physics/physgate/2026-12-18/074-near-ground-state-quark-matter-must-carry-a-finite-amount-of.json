@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "B":     {"unit": "joule/meter**3", "range": [9.22e33, 1.43e34]},
+    "hbar":  {"unit": "joule*second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "mu":    {"unit": "joule", "range": [4.4e-11, 5.0e-11]},
+    "nB":    {"unit": "1/meter**3", "range": [2.7e44, 3.9e44]},
+    "E3":    {"unit": "joule", "range": [1.3e-10, 1.49e-10]}
+  },
+  "equations": [
+    {"name": "zero-pressure bulk strange quark matter (MIT bag, massless u,d,s, equal Fermi momenta, neutral with ye=0): quark pressure 3*mu^4/(4 pi^2 (hbar c)^3) balances bag constant",
+     "lhs": "3*mu**4/(4*pi**2*(hbar*c)**3)", "rhs": "B"},
+    {"name": "baryon number density: three flavours, each mu^3/(pi^2 (hbar c)^3) quarks per volume, three quarks per baryon",
+     "lhs": "nB", "rhs": "mu**3/(pi**2*(hbar*c)**3)"},
+    {"name": "energy per baryon at zero pressure: energy density 3P+B = 4B, divided by nB",
+     "lhs": "E3", "rhs": "4*B/nB"}
+  ],
+  "derivations": [
+    {"claim": ["E3**4", "108*pi**2*B*(hbar*c)**3"], "eliminate": ["E3", "nB", "mu"]}
+  ],
+  "prediction": {
+    "expr": "sqrt(2*pi)*3**(3/4)*(B*(hbar*c)**3)**(1/4)",
+    "unit": "joule",
+    "standard_range": [1.4906e-10, 1.0e-8],
+    "source": "Prediction: energy per baryon of the strange-matter ground state in the bag model, E/A = (2*pi)^(1/2) * 3^(3/4) * B^(1/4) ~= 5.714 * B^(1/4). B is restricted to the Bodmer-Witten window B^(1/4) ~= 145-162 MeV, about 57.5-89.3 MeV/fm^3. In that window the hypothesis holds (E/A < 56Fe) while two-flavour u,d matter stays unbound, which is the ud_unstable premise. Window from E. Farhi & R.L. Jaffe, 'Strange matter', Phys. Rev. D 30, 2379 (1984). This gives E/A ~= 828.6-924.6 MeV = 1.328e-10 to 1.481e-10 J. Standard range: if the hypothesis is false, no bulk quark-matter state lies below the lowest-mass-per-nucleon nucleus, 56Fe. So E/A >= M(56Fe atom)/56 * c^2 = 55.93493633 u * 931.49410242 MeV/u / 56 = 930.41 MeV = 1.4906e-10 J. 56Fe mass from AME2020, M. Wang et al., Chin. Phys. C 45, 030003 (2021). u and eV conversions from CODATA 2018, E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021). Standard physics sets no upper bound; 1e-8 J (~62 GeV per baryon) is only a large placeholder for infinity. hbar and c are exact SI values (CODATA 2018)."
+  }
+}

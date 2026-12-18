@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "W":     {"unit": "dimensionless", "range": [-1, 1]},
+    "Q":     {"unit": "coulomb", "range": [-1.602176634e-19, 1.602176634e-19]},
+    "N_ex":  {"unit": "dimensionless", "range": [-1, 1]}
+  },
+  "equations": [
+    {
+      "name": "one_line_slice_charge: a single world line crossing a spatial slice contributes -e per forward (electron) crossing and +e per backward (positron) crossing; for one timelike zigzag line the crossings net to its temporal winding W, which is in {-1,0,1} (open line running from past to future, open line that doubles back, or closed loop)",
+      "lhs": "Q",
+      "rhs": "-e*W"
+    },
+    {
+      "name": "electron_excess_definition: net electron excess on the slice (electrons minus positrons) from net lepton charge",
+      "lhs": "N_ex",
+      "rhs": "-Q/e"
+    }
+  ],
+  "derivations": [
+    {"claim": ["N_ex", "W"], "eliminate": ["Q"]}
+  ],
+  "prediction": {
+    "expr": "W",
+    "unit": "dimensionless",
+    "standard_range": [1e79, 1e81],
+    "source": "Standard physics (hypothesis false) puts no limit on electron number. Observed: charge neutrality makes the electron excess equal the proton count, about 0.88 per baryon for helium mass fraction Y≈0.245. The baryon count in the observable universe is about 1e80, from Planck 2018 Omega_b h^2 = 0.0224 ± 0.0001 (Planck Collaboration, A&A 641, A6 (2020), arXiv:1807.06209, Table 2) times the critical density and the comoving Hubble volume (radius about 14.3 Gpc). The range [1e79, 1e81] is loose to cover volume-definition uncertainty. Caveat: the one-line constraint applies to a whole spatial slice, not the observable patch. The gate's disjointness therefore tests the hypothesis only if positrons do not make up the excess beyond the horizon. No antimatter domains are seen out to about Gpc scales (Cohen, De Rujula & Glashow, ApJ 495, 539 (1998), arXiv:astro-ph/9707087)."
+  }
+}

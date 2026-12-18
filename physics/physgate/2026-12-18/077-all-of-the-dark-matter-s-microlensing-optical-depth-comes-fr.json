@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [2.23e-27, 2.27e-27]},
+    "D":      {"unit": "meter", "range": [3.0857e19, 3.0857e25]},
+    "M":      {"unit": "kilogram", "range": [1e14, 1e20]},
+    "r_s":    {"unit": "meter", "range": [1.48e-13, 1.49e-7]},
+    "R_E2":   {"unit": "meter**2", "range": [9.1e20, 9.2e32]},
+    "n":      {"unit": "1/meter**3", "range": [2.23e-47, 2.27e-41]},
+    "f":      {"unit": "dimensionless", "range": [1, 1]},
+    "tau":    {"unit": "1/meter", "range": [6.4e-34, 6.6e-28]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius", "lhs": "r_s", "rhs": "2*G*M/c**2"},
+    {"name": "einstein_radius_sq", "lhs": "R_E2", "rhs": "4*G*M*D/c**2"},
+    {"name": "lens_number_density", "lhs": "n", "rhs": "f*rho_DM/M"},
+    {"name": "optical_depth_per_length", "lhs": "tau", "rhs": "pi*R_E2*n"},
+    {"name": "hypothesis_all_DM_in_sub_wavelength_PBHs", "lhs": "f", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["pi*R_E2*n", "4*pi*G*D*f*rho_DM/c**2"], "eliminate": ["R_E2", "n"]},
+    {"claim": ["tau", "4*pi*G*D*rho_DM/c**2"], "eliminate": ["R_E2", "n", "f"]}
+  ],
+  "prediction": {
+    "expr": "4*pi*G*D*rho_DM/c**2",
+    "unit": "1/meter",
+    "standard_range": [0, 6.6e-28],
+    "source": "Standard range = f*4*pi*G*D*rho_DM/c**2 with f = fraction of dark matter in PBHs with r_s < 400 nm (M < ~2.7e23 g). If the hypothesis is false, f can be 0 (particle CDM) or anything below 1, because the asteroid-mass window is unconstrained: Carr, Kohri, Sendouda & Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Fig. 10; Green & Kavanagh, J. Phys. G 48, 043001 (2021), arXiv:2007.10722; Carr & Kuhnel, Annu. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838. HSC M31 microlensing loses sensitivity below ~1e22 g because of finite-source and wave-optics effects: Niikura et al., Nat. Astron. 3, 524 (2019), arXiv:1701.02151 and Smyth et al., PRD 101, 063005 (2020). rho_DM = Omega_c h^2 * rho_crit/h^2 = 0.120(1) * 1.87834e-26 kg/m^3, from Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209. G is CODATA 2018. The D range runs from 1 kpc to 1 Gpc. Honesty note: the standard range deliberately reaches up to the prediction, because f -> 1^- is allowed. The prediction differs from standard physics only by the exact equality f = 1, which no measurement can resolve. So this gate should FAIL the disjointness test, and that failure is the correct verdict for this result."
+  }
+}

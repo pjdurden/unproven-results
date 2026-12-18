@@ -1,0 +1,4 @@
+prediction interval: [-3.0, 1.0] dimensionless
+FAIL algebra: derivation 1 does not follow: K3 = 1 - 4*p
+FAIL prediction [-3.0, 1.0] overlaps standard physics [-3.0, 1.5]: not testable against it
+PHYS GATE FAILED

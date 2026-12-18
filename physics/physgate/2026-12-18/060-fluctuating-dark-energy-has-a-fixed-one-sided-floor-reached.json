@@ -1,0 +1,48 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "lP":     {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "tP":     {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "t0":     {"unit": "second", "range": [4.30e17, 4.40e17]},
+    "rhoM":   {"unit": "kilogram/(meter*second**2)", "range": [2.0e-10, 3.0e-10]},
+    "kV":     {"unit": "dimensionless", "range": [0.05, 0.5]},
+    "kappa":  {"unit": "dimensionless", "range": [0.1, 10.0]},
+    "Nbar":   {"unit": "dimensionless", "range": [2.0e241, 2.3e242]},
+    "alpha":  {"unit": "kilogram/(meter*second**2)", "range": [2.5e110, 1.6e113]},
+    "Cfloor": {"unit": "kilogram/(meter*second**2)", "range": [2.5e110, 1.6e113]}
+  },
+  "equations": [
+    {
+      "name": "Planck length and Planck time are linked by c (CODATA 2018 values)",
+      "lhs": "lP",
+      "rhs": "c*tP"
+    },
+    {
+      "name": "Mean number of causal-set elements in the past light cone: a unit-density Poisson sprinkling in Planck 4-volumes, with V4 = kV*c^3*t0^4 (flat matter-dominated FRW gives kV = 36*pi*3*B(9,4) ≈ 0.171; LCDM changes this by an O(1) factor)",
+      "lhs": "Nbar",
+      "rhs": "kV*c**3*t0**4/(lP**3*tP)"
+    },
+    {
+      "name": "Hypothesis (2): the r.m.s. dark energy |alpha|/sqrt(V) is within a factor 10 of the ambient density, so |alpha| = kappa*rhoM*sqrt(V) with 0.1 <= kappa <= 10",
+      "lhs": "alpha",
+      "rhs": "kappa*rhoM*sqrt(Nbar)"
+    },
+    {
+      "name": "Result: rhoL = alpha*(N/V - 1) and N >= 0, so the one-sided floor is c = -alpha, with magnitude |alpha|",
+      "lhs": "Cfloor",
+      "rhs": "alpha"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["Cfloor", "kappa*rhoM*sqrt(kV*c**3*t0**4/(lP**3*tP))"],
+      "eliminate": ["alpha", "Nbar"]
+    }
+  ],
+  "prediction": {
+    "expr": "kappa*rhoM*sqrt(kV*c**3*t0**4/(lP**3*tP))",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [4.0e-10, 7.0e-10],
+    "source": "Predicted quantity: the size |c| of the fixed, epoch-independent extreme value that dark energy can reach (the floor rho_Lambda/c <= 1, reached with probability exp(-V)). The hypothesis puts it near the Planck energy density, about 1e110 to 1e113 J/m^3. In standard LCDM the cosmological constant does not change, so its only value, and therefore its extreme value, is rho_Lambda = Omega_Lambda * 3 H0^2 c^2/(8 pi G). Planck 2018 results VI (Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209) give Omega_Lambda = 0.6847 +/- 0.0073 and H0 = 67.4 +/- 0.5 km/s/Mpc, so rho_Lambda ≈ 5.25e-10 J/m^3. The range is widened to [4.0e-10, 7.0e-10] J/m^3 to cover the SH0ES value H0 = 73.0 +/- 1.0 km/s/Mpc (Riess et al., ApJL 934, L7 (2022), arXiv:2112.04510). Inputs: rhoM = Omega_m * rho_crit * c^2 over the same H0 span; t0 = 13.787 +/- 0.020 Gyr (Planck 2018); lP and tP from CODATA 2018."
+  }
+}

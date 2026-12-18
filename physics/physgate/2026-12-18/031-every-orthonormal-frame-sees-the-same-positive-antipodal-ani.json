@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":    {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "eps0":    {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "e":       {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "alpha0":  {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":       {"unit": "dimensionless", "range": [0.77e-5, 1.19e-5]},
+    "x1":      {"unit": "dimensionless", "range": [-1, 1]},
+    "x2":      {"unit": "dimensionless", "range": [-1, 1]},
+    "x3":      {"unit": "dimensionless", "range": [-1, 1]},
+    "dd":      {"unit": "dimensionless", "range": [1, 1]},
+    "alpha_p1": {"unit": "dimensionless", "range": [7.29726e-3, 7.29745e-3]},
+    "alpha_m1": {"unit": "dimensionless", "range": [7.29726e-3, 7.29745e-3]},
+    "alpha_p2": {"unit": "dimensionless", "range": [7.29726e-3, 7.29745e-3]},
+    "alpha_m2": {"unit": "dimensionless", "range": [7.29726e-3, 7.29745e-3]},
+    "alpha_p3": {"unit": "dimensionless", "range": [7.29726e-3, 7.29745e-3]},
+    "alpha_m3": {"unit": "dimensionless", "range": [7.29726e-3, 7.29745e-3]},
+    "P":       {"unit": "dimensionless", "range": [1.2e-14, 3.1e-14]}
+  },
+  "equations": [
+    {"name": "mean fine-structure constant (known physics)", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole law at +e1 (hypothesis), x1 = e1.d", "lhs": "alpha_p1", "rhs": "alpha0*(1 + A*x1)"},
+    {"name": "dipole law at -e1 (hypothesis), dot(-e1,d) = -x1", "lhs": "alpha_m1", "rhs": "alpha0*(1 - A*x1)"},
+    {"name": "dipole law at +e2 (hypothesis)", "lhs": "alpha_p2", "rhs": "alpha0*(1 + A*x2)"},
+    {"name": "dipole law at -e2 (hypothesis)", "lhs": "alpha_m2", "rhs": "alpha0*(1 - A*x2)"},
+    {"name": "dipole law at +e3 (hypothesis)", "lhs": "alpha_p3", "rhs": "alpha0*(1 + A*x3)"},
+    {"name": "dipole law at -e3 (hypothesis)", "lhs": "alpha_m3", "rhs": "alpha0*(1 - A*x3)"},
+    {"name": "antipodal anisotropy power of a frame (definition)", "lhs": "P", "rhs": "(alpha_p1 - alpha_m1)**2 + (alpha_p2 - alpha_m2)**2 + (alpha_p3 - alpha_m3)**2"},
+    {"name": "Parseval identity for an orthonormal 3-frame", "lhs": "x1**2 + x2**2 + x3**2", "rhs": "dd"},
+    {"name": "dipole axis d is a unit vector", "lhs": "dd", "rhs": "1"}
+  ],
+  "derivations": [
+    {"claim": ["alpha_p1 - alpha_m1", "2*alpha0*A*x1"], "eliminate": ["alpha_p1", "alpha_m1"]},
+    {"claim": ["P", "4*alpha0**2*A**2*(x1**2 + x2**2 + x3**2)"], "eliminate": ["P", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "alpha_p3", "alpha_m3"]},
+    {"claim": ["P", "4*alpha0**2*A**2"], "eliminate": ["P", "alpha_p1", "alpha_m1", "alpha_p2", "alpha_m2", "alpha_p3", "alpha_m3", "dd", "x3"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, alpha is the same in every direction (Einstein equivalence principle / local position invariance; C. M. Will, Living Rev. Relativ. 17, 4 (2014); J.-P. Uzan, Living Rev. Relativ. 14, 2 (2011)). Every antipodal difference is then zero and P = 0 exactly. alpha0 is the CODATA 2022 value 7.2973525643(11)e-3 (Tiesinga et al., NIST). The dipole amplitude A = 0.97(+0.22/-0.20)e-5 comes from J. K. Webb et al., Phys. Rev. Lett. 107, 191101 (2011), arXiv:1008.3907; its 1-sigma range is used here. That gives a predicted P between about 1.26e-14 and 3.02e-14. Caveat: this signal has not been independently established. Whitmore & Murphy, MNRAS 447, 446 (2015) found wavelength-calibration systematics in the UVES/HIRES spectra at about this size, and ESPRESSO measurements (Murphy et al., A&A 658, A123 (2022)) agree with |dalpha/alpha| = 0 at about the 1e-6 level. So in practice a measured P near 1e-14 cannot be told apart from the zero predicted by standard physics."
+  }
+}

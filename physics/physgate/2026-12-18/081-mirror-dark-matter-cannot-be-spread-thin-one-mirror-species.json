@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "m_q": {"unit": "kilogram", "range": [1.6735e-27, 1.6736e-27]},
+    "m_H": {"unit": "kilogram", "range": [1.6735e-27, 1.6736e-27]},
+    "m_p": {"unit": "kilogram", "range": [1.67262192590e-27, 1.67262192600e-27]},
+    "m_e": {"unit": "kilogram", "range": [9.1093837110e-31, 9.1093837170e-31]},
+    "E_b": {"unit": "joule", "range": [2.17860e-18, 2.17880e-18]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "mirror_twin_mass (hypothesis: the dominant dark species q is the mirror twin of a visible species, here hydrogen, with equal mass)", "lhs": "m_q", "rhs": "m_H"},
+    {"name": "hydrogen_atom_mass (standard atomic physics: constituent masses minus binding energy)", "lhs": "m_H", "rhs": "m_p + m_e - E_b/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_q", "m_p + m_e - E_b/c**2"], "eliminate": ["m_H"]}
+  ],
+  "prediction": {
+    "expr": "m_p + m_e - E_b/c**2",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 2.0e31],
+    "source": "Particle Data Group, R.L. Workman et al. / S. Navas et al., Review of Particle Physics (Phys. Rev. D 110, 030001, 2024), review 'Dark Matter' (L. Baudis, S. Profumo): if mirror matter is not the dark matter, the dark-matter particle mass is allowed from about 1e-22 eV/c^2 (fuzzy/ultralight DM, about 1.8e-58 kg) up to primordial black holes of about 1e1 solar masses (about 2e31 kg). Constants are from CODATA 2022 (m_p, m_e, c) and NIST ASD (H ionization energy 13.598434 eV). HONEST NOTE: the predicted 1.6735e-27 kg is inside this standard range, so the disjointness check is expected to FAIL. The Lean result (one dark species holds at least a 1/N share and has a visible-particle mass) is not a number that standard physics rules out. A discriminating test needs further mirror-sector physics, such as mirror-atom dissipation, n to n' oscillation or a Delta N_eff bound, and that is not derived here."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "m":     {"unit": "kilogram", "range": [1.989e24, 1.989e25]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.03, 0.2]},
+    "lam":   {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "eff":   {"unit": "dimensionless", "range": [0.01, 0.42]},
+    "acc":   {"unit": "kilogram/second", "range": [6.6e6, 1.9e11]},
+    "L":     {"unit": "watt", "range": [3.0e26, 4.6e26]},
+    "Lnuc":  {"unit": "watt", "range": [1.3e26, 4.6e26]},
+    "Lgrav": {"unit": "watt", "range": [-1.0e24, 1.0e24]},
+    "Lacc":  {"unit": "watt", "range": [2.5e23, 1.7e26]},
+    "Ledd":  {"unit": "watt", "range": [2.5e24, 1.7e26]},
+    "X":     {"unit": "watt", "range": [2.5e23, 1.7e26]},
+    "f":     {"unit": "dimensionless", "range": [5.0e-4, 0.57]}
+  },
+  "equations": [
+    {"name": "energy_balance (World.energy, one hole in the core)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "accretion_power (StellarData.Lacc)", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "eddington_luminosity (World.eddington bound)", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "eddington_ratio (hypothesis: Bondi supply exceeds Eddington, so accretion runs at a fraction lam of the limit; Bellinger et al. 2023)", "lhs": "Lacc", "rhs": "lam*Ledd"},
+    {"name": "luminosity_excess (Result)", "lhs": "X", "rhs": "L - Lnuc - Lgrav"},
+    {"name": "excess_fraction", "lhs": "f", "rhs": "X/L"}
+  ],
+  "derivations": [
+    {"claim": ["f", "lam*4*pi*G*c*m/(kappa*L)"], "eliminate": ["f", "X", "Lacc", "Ledd", "Lnuc", "acc"]}
+  ],
+  "prediction": {
+    "expr": "lam*4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [-0.20, 0.12],
+    "source": "Fractional excess of photon luminosity over the neutrino-inferred nuclear luminosity, f = 1 - L_nu/L_sun. Standard physics predicts f = 0 (the Kelvin-Helmholtz term is about 1e-3 or smaller on the main sequence). The measured value is L_nu/L_sun = 1.04 (+0.07, -0.08) at 1 sigma from the global solar-neutrino analysis: Bergstrom, Gonzalez-Garcia, Maltoni, Pena-Garay, Serenelli, Song, JHEP 03 (2016) 132, arXiv:1601.00972. The range here is about 2 sigma. Consistent with Borexino Collaboration, Nature 562 (2018) 505. Hypothesis-side ranges: the hole mass is 1e-6 to 1e-5 M_sun, the late, Eddington-limited growth phase of a Hawking star that still looks ordinary. Central opacity is 0.3 to 2 cm^2/g. See Bellinger, Caplan et al., ApJ 959 (2023) 113, arXiv:2312.07647."
+  }
+}

@@ -1,0 +1,2 @@
+prediction interval: [4.40553, 13.3827] second
+PHYS GATE OK

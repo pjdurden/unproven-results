@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.0]},
+    "b": {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot": {"unit": "1/second", "range": [1.13765e-3, 1.14026e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.688e-6, 1.7104e-5]},
+    "Gamma_p": {"unit": "1/second", "range": [1.12058e-3, 1.13456e-3]},
+    "tau_beam": {"unit": "second", "range": [881.40, 892.39]},
+    "Delta_tau": {"unit": "second", "range": [4.40, 13.39]}
+  },
+  "equations": [
+    {"name": "bottle method counts surviving neutrons: lifetime = 1/total rate", "lhs": "tau_bottle", "rhs": "1/Gamma_tot"},
+    {"name": "beam method counts emitted protons: lifetime = 1/proton-channel rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"},
+    {"name": "total rate splits into proton channels plus dark (proton-free) channels", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_dark"},
+    {"name": "hypothesis: dark branching fraction b (1/200 <= b < 3/200)", "lhs": "Gamma_dark", "rhs": "b*Gamma_tot"},
+    {"name": "beam-bottle lifetime gap", "lhs": "Delta_tau", "rhs": "tau_beam - tau_bottle"}
+  ],
+  "derivations": [
+    {"claim": ["Gamma_p", "(1 - b)/tau_bottle"], "eliminate": ["Gamma_p", "Gamma_dark", "Gamma_tot"]},
+    {"claim": ["tau_beam", "tau_bottle/(1 - b)"], "eliminate": ["tau_beam", "Gamma_p", "Gamma_dark", "Gamma_tot"]},
+    {"claim": ["Delta_tau", "tau_bottle*b/(1 - b)"], "eliminate": ["Delta_tau", "tau_beam", "Gamma_p", "Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*b/(1 - b)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "In the Standard Model every free-neutron decay is n -> p e- anti-nu_e (+gamma), so beam and bottle lifetimes measure the same quantity and tau_beam - tau_bottle = 0 (Fornal & Grinstein, PRL 120, 191801 (2018), arXiv:1801.01124; SM lifetime: Czarnecki, Marciano & Sirlin, PRL 120, 202002 (2018)). The only SM proton-invisible channel is bound-state beta decay n -> H + anti-nu_e with branching ratio ~4e-6 (Faber et al., PRC 80, 035503 (2009)), giving at most ~4e-6 * 879 s = 3.5e-3 s, bounded here by 0.01 s. Bottle lifetime range from PDG 2024 average tau_n = 878.4 +/- 0.5 s (Navas et al., PRD 110, 030001 (2024)) and UCNtau 877.75 s (Gonzalez et al., PRL 127, 162501 (2021))."
+  }
+}

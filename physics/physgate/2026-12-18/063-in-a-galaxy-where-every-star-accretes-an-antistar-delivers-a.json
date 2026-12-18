@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":     {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "Mdot":  {"unit": "kilogram/second", "range": [0.1, 1.0e8]},
+    "R":     {"unit": "meter", "range": [4.63e20, 9.26e20]},
+    "L_min": {"unit": "kilogram*meter**2/second**3", "range": [5.39e15, 1.08e25]},
+    "d_max": {"unit": "meter", "range": [9.26e20, 1.852e21]},
+    "F_min": {"unit": "kilogram/second**3", "range": [1.2e-28, 1.1e-18]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity floor (accreted matter annihilates an equal mass of antimatter: L = f*2*Mdot*c^2)", "lhs": "L_min", "rhs": "2*f*Mdot*c**2"},
+    {"name": "maximum source-observer distance inside a galaxy of radius R (triangle inequality)", "lhs": "d_max", "rhs": "2*R"},
+    {"name": "inverse-square flux at the maximum distance", "lhs": "F_min", "rhs": "L_min/(4*pi*d_max**2)"}
+  ],
+  "derivations": [
+    {"claim": ["F_min", "f*Mdot*c**2/(8*pi*R**2)"], "eliminate": ["L_min", "d_max"]}
+  ],
+  "prediction": {
+    "expr": "f*Mdot*c**2/(8*pi*R**2)",
+    "unit": "kilogram/second**3",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, every Milky Way star is made of matter. Ordinary interstellar gas accreting onto a matter star has nothing to annihilate with, because baryon number is conserved. So the accretion-driven annihilation gamma-ray flux from stellar point sources is exactly zero. This matches the model's own 'no annihilation on an ordinary star' branch. See G. Steigman, 'Observational tests of antimatter cosmologies', Ann. Rev. Astron. Astrophys. 14, 339 (1976), doi:10.1146/annurev.aa.14.090176.002011, and S. Dupourque, L. Tibaldo, P. von Ballmoos, 'Constraints on the antistar fraction in the Solar System neighborhood from the 10-year Fermi Large Area Telescope gamma-ray source catalog', Phys. Rev. D 103, 083016 (2021), arXiv:2103.10073. Ranges: f is about 1/3 to 1/2 for p-pbar annihilation, since gamma rays come from pi0 decays. Mdot runs from the Bondi-Hoyle-Lyttleton accretion rate for a 0.1 solar-mass star in hot, rarefied ISM (n~1e-3 cm^-3, v~200 km/s) up to that of a solar-mass star in warm ISM (n~1 cm^-3, v~20 km/s). R is the Galactic stellar disc radius, 15 to 30 kpc (1 kpc = 3.0857e19 m)."
+  }
+}

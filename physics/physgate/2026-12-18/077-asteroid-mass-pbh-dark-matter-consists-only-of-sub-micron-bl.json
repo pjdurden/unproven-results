@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "t_ev":  {"unit": "second", "range": [8.40e25, 8.42e43]},
+    "r_s":   {"unit": "meter", "range": [1.48e-13, 1.49e-7]}
+  },
+  "equations": [
+    {"name": "hawking_lifetime_photon_only", "lhs": "t_ev", "rhs": "5120*pi*G**2*M**3/(hbar*c**4)"},
+    {"name": "schwarzschild_radius", "lhs": "r_s", "rhs": "2*G*M/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["t_ev", "640*pi*r_s**3*c**2/(G*hbar)"], "eliminate": ["M"]},
+    {"claim": ["r_s", "2*G*M/c**2"], "eliminate": ["t_ev"]}
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [5e24, 8.5e43],
+    "source": "Standard GR plus QFT Hawking evaporation for any black hole of 1e14-1e20 kg (1e17-1e23 g). Page, Phys. Rev. D 13, 198 (1976): tau ~ 8.66e-27 (M/g)^3 s for M >> 1e17 g, which gives ~9e24 s at 1e17 g. It is shortened somewhat by e+/e- emission near the low end (lower bound set to 5e24 s). The photon-only 5120*pi*G^2*M^3/(hbar c^4) estimate is the upper envelope, ~8.4e43 s at 1e20 kg. See also Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778. The lifetime and r_s bounds follow from the mass window under standard physics whether or not PBHs make up the dark matter, so this interval overlaps the prediction and the gate should FAIL. The Result is a property of BHs of that mass, not an observable that tells the hypothesis apart from standard physics."
+  }
+}

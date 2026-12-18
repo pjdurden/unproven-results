@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "n":      {"unit": "dimensionless", "range": [2, 1000000]},
+    "q_u":    {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "Q_sum":  {"unit": "coulomb", "range": [1.0681177e-19, 1.0681178e-19]},
+    "c_mean": {"unit": "coulomb", "range": [1.0681177e-25, 5.3405889e-20]}
+  },
+  "equations": [
+    {"name": "up-quark electric charge (observed, +2/3 e)", "lhs": "q_u", "rhs": "2*e/3"},
+    {"name": "charge additivity: constituent charges sum to the fermion charge (World.charge_add)", "lhs": "Q_sum", "rhs": "q_u"},
+    {"name": "mean constituent charge over the n constituents of the up quark (hypothesis: n >= 2)", "lhs": "c_mean", "rhs": "Q_sum/n"}
+  ],
+  "derivations": [
+    {"claim": ["c_mean", "2*e/(3*n)"], "eliminate": ["Q_sum", "q_u"]},
+    {"claim": ["n*c_mean", "q_u"], "eliminate": ["Q_sum"]}
+  ],
+  "prediction": {
+    "expr": "2*e/(3*n)",
+    "unit": "coulomb",
+    "standard_range": [1.0681177e-19, 1.0681178e-19],
+    "source": "In the Standard Model the up quark is a single elementary field (n = 1), so its only 'constituent' carries the full charge +2/3 e = 1.0681178e-19 C (PDG, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, Quark Model review and quark summary tables; e = 1.602176634e-19 C exact, SI 2019 / CODATA 2022). Under the preon hypothesis (n >= 2), the mean constituent charge is at most q_u/2, so at least one constituent carries <= 1/3 e (Lean Result: c*q <= q^2/2). Caveat: the upper bound n <= 1e6 is an arbitrary cutoff, since the hypothesis does not bound n. Also, constituent charges are not directly observable: confined preons have never been isolated. The only real experimental handle is the contact-interaction scale, which must be Lambda > ~7 TeV (CMS/ATLAS dimuon searches, e.g. PHENO2012, https://indico.cern.ch/event/156307/contributions/211030/attachments/170747/240648/PHENO2012.pdf). So disjointness here is a structural difference in theory, not a measured discrepancy."
+  }
+}

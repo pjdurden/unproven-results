@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "K3":  {"unit": "dimensionless", "range": [-3.0, 3.0]},
+    "C12": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C23": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C13": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "p":   {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "Leggett-Garg K3 parameter from two-time correlators <Q_i Q_j> of a +/-1-valued pointer observable Q measured at ticks t1<t2<t3",
+      "lhs": "K3",
+      "rhs": "C12 + C23 - C13"
+    },
+    {
+      "name": "Result (pointer observables commute across times) => the Heisenberg-evolved records Q(t1),Q(t2),Q(t3) are simultaneously diagonal in the ontological basis, so a joint distribution exists; pointwise q1q2+q2q3-q1q3 = 1-(1-q1q2)(1-q2q3), whose average is 1-4p with p = P(q1!=q2 and q2!=q3)",
+      "lhs": "C12 + C23 - C13",
+      "rhs": "1 - 4*p"
+    }
+  ],
+  "derivations": [
+    {"claim": ["K3", "1 - 4*p"], "eliminate": ["C13"]}
+  ],
+  "prediction": {
+    "expr": "1 - 4*p",
+    "unit": "dimensionless",
+    "standard_range": [-3.0, 1.5],
+    "source": "Emary, Lambert & Nori, 'Leggett-Garg inequalities', Rep. Prog. Phys. 77, 016001 (2014), arXiv:1304.5133: in standard quantum mechanics K3 for a dichotomic observable is bounded by -3 <= K3 <= 3/2 (Lueders/temporal Tsirelson bound), reached e.g. by a precessing qubit with omega*tau = pi/3. The hypothesis restricts pointer-observable K3 to [-3, 1], which lies INSIDE the standard range, not outside it. The intervals overlap, so this gate should FAIL. That is the honest outcome: 't Hooft's CA hypothesis gives no number that standard physics forbids. Standard QM with decoherence also gives K3 <= 1 for genuinely macroscopic pointer records. Observed LG violations (e.g. Knee et al., Nat. Commun. 7, 13253 (2016); Palacios-Laloy et al., Nat. Phys. 6, 442 (2010)) involve microscopic degrees of freedom, which the hypothesis does not require to be pointer observables."
+  }
+}

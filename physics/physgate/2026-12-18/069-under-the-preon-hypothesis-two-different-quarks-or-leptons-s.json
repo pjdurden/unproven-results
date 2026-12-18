@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "m_e":     {"unit": "kilogram", "range": [9.1093837110e-31, 9.1093837168e-31]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda":  {"unit": "kilogram*meter**2/second**2", "range": [5.6076e-6, 1.9561e9]},
+    "E_e":     {"unit": "kilogram*meter**2/second**2", "range": [8.1871057e-14, 8.1871058e-14]},
+    "delta_a": {"unit": "dimensionless", "range": [0, 1e-15]}
+  },
+  "equations": [
+    {"name": "electron rest energy (known physics)", "lhs": "E_e", "rhs": "m_e*c**2"},
+    {"name": "composite-electron shift of the anomalous magnetic moment, chirally protected estimate (Brodsky & Drell 1980), Lambda = compositeness contact scale: at least 35 TeV (LHC dilepton contact-interaction limits), at most the Planck energy", "lhs": "delta_a", "rhs": "(E_e/Lambda)**2"}
+  ],
+  "derivations": [
+    {"claim": ["delta_a", "m_e**2*c**4/Lambda**2"], "eliminate": ["E_e"]}
+  ],
+  "prediction": {
+    "expr": "m_e**2*c**4/Lambda**2",
+    "unit": "dimensionless",
+    "standard_range": [-1.6e-12, 6.6e-13],
+    "source": "Hypothesis false means no compositeness term, so a_e(exp) - a_e(SM) must agree with 0 within the measurement and alpha uncertainties. Fan, Myers, Sukra, Gabrielse, PRL 130, 071801 (2023): a_e = 0.00115965218059(13). Using alpha(Rb) from Morel et al., Nature 588, 61 (2020), the difference is about +3.4(1.6)e-13. Using alpha(Cs) from Parker et al., Science 360, 191 (2018), it is about -1.0(0.3)e-12. The range is the union of both at about 2 sigma. Honest note: the predicted interval [~1.8e-45, ~2.1e-16] lies inside this range, so the gate should FAIL. Above the experimental limit on Lambda, compositeness cannot be told apart from standard physics in g-2. Also, the Lean Result (pigeonhole: two fermions share a constituent) makes no numerical prediction of its own."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.25, 0.55]},
+    "Mdot": {"unit": "kilogram/second", "range": [1e5, 1e12]},
+    "L":    {"unit": "watt", "range": [4.4e21, 1.0e29]},
+    "eps":  {"unit": "meter**2/second**2", "range": [4.4e16, 1.0e17]}
+  },
+  "equations": [
+    {"name": "annihilation_luminosity (antistar surface: accreted matter annihilates with equal antimatter mass, fraction f to gamma rays)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "gamma_energy_per_accreted_mass", "lhs": "eps", "rhs": "L/Mdot"}
+  ],
+  "derivations": [
+    {"claim": ["eps", "2*f*c**2"], "eliminate": ["L"]},
+    {"claim": ["L", "eps*Mdot"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "2*f*c**2",
+    "unit": "meter**2/second**2",
+    "standard_range": [0, 3.81e16],
+    "source": "If the hypothesis is false, every source is made of ordinary matter, and no gravitational or nuclear process releases more energy, in any form, than the radiative efficiency of accretion onto a maximally spinning Kerr black hole: 1 - 1/sqrt(3) ≈ 0.423 of the rest-mass energy, so 0.423 c^2 ≈ 3.80e16 J/kg. Hydrogen fusion releases only about 0.007 c^2 ≈ 6.4e14 J/kg. Sources: Bardeen, Press & Teukolsky 1972, ApJ 178, 347; Novikov & Thorne 1973, in Black Holes (Les Houches), pp. 343-450; Thorne 1974, ApJ 191, 507, which gives a slightly lower spin-limited maximum of 0.32 c^2. The gamma-ray fraction f is the share of annihilation energy that comes out as photons. For p-pbar annihilation at rest, about 1/3 of the 1.876 GeV goes to gamma rays from pi0 decay, about half to neutrinos and the rest to e±. The range [0.25, 0.55] allows for annihilation-in-flight and e+e-/He spectra (Backenstoss et al. 1983, Nucl. Phys. B 228, 424; Amsler 1998, Rev. Mod. Phys. 70, 1293). The two ranges are disjoint because even the smallest f gives 2*0.25*c^2 ≈ 4.49e16 J/kg, above 3.80e16 J/kg. Observational context: Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073)."
+  }
+}

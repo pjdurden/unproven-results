@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "n_tau": {"unit": "dimensionless", "range": [138, 140]},
+    "n_T":   {"unit": "dimensionless", "range": [11, 11]},
+    "lgG":   {"unit": "dimensionless", "range": [-560, -552]},
+    "lgN":   {"unit": "dimensionless", "range": [-516, -508]}
+  },
+  "equations": [
+    {
+      "name": "lifetime definition, Gamma*c^3*tau^4 = 1, in log10 form with lgG = log10(Gamma*c^3*yr^4) and n_tau = log10(tau/yr), yr = 3.15576e7 s, c = 299792458 m/s exact",
+      "lhs": "lgG + 4*n_tau",
+      "rhs": "0"
+    },
+    {
+      "name": "expected bubble count in four-volume c^3*T^4 with T = 10^n_T yr, N = Gamma*c^3*T^4, in log10 form lgN = log10(N)",
+      "lhs": "lgN",
+      "rhs": "lgG + 4*n_T"
+    }
+  ],
+  "derivations": [
+    {"claim": ["lgN", "4*(n_T - n_tau)"], "eliminate": ["lgG"]}
+  ],
+  "prediction": {
+    "expr": "4*(n_T - n_tau)",
+    "unit": "dimensionless",
+    "standard_range": [-1e300, 3.44],
+    "source": "Quantity is log10 of the expected number of vacuum-decay bubbles in a four-volume of (1e11 yr)^4. Standard physics with the hypothesis false allows either an absolutely stable vacuum (Gamma = 0, so log10 N goes to -infinity; written here as the finite stand-in -1e300; e.g. the SM stability boundary with modest new physics, Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536) or any metastable lifetime that fits observation. The only empirical constraint is that no bubble has reached us, i.e. N <~ 1 over our past light cone of age 13.787 +/- 0.020 Gyr (Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209). Scaled to a 1e11 yr window that gives N <~ (1e11/1.3787e10)^4 ~ 2.8e3, so log10 N <~ 3.44. The hypothesis' prediction [-516, -508] lies inside this range, so the two are NOT disjoint and the gate is expected to fail: a 10^-508 expected count cannot be told apart from a stable vacuum by any observation. Log10 variables are used because tau ~ 1e146 s gives tau^4 ~ 1e584 and Gamma ~ 1e-610 m^-3 s^-1, which overflow and underflow IEEE doubles."
+  }
+}

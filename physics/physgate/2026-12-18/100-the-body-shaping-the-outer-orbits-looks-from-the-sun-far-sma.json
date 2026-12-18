@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":         {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":         {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":       {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "r_N":       {"unit": "meter", "range": [4.4598e12, 4.5372e12]},
+    "m_max":     {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "R_max":     {"unit": "meter", "range": [0.1772, 0.1776]},
+    "theta_max": {"unit": "dimensionless", "range": [3.90e-14, 3.99e-14]}
+  },
+  "equations": [
+    {"name": "mass_cap_few_earth_masses (hypothesis: m <= 20 M_E)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "black_hole_radius_cap (hypothesis: R <= 2 G m / c^2, at the mass cap)", "lhs": "R_max", "rhs": "2*G*m_max/c**2"},
+    {"name": "angular_radius_cap (capture: body stays beyond Neptune, d > r_N)", "lhs": "theta_max", "rhs": "R_max/r_N"}
+  ],
+  "derivations": [
+    {"claim": ["R_max", "40*G*M_E/c**2"], "eliminate": ["m_max"]},
+    {"claim": ["theta_max", "40*G*M_E/(c**2*r_N)"], "eliminate": ["R_max", "m_max"]}
+  ],
+  "prediction": {
+    "expr": "40*G*M_E/(c**2*r_N)",
+    "unit": "dimensionless",
+    "standard_range": [5.0e-8, 1.0e-6],
+    "source": "Upper bound on the angular radius R/d, in radians, of the body shaping the outer orbits, as seen from the Sun. Standard physics (Planet Nine is an ordinary planet, not a black hole): Batygin, Adams, Brown & Becker 2019, 'The Planet Nine Hypothesis', Physics Reports 805, 1-53 (arXiv:1902.10103). It gives m ~ 5-10 M_E, a ~ 400-800 AU, e ~ 0.2-0.5, so heliocentric distance d is roughly 200-1200 AU (3.0e13-1.8e14 m), and a super-Earth or mini-Neptune radius of about 1.5-4 R_E (9.6e6-2.55e7 m; cf. Linder & Mordasini 2016, A&A 589, A134, arXiv:1602.00004). R/d therefore lies between 9.6e6/1.8e14 ≈ 5.3e-8 and 2.55e7/3.0e13 ≈ 8.5e-7 rad, i.e. [5e-8, 1e-6]. Constants: CODATA 2018 G = 6.67430(15)e-11; c exact; IAU/JPL GM_E = 3.986004418e14 m^3 s^-2 → M_E = 5.9722e24 kg; Neptune heliocentric distance 29.81-30.33 AU (JPL planetary fact sheet)."
+  }
+}

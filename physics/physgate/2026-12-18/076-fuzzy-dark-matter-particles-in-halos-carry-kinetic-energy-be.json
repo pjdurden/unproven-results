@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "h":   {"unit": "joule*second", "range": [6.62607015e-34, 6.62607015e-34]},
+    "m":   {"unit": "kilogram", "range": [1.782661921e-58, 1.782661921e-56]},
+    "lam": {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":   {"unit": "meter/second", "range": [1.2e2, 1.21e6]},
+    "K":   {"unit": "joule", "range": [1.29e-52, 1.30e-46]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength of a halo particle (non-relativistic), lam = 2*pi*hbar/(m v)", "lhs": "lam", "rhs": "h/(m*v)"},
+    {"name": "non-relativistic kinetic energy per particle", "lhs": "K", "rhs": "m*v**2/2"}
+  ],
+  "derivations": [
+    {"claim": ["v", "h/(m*lam)"], "eliminate": ["K"]},
+    {"claim": ["K", "h**2/(2*m*lam**2)"], "eliminate": ["K", "v"]}
+  ],
+  "prediction": {
+    "expr": "h**2/(2*m*lam**2)",
+    "unit": "joule",
+    "standard_range": [8.0e-50, 3.9e3],
+    "source": "Hypothesis false = dark-matter particle mass m > 1e-20 eV/c^2 (above the window), up to particle masses of order the Planck mass (1.22e28 eV/c^2, CODATA 2018). Halo speeds run from about 3 km/s (velocity dispersions of ultra-faint dwarf galaxies, Simon 2019, ARA&A 57, 375, arXiv:1901.05465) to about 530 km/s (Milky Way escape speed, Deason et al. 2019, MNRAS 485, 3514, arXiv:1901.02016; 600 km/s used as a ceiling). So 1/2 m v^2 runs from 0.5*(1e-20 eV)*(3e3/c)^2 = 5.0e-31 eV = 8.0e-50 J up to 0.5*(1.22e28 eV)*(2e-3)^2 = 2.4e22 eV = 3.9e3 J. The predicted interval [1.29e-52, 1.29e-46] J (8.1e-34 to 8.1e-28 eV) OVERLAPS this range: a slightly heavier ultralight boson (or a sub-dominant fuzzy component with fraction < 1) in a cold dwarf halo gives the same tiny kinetic energy. So the gate should fail. The Result restates the input mass and wavelength window. It is not a prediction that tells this hypothesis apart from standard physics."
+  }
+}

@@ -1,0 +1,4 @@
+FAIL algebra: derivation 1 does not follow: alpha = f*rhoM*sqrt(V)
+FAIL algebra: derivation 2 does not follow: Mmax = sqrt(kappa)*c**5*t0**2/(hbar*G)/10
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED
