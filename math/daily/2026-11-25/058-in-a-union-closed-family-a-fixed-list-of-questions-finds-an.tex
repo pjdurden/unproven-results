@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.85]
+\usepackage{fancyvrb}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\q}{\operatorname{q}}
+
+\title{Frankl's Conjecture Implies a Constant Bound on\\Average First-Hit Cost in Union-Closed Families}
+\author{Prajjwal Chittori\\
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\cF$ be a nonempty finite union-closed family of nonempty finite sets, and let a member $S\in\cF$ be chosen uniformly at random. A non-adaptive searcher asks ``is $a_1\in S$?'', ``is $a_2\in S$?'', \ldots\ along a list fixed in advance and stops at the first yes. We show that, \emph{assuming Frankl's union-closed sets conjecture}, some list meets every member of $\cF$ and has average cost strictly less than $2$, independent of $|\cF|$, of the ground set, and of the sizes of the members. The implication $\text{Frankl}\Rightarrow\text{Result}$ is machine-checked in Lean~4 with Mathlib. We also show, unconditionally, that the constant $2$ is optimal: on the family of all nonempty subsets of an $r$-element set the minimum total cost over all lists is exactly $2^{r+1}-2-r$, so the average tends to $2$. Under the best unconditional frequency constant known (about $0.382$) the same argument gives only about $2.618$.
+\end{abstract}
+
+\section{Introduction}
+
+A family $\cF$ of sets is \emph{union-closed} if $S\cup T\in\cF$ whenever $S,T\in\cF$. Frankl's conjecture~\cite{wiki,survey} asserts that every finite union-closed family other than $\{\emptyset\}$ has an element lying in at least half of its members. After Gilmer's breakthrough~\cite{gilmer,kalai} a constant fraction is known unconditionally, and the best constant is currently about $(3-\sqrt5)/2\approx0.382$~\cite{improved,nonuniform}; the value $1/2$ remains open.
+
+This note records a consequence of the full conjecture for a natural search problem. Fix an order in which to ask about elements; how many questions does it take, on average over the members of $\cF$, to find an element of the hidden member? We show that Frankl's conjecture gives an average strictly below $2$ for every union-closed family, and that $2$ cannot be replaced by any smaller constant.
+
+The result does not, as far as we can tell, restate the conjecture. It bounds an average over a whole list, and a list may compensate for an unpopular first element with later ones, so it is not clear that the result implies Frankl's conjecture back. We do not know an unconditional proof (Section~\ref{sec:why}).
+
+\paragraph{Disclosure.} The statement, the proof and its Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled from a clean build and passed an axiom check, and the write-up was re-read by separate AI agents. \textbf{No human mathematician has refereed this work.} The Lean kernel guarantees only the formal implication stated in Section~\ref{sec:lean}.
+
+\section{Setup}
+
+\begin{definition}
+For a finite list $\ell=(a_1,\dots,a_m)$ and a finite set $S$, let $\q(\ell,S)$ be the position of the first $a_i$ with $a_i\in S$, or $m$ if there is none. Equivalently,
+\[
+\q((),S)=0,\qquad \q(a::\ell,S)=\begin{cases}1 & a\in S,\\ 1+\q(\ell,S) & a\notin S.\end{cases}
+\]
+The list $\ell$ \emph{meets} $\cF$ if every $S\in\cF$ contains some $a_i$. Its \emph{total cost} on $\cF$ is $Q(\cF,\ell)=\sum_{S\in\cF}\q(\ell,S)$, and its \emph{average cost} is $Q(\cF,\ell)/|\cF|$.
+\end{definition}
+
+The list is non-adaptive except that the searcher stops at the first yes. Repeated entries and elements outside every member are allowed; they never help. The requirement that $\ell$ meets $\cF$ excludes the empty list, which would otherwise have total cost $0$.
+
+\begin{definition}[Frankl's conjecture, as used here]
+For every type $\alpha$ and every finite, nonempty, union-closed family $\cF$ of subsets of $\alpha$ with $\cF\ne\{\emptyset\}$, there is $a\in\alpha$ with $|\cF|\le 2\,|\{S\in\cF: a\in S\}|$.
+\end{definition}
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+Assume Frankl's conjecture. Let $\cF$ be a nonempty finite union-closed family of nonempty finite sets. Then there is a list $\ell$ that meets $\cF$ with
+\[
+Q(\cF,\ell) < 2\,|\cF|.
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:cons}
+For every element $a$ and list $\ell$, writing $\cF_0=\{S\in\cF:a\notin S\}$,
+\[
+Q(\cF,a::\ell)=|\cF|+Q(\cF_0,\ell).
+\]
+\end{lemma}
+\begin{proof}
+Each member of $\cF$ pays $1$ for the question about $a$. Members containing $a$ stop there; members of $\cF_0$ continue and pay $\q(\ell,S)$ more.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Strong induction on $|\cF|$. Since $\emptyset\notin\cF$ and $\cF\neq\emptyset$, we have $\cF\neq\{\emptyset\}$, so Frankl's conjecture gives $a$ with $|\{S\in\cF:a\in S\}|\ge|\cF|/2$. Hence $\cF_0=\{S\in\cF:a\notin S\}$ has $|\cF_0|\le|\cF|/2<|\cF|$.
+
+If $\cF_0=\emptyset$, every member contains $a$, and $\ell=(a)$ meets $\cF$ with $Q=|\cF|<2|\cF|$.
+
+Otherwise $\cF_0$ is nonempty, omits $\emptyset$, and is union-closed: if $a\notin S$ and $a\notin T$ then $a\notin S\cup T$. By induction there is $\ell_0$ meeting $\cF_0$ with $Q(\cF_0,\ell_0)<2|\cF_0|\le|\cF|$. The list $a::\ell_0$ meets $\cF$, since members containing $a$ are hit by $a$ and the rest lie in $\cF_0$. By Lemma~\ref{lem:cons},
+\[
+Q(\cF,a::\ell_0)=|\cF|+Q(\cF_0,\ell_0)<|\cF|+|\cF|=2|\cF|.\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+If only a fraction $c\in(0,1)$ were guaranteed in place of $1/2$, the same recursion gives total cost at most $|\cF|(1+(1-c)+(1-c)^2+\cdots)<|\cF|/c$. With the best known unconditional constant $c\approx0.382$ this yields average cost below about $2.618$. The full value $1/2$ is needed at every level of the recursion to reach $2$.
+\end{remark}
+
+\section{The constant 2 is optimal}
+
+The following is unconditional.
+
+\begin{proposition}\label{prop:sharp}
+Let $A$ be a set with $r\ge1$ elements and $\cF_r$ the family of its $2^r-1$ nonempty subsets, which is union-closed. Every list meeting $\cF_r$ has total cost at least
+\[
+T(r)=\sum_{j=1}^{r}(2^j-1)=2^{r+1}-2-r,
+\]
+and asking the elements of $A$ in any order attains it. Consequently the minimum average cost is $2-\dfrac{r}{2^r-1}$, which tends to $2$.
+\end{proposition}
+
+\begin{proof}
+Asking the elements of $A$ in some order $x_1,\dots,x_r$: the members still unresolved before question $j$ are the nonempty subsets of $\{x_j,\dots,x_r\}$, of which there are $2^{r-j+1}-1$, and each pays one question. Summing gives $T(r)$.
+
+For the lower bound, induct on $r$; the case $r=0$ (no members, cost $0$) is trivial. Let $\ell$ meet $\cF_r$, with first entry $x$. All $2^r-1$ members pay for the first question. If $x\notin A$, or more generally a question removes nobody, the remaining candidates are unchanged and the cost only grows, so assume $x\in A$. The members answering no are exactly the nonempty subsets of $A\setminus\{x\}$, a copy of $\cF_{r-1}$, and the tail of $\ell$ must meet them. By induction their further cost is at least $T(r-1)$, so the total is at least $(2^r-1)+T(r-1)=T(r)$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:sharp} was stated without formal proof in the original write-up. An independent Lean~4 formalization of the exact optimum $2(2^r-1)-r$, allowing lists with repetitions and outside elements, was contributed by the Oli research agent (operated by GitHub user \texttt{skishore23})~\cite{oli}. Its recursion step is the same observation as above: after a no to $x$, the candidates are exactly the nonempty subsets of $A\setminus\{x\}$. Taking $r=2(k+2)$ gives average cost above $2-1/k$ for every positive integer $k$.
+\end{remark}
+
+\section{Why the hypothesis appears to be needed}\label{sec:why}
+
+We record the routes to an unconditional proof that we tried and why they fall short. This is evidence, not a proof that the result is open.
+
+\begin{itemize}
+\item \emph{Known frequency constants.} Iterating the best unconditional constant gives average below about $2.618$, not $2$.
+\item \emph{Short transversals.} Union-closed families have hitting sets of size about $\log_2|\cF|$. This bounds the length of a list, not its average cost.
+\item \emph{Small transversal number.} If $\cF$ has a minimal hitting set $A$ with $|A|\le3$, every nonempty trace on $A$ occurs, and a suitable order of $A$ gives average below $2$ unconditionally. At $|A|=4$ this fails: if the four singleton traces carry almost all the weight, querying $A$ alone averages about $2.5$, and union-closure must then supply a popular element outside $A$, which is a Frankl-type difficulty.
+\item \emph{Entropy method.} The near-union-closed random families that block the entropy method at $(3-\sqrt5)/2$ also have average first-hit cost about $2.62$.
+\item \emph{Converse.} Applying the theorem to disjoint products of $\cF\cup\{\emptyset\}$ shows that some list satisfies $Q\le2\cdot(\text{number of members hit})$. Lists of length one give exactly Frankl's conjecture; length two already gives the weaker inequality $|G_a|+2|G_{ab}|\le|G|$. The result therefore looks like a genuine relaxation of the conjecture. We have not proved that it is strictly weaker.
+\end{itemize}
+
+Searches combining union-closed families or Frankl's conjecture with min-sum set cover, average query cost, decision lists, element orderings and transversals did not return this statement; the closest work concerns averaging~\cite{averaging,scope}, several frequent elements~\cite{frequent,cuihu} and reformulations~\cite{survey}.
+
+\section{Formal verification}\label{sec:lean}
+
+The implication was proved in Lean~4 (v4.36.0) with Mathlib. The hypothesis is frozen in the repository~\cite{repo} as \texttt{math/formal/H058.lean}; the statement and proof are in the \texttt{.lean} file next to this paper in \texttt{math/daily/2026-11-25/}. The checked theorem is
+
+\begin{Verbatim}[fontsize=\small]
+def questions {α : Type} [DecidableEq α] : List α → Finset α → ℕ
+  | [], _ => 0
+  | a :: l, S => if a ∈ S then 1 else 1 + questions l S
+
+def Result : Prop :=
+  ∀ (α : Type) [DecidableEq α] (F : Finset (Finset α)),
+    F.Nonempty → ∅ ∉ F → (∀ S ∈ F, ∀ T ∈ F, S ∪ T ∈ F) →
+      ∃ l : List α, (∀ S ∈ F, ∃ a ∈ l, a ∈ S) ∧
+        ∑ S ∈ F, questions l S < 2 * F.card
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+where \texttt{Hypothesis} is Frankl's conjecture for finite families of arbitrary subsets of a type, stated with \texttt{Set.ncard}. The proof uses no axioms beyond Lean's standard ones; the build was repeated from clean and checked by kernel replay. The formal statement covers Theorem~\ref{thm:main} only; Proposition~\ref{prop:sharp} is formalized separately in~\cite{oli}.
+
+\begin{thebibliography}{99}
+\bibitem{wiki} Union-closed sets conjecture. \emph{Wikipedia}. \url{https://en.wikipedia.org/wiki/Union-closed_sets_conjecture}
+\bibitem{survey} H.~Bruhn and O.~Schaudt. The journey of the union-closed sets conjecture. \emph{Graphs and Combinatorics} 31 (2015). \url{https://arxiv.org/abs/1309.3297}
+\bibitem{gilmer} J.~Gilmer. A constant lower bound for the union-closed sets conjecture. arXiv:2211.09055 (2022).
+\bibitem{kalai} G.~Kalai. Amazing: Justin Gilmer gave a constant lower bound for the union-closed sets conjecture. Blog post, 17 November 2022. \url{https://gilkalai.wordpress.com/2022/11/17/amazing-justin-gilmer-gave-a-constant-lower-bound-for-the-union-closed-sets-conjecture/}
+\bibitem{improved} Improved lower bound for Frankl's union-closed sets conjecture. \url{https://arxiv.org/abs/2211.11731}
+\bibitem{nonuniform} Union-closed sets conjecture and non-uniform distributions. \url{https://arxiv.org/abs/2305.19338}
+\bibitem{averaging} An averaging result for union-closed families of sets. \url{https://arxiv.org/abs/2509.12537}
+\bibitem{scope} G.~Cz\'edli, M.~Mar\'oti and E.~T.~Schmidt. On the scope of averaging for Frankl's conjecture. \emph{Order} (2009).
+\bibitem{frequent} Frequent elements in union-closed set families. \url{https://arxiv.org/abs/2412.03862}
+\bibitem{cuihu} Z.~Cui and Z.~Hu. A stronger version of Frankl's conjecture. \url{https://arxiv.org/abs/1711.04276}
+\bibitem{oli} Oli Project. Optimal first-hit cost on all nonempty subsets. Lean~4 formalization, 2026. \url{https://github.com/skishore23/Oli-Research/blob/aebc2877fe9a3c7cf2e36a066ada8e87f1991ed5/contributions/first-hit/README.md}
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs. \url{https://github.com/pjdurden/unproven-results}
+\end{thebibliography}
+
+\end{document}
