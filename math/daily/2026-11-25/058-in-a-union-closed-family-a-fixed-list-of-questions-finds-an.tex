@@ -1,3 +1,6 @@
+%% ZENODO-TITLE: Frankl's Conjecture Implies a Constant Bound on Average First-Hit Cost in Union-Closed Families
+%% ZENODO-KEYWORDS: union-closed sets conjecture; Frankl's conjecture; min-sum set cover; formal verification; Lean
+%% ZENODO-ABSTRACT: Let F be a nonempty finite union-closed family of nonempty finite sets, and let a member S of F be chosen uniformly at random. A searcher asks whether a1 is in S, whether a2 is in S, and so on, along a list fixed in advance, and stops at the first yes. This is the unit-weight min-sum set cover problem restricted to union-closed instances; for general set systems the optimal average cost is unbounded. We show that, assuming Frankl's union-closed sets conjecture, every such family admits a list that meets all members with average cost strictly less than 2, independent of the size of the family, the ground set and the members. The implication is machine-checked in Lean 4 with Mathlib. Unconditionally, the same argument combined with the theorem of Alweiss, Huang and Sellke gives average cost below (3+√5)/2 ≈ 2.618. We also prove that the constant 2 is optimal: on the family of all nonempty subsets of an r-element set the minimum total cost over all lists is exactly 2^(r+1) − 2 − r.
 \documentclass[11pt]{article}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -24,12 +27,13 @@
 \newcommand{\cF}{\mathcal{F}}
 \newcommand{\q}{\operatorname{q}}
 \newcommand{\avg}{\operatorname{avg}}
+\newcommand{\paperdoi}{DOI-PENDING}
 
 \title{\textbf{Frankl's Conjecture Implies a Constant Bound on\\Average First-Hit Cost in Union-Closed Families}}
 \author{Prajjwal Chittori\\[2pt]
 \small Independent researcher\\
 \small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
-\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
 
 \begin{document}
 \maketitle
