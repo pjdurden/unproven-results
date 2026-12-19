@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "M":       {"unit": "kilogram", "range": [1e14, 1e20]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [3.5e-22, 1.1e-21]},
+    "rho_PBH": {"unit": "kilogram/meter**3", "range": [0, 1.1e-21]},
+    "n":       {"unit": "1/meter**3", "range": [0, 1.1e-35]}
+  },
+  "equations": [
+    {"name": "hypothesis: all local dark matter is PBHs in the 1e17-1e23 g window", "lhs": "rho_PBH", "rhs": "rho_DM"},
+    {"name": "number density of black holes with characteristic mass M", "lhs": "n", "rhs": "rho_PBH/M"}
+  ],
+  "derivations": [
+    {"claim": ["n", "rho_DM/M"], "eliminate": ["rho_PBH"]}
+  ],
+  "prediction": {
+    "expr": "rho_DM/M",
+    "unit": "1/meter**3",
+    "standard_range": [0, 1.1e-35],
+    "source": "Local DM density 0.2-0.6 GeV/cm^3 (3.5e-22 to 1.1e-21 kg/m^3): Read, J. Phys. G 41, 063101 (2014), arXiv:1404.1938; de Salas & Widmark, Rep. Prog. Phys. 84, 104901 (2021), arXiv:2012.11477. If the hypothesis is false, the PBH fraction f_PBH in the 1e14-1e20 kg window can be anywhere in [0,1): Carr & Kuhnel, Ann. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838, Fig. 'asteroid-mass window' with no constraint. So standard physics allows n_PBH = f*rho_DM/M anywhere in [0, rho_DM,max/M_min] = [0, 1.1e-35] m^-3. This overlaps the predicted [3.5e-42, 1.1e-35] m^-3, so the result does not distinguish the hypothesis from standard physics, and the gate is expected to FAIL. The only part that differs is the lower bound n>0, which is a lower limit and not a disjoint number."
+  }
+}

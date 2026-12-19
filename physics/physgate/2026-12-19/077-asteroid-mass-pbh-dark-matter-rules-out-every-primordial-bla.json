@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "M":       {"unit": "kilogram", "range": [1e14, 1e20]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.1e-21]},
+    "rho_win": {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.1e-21]},
+    "rho_out": {"unit": "kilogram/meter**3", "range": [0, 1.1e-21]},
+    "rho_tot": {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.1e-21]},
+    "n":       {"unit": "1/meter**3", "range": [5.3e-42, 1.1e-35]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "hbar":    {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "t_evap":  {"unit": "second", "range": [8.4e25, 8.5e43]}
+  },
+  "equations": [
+    {"name": "hypothesis: all local dark matter is PBHs in the 1e17-1e23 g window", "lhs": "rho_win", "rhs": "rho_DM"},
+    {"name": "PBH density splits into window plus complement (window is measurable)", "lhs": "rho_tot", "rhs": "rho_win + rho_out"},
+    {"name": "PBHs cannot outweigh dark matter (pbh_le_DM), and rho_tot >= rho_win = rho_DM, so saturation", "lhs": "rho_tot", "rhs": "rho_DM"},
+    {"name": "number density of window PBHs at a single mass M", "lhs": "n", "rhs": "rho_win / M"},
+    {"name": "Hawking evaporation lifetime (survival of window PBHs, t_evap >> 4.35e17 s)", "lhs": "t_evap", "rhs": "5120 * pi * G**2 * M**3 / (hbar * c**4)"}
+  ],
+  "derivations": [
+    {"claim": ["rho_out", "0"], "eliminate": ["rho_win", "rho_tot", "rho_out"]},
+    {"claim": ["n", "rho_DM / M"], "eliminate": ["rho_win", "n"]}
+  ],
+  "prediction": {
+    "expr": "rho_DM / M",
+    "unit": "1/meter**3",
+    "standard_range": [0, 1.1e-35],
+    "source": "With the hypothesis false, standard physics still lets the asteroid-mass window hold anywhere from 0 to 100% of the dark matter. Carr & Kuhnel, Ann. Rev. Nucl. Part. Sci. 70 (2020) 355, arXiv:2006.02838, and Carr, Kohri, Sendouda & Yokoyama, Rep. Prog. Phys. 84 (2021) 116902, arXiv:2002.12778, both find no constraint on f_PBH in roughly 1e17-1e23 g. So n_window can be anything in [0, rho_DM,local,max / M_min] = [0, 1.1e-21 / 1e14] m^-3. Local DM density 0.3-0.6 GeV/cm^3 (5.3e-22 to 1.1e-21 kg/m^3) is from de Salas & Widmark, Rep. Prog. Phys. 84 (2021) 104901, arXiv:2012.11477. Honest outcome: the predicted interval [5.3e-42, 1.1e-35] m^-3 sits inside standard_range, so this gate should FAIL. The hypothesis is not yet ruled out by current data, and the Result (zero PBH density outside the window) fits standard physics too, because the hypothesis-false case includes having no PBHs at all."
+  }
+}

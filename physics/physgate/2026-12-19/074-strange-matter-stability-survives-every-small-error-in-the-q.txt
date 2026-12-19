@@ -1,0 +1,3 @@
+FAIL units: robust Bodmer-Witten margin delta = (E_Fe - E(p))/3, p = neutral strange ground state: Dimension(energy, E) vs Dimension(1)
+FAIL numbers: could not evaluate the prediction by interval arithmetic: can only create mpf from zero-width interval
+PHYS GATE FAILED

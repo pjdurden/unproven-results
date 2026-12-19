@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":   {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":   {"unit": "coulomb**2*second**2/(kilogram*meter**3)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2972e-3, 7.2975e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.6e-5, 1.6e-5]},
+    "ep2":    {"unit": "coulomb**2", "range": [2.5668e-38, 2.5670e-38]},
+    "em2":    {"unit": "coulomb**2", "range": [2.5668e-38, 2.5670e-38]},
+    "S":      {"unit": "coulomb**2", "range": [5.1336e-38, 5.1340e-38]}
+  },
+  "equations": [
+    {"name": "charge squared along dipole axis n = d: e(d)^2 = 4 pi eps0 hbar c alpha0 (1 + A)", "lhs": "ep2", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 + A)"},
+    {"name": "charge squared along anti-axis n = -d: e(-d)^2 = 4 pi eps0 hbar c alpha0 (1 - A)", "lhs": "em2", "rhs": "4*pi*eps0*hbar*c*alpha0*(1 - A)"},
+    {"name": "sum of squared charges in opposite directions", "lhs": "S", "rhs": "ep2 + em2"}
+  ],
+  "derivations": [
+    {"claim": ["S", "8*pi*eps0*hbar*c*alpha0"], "eliminate": ["S", "ep2", "em2"]},
+    {"claim": ["(ep2 - em2)/(4*pi*eps0*hbar*c*alpha0)", "2*A"], "eliminate": ["ep2", "em2"]},
+    {"claim": ["(ep2 - em2)/(ep2 + em2)", "A"], "eliminate": ["ep2", "em2"]}
+  ],
+  "prediction": {
+    "expr": "2*A",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (Standard Model + GR's Einstein equivalence principle, local position invariance) treats alpha as one universal constant: CODATA 2022, alpha = 7.2973525643(11)e-3 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025); NIST CODATA). That makes the fractional pole-to-antipole difference [alpha(d) - alpha(-d)]/alpha0 = [e(d)^2 - e(-d)^2]/(4 pi eps0 hbar c alpha0) exactly zero. The predicted range 2A in [1.2e-5, 3.2e-5] comes from the Webb et al. dipole amplitude A ~ 1e-5, taken at about +/-2 sigma (arXiv:1008.3907; King et al., MNRAS 422, 3370 (2012)). Caveat: observationally, ESPRESSO measurements (Murphy et al., A&A 658, A123 (2022)) find |Delta alpha/alpha| below ~1e-6 along some sightlines, which is in tension with the dipole. The disjointness here reflects the theoretical prediction, not a confirmed measurement."
+  }
+}

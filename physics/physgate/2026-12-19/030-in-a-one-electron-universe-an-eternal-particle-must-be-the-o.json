@@ -1,0 +1,19 @@
+{
+  "symbols": {
+    "N": {"unit": "dimensionless", "range": [1, 1]},
+    "tau_e": {"unit": "second", "range": [2.08e36, 1e300]}
+  },
+  "equations": [
+    {"name": "hypothesis_plus_eternal_particle_forces_single_particle", "lhs": "N", "rhs": "1"},
+    {"name": "electron_lifetime_lower_bound_borexino_6.6e28_yr", "lhs": "tau_e", "rhs": "tau_e"}
+  ],
+  "derivations": [
+    {"claim": ["N", "1"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "N",
+    "unit": "dimensionless",
+    "standard_range": [1, 1e90],
+    "source": "Standard physics (QED with a stable electron) allows any number of particles N >= 1 next to an eternal electron, including N = 1. Electron stability: Borexino Collaboration, Phys. Rev. Lett. 115, 231802 (2015), tau(e -> nu gamma) > 6.6e28 yr. Upper end covers the roughly 1e80 particles in the observable universe (Eddington-number estimate). Honest result: the hypothesis predicts N = 1, which lies inside standard_range, so this gate should FAIL. The Lean Result is a conditional about an unobservable premise (birth = bottom, death = top). It gives no number that differs from standard physics, which fits the hypothesis's status of 'currently untestable'."
+  }
+}

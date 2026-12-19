@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "H0":    {"unit": "1/second", "range": [2.1648e-18, 2.2005e-18]},
+    "OmL":   {"unit": "dimensionless", "range": [0.677, 0.692]},
+    "t0":    {"unit": "second", "range": [4.346e17, 4.362e17]},
+    "tB":    {"unit": "second", "range": [150, 300]},
+    "k0":    {"unit": "dimensionless", "range": [0.1, 10]},
+    "kB":    {"unit": "dimensionless", "range": [0.1, 10]},
+    "q":     {"unit": "dimensionless", "range": [0.1, 10]},
+    "alpha": {"unit": "dimensionless", "range": [0.5, 6.5]},
+    "Lam0":  {"unit": "1/meter**2", "range": [1.05e-52, 1.13e-52]},
+    "LamB":  {"unit": "1/meter**2", "range": [1e-24, 2e-19]},
+    "V0":    {"unit": "meter**4", "range": [2.8e103, 3.0e105]},
+    "VB":    {"unit": "meter**4", "range": [4e41, 7e44]},
+    "rhoB":  {"unit": "kilogram/(meter*second**2)", "range": [1e18, 1e24]}
+  },
+  "equations": [
+    {"name": "observed_Lambda_today_from_Friedmann", "lhs": "Lam0", "rhs": "3*OmL*H0**2/c**2"},
+    {"name": "everpresent_Lambda_today_fixed_coupling", "lhs": "Lam0", "rhs": "alpha/sqrt(V0)"},
+    {"name": "everpresent_Lambda_at_BBN_same_coupling_q_is_realization_and_comparability_factor", "lhs": "LamB", "rhs": "q*alpha/sqrt(VB)"},
+    {"name": "causal_past_4volume_today_FRW_scaling_V_t4", "lhs": "V0", "rhs": "k0*(c*t0)**4"},
+    {"name": "causal_past_4volume_at_BBN_FRW_scaling_V_t4", "lhs": "VB", "rhs": "kB*(c*tB)**4"},
+    {"name": "dark_energy_density_from_Lambda", "lhs": "rhoB", "rhs": "LamB*c**4/(8*pi*G)"}
+  ],
+  "derivations": [
+    {
+      "claim": ["alpha", "3*OmL*H0**2*sqrt(k0)*t0**2"],
+      "eliminate": ["Lam0", "V0"]
+    },
+    {
+      "claim": ["rhoB", "3*OmL*H0**2*c**2*q*sqrt(k0/kB)*(t0/tB)**2/(8*pi*G)"],
+      "eliminate": ["Lam0", "LamB", "alpha", "V0", "VB"]
+    }
+  ],
+  "prediction": {
+    "expr": "3*OmL*H0**2*c**2*q*sqrt(k0/kB)*(t0/tB)**2/(8*pi*G)",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [4.8e-10, 5.7e-10],
+    "source": "Planck Collaboration 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209, Table 2 (TT,TE,EE+lowE+lensing): H0 = 67.36 +/- 0.54 km/s/Mpc, Omega_Lambda = 0.6847 +/- 0.0073, age 13.797 +/- 0.023 Gyr. In LCDM (hypothesis false) Lambda is constant, so the dark-energy density at the BBN epoch (t ~ 150-300 s) equals today's rho_Lambda = 3 Omega_Lambda H0^2 c^2/(8 pi G), about 5.1e-10 to 5.4e-10 J/m^3; the range is widened to cover the parameter uncertainties. The everpresent-Lambda prediction (Ahmed, Dodelson, Greene, Sorkin 2004, PRD 69, 103523, arXiv:astro-ph/0209274) is the r.m.s. amplitude |Lambda| ~ V^(-1/2), so the predicted rho_Lambda(BBN) is comparable to the radiation density (~1e21 J/m^3) and can be either sign. Caveat: BBN already limits any dark-energy-like component to Omega(BBN) below about 0.05 (Bean, Hansen, Melchiorri, PRD 64, 103508 (2001), arXiv:astro-ph/0104162), which puts pressure on the low-q end of this prediction."
+  }
+}

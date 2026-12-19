@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m_max": {"unit": "kilogram", "range": [1.1943e26, 1.1946e26]},
+    "r_s":   {"unit": "meter", "range": [0.1772, 0.1776]},
+    "r_max": {"unit": "meter", "range": [0.1772, 0.1776]},
+    "rho_s": {"unit": "kilogram/meter**3", "range": [5.0e27, 5.2e27]}
+  },
+  "equations": [
+    {"name": "few Earth masses: upper mass limit of the proposal (m <= 20 M_E)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "Schwarzschild radius at the upper mass limit (black hole: r <= 2 G m / c^2)", "lhs": "r_s", "rhs": "2*G*m_max/c**2"},
+    {"name": "mean density of a uniform ball filling the Schwarzschild radius", "lhs": "rho_s", "rhs": "m_max/(4*pi*r_s**3/3)"},
+    {"name": "radius bound stated in the Result", "lhs": "r_max", "rhs": "40*G*M_E/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["r_max", "r_s"], "eliminate": ["m_max"]},
+    {"claim": ["rho_s", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["r_s", "m_max"]}
+  ],
+  "prediction": {
+    "expr": "3*c**6/(12800*pi*G**3*M_E**2)",
+    "unit": "kilogram/meter**3",
+    "standard_range": [10.0, 1.0e18],
+    "source": "If the hypothesis is false, the body shaping the orbits is an ordinary planet of a few Earth masses. Its mean density goes from very puffy H/He-envelope planets (about 0.03 g/cm^3 = 30 kg/m^3; Masuda 2014, ApJ 783, 53, Kepler-51) up to compressed pure-iron planets (no more than a few times 10^4 kg/m^3; Seager, Kuchner, Hier-Majumder & Militzer 2007, ApJ 669, 1279). The upper bound is set much higher, at the largest density any cold matter reaches in standard physics: neutron-star central densities of about 1e18 kg/m^3, several times nuclear saturation density of 2.3e17 kg/m^3 (Lattimer & Prakash 2004, Science 304, 536). A neutron star cannot have only a few Earth masses anyway."
+  }
+}

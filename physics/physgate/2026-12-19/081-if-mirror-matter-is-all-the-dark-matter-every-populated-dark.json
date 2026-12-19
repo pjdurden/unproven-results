@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "m_p":    {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_pm":   {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "m_DM":   {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]}
+  },
+  "equations": [
+    {"name": "twin mass equality (hypothesis: sigma preserves mass, mirror proton = twin of proton)", "lhs": "m_pm", "rhs": "m_p"},
+    {"name": "Result: populated dark species is a mass-twin; dominant mirror-baryon dark matter carrier is the mirror proton", "lhs": "m_DM", "rhs": "m_pm"}
+  ],
+  "derivations": [
+    {"claim": ["m_DM", "m_p"], "eliminate": ["m_pm"]}
+  ],
+  "prediction": {
+    "expr": "m_p",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 2e32],
+    "source": "Particle Data Group, R.L. Workman et al. (2024 update), Review 'Dark Matter' (L. Baudis, S. Profumo), Prog. Theor. Exp. Phys. 2022, 083C01: viable dark-matter candidate masses span from ~1e-22 eV (fuzzy/ultralight DM, 1.8e-58 kg) up to primordial black holes of order 1e2 solar masses (~2e32 kg). m_p = 1.67262192595e-27 kg from CODATA 2022. HONEST NOTE: the hypothesis predicts DM particle mass = m_p (mirror proton), but this value lies INSIDE the standard allowed range, so this gate is expected to FAIL (intervals overlap). The Lean Result (mass-twin + zero visible charge) does not by itself yield a number that standard physics excludes; a distinguishing prediction would need extra input (e.g. mirror-sector Delta N_eff vs Planck 2018 bound, or neutron-mirror-neutron oscillation time vs PSI 2026 limits)."
+  }
+}

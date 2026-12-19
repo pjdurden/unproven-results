@@ -1,0 +1,5 @@
+prediction interval: [5.3e-42, 1.1e-35] 1/meter**3
+FAIL algebra: derivation 1 does not follow: rho_out = 0
+FAIL algebra: derivation 2 does not follow: n = rho_DM / M
+FAIL prediction [5.3e-42, 1.1e-35] overlaps standard physics [0, 1.1e-35]: not testable against it
+PHYS GATE FAILED

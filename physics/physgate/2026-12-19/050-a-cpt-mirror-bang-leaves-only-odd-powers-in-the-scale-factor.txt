@@ -1,0 +1,3 @@
+prediction interval: [0.0, 0.0] 1/second**2
+FAIL units: Hypothesis (CPT mirror, Lean Result clause 1, k=1): a''(0) = 0 in conformal time, with a(today)=1: Dimension(time**(-2)) vs Dimension(1)
+PHYS GATE FAILED

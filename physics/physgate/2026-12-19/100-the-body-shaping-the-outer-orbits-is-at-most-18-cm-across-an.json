@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":       {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "M_E":     {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "m":       {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "m_max":   {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "R_s":     {"unit": "meter", "range": [4.0e-3, 0.18]},
+    "R_max":   {"unit": "meter", "range": [0.177, 0.178]},
+    "rho_min": {"unit": "kilogram/meter**3", "range": [5.0e27, 5.2e27]}
+  },
+  "equations": [
+    {"name": "schwarzschild_radius_of_body (IsBlackHole: R <= 2Gm/c^2, saturated)", "lhs": "R_s", "rhs": "2*G*m/c**2"},
+    {"name": "upper_end_of_few_earth_mass_window (FewEarthMasses)", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "largest_allowed_radius", "lhs": "R_max", "rhs": "2*G*m_max/c**2"},
+    {"name": "smallest_guaranteed_mean_density", "lhs": "rho_min", "rhs": "m_max/(4*pi*R_max**3/3)"}
+  ],
+  "derivations": [
+    {"claim": ["R_max", "40*G*M_E/c**2"], "eliminate": ["m_max"]},
+    {"claim": ["rho_min", "3*c**6/(12800*pi*G**3*M_E**2)"], "eliminate": ["m_max", "R_max"]}
+  ],
+  "prediction": {
+    "expr": "2*G*m/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 4.0e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of 0.5-20 Earth masses. Its radius then runs from about 0.6 R_E for a pure-iron 0.5 M_E body (Seager, Kuchner, Hier-Majumder & Militzer 2007, ApJ 669, 1279, mass-radius relations) up to about 4-6 R_E for an ice giant with an H/He envelope at the top of the mass range (Linder & Mordasini 2016, A&A 589, A134, 'Evolution and magnitudes of candidate Planet Nine', which gives about 3.7 R_E at 10 M_E; Batygin et al. 2019, Phys. Rep. 805, 1). With R_E = 6.371e6 m that is about 3e6 to 4e7 m."
+  }
+}

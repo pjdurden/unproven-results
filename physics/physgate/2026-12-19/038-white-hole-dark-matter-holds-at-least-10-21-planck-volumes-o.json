@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "mP":      {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-8]},
+    "lP":      {"unit": "meter", "range": [1.61621e-35, 1.61630e-35]},
+    "rhoDM":   {"unit": "kilogram/meter**3", "range": [2.19e-27, 2.32e-27]},
+    "x":       {"unit": "dimensionless", "range": [1e6, 7.95e18]},
+    "aV":      {"unit": "dimensionless", "range": [1, 10]},
+    "b":       {"unit": "dimensionless", "range": [1, 10]},
+    "f":       {"unit": "dimensionless", "range": [0.01, 1]},
+    "m0":      {"unit": "kilogram", "range": [2.17641e-2, 1.731e11]},
+    "remMass": {"unit": "kilogram", "range": [2.17641e-8, 2.17646e-7]},
+    "remVol":  {"unit": "meter**3", "range": [4.2e-81, 1.8e-28]},
+    "numDens": {"unit": "1/meter**3", "range": [1e-22, 1.1e-19]},
+    "rhoRem":  {"unit": "kilogram/meter**3", "range": [2.19e-29, 2.32e-27]},
+    "Vint":    {"unit": "dimensionless", "range": [4.0e-103, 2.0e-47]}
+  },
+  "equations": [
+    {"name": "initial mass in Planck units (macroscopic: x >= 1e6; evaporated by today: 5120*pi*tP*x**3 < 4.35e17 s gives x < 7.95e18)", "lhs": "m0", "rhs": "x*mP"},
+    {"name": "Rovelli-Vidotto interior volume, remVol >= (m0/mP)**4 lP**3, aV >= 1 is the slack", "lhs": "remVol", "rhs": "aV*x**4*lP**3"},
+    {"name": "Planck-scale remnant mass, mP <= remMass <= 10 mP", "lhs": "remMass", "rhs": "b*mP"},
+    {"name": "remnant mass density", "lhs": "rhoRem", "rhs": "numDens*remMass"},
+    {"name": "hidden interior volume per unit cosmic volume", "lhs": "Vint", "rhs": "numDens*remVol"},
+    {"name": "remnants are at least 1% of dark matter", "lhs": "rhoRem", "rhs": "f*rhoDM"}
+  ],
+  "derivations": [
+    {"claim": ["numDens", "f*rhoDM/(b*mP)"], "eliminate": ["rhoRem", "remMass"]},
+    {"claim": ["Vint", "aV*x**4*f*rhoDM*lP**3/(b*mP)"], "eliminate": ["numDens", "remVol", "remMass", "rhoRem", "m0"]}
+  ],
+  "prediction": {
+    "expr": "aV*x**4*f*rhoDM*lP**3/(b*mP)",
+    "unit": "dimensionless",
+    "standard_range": [0, 1e-120],
+    "source": "Hypothesis false: in standard physics an evaporating hole leaves no remnant (Hawking, Commun. Math. Phys. 43, 199 (1975)), so dark matter carries no hidden interior volume and Vint = 0. The range is stretched to 1e-120 so that even a generic Planck-size relic counts as standard. Such a relic holds about lP^3 per mP, which gives Vint ~ rhoDM*lP^3/mP ~ 4e-124, and the cap allows interiors up to about 10^3 lP^3. The interior volume is defined as in Christodoulou & Rovelli, Phys. Rev. D 91, 064046 (2015), arXiv:1411.2854. rhoDM comes from Planck 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209: Omega_c h^2 = 0.120 +/- 0.001 (3 sigma) times rho_crit/h^2 = 1.87834e-26 kg/m^3. mP and lP are CODATA 2018 values."
+  }
+}

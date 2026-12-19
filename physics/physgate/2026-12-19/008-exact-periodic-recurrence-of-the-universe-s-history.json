@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "Lambda": {"unit": "1/meter**2", "range": [1.0e-52, 1.35e-52]},
+    "S":      {"unit": "dimensionless", "range": [2.6e122, 3.7e122]},
+    "lnn":    {"unit": "dimensionless", "range": [2.6e122, 3.7e122]},
+    "lnpmax": {"unit": "dimensionless", "range": [2.6e122, 3.7e122]}
+  },
+  "equations": [
+    {"name": "de Sitter horizon entropy (Gibbons-Hawking), in units of k_B", "lhs": "S", "rhs": "3*pi*c**3/(G*hbar*Lambda)"},
+    {"name": "holographic bound: Hilbert-space dimension of the observable universe is n = exp(S), so ln n = S", "lhs": "lnn", "rhs": "S"},
+    {"name": "cellular-automaton result: pigeonhole on n ontological states gives an exact period p <= n Planck ticks, so the largest allowed ln p is ln n", "lhs": "lnpmax", "rhs": "lnn"}
+  ],
+  "derivations": [
+    {"claim": ["lnpmax", "3*pi*c**3/(G*hbar*Lambda)"], "eliminate": ["S", "lnn"]}
+  ],
+  "prediction": {
+    "expr": "log(3*pi*c**3/(G*hbar*Lambda))",
+    "unit": "dimensionless",
+    "standard_range": [1e122, 1e123],
+    "source": "The predicted quantity is ln ln(T_rec / t_P), where T_rec is the recurrence time of the state of the universe. Under the hypothesis this is at most ln S, about 282. In standard quantum mechanics a state built from about exp(S) incommensurate eigenmodes never recurs exactly. Its quantum recurrence time (return to within a small distance) is doubly exponential, T ~ exp(exp(S)), so ln ln(T/t_P) = S + O(ln S), about 3e122. See A. R. Brown and L. Susskind, 'Second law of quantum complexity', Phys. Rev. D 97, 086015 (2018), arXiv:1701.01107, and L. Dyson, M. Kleban, L. Susskind, 'Disturbing implications of a cosmological constant', JHEP 10 (2002) 011, arXiv:hep-th/0208013. Constants: CODATA 2018 (G = 6.67430(15)e-11, hbar exact, c exact). Lambda = 3*Omega_L*H0^2/c^2 using Planck 2018 (arXiv:1807.06209), with the range widened to cover H0 from 67 to 73 km/s/Mpc. CAVEATS: (1) Standard physics also allows exact recurrence when the eigenphases are commensurate (a measure-zero set). The standard_range is the generic case, not a strict bound. (2) The input n = exp(S_dS) is a holographic assumption, not established physics. (3) T_rec is about exp(1e122) Planck times under the hypothesis, so it can never be observed. This difference is a matter of principle, not something an experiment can test."
+  }
+}

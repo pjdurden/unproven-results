@@ -1,0 +1,5 @@
+prediction interval: [1.49688e-6, 3.32724e-5] second
+FAIL units: boosted_time_gap (Lorentz boost along x of the hidden-state -> setting-event separation): Dimension(time, T) vs Dimension(1)
+FAIL units: prediction is not in second
+FAIL prediction [1.49688e-6, 3.32724e-5] overlaps standard physics [3.3e-06, 3.4e-05]: not testable against it
+PHYS GATE FAILED

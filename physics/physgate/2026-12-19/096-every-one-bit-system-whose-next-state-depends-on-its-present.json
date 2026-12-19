@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "a":   {"unit": "dimensionless", "range": [0.90, 0.95]},
+    "b":   {"unit": "dimensionless", "range": [0.01, 0.04]},
+    "m":   {"unit": "dimensionless", "range": [0.455, 0.495]},
+    "Pc":  {"unit": "dimensionless", "range": [0.957, 0.990]},
+    "Qc":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Pe":  {"unit": "dimensionless", "range": [0.90, 0.95]},
+    "Qe":  {"unit": "dimensionless", "range": [0.455, 0.495]},
+    "Lc":  {"unit": "dimensionless", "range": [0.62, 0.68]},
+    "Le":  {"unit": "dimensionless", "range": [0.58, 0.65]},
+    "Phi": {"unit": "dimensionless", "range": [0.58, 0.65]}
+  },
+  "equations": [
+    {"name": "cut mechanism: severing the self-loop replaces p(x) by its average over the noised input", "lhs": "m", "rhs": "(a + b)/2"},
+    {"name": "intact cause repertoire, prior state ON, current state ON, uniform prior", "lhs": "Pc", "rhs": "a/(a + b)"},
+    {"name": "cut cause repertoire: a constant mechanism gives a uniform cause repertoire", "lhs": "Qc", "rhs": "1/2"},
+    {"name": "cause loss: intrinsic difference, maximised at prior ON because a > b", "lhs": "Lc", "rhs": "Pc*log(Pc/Qc)"},
+    {"name": "intact effect repertoire: P(ON next | ON now)", "lhs": "Pe", "rhs": "a"},
+    {"name": "cut effect repertoire: P(ON next) after the cut", "lhs": "Qe", "rhs": "m"},
+    {"name": "effect loss: intrinsic difference, maximised at ON because a > m", "lhs": "Le", "rhs": "Pe*log(Pe/Qe)"},
+    {"name": "Phi = min(Lc, Le) = Le, because a + b < 1 gives a/(a+b) > a; the single admissible cut", "lhs": "Phi", "rhs": "Le"}
+  ],
+  "derivations": [
+    {"claim": ["Lc", "a/(a + b)*log(2*a/(a + b))"], "eliminate": ["Pc", "Qc"]},
+    {"claim": ["Le", "a*log(2*a/(a + b))"], "eliminate": ["Pe", "Qe", "m"]},
+    {"claim": ["Phi", "a*log(2*a/(a + b))"], "eliminate": ["Le", "Pe", "Qe", "m"]}
+  ],
+  "prediction": {
+    "expr": "a*log(2*a/(a + b))",
+    "unit": "dimensionless",
+    "standard_range": [0.53, 0.74],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465. Phi (in nats) is a function of the system's transition probability matrix only. Standard physics computes exactly the same number for this noisy self-copying bit whether or not IIT is true. The hypothesis adds only the phenomenal claim (experience, with quantity = Phi), which no physical measurement can see. So the standard range equals the predicted interval: the range taken by a*ln(2a/(a+b)) for a in [0.90,0.95] and b in [0.01,0.04], widened to the naive interval-arithmetic bounds. This overlap is intentional and honest. The hypothesis predicts no physical quantity that differs from standard physics, so this gate SHOULD FAIL."
+  }
+}

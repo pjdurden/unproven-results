@@ -1,0 +1,6 @@
+prediction interval: [2.17641e-8, 2.17646e-7] kilogram
+FAIL algebra: derivation 1 does not follow: n_rem = f_rem*rhoDM/(k*mP)
+FAIL algebra: derivation 2 does not follow: rhoDM = n_rem*k*mP/f_rem
+FAIL algebra: derivation 3 does not follow: t_life = tP*(t_evap/(5120*pi*tP))**(4/3)
+FAIL prediction [2.17641e-8, 2.17646e-7] overlaps standard physics [1.8e-58, 1e+20]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "E_A":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "P_Aj":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "P_Ajp": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {
+      "name": "Alice marginal P(A=+1 | i, j) under QuantumStatistics: sum over Bob's two outcomes of born(psi, proj(OA i) x, proj(OB j) y) = born(psi, proj(OA i) x, 1) = (1 + <OA_i>)/2, with E_A = <psi|OA_i (x) 1|psi>/<psi|psi>",
+      "lhs": "P_Aj",
+      "rhs": "(1 + E_A)/2"
+    },
+    {
+      "name": "Same Alice marginal with Bob's setting changed to j' (proj(OB j') y also sums to the identity)",
+      "lhs": "P_Ajp",
+      "rhs": "(1 + E_A)/2"
+    }
+  ],
+  "derivations": [
+    {"claim": ["P_Aj - P_Ajp", "0"], "eliminate": ["P_Aj", "P_Ajp"]}
+  ],
+  "prediction": {
+    "expr": "(1 + E_A)/2 - (1 + E_A)/2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "No-signalling theorem of standard quantum mechanics: P. H. Eberhard, Nuovo Cimento B 46, 392 (1978); G. C. Ghirardi, A. Rimini, T. Weber, Lett. Nuovo Cimento 27, 293 (1980). In standard QM the shift in Alice's marginal when Bob changes his setting is exactly zero. The superdeterministic Result predicts the same value (zero), so the two intervals overlap and this gate SHOULD FAIL: the result reproduces standard physics and does not give a number that could tell the hypothesis apart from it. No SI constants appear because the quantity is a dimensionless probability difference."
+  }
+}

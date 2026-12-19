@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":   {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "kpc":  {"unit": "meter", "range": [3.0856775814913e19, 3.0856775814914e19]},
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":  {"unit": "meter", "range": [3.0856775814913e18, 3.0856775814914e20]},
+    "v":    {"unit": "meter/second", "range": [1.2e2, 1.21e6]},
+    "t_c":  {"unit": "second", "range": [2.5e12, 2.6e18]}
+  },
+  "equations": [
+    {"name": "de Broglie wavelength, m = m_eV*eV/c^2 (Lean: deBroglie)", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"},
+    {"name": "coherence time (Lean: coherenceTime)", "lhs": "t_c", "rhs": "lam/v"}
+  ],
+  "derivations": [
+    {"claim": ["lam*m_eV*eV*v", "2*pi*hbar*c**2"], "eliminate": ["lam"]},
+    {"claim": ["t_c", "lam**2*m_eV*eV/(2*pi*hbar*c**2)"], "eliminate": ["t_c", "v"]}
+  ],
+  "prediction": {
+    "expr": "lam**2*m_eV*eV/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [0, 2e16],
+    "source": "If the hypothesis is false, dark matter can be any species still allowed by data. Coherence time is t_c = 2*pi*hbar/(m v^2). The lower end goes to ~0, because heavy particle DM (WIMPs, GeV-TeV) gives t_c << 1 s. The upper end comes from the lightest allowed all-of-DM boson, m ≈ 2.2e-21 eV (dwarf-galaxy bound, Dalal & Kravtsov, arXiv:2502.12030), at the lowest observed halo dispersion, ~3 km/s in ultra-faint dwarfs (Simon 2019, ARA&A 57, 375, arXiv:1901.05465). That gives t_c ≈ 1.9e16 s. Ultralight DM with 2.2e-21 < m < 1e-20 eV is still allowed and lies inside the hypothesis range, so this standard range overlaps the prediction interval [~2.6e12, ~2.6e18] s. The gate is expected to FAIL on disjointness: a 2e12 s coherence time does not set the hypothesis apart from what current physics allows."
+  }
+}

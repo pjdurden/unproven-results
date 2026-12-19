@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [4.0e11, 6.0e11]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "hbar":  {"unit": "kilogram*meter**2/second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "S_BH":  {"unit": "dimensionless", "range": [4.2e39, 9.6e39]},
+    "S_rad": {"unit": "dimensionless", "range": [4.2e39, 9.6e39]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the black hole at formation, in units of k_B (S = A c^3 / (4 G hbar), A = 16 pi G^2 M^2 / c^4). M is the initial mass of a primordial black hole whose evaporation finishes in the present epoch, about 5e11 kg (Carr, Kohri, Sendouda, Yokoyama, Phys. Rev. D 81, 104019 (2010), arXiv:0912.5297).",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis (information loss, non-unitary superscattering from a pure infalling state): after complete evaporation the fine-grained von Neumann entropy of the radiation, in units of k_B, equals at least the black hole's initial Bekenstein-Hawking entropy. The radiation is thermal and nothing purifies it, and by the generalized second law its entropy is at least S_BH. This equation uses the conservative lower bound S_rad = S_BH.",
+      "lhs": "S_rad",
+      "rhs": "S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "4*pi*G*M**2/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*G*M**2/(hbar*c)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Under unitary evolution (hypothesis false), a black hole formed from a pure state evaporates into radiation whose fine-grained entropy follows the Page curve and returns to exactly 0 once evaporation is complete. See D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083, and A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, A. Tajdini, 'The entropy of Hawking radiation', Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. The predicted value is a lower bound in units of k_B, about 4.2e39 to 9.6e39 for M = 4e11 to 6e11 kg. Measuring the fine-grained entropy of the radiation, as opposed to its coarse-grained thermal entropy, is beyond any foreseeable experiment, so this difference is in principle only and the hypothesis remains effectively untestable."
+  }
+}

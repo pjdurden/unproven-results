@@ -1,0 +1,6 @@
+prediction interval: [4.40704, 13.3858] second
+FAIL units: beam-bottle lifetime gap: Dimension(time, T) vs Dimension(1)
+FAIL algebra: derivation 1 does not follow: Gamma_p = (1 - Br)/tau_bottle
+FAIL algebra: derivation 2 does not follow: tau_beam = tau_bottle/(1 - Br)
+FAIL algebra: derivation 3 does not follow: dtau = tau_bottle*Br/(1 - Br)
+PHYS GATE FAILED

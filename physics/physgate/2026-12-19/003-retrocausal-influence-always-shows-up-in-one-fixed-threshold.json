@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "a":      {"unit": "radian", "range": [-0.001, 0.001]},
+    "ap":     {"unit": "radian", "range": [1.5698, 1.5718]},
+    "b":      {"unit": "radian", "range": [0.7844, 0.7864]},
+    "bp":     {"unit": "radian", "range": [2.3552, 2.3572]},
+    "E_ab":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp": {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":      {"unit": "dimensionless", "range": [2.80, 2.83]}
+  },
+  "equations": [
+    {"name": "singlet correlation (a,b), reproduced by the retrocausal model via its 'agrees' axiom", "lhs": "E_ab", "rhs": "-cos(a - b)"},
+    {"name": "singlet correlation (a,b')", "lhs": "E_abp", "rhs": "-cos(a - bp)"},
+    {"name": "singlet correlation (a',b)", "lhs": "E_apb", "rhs": "-cos(ap - b)"},
+    {"name": "singlet correlation (a',b')", "lhs": "E_apbp", "rhs": "-cos(ap - bp)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp)"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "cos(a - b) - cos(a - bp) + cos(ap - b) + cos(ap - bp)",
+    "unit": "dimensionless",
+    "standard_range": [2.82, 2.8285],
+    "source": "B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93 (1980): standard QM gives S = 2*sqrt(2) ~ 2.8284 for the singlet at these settings; experimentally consistent: Hensen et al., Nature 526, 682 (2015), S = 2.42 +/- 0.20. HONESTY NOTE: Price (arXiv:1002.0906) retrocausal models are built so that the observed statistics equal the Born rule (the World.agrees axiom). The Lean Result is a measure-theoretic statement about the hidden-state law and gives no new observable number. So the predicted CHSH value is the same 2*sqrt(2) as standard QM. The prediction interval overlaps standard_range, and this gate SHOULD FAIL: no distinguishing test exists."
+  }
+}

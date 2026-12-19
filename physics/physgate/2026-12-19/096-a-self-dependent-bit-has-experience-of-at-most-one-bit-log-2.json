@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "a":   {"unit": "dimensionless", "range": [0.99, 1.0]},
+    "b":   {"unit": "dimensionless", "range": [0.0, 0.01]},
+    "m":   {"unit": "dimensionless", "range": [0.495, 0.505]},
+    "P":   {"unit": "dimensionless", "range": [0.9801980198, 1.0]},
+    "Q":   {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi": {"unit": "dimensionless", "range": [0.6601, 0.6931471806]}
+  },
+  "equations": [
+    {"name": "cut_mechanism: severing the self-loop replaces the input with uniform noise, so p_cut(ON) = (a+b)/2", "lhs": "m", "rhs": "(a + b)/2"},
+    {"name": "intact_cause_posterior: p(prior = ON | current = ON) under a uniform prior", "lhs": "P", "rhs": "a/(a + b)"},
+    {"name": "cut_cause_posterior: the cut TPM is constant in the prior state, so the posterior is uniform", "lhs": "Q", "rhs": "m/(m + m)"},
+    {"name": "intrinsic_difference_term: P*log(P/Q) for the prior state ON (in nats)", "lhs": "phi", "rhs": "P*log(P/Q)"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "1/2"], "eliminate": ["m"]},
+    {"claim": ["phi", "P*log(2*P)"], "eliminate": ["Q", "m"]},
+    {"claim": ["phi", "a/(a + b)*log(2*a/(a + b))"], "eliminate": ["P", "Q", "m"]}
+  ],
+  "prediction": {
+    "expr": "a/(a + b)*log(2*a/(a + b))",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.6931471806],
+    "source": "C. E. Shannon, 'A Mathematical Theory of Communication', Bell Syst. Tech. J. 27, 379-423 (1948); L. Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput. Biol. 19(10): e1011465 (2023). Phi of a one-binary-element TPM is an information-theoretic function of the TPM. Standard physics plus information theory gives the same value whether or not IIT's identity with experience holds. With a uniform cut repertoire Q = 1/2 and P in [0,1], P*log(2P) <= ln 2 nats, so the standard range is [0, ln 2]. The hypothesis only links this number to an unmeasured phenomenal quantity and changes no physical observable, so the prediction falls inside standard_range and this gate SHOULD FAIL, by design."
+  }
+}

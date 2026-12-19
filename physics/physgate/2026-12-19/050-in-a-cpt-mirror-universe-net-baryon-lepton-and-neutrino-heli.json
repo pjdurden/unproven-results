@@ -1,0 +1,46 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "E_P":    {"unit": "joule", "range": [3.9015e8, 3.9022e8]},
+    "rho_dm": {"unit": "joule/meter**3", "range": [1.9650e-10, 2.0866e-10]},
+    "s0":     {"unit": "1/meter**3", "range": [2.888e9, 2.894e9]},
+    "C":      {"unit": "dimensionless", "range": [1.0e-4, 1.0e-3]},
+    "Y":      {"unit": "dimensionless", "range": [5.0e-19, 1.7e-18]},
+    "m":      {"unit": "kilogram", "range": [5.0e-19, 1.5e-18]}
+  },
+  "equations": [
+    {
+      "name": "reduced Planck energy: E_P = sqrt(hbar c^5 / (8 pi G)) (CODATA 2018 hbar, c, G)",
+      "lhs": "E_P**2",
+      "rhs": "hbar*c**5/(8*pi*G)"
+    },
+    {
+      "name": "hypothesis (Boyle-Finn-Turok, arXiv:1803.08928): a stable right-handed neutrino is produced gravitationally from the CPT-symmetric vacuum when H ~ m in the radiation era, so its number-to-entropy ratio is Y = C (m c^2 / E_P)^(3/2); C is a dimensionless production efficiency set so the central value gives their 4.8e8 GeV, and its range allows a factor of about 3 either way",
+      "lhs": "Y",
+      "rhs": "C*(m*c**2/E_P)**(3/2)"
+    },
+    {
+      "name": "relic abundance today: dark-matter energy density = m c^2 * (n/s) * s0 (Planck 2018 Omega_c h^2 = 0.1200 +/- 0.0012, range +/-3 sigma; s0 = 2891.2 cm^-3 for T0 = 2.7255 K)",
+      "lhs": "rho_dm",
+      "rhs": "m*c**2*Y*s0"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["m", "(rho_dm/(C*s0))**(2/5)*E_P**(3/5)/c**2"],
+      "eliminate": ["Y"]
+    },
+    {
+      "claim": ["m", "(rho_dm/(C*s0))**(2/5)*(hbar*c**5/(8*pi*G))**(3/10)/c**2"],
+      "eliminate": ["Y", "E_P"]
+    }
+  ],
+  "prediction": {
+    "expr": "(rho_dm/(C*s0))**(2/5)*(hbar*c**5/(8*pi*G))**(3/10)/c**2",
+    "unit": "kilogram",
+    "standard_range": [7.13e-34, 2.176434e-8],
+    "source": "If the hypothesis is false, standard physics allows a fermionic (right-handed-neutrino) dark-matter particle anywhere from the phase-space lower bound of about 0.4 keV/c^2 = 7.13e-34 kg up to the Planck mass, 2.176434e-8 kg. Lower bound: Tremaine & Gunn, PRL 42, 407 (1979); Boyarsky, Ruchayskiy & Iakubovskyi, JCAP 0903:005 (2009), arXiv:0808.3902. Upper end: superheavy gravitationally or non-thermally produced dark matter up to roughly the Planck scale, Chung, Kolb & Riotto, PRD 59, 023501 (1998), arXiv:hep-ph/9802238; Planck mass from CODATA 2018. The predicted interval, about 3e8 to 8e8 GeV/c^2 (about 5.4e-19 to 1.4e-18 kg), lies inside this range, so the prediction is not disjoint from standard physics and the gate should fail."
+  }
+}

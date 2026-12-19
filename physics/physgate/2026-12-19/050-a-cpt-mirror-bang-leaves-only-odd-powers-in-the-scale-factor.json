@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "H0":      {"unit": "1/second", "range": [2.1713e-18, 2.4144e-18]},
+    "Omega_m": {"unit": "dimensionless", "range": [0.29, 0.34]},
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "rho_m0":  {"unit": "kilogram/meter**3", "range": [2.4e-27, 3.6e-27]},
+    "app_std": {"unit": "1/second**2", "range": [6.8e-37, 1.0e-36]},
+    "app0":    {"unit": "1/second**2", "range": [0.0, 0.0]}
+  },
+  "equations": [
+    {
+      "name": "Hypothesis (CPT mirror, Lean Result clause 1, k=1): a''(0) = 0 in conformal time, with a(today)=1",
+      "lhs": "app0",
+      "rhs": "0*H0**2"
+    },
+    {
+      "name": "Known physics: conformal-time Friedmann acceleration a'' = (4*pi*G/3)(rho - 3p/c^2) a^3. Radiation drops out, Lambda goes as a^4 -> 0, matter gives a constant, so a''(0) = (4*pi*G/3) rho_m0",
+      "lhs": "app_std",
+      "rhs": "4*pi*G*rho_m0/3"
+    },
+    {
+      "name": "Known physics: present matter density from the critical density",
+      "lhs": "rho_m0",
+      "rhs": "3*H0**2*Omega_m/(8*pi*G)"
+    }
+  ],
+  "derivations": [
+    {"claim": ["app0", "0"], "eliminate": []},
+    {"claim": ["app_std", "Omega_m*H0**2/2"], "eliminate": ["rho_m0"]}
+  ],
+  "prediction": {
+    "expr": "app0",
+    "unit": "1/second**2",
+    "standard_range": [6.8e-37, 1.0e-36],
+    "source": "Standard LambdaCDM has a''(0) = Omega_m*H0^2/2, from the exact radiation+matter solution a(tau) = a1*tau + (Omega_m*H0^2/4)*tau^2 (e.g. Dodelson & Schmidt, Modern Cosmology 2nd ed., 2020, Ch. 2). Inputs: H0 = 67.0 to 74.5 km/s/Mpc, which covers Planck 2018 VI (arXiv:1807.06209, 67.4+/-0.5) and SH0ES (Riess et al. 2022, arXiv:2112.04510, 73.0+/-1.0). Omega_m = 0.29 to 0.34, which covers DESI DR2 (arXiv:2503.14738), Planck 2018 (0.315+/-0.007) and Pantheon+ (arXiv:2202.04077, 0.334+/-0.018). G from CODATA 2018."
+  },
+  "notes": "Honesty caveats: (1) The gate passes only because the Lean Hypothesis says the scale factor is exactly odd. Any nonzero matter density gives a tau^2 term, so as formalized the hypothesis is contradicted by the observed Omega_m > 0 rather than merely differing from it. Boyle-Finn-Turok impose the CPT reflection only at leading (radiation-dominated) order near the Bang, so this tests the Lean formalization, not the paper's own claim. (2) a''(0) cannot be measured directly. The discriminating content is that the hypothesis as formalized forbids nonrelativistic matter at the Bang. (3) The paper's headline number, a 4.8e8 GeV right-handed-neutrino dark matter mass, is not derived by this Lean Result. It would also fail a disjointness gate, because standard physics allows dark matter masses from about 1e-22 eV up to the Planck scale."
+}

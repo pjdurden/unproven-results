@@ -1,0 +1,44 @@
+{
+  "symbols": {
+    "tau": {
+      "unit": "second",
+      "range": [3.15576e145, 3.15576e147]
+    },
+    "L": {
+      "unit": "second",
+      "range": [3.15576e18, 3.15576e18]
+    },
+    "kappa": {
+      "unit": "1/second",
+      "range": [3.1688e-148, 3.1688e-146]
+    },
+    "logN": {
+      "unit": "dimensionless",
+      "range": [-516, -508]
+    }
+  },
+  "equations": [
+    {
+      "name": "Lifetime definition from the Lean Hypothesis, Gamma*tau^4 = 1 with c restored. kappa = (Gamma*c^3)^(1/4) is the fourth-root rate in 1/s. Gamma itself (~1e-608 to 1e-616 m^-3 s^-1) underflows IEEE doubles, so it is not used as a symbol. tau = 10^138..10^140 Julian yr (1 yr = 3.15576e7 s, exact)",
+      "lhs": "kappa*tau",
+      "rhs": "1"
+    },
+    {
+      "name": "Poisson expected number of bubble nucleations, log10, in the Lean Result region of four-volume c^3 L^4 with L = 1e11 Julian yr: N = Gamma*c^3*L^4 = (kappa*L)^4",
+      "lhs": "logN",
+      "rhs": "4*log(kappa*L)/log(10)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["logN", "4*log(L/tau)/log(10)"],
+      "eliminate": ["kappa"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*log(L/tau)/log(10)",
+    "unit": "dimensionless",
+    "standard_range": [-1e300, 0],
+    "source": "Quantity: log10 of the expected number of true-vacuum bubbles nucleated in a region larger than our past light cone (equivalently, log10 of the decay probability, since N << 1). Hypothesis false means either (a) the electroweak vacuum is absolutely stable, so Gamma = 0 and logN = -infinity (represented here as -1e300), which is the stability case of Degrassi et al., JHEP 08 (2012) 098, arXiv:1205.6497 and Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536; or (b) new physics below the instability scale sets some other lifetime, which observation limits only by our continued existence, i.e. N <~ 1, so logN <= 0. Hypothesis value from Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124, using the Lean window tau = 10^138..10^140 yr; the paper's own uncertainty on tau spans more than 100 orders of magnitude, driven by m_t and alpha_s. HONEST EXPECTATION: the predicted interval [-516, -508] lies inside standard_range, so this gate SHOULD FAIL. A decay probability of ~10^-512 cannot be told apart from Gamma = 0 or from new-physics lifetimes by any observation. In practice the hypothesis is tested only indirectly, through m_t, alpha_s and m_H fed into the SM renormalisation-group running, not through any prediction about vacuum decay."
+  }
+}

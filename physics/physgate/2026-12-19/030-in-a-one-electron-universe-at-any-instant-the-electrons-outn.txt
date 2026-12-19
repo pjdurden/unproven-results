@@ -1,0 +1,3 @@
+prediction interval: [-1.60218e+71, 1.60218e-19] coulomb
+FAIL units: net_lepton_charge_excess_of_electrons_over_positrons_on_a_time_slice: Dimension(charge, Q) vs Dimension(1)
+PHYS GATE FAILED

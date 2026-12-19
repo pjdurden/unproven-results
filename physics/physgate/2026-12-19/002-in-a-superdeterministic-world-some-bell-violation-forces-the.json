@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "S":     {"unit": "dimensionless", "range": [2.67, 2.79]},
+    "D1":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D2":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D3":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "delta": {"unit": "dimensionless", "range": [0.0, 1.0]}
+  },
+  "equations": [
+    {"name": "chsh_bound_saturated (|S| <= 2 + 2(|D1|+|D2|+|D3|), extremal case)", "lhs": "S", "rhs": "2 + 2*(D1 + D2 + D3)"},
+    {"name": "equal_shifts_2 (all three setting-induced shifts equal at the extremum)", "lhs": "D2", "rhs": "D1"},
+    {"name": "equal_shifts_3", "lhs": "D3", "rhs": "D1"},
+    {"name": "minimal_max_shift (delta = max_p |D_p| at the extremum)", "lhs": "delta", "rhs": "D1"}
+  ],
+  "derivations": [
+    {"claim": ["delta", "(S - 2)/6"], "eliminate": ["D1", "D2", "D3", "delta"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard local-hidden-variable / quantum analysis assumes measurement (statistical) independence, rho(lambda|a,b) = rho(lambda), so P(lambda in Lambda | a=k,b=l) - P(lambda in Lambda | a=i,b=j) = 0 for every event and every setting pair: J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969); S. Hossenfelder & T. Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462. Range of S: G. Weihs et al., Phys. Rev. Lett. 81, 5039 (1998), measured S = 2.73 +/- 0.02 (taken at +/-3 sigma, which also stays below the Tsirelson bound 2*sqrt(2) = 2.828); cosmic Bell test consistent: D. Rauch et al., Phys. Rev. Lett. 121, 080403 (2018), arXiv:1808.05966."
+  }
+}

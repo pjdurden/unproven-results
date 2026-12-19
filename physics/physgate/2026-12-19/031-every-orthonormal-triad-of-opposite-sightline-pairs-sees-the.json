@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "eps0":   {"unit": "coulomb**2/(joule*meter)", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":      {"unit": "dimensionless", "range": [7.7e-6, 1.19e-5]},
+    "P":      {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "S":      {"unit": "dimensionless", "range": [0.0437841153, 0.0437841165]},
+    "D":      {"unit": "dimensionless", "range": [1.2e-14, 3.1e-14]},
+    "K":      {"unit": "dimensionless", "range": [6.5e-12, 1.6e-11]}
+  },
+  "equations": [
+    {"name": "fine_structure_mean (alpha0 = e^2/(4 pi eps0 hbar c))", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "antiSum over orthonormal triad: sum_i [alpha(e_i)+alpha(-e_i)] = 6 alpha0", "lhs": "S", "rhs": "6*alpha0"},
+    {"name": "antiDiff over triad: sum_i [2 alpha0 A (e_i.d)]^2 = 4 alpha0^2 A^2 P", "lhs": "D", "rhs": "4*alpha0**2*A**2*P"},
+    {"name": "Parseval for orthonormal triad and unit axis: P = sum_i (e_i.d)^2 = d.d = 1", "lhs": "P", "rhs": "1"},
+    {"name": "anisotropy ratio definition", "lhs": "K", "rhs": "D/S**2"}
+  ],
+  "derivations": [
+    {"claim": ["S", "6*alpha0"], "eliminate": []},
+    {"claim": ["D", "4*alpha0**2*A**2"], "eliminate": ["P"]},
+    {"claim": ["D", "(A**2/9)*S**2"], "eliminate": ["P", "alpha0"]},
+    {"claim": ["K", "A**2/9"], "eliminate": ["D", "S", "P"]}
+  ],
+  "prediction": {
+    "expr": "A**2/9",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (Einstein equivalence principle / local position invariance) holds alpha the same in every direction, so alpha(n) = alpha(-n), D = 0 and K = 0 exactly: J.-P. Uzan, 'Varying constants, gravitation and cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514; alpha0 = 7.2973525643(11)e-3 from CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)). The hypothesis's dipole amplitude A = 0.97(+0.22/-0.20)e-5 comes from J. A. King et al., MNRAS 422, 3370 (2012), arXiv:1202.4758 (Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907)."
+  }
+}

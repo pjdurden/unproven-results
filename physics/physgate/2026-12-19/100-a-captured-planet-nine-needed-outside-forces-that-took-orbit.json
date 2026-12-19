@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M_sun":   {"unit": "kilogram", "range": [1.98840e30, 1.98854e30]},
+    "m":       {"unit": "kilogram", "range": [2.93e25, 5.02e25]},
+    "a":       {"unit": "meter", "range": [4.488e13, 7.779e13]},
+    "v_inf":   {"unit": "meter/second", "range": [300.0, 3000.0]},
+    "E_init":  {"unit": "meter**2/second**2", "range": [4.5e4, 4.5e6]},
+    "E_final": {"unit": "meter**2/second**2", "range": [-1.4787e6, -8.529e5]},
+    "dE":      {"unit": "meter**2/second**2", "range": [-5.9787e6, -8.979e5]}
+  },
+  "equations": [
+    {"name": "unbound specific energy before capture (two-body, mu = G(M_sun+m)), set by the encounter speed at infinity", "lhs": "E_init", "rhs": "v_inf**2/2"},
+    {"name": "bound Keplerian specific energy after capture on the present orbit", "lhs": "E_final", "rhs": "-G*(M_sun + m)/(2*a)"},
+    {"name": "work-energy theorem: the Sun alone conserves E, so the change is the time integral of the external power <v_j, F_ext>", "lhs": "dE", "rhs": "E_final - E_init"}
+  ],
+  "derivations": [
+    {"claim": ["dE", "-G*(M_sun + m)/(2*a) - v_inf**2/2"], "eliminate": ["E_final", "E_init"]}
+  ],
+  "prediction": {
+    "expr": "G*(M_sun + m)/(2*a) + v_inf**2/2",
+    "unit": "meter**2/second**2",
+    "standard_range": [8.979e5, 5.9787e6],
+    "source": "Specific orbital energy that non-solar forces must remove to capture a body of 4.9-8.4 Earth masses onto a = 300-520 AU (Brown & Batygin 2021, AJ 162, 219, arXiv:2108.09868) from an encounter at v_inf = 0.3-3 km/s. The ordinary-planet capture scenarios give the same requirement: Li & Adams 2016, ApJL 823, L3 (arXiv:1602.08496); Mustill, Raymond & Davies 2016, MNRAS 460, L109 (arXiv:1603.07247); Parker, Lichtenberg & Quanz 2017, MNRAS 472, L75 (arXiv:1709.00418). Constants are CODATA 2018 G and IAU 2015 nominal GM_sun. NOTE: The required energy drain depends only on mu, a and v_inf. It is the same whether the body is a black hole or a planet. So the predicted interval equals the standard one, and this gate is expected to FAIL the disjointness test. The Lean Result, negative external power at some instant, follows from capture plus energy conservation, and the same holds for any captured body under standard physics. The test that actually separates the PBH hypothesis is the dark-matter microhalo annihilation or LSST lensing signal (arXiv:1909.11090, arXiv:2005.12280), not this energy bound."
+  }
+}

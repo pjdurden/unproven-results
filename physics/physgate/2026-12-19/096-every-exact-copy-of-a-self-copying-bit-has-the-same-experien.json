@@ -1,0 +1,29 @@
+{
+  "symbols": {
+    "p1": {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "p0": {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "P":  {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi": {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "E":  {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]}
+  },
+  "equations": [
+    {"name": "self_copy_mechanism_on", "lhs": "p1", "rhs": "1"},
+    {"name": "self_copy_mechanism_off", "lhs": "p0", "rhs": "0"},
+    {"name": "intact_repertoire_actual_state", "lhs": "P", "rhs": "p1"},
+    {"name": "cut_repertoire_causal_marginalisation", "lhs": "Q", "rhs": "(p1 + p0)/2"},
+    {"name": "intrinsic_difference_at_actual_state", "lhs": "phi", "rhs": "P*log(P/Q)"},
+    {"name": "hypothesis_IIT_quantity_equals_Phi", "lhs": "E", "rhs": "phi"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "1/2"], "eliminate": ["p1", "p0"]},
+    {"claim": ["phi", "log(2)"], "eliminate": ["P", "Q", "p1", "p0"]},
+    {"claim": ["E", "log(2)"], "eliminate": ["phi", "P", "Q", "p1", "p0"]}
+  ],
+  "prediction": {
+    "expr": "p1*log(2*p1/(p1 + p0))",
+    "unit": "dimensionless",
+    "standard_range": [0.6931471805599452, 0.6931471805599454],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput. Biol. 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465, which defines the intrinsic difference and causal marginalisation used here. The Phi of a one-bit self-copying element is a mathematical function of its transition probability matrix. It equals ln 2 nats whether IIT is true or false, so standard physics allows exactly the same value. 'Quantity of experience' has no SI unit and no measurement protocol, and standard physics predicts nothing about it. This result therefore makes no physical prediction that differs from standard physics. The ranges overlap on purpose, and the gate is expected to FAIL."
+  }
+}

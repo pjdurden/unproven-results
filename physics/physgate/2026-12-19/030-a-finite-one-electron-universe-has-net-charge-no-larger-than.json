@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "f":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Q":     {"unit": "coulomb", "range": [0.0, 1.602176634e-19]},
+    "q_p":   {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "N_seg": {"unit": "dimensionless", "range": [1.0, 1.0e90]}
+  },
+  "equations": [
+    {"name": "every zigzag segment has the same charge magnitude (alt_aux: each term is ±d0)", "lhs": "q_p", "rhs": "e"},
+    {"name": "Result: |net e+/e- charge| <= |charge of one particle|; f = |Q|/|q_p|, which is 0 or 1", "lhs": "Q", "rhs": "f*q_p"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "f*e"], "eliminate": ["q_p"]}
+  ],
+  "prediction": {
+    "expr": "f*e",
+    "unit": "coulomb",
+    "standard_range": [1.0e61, 1.5e61],
+    "source": "Absolute net electron+positron charge in the observable universe under standard physics: |Q| = e*n_e*V. Here n_b = Omega_b*h^2*rho_crit/(h^2*m_u), with Omega_b h^2 = 0.02237 +/- 0.00015 (Planck 2018 VI, A&A 641, A6 (2020), Table 2) and rho_crit/h^2 = 1.878e-26 kg/m^3 (PDG 2024, Astrophysical constants), which gives n_b ~ 0.253 m^-3. Electrons per baryon = 1 - Y_p/2 ~ 0.877, with Y_p ~ 0.245 (PDG 2024, BBN review), so n_e ~ 0.222 m^-3. Comoving radius of the observable universe is ~4.40e26 m (46.5 Gly), so V ~ 3.57e80 m^3, N_e ~ 7.9e79 and |Q| ~ 1.27e61 C. Cosmic positrons are negligible. The range allows for parameter and horizon uncertainties. Caveat: the Lean Result is about the total charge of the whole (finite) universe. Applying it to the observable patch assumes homogeneity, because a subset's sum is not bounded by the total. This is the known electron-dominance objection to Wheeler's idea (Feynman, Nobel Lecture 1965), not a new test."
+  }
+}

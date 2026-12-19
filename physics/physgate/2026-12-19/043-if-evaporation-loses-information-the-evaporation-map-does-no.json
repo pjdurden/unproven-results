@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [1e11, 5e11]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "eta":   {"unit": "dimensionless", "range": [1.3, 1.7]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1e14, 1e17]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1e14, 2e17]}
+  },
+  "equations": [
+    {
+      "name": "Bekenstein-Hawking entropy of the black hole before evaporation (known physics)",
+      "lhs": "S_BH",
+      "rhs": "4*pi*G*M**2*k_B/(hbar*c)"
+    },
+    {
+      "name": "Hypothesis: evaporation is non-unitary, so the final radiation's fine-grained (von Neumann) entropy equals its thermal entropy, which is eta times S_BH (Zurek 1982; Page 1976). Under unitarity it would be 0 for a pure initial state.",
+      "lhs": "S_rad",
+      "rhs": "eta*S_BH"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["S_rad", "4*pi*eta*G*M**2*k_B/(hbar*c)"],
+      "eliminate": ["S_BH"]
+    }
+  ],
+  "prediction": {
+    "expr": "4*pi*eta*G*M**2*k_B/(hbar*c)",
+    "unit": "joule/kelvin",
+    "standard_range": [0, 0],
+    "source": "Standard (unitary) evolution: the fine-grained entropy of the radiation from a black hole formed from a pure state follows the Page curve and returns to 0 once evaporation is complete. D. N. Page, 'Information in black hole radiation', Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083; reproduced semiclassically by Almheiri, Engelhardt, Marolf, Maxfield, JHEP 12 (2019) 063, arXiv:1905.08762. Thermal-entropy ratio eta: W. H. Zurek, Phys. Rev. Lett. 49, 1683 (1982) gives 4/3; D. N. Page, Phys. Rev. D 13, 198 (1976) gives about 1.5-1.65 depending on particle species. M range: primordial black holes evaporating around the present epoch (initial mass about 5e11 kg; Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778). CAVEATS: (1) This prediction is not measurable. Nobody can measure the fine-grained entropy of the full radiation state, no primordial black hole has been seen, and the hypothesis's own source (Unruh & Wald, arXiv:1703.02140) calls it untestable. Passing this gate shows the numbers are separated, not that the hypothesis can be tested. (2) The Lean Result (evap is not multiplicative) is purely algebraic and dimensionless, so it has no SI prediction. This spec encodes the Hypothesis's physical consequence (final radiation purity < 1, i.e. S_rad > 0), not the Result itself."
+  }
+}

@@ -1,0 +1,4 @@
+prediction interval: [9.942e+26, 2.3861e+30] kilogram
+FAIL units: depth below core boundary at onset: Dimension(length, L) vs Dimension(1)
+FAIL units: depth below core boundary at birth: Dimension(length, L) vs Dimension(1)
+PHYS GATE FAILED

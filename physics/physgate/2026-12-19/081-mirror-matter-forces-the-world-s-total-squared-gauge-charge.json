@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "Q_vis": {"unit": "dimensionless", "range": [8.0, 8.0]},
+    "Q_mir": {"unit": "dimensionless", "range": [8.0, 8.0]},
+    "X":     {"unit": "dimensionless", "range": [0.0, 100.0]},
+    "Q_tot": {"unit": "dimensionless", "range": [16.0, 116.0]},
+    "R":     {"unit": "dimensionless", "range": [2.0, 14.5]}
+  },
+  "equations": [
+    {"name": "visible_EM_charge_sq_content (sum over 3 SM generations of Dirac fermions, colour counted, charges in units of e: 3*(1 + 3*(2/3)^2 + 3*(1/3)^2) = 8; neutrinos contribute 0)", "lhs": "Q_vis", "rhs": "8"},
+    {"name": "mirror_copy (hypothesis: twins carry identical charges under mirror forces, disjoint rows/columns)", "lhs": "Q_mir", "rhs": "Q_vis"},
+    {"name": "total_charge_sq_content (visible block + mirror block + any further non-negative hidden content X)", "lhs": "Q_tot", "rhs": "Q_vis + Q_mir + X"},
+    {"name": "ratio_definition", "lhs": "R", "rhs": "Q_tot/Q_vis"}
+  ],
+  "derivations": [
+    {"claim": ["Q_tot", "2*Q_vis + X"], "eliminate": ["Q_mir"]},
+    {"claim": ["R", "2 + X/Q_vis"], "eliminate": ["Q_tot", "Q_mir"]}
+  ],
+  "prediction": {
+    "expr": "2 + X/Q_vis",
+    "unit": "dimensionless",
+    "standard_range": [1.0, 1000000.0],
+    "source": "SM charges: Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024). With the mirror hypothesis false, standard physics still allows hidden gauge sectors with charged dark states (B. Holdom, Phys. Lett. B 166, 196 (1986); review: J. Alexander et al., 'Dark Sectors 2016 Workshop', arXiv:1608.08632), so R = Q_tot/Q_vis is bounded below by 1 and has no physical upper bound (1e6 is an arbitrary finite cap). The predicted interval [2, 14.5] lies inside this range, so the gate SHOULD FAIL. The Lean Result is a counting identity, not an observable: ordinary fields carry zero mirror charge, so the mirror block does not enter visible one-loop vacuum polarization and does not change the running of alpha. Testable mirror signatures (n-n' oscillation, extra radiation N_eff, orthopositronium invisible decay via photon-mirror photon kinetic mixing) are not derived from this Result."
+  }
+}

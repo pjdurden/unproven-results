@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [1.0e32, 2.0e32]},
+    "f":    {"unit": "dimensionless", "range": [0.25, 0.55]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lg":   {"unit": "watt", "range": [0.0, 2.0e32]},
+    "Mdot": {"unit": "kilogram/second", "range": [0.0, 4.5e15]}
+  },
+  "equations": [
+    {"name": "antistar_surface_annihilation (accreted matter annihilates an equal antimatter mass, fraction f to gamma rays)", "lhs": "Lg", "rhs": "2*f*Mdot*c**2"},
+    {"name": "survey_limit_saturated (the antistar's annihilation luminosity reaches the total Milky Way gamma-ray limit L)", "lhs": "Lg", "rhs": "L"}
+  ],
+  "derivations": [
+    {"claim": ["Mdot", "L/(2*f*c**2)"], "eliminate": ["Lg", "Mdot"]}
+  ],
+  "prediction": {
+    "expr": "L/(2*f*c**2)",
+    "unit": "kilogram/second",
+    "standard_range": [1.0e15, 4.5e15],
+    "source": "L: total Milky Way gamma-ray luminosity, 0.1-100 GeV, about 1.6e39 erg/s = 1.6e32 W (Strong et al. 2010, ApJL 722, L58, arXiv:1008.4330), used as the upper limit on total annihilation luminosity. f: in nucleon-antinucleon annihilation at rest, roughly 1/3 to 1/2 of the 1.88 GeV goes to pi0 photons, plus secondary e+e- (Klempt, Batty & Richard 2005, Phys. Rep. 413, 197; see also Dupourque et al. 2021, PRD 103, 083016, arXiv:2103.10073). HONESTY NOTE: L/(2 f c^2) is built only from L, f and c, and none of them depends on whether antistars exist. With the hypothesis false (standard physics), the same inputs give the same number, so standard_range is that same interval and the gate SHOULD FAIL: this result predicts nothing that differs from standard physics. The cap is also about 1e15 kg/s, which is 3 or more orders of magnitude above realistic Bondi-Hoyle accretion of interstellar gas onto a star (about 1e1 to 1e12 kg/s for 0.1-10 solar masses, n = 0.01-100 cm^-3, v = 10-100 km/s; Bondi 1952, MNRAS 112, 195). So with real numbers it constrains nothing. The test that does tell the two apart is a per-source flux search (Dupourque et al. 2021), not this sum over the whole Galaxy."
+  }
+}

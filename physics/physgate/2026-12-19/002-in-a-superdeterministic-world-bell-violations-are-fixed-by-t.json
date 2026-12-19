@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "V":    {"unit": "dimensionless", "range": [0.7072, 1.0]},
+    "S":    {"unit": "dimensionless", "range": [0.0, 2.8285]},
+    "S_sd": {"unit": "dimensionless", "range": [0.0, 2.8285]}
+  },
+  "equations": [
+    {"name": "quantum CHSH value for a singlet with optimal settings and interferometric visibility V (standard physics)", "lhs": "S", "rhs": "2*sqrt(2)*V"},
+    {"name": "superdeterminism hypothesis: setting-correlated local hidden variables reproduce the quantum statistics exactly (QuantumStatistics in the Lean hypothesis)", "lhs": "S_sd", "rhs": "S"}
+  ],
+  "derivations": [
+    {"claim": ["S_sd", "2*sqrt(2)*V"], "eliminate": ["S"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). A loophole-free test measured S = 2.42 +/- 0.20 (Hensen et al., Nature 526, 682 (2015)), and a cosmic Bell test with quasar-chosen settings also found a violation (Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966). HONESTY NOTE: by construction, superdeterminism (Hossenfelder & Palmer, arXiv:1912.06462) reproduces every quantum Bell statistic, so its predicted S lies inside the standard range. The Lean result is structural: outcomes are fixed by the initial data, and every setting source is correlated with lambda. It is not a new number. This gate is expected to FAIL the disjointness check, and that is the correct verdict."
+  }
+}

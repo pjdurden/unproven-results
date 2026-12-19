@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [3.0e16, 5.0e29]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [0.5, 6.0e12]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "M":    {"unit": "kilogram", "range": [1.989e29, 1.989e31]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [7.0e-24, 2.3e-19]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 3.0e5]}
+  },
+  "equations": [
+    {"name": "annihilation luminosity (hypothesis: accreted matter annihilates on antistar surface, L = 2 f Mdot c^2)", "lhs": "L", "rhs": "2*f*Mdot*c**2"},
+    {"name": "Bondi-Hoyle accretion of interstellar gas onto a star of mass M moving at effective speed v through density rho", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"], "eliminate": ["Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1.0e14],
+    "source": "Ordinary (matter) stars have no annihilation term; their only steady gamma-ray output comes from cosmic-ray interactions. For the quiet Sun, Fermi-LAT measured a disk flux of (4.6±0.2)e-7 ph cm^-2 s^-1 above 100 MeV (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093). That works out to an isotropic-equivalent luminosity of about 1e11 W. The upper bound of 1e14 W allows 1000x headroom for more active or more massive normal stars."
+  }
+}

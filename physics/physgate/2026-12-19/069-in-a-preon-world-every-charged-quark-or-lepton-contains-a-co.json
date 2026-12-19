@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "e":     {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "n":     {"unit": "dimensionless", "range": [2, 100]},
+    "Q":     {"unit": "coulomb", "range": [1.0681e-19, 1.0682e-19]},
+    "q_avg": {"unit": "coulomb", "range": [1.0e-21, 5.4e-20]}
+  },
+  "equations": [
+    {"name": "observed up-type quark charge (Q = +2/3 e)", "lhs": "Q", "rhs": "2*e/3"},
+    {"name": "charge additivity over n constituents, written as n times the mean constituent charge (charge_add)", "lhs": "Q", "rhs": "n*q_avg"}
+  ],
+  "derivations": [
+    {"claim": ["q_avg", "2*e/(3*n)"], "eliminate": ["Q", "q_avg"]}
+  ],
+  "prediction": {
+    "expr": "2*e/(3*n)",
+    "unit": "coulomb",
+    "standard_range": [1.0681e-19, 1.0682e-19],
+    "source": "Standard Model: the up quark is a single pointlike elementary field, so n = 1 and its only 'constituent' carries the full charge +2/3 e = 1.0681e-19 C (e exact by 2019 SI redefinition, CODATA 2018; quark charges and pointlike limits from Particle Data Group, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, Quarks summary table and 'Searches for quark and lepton compositeness' review). Caveats: the predicted quantity is the MEAN constituent charge of an up-type quark. Under the preon hypothesis (n >= 2) it is at most e/3, and it upper-bounds the smallest constituent's charge, which is the Lean Result. It cannot be measured directly, because preons would be confined. The n range [2, 100] is a modelling choice: the hypothesis sets no upper bound on n, and any n >= 2 keeps the intervals disjoint. Experimentally no compositeness has been seen. LHC dilepton contact-interaction searches require Lambda above about 7 TeV (2012), and later ATLAS/CMS analyses push this to tens of TeV (e.g. ATLAS, JHEP 11 (2020) 005)."
+  }
+}

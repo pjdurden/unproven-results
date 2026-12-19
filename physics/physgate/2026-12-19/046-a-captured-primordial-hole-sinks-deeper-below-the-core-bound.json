@@ -1,0 +1,38 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "m_o":    {"unit": "kilogram", "range": [1e14, 2e25]},
+    "dm":     {"unit": "kilogram", "range": [0, 1e24]},
+    "m_b":    {"unit": "kilogram", "range": [1e14, 2.1e25]},
+    "coreR_o":{"unit": "meter", "range": [1e13, 1e16]},
+    "sep_o":  {"unit": "meter", "range": [1e13, 2e16]},
+    "u":      {"unit": "meter", "range": [0, 1e16]},
+    "d_o":    {"unit": "meter", "range": [-1e16, 1e-1]},
+    "coreR_b":{"unit": "meter", "range": [5e7, 2e8]},
+    "sep_b":  {"unit": "meter", "range": [0, 2e8]},
+    "v":      {"unit": "meter", "range": [1e-30, 2e8]},
+    "d_b":    {"unit": "meter", "range": [1e-30, 2e8]},
+    "M_star": {"unit": "kilogram", "range": [9.942e29, 2.3861e30]},
+    "f_rem":  {"unit": "dimensionless", "range": [1e-3, 1]},
+    "M_rem":  {"unit": "kilogram", "range": [9.942e26, 2.3861e30]}
+  },
+  "equations": [
+    {"name": "hole growth between onset and birth (growth axiom, eff<1, acc>=0 => dm>=0)", "lhs": "m_b", "rhs": "m_o + dm"},
+    {"name": "depth below core boundary at onset", "lhs": "d_o", "rhs": "coreR_o - sep_o"},
+    {"name": "depth below core boundary at birth", "lhs": "d_b", "rhs": "coreR_b - sep_b"},
+    {"name": "primordial hole exists at onset but is not in core (u>=0 slack)", "lhs": "coreR_o", "rhs": "sep_o + 2*G*m_o/c**2 - u"},
+    {"name": "captured hole's horizon inside core at birth (v>0 slack)", "lhs": "coreR_b", "rhs": "sep_b + 2*G*m_b/c**2 + v"},
+    {"name": "Hawking-star remnant: hole eats the star, m < M_star (m_lt axiom), so remnant <= star mass [speculative 'If true' consequence]", "lhs": "M_rem", "rhs": "f_rem*M_star"}
+  ],
+  "derivations": [
+    {"claim": ["d_b - d_o", "2*G*dm/c**2 + u + v"], "eliminate": ["d_o", "d_b", "coreR_o", "coreR_b", "m_b"]},
+    {"claim": ["M_rem", "f_rem*M_star"], "eliminate": ["M_rem"]}
+  ],
+  "prediction": {
+    "expr": "f_rem*M_star",
+    "unit": "kilogram",
+    "standard_range": [3.977e30, 1.99e34],
+    "source": "Without the hypothesis, black holes come only from stellar collapse and must be heavier than the maximum neutron-star mass. That mass is at least 2.08±0.07 Msun (Fonseca et al. 2021, ApJL 915, L12, PSR J0740+6620) and at most about 2.16 Msun (Rezzolla, Most & Weih 2018, ApJL 852, L25). So the lower bound is 2.0 Msun = 3.977e30 kg. The upper bound, 1e4 Msun, is set generously. Range of primordial-hole masses: Bellinger, Caplan et al. 2023, arXiv:2312.07647. NOTE: the Lean Result (derivation 1, d_b - d_o > 0) is a kinematic statement with no counterpart in standard physics, where there is no hole. The predicted number here is the hypothesis's speculative sub-solar-remnant consequence. Lean did not derive it; it relies only on the m_lt axiom."
+  }
+}

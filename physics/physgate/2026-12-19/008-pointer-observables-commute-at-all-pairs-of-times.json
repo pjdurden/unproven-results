@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "omega": {"unit": "1/second", "range": [6.283e6, 6.283e8]},
+    "tau":   {"unit": "second", "range": [1.651e-9, 1.6826e-7]},
+    "phi":   {"unit": "dimensionless", "range": [1.0372, 1.0572]},
+    "Gam":   {"unit": "1/second", "range": [0.0, 3.0e5]},
+    "g":     {"unit": "dimensionless", "range": [0.0, 0.05]},
+    "C12":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C23":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "C13":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "K3_QM": {"unit": "dimensionless", "range": [-3.0, 1.5]},
+    "K3_hyp": {"unit": "dimensionless", "range": [-3.0, 1.0]},
+    "D":     {"unit": "dimensionless", "range": [0.0, 4.0]}
+  },
+  "equations": [
+    {"name": "precession_phase_per_interval", "lhs": "phi", "rhs": "omega*tau"},
+    {"name": "dephasing_per_interval", "lhs": "g", "rhs": "Gam*tau"},
+    {"name": "QM_two_time_correlator_t1_t2_dephased_qubit", "lhs": "C12", "rhs": "exp(-g)*cos(phi)"},
+    {"name": "QM_two_time_correlator_t2_t3_dephased_qubit", "lhs": "C23", "rhs": "exp(-g)*cos(phi)"},
+    {"name": "QM_two_time_correlator_t1_t3_dephased_qubit", "lhs": "C13", "rhs": "exp(-2*g)*cos(2*phi)"},
+    {"name": "Leggett_Garg_K3_combination_QM", "lhs": "K3_QM", "rhs": "C12 + C23 - C13"},
+    {"name": "hypothesis_Result_commuting_pointers_give_joint_distribution_of_q1_q2_q3_in_pm1_so_K3_eq_1_minus_mean_of_minus_(q1-q2)(q2-q3)", "lhs": "K3_hyp", "rhs": "1 - D"}
+  ],
+  "derivations": [
+    {"claim": ["K3_QM", "2*exp(-g)*cos(phi) - exp(-2*g)*cos(2*phi)"], "eliminate": ["C12", "C23", "C13"]},
+    {"claim": ["K3_QM", "2*exp(-Gam*tau)*cos(omega*tau) - exp(-2*Gam*tau)*cos(2*omega*tau)"], "eliminate": ["C12", "C23", "C13", "g", "phi"]},
+    {"claim": ["K3_hyp", "1 - D"], "eliminate": []}
+  ],
+  "prediction": {
+    "expr": "1 - D",
+    "unit": "dimensionless",
+    "standard_range": [1.40, 1.50],
+    "source": "Standard QM for a precessing qubit measured projectively at three equally spaced times: K3 = 2cos(wt) - cos(2wt), maximum 3/2 at wt = pi/3 (Luders bound). Leggett & Garg, Phys. Rev. Lett. 54, 857 (1985); Emary, Lambert & Nori, Rep. Prog. Phys. 77, 016001 (2014); Budroni & Emary, Phys. Rev. Lett. 113, 050401 (2014). The range assumes wt = pi/3 +/- 0.01 and dephasing Gamma*tau <= 0.05, which gives K3 in about [1.4035, 1.5]."
+  },
+  "notes": "CAVEAT, this matters for honesty: the Lean Result only says pointer observables commute. The step to K3 <= 1 holds only if the qubit observable Q being measured is itself one of the pointer observables A_k. 't Hooft would deny that, because in his view a qubit's spin is not ontological and only the detector records are. Records of a detector also commute in standard QM, so under his reading the hypothesis predicts no difference from QM here. Under the strict reading (Q is a pointer), the hypothesis is already contradicted by observed Leggett-Garg violations, e.g. Palacios-Laloy et al., Nature Phys. 6, 442 (2010). Superdeterminism loopholes are not modelled. Also, standard_range is for this idealized protocol. Stronger dephasing lowers the QM value toward and below 1, so a real test needs Gamma*tau well under about 0.2."
+}

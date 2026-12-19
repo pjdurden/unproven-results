@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "e":   {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "N_e": {"unit": "dimensionless", "range": [0, 1e90]},
+    "N_p": {"unit": "dimensionless", "range": [0, 1e90]},
+    "s":   {"unit": "dimensionless", "range": [0, 1e90]},
+    "Q":   {"unit": "coulomb", "range": [-1.602176634e71, 1.602176634e-19]}
+  },
+  "equations": [
+    {"name": "net_lepton_charge_excess_of_electrons_over_positrons_on_a_time_slice", "lhs": "Q", "rhs": "e*(N_e - N_p)"},
+    {"name": "one_electron_universe_slice_bound_N_e_le_N_p_plus_1_written_with_slack_s_ge_0", "lhs": "N_p", "rhs": "N_e - 1 + s"}
+  ],
+  "derivations": [
+    {"claim": ["Q", "e*(1 - s)"], "eliminate": ["N_p"]}
+  ],
+  "prediction": {
+    "expr": "e*(1 - s)",
+    "unit": "coulomb",
+    "standard_range": [1e60, 1e62],
+    "source": "Standard physics (hypothesis false) puts no limit on how many more electrons than positrons can exist at one time, and the observed universe has a huge excess. The electron count in the observable universe comes from Planck 2018 results VI, A&A 641, A6 (2020), arXiv:1807.06209, Table 2. Baryon density: Omega_b h^2 = 0.0224 +/- 0.0001, which gives rho_b = Omega_b h^2 * 1.878e-26 kg/m^3 = 4.2e-28 kg/m^3. Helium mass fraction: Y_p = 0.245, so there are (1 - Y_p/2) = 0.88 electrons per baryon. Comoving radius of the observable universe: 4.4e26 m (46.5 Gly), so V = 3.6e80 m^3. That gives N_e = 0.88 * rho_b * V / m_p = 8e79 electrons. Cosmic positrons are negligible: the antimatter fraction is below about 1e-6 on cluster scales (Cohen, De Rujula & Glashow, ApJ 495, 539 (1998), arXiv:astro-ph/9707087). So the net electron excess times e is about 1.3e61 C. The range [1e60, 1e62] C is about an order of magnitude wider on each side, to cover the uncertainty in the volume and the matter census. e is the exact SI value from CODATA 2018."
+  }
+}

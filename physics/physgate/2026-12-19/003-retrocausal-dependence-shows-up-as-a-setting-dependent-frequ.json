@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "V":       {"unit": "dimensionless", "range": [0.95, 1.0]},
+    "E_ab":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_abp":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apb":   {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E_apbp":  {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":       {"unit": "dimensionless", "range": [-4.0, 4.0]}
+  },
+  "equations": [
+    {"name": "singlet correlation, settings a=0, b=pi/4 (retrocausal model is constructed to reproduce the Born rule; agrees field of World)", "lhs": "E_ab", "rhs": "-V*cos(0 - pi/4)"},
+    {"name": "singlet correlation, settings a=0, b'=3pi/4", "lhs": "E_abp", "rhs": "-V*cos(0 - 3*pi/4)"},
+    {"name": "singlet correlation, settings a'=pi/2, b=pi/4", "lhs": "E_apb", "rhs": "-V*cos(pi/2 - pi/4)"},
+    {"name": "singlet correlation, settings a'=pi/2, b'=3pi/4", "lhs": "E_apbp", "rhs": "-V*cos(pi/2 - 3*pi/4)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "-(E_ab - E_abp + E_apb + E_apbp)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "2*sqrt(2)*V"], "eliminate": ["E_ab", "E_abp", "E_apb", "E_apbp"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum correlations: B. S. Cirel'son, 'Quantum generalizations of Bell's inequality', Lett. Math. Phys. 4, 93-100 (1980); observed S = 2.42 +/- 0.20 in loophole-free test, Hensen et al., Nature 526, 682 (2015). HONESTY NOTE: Price-type retrocausal models (arXiv:1002.0906) are built to reproduce quantum statistics exactly (the World.agrees field), and the Lean Result concerns frequencies of the unobservable hidden state lambda, which no measurement can read. The observable prediction therefore lies inside the standard range, and this gate is expected to FAIL (the intervals are not disjoint). That reflects the hypothesis's stated status: currently untestable."
+  }
+}

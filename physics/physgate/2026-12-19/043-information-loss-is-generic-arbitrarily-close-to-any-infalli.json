@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "G":       {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "M":       {"unit": "kilogram", "range": [1.98838e30, 1.98846e30]},
+    "hbar":    {"unit": "joule*second", "range": [1.0545718e-34, 1.0545719e-34]},
+    "c":       {"unit": "meter/second", "range": [299792458, 299792458]},
+    "k_B":     {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "sigma":   {"unit": "watt/(meter**2*kelvin**4)", "range": [5.6703744e-8, 5.6703745e-8]},
+    "T":       {"unit": "kelvin", "range": [6.16e-8, 6.18e-8]},
+    "A":       {"unit": "meter**2", "range": [1.09e8, 1.10e8]},
+    "P":       {"unit": "watt", "range": [8.9e-29, 9.1e-29]},
+    "t_evap":  {"unit": "second", "range": [6.5e74, 6.7e74]}
+  },
+  "equations": [
+    {"name": "Stefan-Boltzmann constant from fundamental constants", "lhs": "sigma", "rhs": "pi**2*k_B**4/(60*hbar**3*c**2)"},
+    {"name": "Hawking temperature of a Schwarzschild black hole", "lhs": "T", "rhs": "hbar*c**3/(8*pi*G*M*k_B)"},
+    {"name": "Horizon area of a Schwarzschild black hole", "lhs": "A", "rhs": "16*pi*G**2*M**2/c**4"},
+    {"name": "Radiated power (blackbody, photons only, no greybody factors)", "lhs": "P", "rhs": "sigma*A*T**4"},
+    {"name": "Lifetime from integrating dM/dt = -P/c**2 with P proportional to 1/M**2", "lhs": "t_evap", "rhs": "c**2*M/(3*P)"}
+  ],
+  "derivations": [
+    {"claim": ["P", "hbar*c**6/(15360*pi*G**2*M**2)"], "eliminate": ["sigma", "T", "A"]},
+    {"claim": ["t_evap", "5120*pi*G**2*M**3/(hbar*c**4)"], "eliminate": ["sigma", "T", "A", "P"]}
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [1e73, 1e76],
+    "source": "S. W. Hawking, Commun. Math. Phys. 43, 199 (1975); D. N. Page, Phys. Rev. D 13, 198 (1976), which gives a solar-mass lifetime of about 1e74 to 1e75 s depending on which particle species are emitted. HONESTY NOTE: the information-loss hypothesis (Unruh & Wald, arXiv:1703.02140) leaves the semiclassical Hawking spectrum, temperature and lifetime unchanged. It only changes whether the final state is pure, and the Result is a statement about purity, which has no measurable SI magnitude. The predicted interval (about 6.61e74 to 6.62e74 s) therefore lies inside standard_range, and this gate is expected to FAIL. That is the correct outcome for a hypothesis whose own status is 'currently untestable'."
+  }
+}

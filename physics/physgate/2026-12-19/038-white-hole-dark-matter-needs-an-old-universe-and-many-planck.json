@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "mP":      {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "tP":      {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "tUniv":   {"unit": "second", "range": [4.3445e17, 4.3571e17]},
+    "rhoDM":   {"unit": "kilogram/meter**3", "range": [2.21e-27, 2.30e-27]},
+    "f_rem":   {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "k":       {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "m_rem":   {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.21e-29, 2.30e-27]},
+    "n_rem":   {"unit": "1/meter**3", "range": [1.0e-22, 1.1e-19]},
+    "m0":      {"unit": "kilogram", "range": [2.176410e-2, 1.73e11]},
+    "t_evap":  {"unit": "second", "range": [8.67e-22, 4.3571e17]},
+    "t_life":  {"unit": "second", "range": [5.39e-20, 2.2e32]}
+  },
+  "equations": [
+    {"name": "remnant_mass_planck_scale", "lhs": "m_rem", "rhs": "k*mP"},
+    {"name": "remnant_mass_density", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "remnant_fraction_of_dark_matter", "lhs": "rho_rem", "rhs": "f_rem*rhoDM"},
+    {"name": "hawking_evaporation_time", "lhs": "t_evap", "rhs": "5120*pi*tP*(m0/mP)**3"},
+    {"name": "rovelli_vidotto_remnant_lifetime", "lhs": "t_life", "rhs": "tP*(m0/mP)**4"}
+  ],
+  "derivations": [
+    {"claim": ["n_rem", "f_rem*rhoDM/(k*mP)"], "eliminate": ["rho_rem", "m_rem"]},
+    {"claim": ["rhoDM", "n_rem*k*mP/f_rem"], "eliminate": ["rho_rem", "m_rem"]},
+    {"claim": ["t_life", "tP*(t_evap/(5120*pi*tP))**(4/3)"], "eliminate": ["m0"]}
+  ],
+  "prediction": {
+    "expr": "k*mP",
+    "unit": "kilogram",
+    "standard_range": [1.8e-58, 1.0e20],
+    "source": "Mass per dark-matter object allowed without the hypothesis covers about 78 orders of magnitude. The lower end is ultralight/fuzzy scalar DM at m ~ 1e-22 eV ≈ 1.8e-58 kg (Hui, Ostriker, Tremaine & Witten, Phys. Rev. D 95, 043541 (2017), arXiv:1610.08297). The upper end is the asteroid-mass primordial-black-hole window, where PBHs can still be all of the DM, up to ~1e23 g = 1e20 kg (Carr & Kühnel, Annu. Rev. Nucl. Part. Sci. 70, 355 (2020), arXiv:2006.02838). Superheavy relics near the Planck mass (~1e19 GeV ≈ 2e-8 kg) sit inside this range (e.g. Chung, Kolb & Riotto, Phys. Rev. D 59, 023501 (1998)). Constants: CODATA 2018 for mP and tP. Planck 2018 (A&A 641, A6) gives t0 = 13.787±0.020 Gyr and Omega_c h^2 = 0.1200±0.0012, so rho_c = 1.87834e-26 h^2 kg/m^3 and rhoDM ≈ 2.25e-27 kg/m^3. Expected result: the gate should FAIL. The predicted remnant mass, 1–10 Planck masses (2.2e-8 to 2.2e-7 kg), falls inside the range standard physics allows. The Lean Result's age bound (tUniv > 5120π·1e18 tP ≈ 8.7e-22 s) and its density bound (n ≥ rhoDM/(1000 mP)) are also met by the real universe either way. So none of these quantities tells the white-hole hypothesis apart from standard physics."
+  }
+}

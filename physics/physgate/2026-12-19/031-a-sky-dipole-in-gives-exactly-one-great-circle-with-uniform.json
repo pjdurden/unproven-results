@@ -1,0 +1,35 @@
+{
+  "symbols": {
+    "c":        {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":     {"unit": "joule*second", "range": [1.0545718176e-34, 1.0545718177e-34]},
+    "eps0":     {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "alpha0":   {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":        {"unit": "dimensionless", "range": [6.0e-6, 1.44e-5]},
+    "alpha_p":  {"unit": "dimensionless", "range": [7.29739e-3, 7.29746e-3]},
+    "alpha_m":  {"unit": "dimensionless", "range": [7.29724e-3, 7.29731e-3]},
+    "alpha_eq": {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "e_p":      {"unit": "coulomb", "range": [1.6021768e-19, 1.6021780e-19]},
+    "e_m":      {"unit": "coulomb", "range": [1.6021754e-19, 1.6021766e-19]},
+    "e_eq":     {"unit": "coulomb", "range": [1.6021766e-19, 1.6021767e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis: alpha toward the dipole axis d (n.d = +1)", "lhs": "alpha_p", "rhs": "alpha0*(1 + A)"},
+    {"name": "hypothesis: alpha toward the anti-axis -d (n.d = -1)", "lhs": "alpha_m", "rhs": "alpha0*(1 - A)"},
+    {"name": "hypothesis: alpha on the great circle n.d = 0", "lhs": "alpha_eq", "rhs": "alpha0"},
+    {"name": "inferred charge toward d, from alpha = e^2/(4 pi eps0 hbar c)", "lhs": "e_p", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_p)"},
+    {"name": "inferred charge toward -d", "lhs": "e_m", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_m)"},
+    {"name": "inferred charge on the uniform great circle", "lhs": "e_eq", "rhs": "sqrt(4*pi*eps0*hbar*c*alpha_eq)"}
+  ],
+  "derivations": [
+    {"claim": ["e_eq**2", "4*pi*eps0*hbar*c*alpha0"], "eliminate": ["e_eq", "alpha_eq"]},
+    {"claim": ["e_p**2 - e_m**2", "8*pi*eps0*hbar*c*alpha0*A"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e_p**2/e_m**2", "(1 + A)/(1 - A)"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]},
+    {"claim": ["e_p**2/e_m**2 - 1", "2*A/(1 - A)"], "eliminate": ["e_p", "e_m", "alpha_p", "alpha_m"]}
+  ],
+  "prediction": {
+    "expr": "(1 + A)/(1 - A) - 1",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "If the hypothesis is false, alpha has the same value in every direction, so (e(d)/e(-d))^2 - 1 = 0 exactly. Constancy of alpha in standard physics: J.-P. Uzan, 'Varying constants, gravitation and cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514. The dipole amplitude used here is A = (1.02 +/- 0.21)e-5, taken as a 2-sigma range, from J.K. Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907. Later absorber data find no dipole: M.R. Wilczynska et al., Sci. Adv. 6, eaay9672 (2020), arXiv:2003.07627. Constants are CODATA 2022 (NIST SP 961, 2024), with c and hbar exact under the 2019 SI."
+  }
+}

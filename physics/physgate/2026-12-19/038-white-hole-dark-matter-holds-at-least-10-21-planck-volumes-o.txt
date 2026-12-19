@@ -1,0 +1,4 @@
+prediction interval: [4.24802e-103, 1.79797e-47] dimensionless
+FAIL algebra: derivation 1 does not follow: numDens = f*rhoDM/(b*mP)
+FAIL algebra: derivation 2 does not follow: Vint = aV*x**4*f*rhoDM*lP**3/(b*mP)
+PHYS GATE FAILED

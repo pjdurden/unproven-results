@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.0]},
+    "Br":         {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.1376e-3, 1.1403e-3]},
+    "Gamma_dark": {"unit": "1/second", "range": [5.6e-6, 1.72e-5]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.12e-3, 1.135e-3]},
+    "tau_beam":   {"unit": "second", "range": [881.0, 893.0]}
+  },
+  "equations": [
+    {"name": "bottle counts surviving neutrons, so it measures the total rate", "lhs": "Gamma_tot", "rhs": "1/tau_bottle"},
+    {"name": "hypothesis: dark branching fraction about 1 percent", "lhs": "Gamma_dark", "rhs": "Br*Gamma_tot"},
+    {"name": "every non-dark decay emits a proton", "lhs": "Gamma_p", "rhs": "Gamma_tot - Gamma_dark"},
+    {"name": "beam counts emitted protons, so it measures the proton rate", "lhs": "tau_beam", "rhs": "1/Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["tau_beam - tau_bottle", "tau_bottle*Br/(1 - Br)"], "eliminate": ["tau_beam", "Gamma_p", "Gamma_dark", "Gamma_tot"]}
+  ],
+  "prediction": {
+    "expr": "tau_bottle*Br/(1 - Br)",
+    "unit": "second",
+    "standard_range": [0.0, 0.01],
+    "source": "In the Standard Model the beam and bottle methods measure the same neutron lifetime. The only protons that go uncounted come from bound-state beta decay n -> H + antineutrino, with branching ratio about 4e-6 (Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959). That makes tau_beam - tau_bottle about 3.5e-3 s, which sits inside [0, 0.01] s. The bottle lifetime range 877-879 s covers UCNtau (Gonzalez et al., PRL 127, 162501 (2021): 877.75 s) and the PDG bottle average. Dark-decay mechanism: Fornal and Grinstein, PRL 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.03, 0.2]},
+    "m":     {"unit": "kilogram", "range": [1e17, 2e25]},
+    "lam":   {"unit": "dimensionless", "range": [1e-6, 1.0]},
+    "g":     {"unit": "dimensionless", "range": [-1e-3, 1e-3]},
+    "L":     {"unit": "watt", "range": [1.9e26, 7.7e26]},
+    "Ledd":  {"unit": "watt", "range": [1.25e17, 1.68e26]},
+    "Lacc":  {"unit": "watt", "range": [1.25e11, 1.68e26]},
+    "Lgrav": {"unit": "watt", "range": [-7.7e23, 7.7e23]},
+    "Lnuc":  {"unit": "watt", "range": [0, 7.7e26]}
+  },
+  "equations": [
+    {"name": "Eddington luminosity of the captured hole (electron-scattering-to-core opacity range)", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "accretion power as Eddington fraction lam, 0 < lam <= 1 (eddington axiom)", "lhs": "Lacc", "rhs": "lam*Ledd"},
+    {"name": "gravothermal power as small fraction g of luminosity on the main sequence", "lhs": "Lgrav", "rhs": "g*L"},
+    {"name": "energy balance with one in-core hole (energy axiom)", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"}
+  ],
+  "derivations": [
+    {"claim": ["Lnuc/L", "1 - g - lam*4*pi*G*c*m/(kappa*L)"], "eliminate": ["Lnuc", "Lgrav", "Lacc", "Ledd"]}
+  ],
+  "prediction": {
+    "expr": "1 - g - lam*4*pi*G*c*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [0.999, 1.001],
+    "source": "Standard solar model: on the main sequence the nuclear power equals the photon luminosity apart from a gravothermal term well below 0.1%. This is the 'luminosity constraint' in J. N. Bahcall, Phys. Rev. C 65, 025801 (2002), arXiv:hep-ph/0108148; see also Vinyoles et al., ApJ 835, 202 (2017), arXiv:1611.09867. For comparison, the measured neutrino-inferred value is L_nu/L_sun = 1.04 +0.07/-0.08 (Bergström et al., JHEP 03 (2016) 132, arXiv:1601.00972). Hypothesis source: Bellinger, Caplan et al., arXiv:2312.07647."
+  }
+}

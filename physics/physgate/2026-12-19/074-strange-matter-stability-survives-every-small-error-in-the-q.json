@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "m_Fe": {"unit": "kilogram", "range": [9.28821e-26, 9.28822e-26]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "A": {"unit": "dimensionless", "range": [56, 56]},
+    "E_Fe": {"unit": "joule", "range": [1.49068e-10, 1.49069e-10]},
+    "E_SQM": {"unit": "joule", "range": [1.3618e-10, 1.4900e-10]},
+    "delta": {"unit": "joule", "range": [2.2e-14, 4.3e-12]}
+  },
+  "equations": [
+    {"name": "energy per baryon of neutral 56Fe atom (rest energy / A)", "lhs": "E_Fe", "rhs": "m_Fe*c**2/A"},
+    {"name": "robust Bodmer-Witten margin delta = (E_Fe - E(p))/3, p = neutral strange ground state", "lhs": "delta", "rhs": "(E_Fe - E_SQM)/3"}
+  ],
+  "derivations": [
+    {"claim": ["delta", "(m_Fe*c**2/A - E_SQM)/3"], "eliminate": ["E_Fe"]},
+    {"claim": ["E_SQM + 3*delta", "m_Fe*c**2/A"], "eliminate": ["E_Fe"]}
+  ],
+  "prediction": {
+    "expr": "(m_Fe*c**2/A - E_SQM)/3",
+    "unit": "joule",
+    "standard_range": [-3.05e-11, 0],
+    "source": "If the hypothesis is false, bulk strange quark matter is not bound relative to 56Fe: E_SQM >= E_Fe = 930.41 MeV, so delta <= 0. The lower bound uses E_SQM <= 1500 MeV, which covers MIT bag model values for B^(1/4) up to about 200 MeV with m_s up to 300 MeV and alpha_c up to 0.6 (E. Farhi & R. L. Jaffe, 'Strange matter', Phys. Rev. D 30, 2379 (1984)). The 56Fe atomic mass is 55.9349363 u (M. Wang et al., AME2020, Chin. Phys. C 45, 030003 (2021)). Values for u and c are CODATA 2018 (E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). The E_SQM range under the hypothesis, 850 to 930 MeV, is the absolutely stable window in Farhi & Jaffe 1984. Its upper edge is set 0.41 MeV below E_Fe, because the hypothesis only gives the strict inequality E_SQM < E_Fe."
+  }
+}

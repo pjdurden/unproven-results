@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1.0e30, 4.0e30]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.6742e-11, 6.6744e-11]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [2.3e-23, 2.3e-21]},
+    "v":    {"unit": "meter/second", "range": [1.4e4, 5.0e4]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.1, 0.5]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0e4, 1.0e9]},
+    "L":    {"unit": "watt", "range": [1.0e20, 1.0e26]}
+  },
+  "equations": [
+    {
+      "name": "Bondi-Hoyle-Lyttleton accretion of ordinary interstellar gas onto a 0.5-2 solar-mass antistar moving at effective speed v = sqrt(v_rel^2 + c_s^2) through warm/cold disk ISM (n = 0.01-1 cm^-3, mean mass 1.4 m_p)",
+      "lhs": "Mdot",
+      "rhs": "4*pi*G**2*M**2*rho/v**3"
+    },
+    {
+      "name": "Lean `annihilation` field: accreted matter annihilates with an equal mass of antimatter at the surface, fraction f escapes as gamma rays",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"],
+      "eliminate": ["Mdot"]
+    }
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0.0, 1.0e15],
+    "source": "With no antistars, a Sun-like star's only >100 MeV gamma output is cosmic-ray interactions plus flares. Quiescent Sun disk: (4.6+/-0.2)e-7 ph cm^-2 s^-1 above 100 MeV, so L about 1e11 W (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093; Linden et al. 2018, PRL 121, 131103, arXiv:1803.05436). The brightest Fermi-LAT solar flare, 2012 March 7, peaked near 1e-3 ph cm^-2 s^-1 above 100 MeV, so L about 1e14 W (Ajello et al. 2014, ApJ 789, 20, arXiv:1405.3302). 1e15 W is a generous upper bound for stellar gamma luminosity in standard physics. The antistar annihilation model follows Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073."
+  }
+}

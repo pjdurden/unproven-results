@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "m_p": {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "m_q": {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "rho_DM": {"unit": "kilogram/meter**3", "range": [5.3e-22, 1.07e-21]},
+    "n_q": {"unit": "1/meter**3", "range": [3.1e5, 6.5e5]}
+  },
+  "equations": [
+    {"name": "mirror twin has the mass of its visible partner (Hypothesis: mass (sigma p) = mass p), p = proton", "lhs": "m_q", "rhs": "m_p"},
+    {"name": "mirror-proton number density makes up the whole local dark-matter density (Hypothesis: twin abundances sum to dmDensity)", "lhs": "rho_DM", "rhs": "n_q*m_q"}
+  ],
+  "derivations": [
+    {"claim": ["m_q", "m_p"], "eliminate": []},
+    {"claim": ["n_q", "rho_DM/m_p"], "eliminate": ["m_q"]}
+  ],
+  "prediction": {
+    "expr": "m_p",
+    "unit": "kilogram",
+    "standard_range": [1.78e-58, 1.99e31],
+    "source": "When the hypothesis is false, standard physics only limits the dark-matter particle mass to roughly 1e-22 eV (fuzzy-DM lower bound, 1.78e-58 kg) up to about 10 solar masses (primordial black holes, 1.99e31 kg). See Particle Data Group, R.L. Workman et al. / S. Navas et al., Phys. Rev. D 110, 030001 (2024), review 'Dark Matter' (Baudis & Profumo); and M. Cirelli, A. Strumia, J. Zupan, 'Dark Matter', arXiv:2406.01705. The predicted mass of the dominant mirror-baryon DM particle, the proton mass from CODATA 2022 (1.67262192595(52)e-27 kg), falls inside this range. So the prediction interval is NOT disjoint from standard_range, and the gate should fail. The Lean result is a structural counting statement and gives no number that standard physics forbids. Local rho_DM of 0.3-0.6 GeV/cm^3 is from PDG 2024, 'Dark Matter' review."
+  }
+}
