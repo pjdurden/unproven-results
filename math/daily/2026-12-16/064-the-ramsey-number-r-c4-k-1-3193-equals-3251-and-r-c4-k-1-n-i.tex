@@ -1,0 +1,381 @@
+%% ZENODO-TITLE: The Degree-57 Moore Graph and Ramsey Numbers of the Four-Cycle Versus Large Stars
+%% ZENODO-KEYWORDS: Ramsey numbers; four-cycle versus star; Moore graph; Hoffman-Singleton theorem; formal verification; Lean
+%% ZENODO-ABSTRACT: Let R(C4, K1,n) be the least N such that every graph on N vertices contains a 4-cycle or has a vertex with at least n non-neighbours. We assume, as an unproved hypothesis, that a Moore graph of degree 57 and diameter 2 exists, that is, a 57-regular graph of girth 5 on 3250 vertices. Whether it exists is a well-known open problem. Under this hypothesis we prove that R(C4, K1,3193) = 3251, and that R(C4, K1,n) is n+57 or n+58 for every n with 3136 ≤ n ≤ 3192. The upper bounds are unconditional and come from counting paths of length two in a C4-free graph. The lower bounds use the hypothetical graph itself, together with the graphs obtained from it by deleting a vertex and some of its neighbours. Girth 5 ensures that each surviving vertex loses at most one neighbour. The Lean 4 kernel, using Mathlib, checks only the implication from the existence of the graph to these Ramsey values, and uses no axioms beyond Lean's standard ones. The statement, proofs and formalization were produced by an AI pipeline, and no human mathematician has refereed this work.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Glyph safety net: each listed character is typeset from the current font
+% if that font has it, and otherwise by the given fallback.
+\newcommand{\guardglyph}[2]{%
+  \begingroup\lccode`\~=#1\relax
+  \lowercase{\endgroup\def~}{\iffontchar\font#1\relax\char#1\relax\else#2\fi}%
+  \catcode#1=\active}
+\guardglyph{"1D9C}{\raise.5ex\hbox{\tiny c}}
+\guardglyph{"2115}{\ensuremath{\mathbb{N}}}
+\guardglyph{"2200}{\ensuremath{\forall}}
+\guardglyph{"2203}{\ensuremath{\exists}}
+\guardglyph{"2260}{\ensuremath{\neq}}
+\guardglyph{"27E8}{\ensuremath{\langle}}
+\guardglyph{"27E9}{\ensuremath{\rangle}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\operatorname{R}}
+\newcommand{\nd}{\bar d}
+\newcommand{\paperdoi}{10.5281/zenodo.25430097}
+
+\title{\textbf{The Degree-57 Moore Graph and Ramsey Numbers\\of the Four-Cycle Versus Large Stars}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Let $\R(C_4,K_{1,n})$ be the least $N$ such that every graph on $N$ vertices contains a $4$-cycle or has a vertex with at least $n$ non-neighbours. We assume, as an unproved hypothesis, that a Moore graph of degree $57$ and diameter $2$ exists, that is, a $57$-regular graph of girth $5$ on $3250$ vertices. Whether it exists is a well-known open problem. Under this hypothesis we prove that $\R(C_4,K_{1,3193})=3251$, and that $\R(C_4,K_{1,n})\in\{n+57,\,n+58\}$ for every $n$ with $3136\le n\le 3192$. The upper bounds are unconditional and come from counting paths of length two in a $C_4$-free graph. The lower bounds use the hypothetical graph itself, together with the graphs obtained from it by deleting a vertex and some of its neighbours. Girth~$5$ ensures that each surviving vertex loses at most one neighbour. The Lean~4 kernel, using Mathlib, checks only the implication from the existence of the graph to these Ramsey values, and uses no axioms beyond Lean's standard ones. The statement, proofs and formalization were produced by an AI pipeline, and no human mathematician has refereed this work.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Ramsey numbers, four-cycle versus star, Moore graph, Hoffman--Singleton theorem, formal verification, Lean.\\
+\textbf{MSC 2020:} 05C55 (primary); 05C35, 05E30, 68V20, 68V15.
+
+\section{Introduction}
+
+A \emph{Moore graph} of degree $k$ and diameter $2$ is a $k$-regular graph of diameter $2$ on $k^2+1$ vertices. This is the largest number of vertices such a graph can have. Equivalently, it is a $k$-regular graph of girth $5$ on $k^2+1$ vertices. Hoffman and Singleton~\cite{hs1960} proved that such a graph can exist only for $k\in\{2,3,7,57\}$. For $k=2,3,7$ it exists and is unique: the pentagon, the Petersen graph and the Hoffman--Singleton graph. Whether the case $k=57$ exists is still undecided. Dalf\'o~\cite{dalfo2019} surveys the known properties of the hypothetical graph, and Ma\v{c}aj and \v{S}ir\'a\v{n}~\cite{ms2010} studied its possible symmetries and structure. Makhnev~\cite{makhnev2020} has claimed a proof that the graph does not exist. Faber and Keegan~\cite{fk2022} argue that the case analysis in that proof appears to be incorrect and that the question remains open, and a 2026 preprint of Ishida~\cite{ishida2026} still describes the degree-$57$ case as the last open case of the Hoffman--Singleton classification. We do not assert that the graph exists. We take its existence as the following hypothesis and study its consequences.
+
+\begin{hypothesis}\label{hyp:moore}
+There is a $57$-regular graph of girth $5$ and diameter $2$ on $3250$ vertices.
+\end{hypothesis}
+
+The Ramsey number $\R(C_4,K_{1,n})$ of the $4$-cycle versus the star with $n$ leaves is the least $N$ with the following property: in every red/blue colouring of the edges of $K_N$ there is a red $C_4$ or a blue $K_{1,n}$. Writing $G$ for the red graph, the property says that every graph on $N$ vertices contains a (not necessarily induced) $4$-cycle or has a vertex with at least $n$ non-neighbours. Parsons~\cite{parsons1975} studied these numbers in connection with block designs, and his general upper bounds are recorded below as Lemma~\ref{lem:parsons}. Chen~\cite{chen1997} proved that $\R(C_4,K_{1,n+1})\le\R(C_4,K_{1,n})+2$. Zhang, Chen and Cheng have two papers on these numbers, one on further values~\cite{zcc2017} and one using polarity graphs~\cite{zccdm2017}. Boza~\cite{boza2024} determined previously unknown values for small $n$ and proved general inequalities between values of this function. Projective planes and polarity graphs also appear in related work on $C_4$ versus wheels and stars~\cite{wszr} and on set multipartite Ramsey numbers for $C_4$ versus stars~\cite{gmn2017}. Radziszowski's dynamic survey~\cite{radziszowski} collects known values of small Ramsey numbers.
+
+This paper records what Hypothesis~\ref{hyp:moore} would imply for these Ramsey numbers. The hypothetical graph is itself an extremal colouring. Cutting it open in a controlled way gives nearly extremal colourings for $57$ further values of $n$. The usual source of dense $C_4$-free graphs is the polarity graph of a projective plane, and it does not visibly supply these colourings (Section~\ref{sec:why}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional values} (Theorem~\ref{thm:main}). If Hypothesis~\ref{hyp:moore} holds, then $\R(C_4,K_{1,3193})=3251$, and $\R(C_4,K_{1,n})\in\{n+57,n+58\}$ for each of the $57$ values $3136\le n\le 3192$.
+\item \textbf{Formal proof.} The implication from Hypothesis~\ref{hyp:moore} to Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, using no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{Exact values from known bounds} (Corollary~\ref{cor:exact}, not machine-checked). We combine Theorem~\ref{thm:main} with Parsons' upper bounds (Lemma~\ref{lem:parsons}) and with a parity bound adapted from the argument of Boza (Lemma~\ref{lem:parity}). This gives $\R(C_4,K_{1,n})=n+57$ for $n=3137$ and for the $28$ even $n$ with $3136\le n\le 3190$. These upper bounds are due to Parsons and Boza. Our only contribution here is to combine them with Theorem~\ref{thm:main}.
+\item \textbf{The general pattern} (Proposition~\ref{prop:general}, not machine-checked). A Moore graph of degree $k$ gives $\R(C_4,K_{1,k^2-k+1})=k^2+2$. The cases $k=2,3,7$ are unconditional, and we claim no novelty for them.
+\item \textbf{Discussion} (Section~\ref{sec:why}). We say which parts are unconditional and what the lower bounds require. We show that induced subgraphs of polarity graphs of order at most $55$ cannot supply the lower-bound graphs. A polarity graph of order $56$, if one existed, could not supply the graph needed for $n=3193$, but it would supply the one needed for $n=3137$. We also discuss the closest precedents in the literature.
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human mathematician has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below or cited from the literature.
+
+\section{Preliminaries}
+
+All graphs are finite and simple. For a graph $G=(V,E)$ and a vertex $v$, $\Gamma(v)$ is the set of neighbours of $v$ and $d(v)=|\Gamma(v)|$ is its degree. The number of \emph{non-neighbours} of $v$ is
+\[
+\nd(v)=|V|-1-d(v),
+\]
+which is the degree of $v$ in the complement $\overline G$. A \emph{$4$-cycle} in $G$ is a sequence $a,b,c,d$ of vertices with $a\ne c$, $b\ne d$ and $ab,bc,cd,da\in E$. Since $G$ has no loops, the four vertices are then distinct. The cycle need not be induced. $G$ is \emph{$C_4$-free} if it has no $4$-cycle.
+
+\begin{definition}\label{def:ramsey}
+For $n\ge1$ and $N\ge0$, write $N\to(C_4,K_{1,n})$ if every graph on $N$ vertices contains a $4$-cycle or has a vertex $v$ with $\nd(v)\ge n$. Let $\R(n)=\R(C_4,K_{1,n})$ be the least $N$ with $N\to(C_4,K_{1,n})$.
+\end{definition}
+
+A graph on $N$ vertices that is $C_4$-free and has $\nd(v)\le n-1$ for every vertex is a \emph{witness} that $N\not\to(C_4,K_{1,n})$. Lemma~\ref{lem:upper} below shows that $\R(n)$ is well defined for the values of $n$ we use.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+If there is a witness on $M$ vertices, then $N\not\to(C_4,K_{1,n})$ for every $N\le M$. In particular $\R(n)>M$.
+\end{lemma}
+\begin{proof}
+Let $H$ be the witness and $N\le M$. Let $H'$ be the subgraph of $H$ induced by any $N$ of its vertices. Then $H'$ is $C_4$-free, and every vertex has at most as many non-neighbours in $H'$ as in $H$. So $H'$ is a witness on $N$ vertices.
+\end{proof}
+
+\begin{lemma}[Paths of length two]\label{lem:paths}
+Let $G$ be $C_4$-free and let $v$ be a vertex. The sets $\Gamma(u)\setminus\{v\}$ for $u\in \Gamma(v)$ are pairwise disjoint subsets of $V\setminus\{v\}$. Hence
+\[
+\sum_{u\in \Gamma(v)}\bigl(d(u)-1\bigr)\le |V|-1.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $w\in \Gamma(x)\setminus\{v\}$ and $w\in \Gamma(y)\setminus\{v\}$ with $x\ne y$ both in $\Gamma(v)$. Then $v,x,w,y$ is a $4$-cycle, since $v\ne w$ and $x\ne y$.
+\end{proof}
+
+\begin{lemma}[Unconditional upper bound]\label{lem:upper}
+If $n+58\le N\le 3306$, then $N\to(C_4,K_{1,n})$. Consequently $\R(n)\le n+58$ for all $n$ with $1\le n\le 3248$.
+\end{lemma}
+\begin{proof}
+Let $G$ be a graph on $N$ vertices with no $4$-cycle and with $\nd(v)\le n-1$ for all $v$. Then $d(v)=N-1-\nd(v)\ge N-n\ge 58$ for every $v$. Fix $v$. By Lemma~\ref{lem:paths},
+\[
+58\cdot 57\le \sum_{u\in \Gamma(v)}(d(u)-1)\le N-1\le 3305,
+\]
+which is false because $58\cdot57=3306$.
+\end{proof}
+
+Lemma~\ref{lem:upper} is an instance of the classical counting argument. It does not depend on Hypothesis~\ref{hyp:moore}.
+
+\begin{lemma}[Local structure of a Moore graph]\label{lem:local}
+Let $G$ be a $57$-regular graph on $3250$ vertices.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item If $G$ has girth $5$, then $G$ has no triangle and no $4$-cycle.
+\item If $G$ has no triangle and no $4$-cycle, then $G$ has diameter exactly $2$.
+\end{enumerate}
+In particular, the diameter condition in Hypothesis~\ref{hyp:moore} follows from the other two conditions.
+\end{lemma}
+\begin{proof}
+(i) A triangle or a $4$-cycle would be a cycle of length less than the girth $5$.
+
+(ii) Fix a vertex $v$. Consider $v$, the $57$ vertices of $\Gamma(v)$, and, for each $u\in \Gamma(v)$, the $56$ vertices of $\Gamma(u)\setminus\{v\}$. We claim that these $1+57+57\cdot56$ vertices are pairwise distinct. The vertices of $\Gamma(v)$ differ from $v$. A vertex $w\in \Gamma(u)\setminus\{v\}$ differs from $v$ by definition. It is not in $\Gamma(v)$, for otherwise $v,u,w$ would be a triangle. Finally, suppose $w\in \Gamma(u)\setminus\{v\}$ and $w\in \Gamma(u')\setminus\{v\}$ for distinct $u,u'\in \Gamma(v)$. Then $v,u,w,u'$ is a $4$-cycle, since $v\ne w$ and $u\ne u'$. This proves the claim. Since $1+57+57\cdot56=3250=|V|$, every vertex of $G$ lies within distance $2$ of $v$. As $v$ was arbitrary, $G$ is connected and has diameter at most $2$. The diameter is not $1$, because $G$ is not complete: a vertex has degree $57<3249$, so it has a non-neighbour, which lies at distance exactly $2$. Hence the diameter is $2$.
+\end{proof}
+
+The proofs below use only the order, the regularity and the absence of triangles and $4$-cycles. They do not use the diameter.
+
+\begin{lemma}[Surgery]\label{lem:surgery}
+Let $G$ be as in Hypothesis~\ref{hyp:moore}, let $v$ be a vertex and let $T\subseteq \Gamma(v)$ with $|T|=t$, where $0\le t\le 57$. Put $D=\{v\}\cup T$ and $K=V\setminus D$. Then $|K|=3249-t$, and every $u\in K$ has at least $56$ neighbours in $K$.
+\end{lemma}
+\begin{proof}
+The size of $K$ is clear. Let $u\in K$. We claim that $u$ is adjacent to at most one vertex of $D$. Suppose instead that $u$ is adjacent to two distinct vertices $x,y\in D$. If $x,y\in T$, then $v,x,u,y$ is a $4$-cycle, because $u\ne v$ and $x\ne y$. If one of them is $v$, say $x=v$, then $y\in T$ is adjacent to $v$, and $u,v,y$ is a triangle. Both contradict Lemma~\ref{lem:local}(i). Hence $u$ has at least $57-1=56$ neighbours in $K$.
+\end{proof}
+
+\section{The conditional Ramsey values}
+
+\begin{theorem}\label{thm:main}
+Assume Hypothesis~\ref{hyp:moore}. Then
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item $\R(C_4,K_{1,3193})=3251$, and
+\item for every integer $n$ with $3136\le n\le 3192$, $\R(C_4,K_{1,n})$ equals $n+57$ or $n+58$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $G$ be the graph of Hypothesis~\ref{hyp:moore}.
+
+(i) Every vertex of $G$ has $\nd(v)=3249-57=3192$ non-neighbours. By Lemma~\ref{lem:local}(i), $G$ is $C_4$-free, so it is a witness on $3250$ vertices for $n=3193$. Lemma~\ref{lem:transfer} gives $\R(3193)\ge3251$. Lemma~\ref{lem:upper} with $N=3251=3193+58$ gives $\R(3193)\le3251$.
+
+(ii) Let $3136\le n\le3192$ and put $t=3193-n$, so $1\le t\le57$. Choose any vertex $v$ and any $T\subseteq \Gamma(v)$ with $|T|=t$, and let $K$ be as in Lemma~\ref{lem:surgery}. Let $H=G[K]$. Then $|K|=3249-t=n+56$, and $H$ is $C_4$-free as an induced subgraph of $G$. Every vertex of $H$ has degree at least $56$ in $H$, so it has at most $(n+56)-1-56=n-1$ non-neighbours in $H$. Thus $H$ is a witness on $n+56$ vertices, and Lemma~\ref{lem:transfer} gives $\R(n)\ge n+57$. Since $n\le3248$, Lemma~\ref{lem:upper} gives $\R(n)\le n+58$.
+\end{proof}
+
+The upper bounds in Theorem~\ref{thm:main} do not use the hypothesis. All of the conditional content is in the lower bounds.
+
+\subsection{Exact values from known upper bounds}
+
+Part~(ii) of Theorem~\ref{thm:main} leaves two possible values. Known unconditional upper bounds remove the value $n+58$ for $29$ of the $57$ values of $n$. Nothing in this subsection is part of the Lean statement. Write $f(n)=\R(C_4,K_{1,n})$.
+
+\begin{lemma}[Parsons~\cite{parsons1975}]\label{lem:parsons}
+For $n,m\ge2$, $f(n)\le n+\lceil\sqrt n\rceil+1$ and $f(m^2+1)\le m^2+m+2$.
+\end{lemma}
+
+This is Lemma~2 of version~2 of~\cite{boza2024} (Lemma~3 of version~1), where it is attributed to~\cite{parsons1975}. We do not reprove it. With $m=56$ the second bound reads $f(3137)\le 3194=3137+57$. The first bound gives $f(3136)\le 3136+56+1=3136+57$.
+
+Boza~\cite[version~1, Theorem~5]{boza2024} proved a parity bound: if $n$ is even and $\lceil\sqrt n\rceil$ is odd, then $f(n)\le n+\bigl\lceil\sqrt{\,n-\lceil\sqrt n\rceil+2\,}\bigr\rceil+1$. For even $n$ with $3138\le n\le3190$ we have $\lceil\sqrt n\rceil=57$ and $n-55\le 3135<56^2$, so the bound gives $f(n)\le n+57$. For the reader's convenience we include a short parity argument, adapted to the range we need. Its hypothesis does not ask for $\lceil\sqrt n\rceil$ to be odd, so it also covers $n=3136$, where $\lceil\sqrt n\rceil=56$ is even and Boza's theorem does not apply; there the bound also follows from Lemma~\ref{lem:parsons}.
+
+\begin{lemma}[Parity bound; adapted from the argument of {\cite[v1, Theorem~5]{boza2024}}]\label{lem:parity}
+If $n$ is even and $n\le3190$, then $f(n)\le n+57$.
+\end{lemma}
+
+\begin{proof}[Proof (not machine-checked)]
+Put $N=n+57$, which is odd. Suppose $G$ is a witness on $N$ vertices. Then $d(v)=N-1-\nd(v)\ge N-n=57$ for every $v$. Not every degree can equal $57$, because the sum of the degrees is even and $57N$ is odd. So some vertex $v$ has $d(v)\ge58$. By Lemma~\ref{lem:paths},
+\[
+58\cdot56\le\sum_{u\in \Gamma(v)}(d(u)-1)\le N-1=n+56,
+\]
+that is, $n\ge3192$. This contradicts $n\le3190$.
+\end{proof}
+
+\begin{corollary}[not machine-checked]\label{cor:exact}
+Assume Hypothesis~\ref{hyp:moore}. Then $f(n)=n+57$ for $n=3137$ and for every even $n$ with $3136\le n\le3190$. These are $29$ values.
+\end{corollary}
+\begin{proof}
+The lower bound $n+57$ is Theorem~\ref{thm:main}(ii). The matching upper bound is Lemma~\ref{lem:parity} for even $n$, and the second bound of Lemma~\ref{lem:parsons} with $m=56$ for $n=3137$.
+\end{proof}
+
+Under the hypothesis, the two-value ambiguity therefore remains only for the $27$ odd values $3139\le n\le3191$ and for $n=3192$, that is, for $28$ values. The parity argument gives nothing at $n=3192$, because $58\cdot56=3248=n+56$.
+
+\begin{remark}[Shortcuts at the endpoints, not machine-checked]\label{rem:endpoints}
+At the two ends of the range, the lower bound of Theorem~\ref{thm:main}(ii) also follows from part~(i) and known inequalities, without Lemma~\ref{lem:surgery}. Chen's inequality~\cite{chen1997}, stated as $f(n-1)\ge f(n)-2$ in Lemma~1 of version~2 of~\cite{boza2024}, gives $f(3192)\ge 3251-2=3192+57$. Theorem~6 of version~2 of~\cite{boza2024} states that, for positive integers $a$ and $b$, $f(a)\ge a+b$ or $f(a+b)\le a+2b$. With $a=3136$ and $b=57$ the second alternative reads $f(3193)\le 3250$, which part~(i) rules out, so $f(3136)\ge 3193=3136+57$. We do not see how to obtain the $55$ intermediate lower bounds in this way.
+\end{remark}
+
+\subsection{The general pattern}
+
+Part~(i) of Theorem~\ref{thm:main} is the case $k=57$ of a simple statement. It is proved here on paper and is not machine-checked.
+
+\begin{proposition}[not machine-checked]\label{prop:general}
+Let $k\ge2$ and $n=k^2-k+1$. Then $\R(C_4,K_{1,n})\le k^2+2$. If a Moore graph of degree $k$ and diameter $2$ exists, then $\R(C_4,K_{1,n})=k^2+2$.
+\end{proposition}
+\begin{proof}
+\emph{Upper bound.} Let $G$ be a witness on $N=k^2+2$ vertices. Each vertex has degree at least $N-n=k+1$. Fix $v$. Lemma~\ref{lem:paths} gives $(k+1)k\le N-1=k^2+1$, which fails for $k\ge2$.
+
+\emph{Lower bound.} A Moore graph of degree $k$ has $k^2+1$ vertices and girth $5$, so it is $C_4$-free. Each vertex has $k^2-k=n-1$ non-neighbours, so the graph is a witness, and Lemma~\ref{lem:transfer} applies.
+\end{proof}
+
+\begin{example}\label{ex:small}
+The Moore graphs of degree $2$, $3$ and $7$ exist~\cite{hs1960}. Proposition~\ref{prop:general} therefore gives, unconditionally,
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Moore graph & $k$ & $n=k^2-k+1$ & $\R(C_4,K_{1,n})$\\
+\midrule
+pentagon & $2$ & $3$ & $6$\\
+Petersen graph & $3$ & $7$ & $11$\\
+Hoffman--Singleton graph & $7$ & $43$ & $51$\\
+hypothetical & $57$ & $3193$ & $3251$ (conditional)\\
+\bottomrule
+\end{tabular}
+\end{center}
+We claim no novelty for the first three rows. They show that the degree-$57$ statement is the last instance of a pattern that holds whenever the Moore graph exists.
+\end{example}
+
+\section{Is the hypothesis needed?}\label{sec:why}
+
+\paragraph{What is unconditional.} Lemmas~\ref{lem:upper}, \ref{lem:parsons} and~\ref{lem:parity} and the upper bound of Proposition~\ref{prop:general} are unconditional. By contrast, the lower bounds in Theorem~\ref{thm:main} amount to the following existence statements:
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+\item a $C_4$-free graph on $3250$ vertices with minimum degree at least $57$;
+\item for each $m$ with $3192\le m\le3248$, a $C_4$-free graph on $m$ vertices with minimum degree at least $56$.
+\end{enumerate}
+Statement~(a) is the lower bound of part~(i), and statement~(b) for a given $m$ is the lower bound of part~(ii) for $n=m-56$. Since $\R(n)\le n+58$ holds unconditionally on the whole range, the conclusion of Theorem~\ref{thm:main} is equivalent to (a) together with (b).
+
+\paragraph{Known constructions.} The standard source of dense $C_4$-free graphs is the polarity graph of a projective plane. Let $\Pi$ be a projective plane of order $q$ with a polarity $\pi$. The polarity graph $P$ has the $q^2+q+1$ points as vertices, and distinct points $x,y$ are adjacent when $x$ lies on the polar line $y^\pi$. A point is \emph{absolute} if it lies on its own polar line. Each polar line has $q+1$ points, so absolute points have degree $q$ and all other points have degree $q+1$. By a theorem of Baer~\cite{baer1946}, every polarity of a finite projective plane of order $q$ has at least $q+1$ absolute points. We use only the consequence that at least one absolute point exists. So the minimum degree of $P$ is $q$ and the maximum degree is $q+1$. Two distinct points $x,y$ have at most one common neighbour, namely the point $z=x^\pi\cap y^\pi$, so $P$ is $C_4$-free. Also, $P$ is connected. If $z\notin\{x,y\}$ then $x,z,y$ is a path. If $z=x$ then $x\in y^\pi$, so $x$ and $y$ are adjacent, and the case $z=y$ is symmetric.
+
+The following observation is proved here and is not machine-checked. \emph{If $S$ is a nonempty set of vertices of $P$ and every vertex of $P[S]$ has degree at least $q+1$ in $P[S]$, then $S$ contains every vertex of $P$, which is impossible.} Indeed, every $u\in S$ then has degree $q+1$ in $P$ with all of its neighbours in $S$. So $S$ is closed under taking neighbours, and $S=V(P)$ because $P$ is connected. But $V(P)$ contains an absolute point, which has degree $q$. This is a contradiction. Consequently:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Orders $q\le55$.} No induced subgraph of a polarity graph of order $q\le 55$ has minimum degree at least $56$. For $q\le54$ this holds because the maximum degree is at most $55$, and for $q=55$ it follows from the observation. This applies to every plane of such an order, whether known or hypothetical (for instance of order $54$ or $55$). So these graphs cannot supply (a) or (b).
+\item \emph{Order $q=56$.} By the observation, no induced subgraph has minimum degree $57$, so (a) fails. The whole polarity graph has $3193$ vertices and minimum degree $56$, so it would supply (b) for $m=3193$, that is, the lower bound for $n=3137$. However, $56$ is not a prime power and no projective plane of order $56$ is known. We have not examined which other values of $m$ such a graph could supply.
+\item \emph{Orders $q\ge57$.} The polarity graph has $q^2+q+1\ge3307$ vertices. One would need induced subgraphs on $3250$ vertices with minimum degree $57$, or on $3192$ to $3248$ vertices with minimum degree $56$.
+\end{itemize}
+We know of no induced subgraph of a polarity graph of order $q\ge57$, and no other construction, that achieves (a) or (b), but we have not proved that none exists. The evidence that the hypothesis is needed is only the absence of a known construction. It is not a proof.
+
+\paragraph{The result does not visibly restate the hypothesis.} Statement~(a) allows triangles and irregular degrees. Lemma~\ref{lem:paths} shows only that the degrees in such a graph are $57$ or $58$: a vertex of degree $d$ gives $56d\le3249$. Regularity and triangle-freeness would force a Moore graph, but we see no reason why (a) should force them. Statement~(b) concerns different graphs, which are obtained by cutting the Moore graph open, and Lemma~\ref{lem:surgery} uses triangle-freeness essentially. We do not know whether Theorem~\ref{thm:main} implies Hypothesis~\ref{hyp:moore}.
+
+\paragraph{If the graph does not exist.} If the non-existence proof claimed in~\cite{makhnev2020} is correct, Hypothesis~\ref{hyp:moore} is false and Theorem~\ref{thm:main} is vacuous as an implication.
+
+\paragraph{Depth.} The argument is short, and a specialist would regard the result as a natural, modest consequence of the hypothesis.
+
+\paragraph{Related work and novelty.} We could not read the full texts of~\cite{hm1996} and~\cite{ng2026}. Harborth and Mengersen~\cite{hm1996} study Ramsey numbers for pairs of complete bipartite graphs, a family that contains $C_4=K_{2,2}$. Partial information about that paper suggests that it states that $\R(C_4,K_{2,3137})=3251$ holds if and only if a Moore graph of degree $57$ exists. If so, this equivalence is the closest precedent for part~(i): the same extremal graph, the same number $3251$ and the same colouring, with the star replaced by $K_{2,3137}$. The following remark proves the lower-bound direction of such a statement.
+
+\begin{remark}[not machine-checked]\label{rem:k2n}
+Let $G$ be as in Hypothesis~\ref{hyp:moore}, and let $x\ne y$ be vertices. Suppose first that $xy$ is an edge. Then $\Gamma(x)$ and $\Gamma(y)$ are disjoint (no triangle), and $\Gamma(x)\cup \Gamma(y)$ contains $x$ and $y$. So $x$ and $y$ have $3250-114=3136$ common non-neighbours. Suppose instead that $xy$ is not an edge. Then they have exactly one common neighbour, by Lemma~\ref{lem:local}(ii) and the absence of $4$-cycles. So $|\Gamma(x)\cup \Gamma(y)\cup\{x,y\}|=115$, and they have $3135$ common non-neighbours. Hence the complement of $G$ contains no $K_{2,3137}$, and $G$ is a $C_4$-free colouring of $K_{3250}$ with no blue $K_{2,3137}$. Thus Hypothesis~\ref{hyp:moore} implies $\R(C_4,K_{2,3137})\ge3251$.
+\end{remark}
+
+The deletion device of Lemma~\ref{lem:surgery} is also not new in spirit. Niedbala Giraudin~\cite{ng2026} proves that every $C_4$-free graph on $49$ vertices has a vertex of degree at most $6$. Such a vertex has at least $42$ non-neighbours, so this degree statement gives the upper bound $\R(C_4,K_{1,42})\le49$. The matching lower bound needs a witness on $48$ vertices. One is obtained from the Hoffman--Singleton graph by deleting a vertex and one of its neighbours: by the degree-$7$ analogue of Lemma~\ref{lem:surgery} with $t=1$, every remaining vertex has degree at least $6$, hence at most $47-6=41$ non-neighbours. Similarly, the case $t=0$ (deleting one vertex) gives a $C_4$-free graph on $49$ vertices with minimum degree $6$, so the bound $6$ is sharp. Deleting vertices of a Moore graph is a natural device in this area, and we do not claim the method as new.
+
+We have not compared~\cite{parsons1975,hm1996,zcc2017,zccdm2017,wszr} in detail with the present paper, and any of them may contain an observation equivalent to part~(i) or to Proposition~\ref{prop:general}. We therefore regard part~(i) as a close variant of known observations, Corollary~\ref{cor:exact} as an application of upper bounds due to Parsons and Boza, and the deletion argument as a standard device. Literature searches combining Ramsey numbers of $C_4$ versus stars with Moore graphs, the degree $57$, and the numbers $3193$, $3250$ and $3251$ did not find the statement of Theorem~\ref{thm:main}, conditional or otherwise. In particular, they did not find the degree-$57$ range $3136\le n\le3192$ of part~(ii).
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The toolchain was \path{leanprover/lean4:v4.36.0} and the Mathlib commit was \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{math/formal/H064.lean}. It is the \texttt{Hyp} block of the Lean file:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+/-- Moore graph of degree 57: a graph on 3250 vertices, regular of degree 57,
+with girth 5 and diameter 2. -/
+def Hypothesis : Prop :=
+  ∃ (G : SimpleGraph (Fin 3250)) (_ : DecidableRel G.Adj),
+    G.IsRegularOfDegree 57 ∧ G.girth = 5 ∧ G.diam = 2
+\end{Verbatim}
+
+This is Hypothesis~\ref{hyp:moore} for a graph on the vertex set $\{0,\dots,3249\}$. In Mathlib, \texttt{girth} and \texttt{diam} are natural numbers. They take the junk value $0$ for acyclic and for disconnected graphs respectively, and the stated values $5$ and $2$ exclude those junk cases. The decidability witness only allows degrees to be computed and adds no mathematical content. The result is the \texttt{Stmt} block, reproduced verbatim including its docstrings, followed by the statement of the checked theorem:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+/-- `G` contains a cycle of length four as a subgraph, not necessarily induced. -/
+def HasFourCycle {V : Type*} (G : SimpleGraph V) : Prop :=
+  ∃ a b c d : V, a ≠ c ∧ b ≠ d ∧
+    G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+
+/-- `G` contains a star with `n` leaves as a subgraph. -/
+def HasStar {V : Type*} (n : ℕ) (G : SimpleGraph V) : Prop :=
+  ∃ v : V, ∃ S : Finset V, S.card = n ∧ ∀ w ∈ S, G.Adj v w
+
+/-- Every red/blue colouring of the edges of the complete graph on `N` vertices
+(red is `G`, blue is its complement) has a red 4-cycle or a blue star with `n` leaves. -/
+def Arrows (N n : ℕ) : Prop :=
+  ∀ G : SimpleGraph (Fin N), HasFourCycle G ∨ HasStar n Gᶜ
+
+/-- The Ramsey number of the 4-cycle versus the star with `n` leaves. -/
+def ramseyC4Star (n : ℕ) : ℕ := sInf {N : ℕ | Arrows N n}
+
+/-- The Ramsey number of the 4-cycle versus the star with 3193 leaves is 3251, and for
+`n` from 3136 to 3192 the Ramsey number is `n + 57` or `n + 58`. -/
+def Result : Prop :=
+  ramseyC4Star 3193 = 3251 ∧
+    ∀ n : ℕ, 3136 ≤ n → n ≤ 3192 →
+      ramseyC4Star n = n + 57 ∨ ramseyC4Star n = n + 58
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+\paragraph{Matching the English.} \texttt{HasFourCycle G} is the existence of a $4$-cycle in the sense of Section~2. \texttt{HasStar n Gᶜ} asks for a vertex $v$ and a set $S$ of exactly $n$ vertices adjacent to $v$ in the complement. Complement adjacency excludes $v$ itself, so this says $\nd(v)\ge n$. \texttt{Arrows N n} is $N\to(C_4,K_{1,n})$, with red graph $G$ and blue graph its complement. \texttt{ramseyC4Star n} is the infimum of $\{N : N\to(C_4,K_{1,n})\}$. In Lean, \texttt{sInf} of the empty set is $0$. This junk value cannot help, because all the values claimed in \texttt{Result} are positive, and the proof shows that the relevant sets are nonempty (via \texttt{arrows\_upper}). \texttt{Arrows} is monotone in $N$ (Lemma~\ref{lem:transfer}), so the infimum is a genuine threshold. \texttt{Result} is exactly the conclusion of Theorem~\ref{thm:main}, and \texttt{Hypothesis} is Hypothesis~\ref{hyp:moore}. Part~(ii) is stated as a disjunction, and the formal statement does not say which alternative holds.
+
+\paragraph{Structure of the proof.} The proof in Appendix~\ref{app:lean} follows Sections~2 and~3:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{arrows\_upper} corresponds to the first sentence of Lemma~\ref{lem:upper} (the statement $N\to(C_4,K_{1,n})$ for $n+58\le N\le3306$), with Lemma~\ref{lem:paths} proved inline;
+\item \texttt{lower\_of\_graph} corresponds to Lemma~\ref{lem:transfer}, phrased via an embedding $\mathrm{Fin}\,N\hookrightarrow V$;
+\item \texttt{no\_star} turns a minimum-degree bound into the absence of a large star in the complement;
+\item \texttt{cycle\_bound}, \texttt{no\_tri} and \texttt{no\_four} correspond to Lemma~\ref{lem:local}(i), derived from \texttt{girth = 5};
+\item \texttt{deleted} and \texttt{sub\_degree} correspond to Lemma~\ref{lem:surgery} (for $1\le t\le57$) and its restatement for the induced subgraph;
+\item \texttt{main} assembles Theorem~\ref{thm:main}.
+\end{itemize}
+The diameter hypothesis is introduced and discarded unused, in line with Lemma~\ref{lem:local}(ii). The lemma \texttt{cycle\_bound} uses Lean's \texttt{first} combinator to try several alternative Mathlib lemma names for relating a cycle's length to the girth. This makes the proof robust to renamings between Mathlib versions. Only one alternative needs to succeed, and the file builds at the pinned commit.
+
+\paragraph{Build.} The \texttt{.lean} file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib}; \texttt{Stmt} imports \texttt{Hyp} and \texttt{Proof} imports \texttt{Stmt}. It also adds \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore has no \texttt{import} line, by design. It builds with toolchain \path{leanprover/lean4:v4.36.0} at the pinned Mathlib commit above. A separate verification run rebuilt the file from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel. The repository records the commit of each result.
+
+\textbf{The kernel checks only \texttt{theorem main : Hypothesis → Result}.} Lemma~\ref{lem:local}(ii), Lemmas~\ref{lem:parsons} and~\ref{lem:parity}, Corollary~\ref{cor:exact}, Remarks~\ref{rem:endpoints} and~\ref{rem:k2n}, Proposition~\ref{prop:general}, Example~\ref{ex:small} and the observation on polarity graphs in Section~\ref{sec:why} are not part of the formal statement and are not machine-checked.
+
+\section{Conclusion}
+
+If the degree-$57$ Moore graph exists, it determines $\R(C_4,K_{1,3193})=3251$. It also pins down $\R(C_4,K_{1,n})$ to within one for the $57$ values $3136\le n\le3192$. Together with Parsons' upper bounds and Boza's parity argument, it determines the value exactly for $n=3137$ and for the even values $3136,\dots,3190$. The upper bounds are classical counting. The lower bounds come from the graph and from deleting a vertex with some of its neighbours. We end with questions.
+
+\begin{question}
+Under Hypothesis~\ref{hyp:moore}, what is $\R(C_4,K_{1,n})$ for odd $n$ with $3139\le n\le3191$, and for $n=3192$? Does a sharper analysis of the deleted graphs, or of $C_4$-free graphs with near-equality in Lemma~\ref{lem:paths}, give $n+57$ there too?
+\end{question}
+
+\begin{question}
+Does the existence of a $C_4$-free graph on $3250$ vertices with minimum degree at least $57$ imply the existence of the degree-$57$ Moore graph? Equivalently, does $\R(C_4,K_{1,3193})=3251$ imply Hypothesis~\ref{hyp:moore}?
+\end{question}
+
+\begin{question}
+Can statement~(a) or any of statements~(b) of Section~\ref{sec:why} be achieved unconditionally, for example by induced subgraphs of polarity graphs of prime-power order $q\ge59$?
+\end{question}
+
+\paragraph{Data availability.} The Lean source and the result write-up, including the pipeline's check reports, are at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{math/daily/2026-12-16/}. The frozen hypothesis is \path{math/formal/H064.lean}. The build uses \path{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The repository records the commit of each result.
+
+\begin{thebibliography}{99}
+\bibitem{baer1946} R.~Baer. Polarities in finite projective planes. \emph{Bull.\ Amer.\ Math.\ Soc.} 52 (1946), 77--93. doi:10.1090/S0002-9904-1946-08506-7.
+\bibitem{boza2024} L.~Boza. Exact values and bounds for Ramsey numbers of $C_4$ versus a star graph. arXiv:2409.12770 (v1, September 2024; v2, June 2026). Lemma~3 and Theorem~5 are cited from v1; Lemmas~1 and~2 and Theorem~6 are cited from v2.
+\bibitem{chen1997} G.~Chen. A result on $C_4$-star Ramsey numbers. \emph{Discrete Math.} 163 (1997), 243--246. doi:10.1016/0012-365X(95)00340-3.
+\bibitem{dalfo2019} C.~Dalf\'o. A survey on the missing Moore graph. \emph{Linear Algebra Appl.} 569 (2019), 1--14. doi:10.1016/j.laa.2018.12.035.
+\bibitem{fk2022} V.~Faber and J.~Keegan. Existence of a Moore graph of degree 57 is still open. arXiv:2210.09577 (2022).
+\bibitem{gmn2017} C.~J.~F.~Gon\c{c}alves, E.~L.~Monte Carmelo and I.~N.~Nakaoka. Projective planes and set multipartite Ramsey numbers for $C_4$ versus star. arXiv:1710.06383 (2017).
+\bibitem{hm1996} M.~Harborth and I.~Mengersen. Some Ramsey numbers for complete bipartite graphs. \emph{Australas.\ J.\ Combin.} 13 (1996), 119--128.
+\bibitem{hs1960} A.~J.~Hoffman and R.~R.~Singleton. On Moore graphs with diameters 2 and 3. \emph{IBM J.\ Res.\ Develop.} 4 (1960), 497--504. doi:10.1147/rd.45.0497.
+\bibitem{ishida2026} Y.~Ishida. No involutions in the missing Moore graph. arXiv:2606.29183 (2026).
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{ms2010} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}. Search for properties of the missing Moore graph. \emph{Linear Algebra Appl.} 432 (2010), 2381--2398. doi:10.1016/j.laa.2009.07.018.
+\bibitem{makhnev2020} A.~A.~Makhnev. Moore graph with parameters (3250,57,0,1) does not exist. arXiv:2010.13443 (2020).
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{ng2026} D.~Niedbala Giraudin. Every $C_4$-free graph on 49 vertices has a vertex of degree at most 6: an independent verification. Hexagon preprint 2611.00091v2 (November 2026). \url{https://hexagonmath.org/2611.00091v2}
+\bibitem{parsons1975} T.~D.~Parsons. Ramsey graphs and block designs.~I. \emph{Trans.\ Amer.\ Math.\ Soc.} 209 (1975), 33--44. doi:10.1090/S0002-9947-1975-0396317-X.
+\bibitem{radziszowski} S.~P.~Radziszowski. Small Ramsey numbers. \emph{Electron.\ J.\ Combin.}, Dynamic Survey DS1, revision \#18 (January 2026). doi:10.37236/21.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{wszr} Y.~Wu, Y.~Sun, R.~Zhang and S.~P.~Radziszowski. Ramsey numbers of $C_4$ versus wheels and stars. \emph{Graphs Combin.} 31 (2015), 2437--2446. doi:10.1007/s00373-014-1504-3.
+\bibitem{zcc2017} X.~Zhang, Y.~Chen and T.~C.~E.~Cheng. Some values of Ramsey numbers for $C_4$ versus stars. \emph{Finite Fields Appl.} 45 (2017), 73--85.
+\bibitem{zccdm2017} X.~Zhang, Y.~Chen and T.~C.~E.~Cheng. Polarity graphs and Ramsey numbers for $C_4$ versus stars. \emph{Discrete Math.} 340 (2017), 655--660. doi:10.1016/j.disc.2016.12.005.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+This is the complete Lean file for this result, as compiled. It is in the folder \path{math/daily/2026-12-16/} of the repository. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof. As explained in Section~\ref{sec:lean}, the checker supplies the \texttt{import Mathlib} header and the namespace.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.lean}
+
+\end{document}

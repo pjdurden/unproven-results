@@ -4,6 +4,7 @@
 - Date: 2026-12-16
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.lean](064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.lean)
+- Paper (preprint): [064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.pdf](064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.pdf) ([LaTeX source](064-the-ramsey-number-r-c4-k-1-3193-equals-3251-and-r-c4-k-1-n-i.tex)), DOI [10.5281/zenodo.25430097](https://doi.org/10.5281/zenodo.25430097)
 
 ## Result
 
