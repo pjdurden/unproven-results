@@ -4,7 +4,7 @@
 - Date: 2026-11-25
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.lean](058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.lean)
-- Paper (preprint): [058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.pdf](058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.pdf) ([LaTeX source](058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.tex))
+- Paper (preprint): [058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.pdf](058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.pdf) ([LaTeX source](058-in-a-union-closed-family-a-fixed-list-of-questions-finds-an.tex)), DOI [10.5281/zenodo.25428374](https://doi.org/10.5281/zenodo.25428374)
 
 ## Result
 Let F be a nonempty finite union-closed family of nonempty finite sets. A secret member S of F is chosen uniformly at random. You ask "is a1 in S?", "is a2 in S?", and so on, following one list fixed in advance, and stop at the first yes.
