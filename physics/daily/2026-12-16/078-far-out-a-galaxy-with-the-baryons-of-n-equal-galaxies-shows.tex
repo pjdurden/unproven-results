@@ -1,0 +1,387 @@
+%% ZENODO-TITLE: Under MOND, a Galaxy with the Baryons of N Equal Galaxies Shows About 1/√N of Their Combined Apparent Dark Matter
+%% ZENODO-KEYWORDS: MOND; modified Newtonian dynamics; baryonic Tully-Fisher relation; phantom dark matter; formal verification; Lean
+%% ZENODO-ABSTRACT: In a formal model of rotationally supported galaxies, circular speeds obey v²/r = law(G M_enc/r²) for an unknown response function, and every galaxy has finite baryonic mass and an asymptotically flat rotation curve. We assume a form of Milgrom's MOND hypothesis: a deep-MOND limit law(x) ~ √(a₀x) as x → 0⁺ with one a₀ for all galaxies and dark mass at most 10% of baryonic mass, together with a Newtonian high-acceleration limit, a boost condition and a window for a₀ (unused). Let galaxy k have the total baryonic mass of a finite set S of N galaxies, none holding more than a fraction s of it. Then at all sufficiently large radii the apparent dark mass a Newtonian observer infers in k is positive, below 1.1√s times the summed apparent dark mass of S, and above 0.9/√N times that sum; for N equal galaxies the ratio is 1/√N within ten percent. The proof brackets each flat speed by a₀GM ≤ V⁴ ≤ 1.1a₀GM and applies the Cauchy-Schwarz inequality. The Lean 4 kernel checks only the implication Hypothesis → Result; the physical reading is not machine-checked. The work was produced by an AI pipeline and has not been refereed by a human.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mb}{{M_{\mathrm b}}}
+\newcommand{\Md}{{M_{\mathrm d}}}
+\newcommand{\Mbi}{M_{\mathrm{b},i}}
+\newcommand{\Mdi}{M_{\mathrm{d},i}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\paperdoi}{10.5281/zenodo.25438888}
+
+\title{\textbf{Under MOND, a Galaxy with the Baryons of $N$ Equal Galaxies\\Shows About $1/\sqrt{N}$ of Their Combined Apparent Dark Matter}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In a formal model of rotationally supported galaxies, circular speeds obey $v^2/r=\law(GM_{\rm enc}/r^2)$ for an unknown response function $\law$, and every galaxy has finite baryonic mass and an asymptotically flat rotation curve. We assume a form of Milgrom's MOND hypothesis: a deep-MOND limit $\law(x)\sim\sqrt{a_0x}$ as $x\to0^+$ with one $a_0$ for all galaxies and dark mass at most $10\%$ of baryonic mass, together with a Newtonian high-acceleration limit, a boost condition and a window for $a_0$ (unused). Let galaxy $k$ have the total baryonic mass of a finite set $S$ of $N$ galaxies, none holding more than a fraction $s$ of it. Then at all sufficiently large radii the apparent dark mass a Newtonian observer infers in $k$ is positive, below $1.1\sqrt s$ times the summed apparent dark mass of $S$, and above $0.9/\sqrt N$ times that sum; for $N$ equal galaxies the ratio is $1/\sqrt N$ within ten percent. The proof brackets each flat speed by $a_0GM\le V^4\le1.1\,a_0GM$ and applies the Cauchy--Schwarz inequality. The Lean~4 kernel checks only the implication $\textsf{Hypothesis}\to\textsf{Result}$; the physical reading is not machine-checked. The work was produced by an AI pipeline and has not been refereed by a human.
+\end{abstract}
+
+\noindent\textbf{Keywords:} MOND, modified Newtonian dynamics, baryonic Tully--Fisher relation, phantom dark matter, apparent dark mass, formal verification, Lean.
+
+\section{Introduction}
+
+Rotation curves of disk galaxies stay roughly flat well beyond the optical disk~\cite{rubin1980}. In Newtonian dynamics this requires mass beyond what is seen, and the standard interpretation is a halo of non-baryonic dark matter. In 1983 Milgrom proposed instead that dynamics departs from Newton's law below an acceleration scale $a_0\approx1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$~\cite{milgrom1983}. This proposal, modified Newtonian dynamics (MOND), has since been given nonrelativistic field-theoretic forms~\cite{bekenstein1984,milgrom2010}. Its phenomenology is reviewed in~\cite{famaey2012,milgrom2014,banik2022}.
+
+In the deep-MOND regime the circular acceleration is $\sqrt{a_0g_N}$ rather than the Newtonian $g_N$. For a bounded mass $M$ this gives a flat asymptotic speed with
+\begin{equation}\label{eq:btfr}
+V^4=a_0GM,
+\end{equation}
+the MOND form of the baryonic Tully--Fisher relation~\cite{mcgaugh2000,famaey2012}. Related regularities appear in the SPARC rotation-curve sample~\cite{lelli2016} and in the radial acceleration relation~\cite{mcgaugh2016}. The evidence remains contested. Wide-binary tests with Gaia data have been read both as showing a low-acceleration anomaly~\cite{chae2023} and as rejecting the claimed anomaly~\cite{cookson2026,boufourou2026}. Galaxy clusters are a separate test; for a recent MOND model of the Bullet Cluster see~\cite{hernandez2026}.
+
+This paper records a quantitative consequence of MOND for the dark mass a Newtonian observer would infer. Such an observer assigns galaxy $i$ the \emph{apparent dark mass}
+\[
+H_i(r)=\frac{r\,v_i(r)^2}{G}-\Mbi(r)
+\]
+inside radius $r$: the mass needed to explain the rotation speed, minus the baryons. With collisionless dark halos proportional to baryonic mass, apparent dark masses add. Under MOND they do not: because $V^2\propto\sqrt M$, a single galaxy carrying the baryons of $N$ equal galaxies shows only about $1/\sqrt N$ of their summed apparent dark mass at large radius.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Main theorem} (Theorem~\ref{thm:main}). In the formal model of Section~\ref{sec:model}, the MOND hypothesis implies the following. If galaxy $k$ has the same total baryonic mass as a finite set $S$ of $N$ galaxies, each holding at most a fraction $s$ of it, then for all large $r$
+\[
+0<H_k(r),\qquad H_k(r)<1.1\sqrt s\sum_{i\in S}H_i(r),\qquad \tfrac{0.9}{\sqrt N}\sum_{i\in S}H_i(r)<H_k(r).
+\]
+The last bound is written in Theorem~\ref{thm:main}\ref{c:lo} and in Lean as $0.9\sum_SH_i<\sqrt N\,H_k$. The two forms are equivalent because the hypotheses force $S\neq\emptyset$, so $N\ge1$ and $\sqrt N>0$.
+\item \textbf{Formal proof.} The implication is proved in Lean~4 with Mathlib, using no axioms beyond Lean's standard ones (Section~\ref{sec:lean}, Appendix~\ref{app:lean}).
+\item \textbf{Sharper asymptotics} (Proposition~\ref{prop:sharp}, proved on paper only). The ratio $H_k/\sum_SH_i$ converges to a limit in $[\rho/\sqrt{1.1},\sqrt{1.1}\,\rho]$ with $\rho=\sqrt{m_k}/\sum_S\sqrt{m_i}$, and the limit equals $\rho$ when there is no dark matter.
+\item \textbf{Need for the hypothesis} (Section~\ref{sec:why}). A Newtonian world in the same model, with flat rotation curves and halos proportional to baryons, violates the conclusion; this is also proved in the Lean file. We also state which clauses of the hypothesis do no work, and why the result does not single out MOND.
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human physicist has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below, and the physical interpretation of the model is not machine-checked.
+
+\section{The formal model}\label{sec:model}
+
+\subsection{Worlds}
+
+A \emph{world} consists of the following data, in SI units.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item A constant $G>0$. It is not fixed to its measured value.
+\item For each galaxy $i\in\mathbb N$ and radius $r\in\mathbb R$: a baryonic mass $\Mbi(r)\ge0$, a dark mass $\Mdi(r)\ge0$ and a circular speed $v_i(r)\ge0$.
+\item A response function $\law:\mathbb R\to\mathbb R$, monotone, with $\law(0)=0$, shared by all galaxies and radii. It maps the Newtonian acceleration produced by all enclosed mass to the actual centripetal acceleration. Newtonian dynamics is $\law=\mathrm{id}$.
+\end{itemize}
+Two relations are imposed.
+\begin{description}[leftmargin=*,itemsep=2pt]
+\item[Orbit.] For all $i$ and all $r>0$,
+\begin{equation}\label{eq:orbit}
+\frac{v_i(r)^2}{r}=\law\!\left(\frac{G\,(\Mbi(r)+\Mdi(r))}{r^2}\right).
+\end{equation}
+\item[Flatness.] For every $i$ there are $M_i>0$ and $V_i>0$ with $\Mbi(r)\to M_i$ and $v_i(r)\to V_i$ as $r\to\infty$.
+\end{description}
+Flatness is the observational input~\cite{rubin1980,lelli2016} that dark matter or modified dynamics must explain. The model leaves open whether $\law$ departs from Newton and how much dark matter there is.
+
+\paragraph{Idealizations.} The model is deliberately coarse, and its physical reading is not machine-checked.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Relation~\eqref{eq:orbit} is an algebraic, spherical-style relation between the local Newtonian acceleration and the true one. It describes modified inertia, or modified gravity applied through this algebraic shortcut. It is not one of the field theories~\cite{bekenstein1984,milgrom2010}. For thin disks the shortcut usually differs from the full AQUAL calculation by about five percent or less, but the discrepancy can exceed twenty percent in Maclaurin disks~\cite{lopez2021}.
+\item Galaxies are isolated. There is no external field effect, which in MOND makes the internal dynamics of a system depend on the field of its surroundings; a detection in rotation curves has been reported~\cite{chae2020}. Statements about ``all sufficiently large radii'' are therefore idealizations.
+\item $\Mbi$ and $\Mdi$ are called enclosed masses, but the model does not require them to increase in $r$ or vanish at $r=0$. ``Total baryonic mass'' means the limit $M_i$.
+\item Each galaxy obeys its own orbit relation. The model has no notion of galaxies interacting, merging or being grouped.
+\end{itemize}
+
+\subsection{The hypothesis}
+
+\begin{definition}[MOND hypothesis]\label{def:hyp}
+A world satisfies the \emph{hypothesis} if there is $a_0\in[1.0\times10^{-10},\,1.5\times10^{-10}]$ such that
+\begin{enumerate}[label=(H\arabic*),leftmargin=*,itemsep=2pt]
+\item\label{h:boost} $x\le\law(x)$ for all $x>0$;
+\item\label{h:newt} $\law(x)/x\to1$ as $x\to\infty$;
+\item\label{h:deep} $\law(x)/\sqrt{a_0x}\to1$ as $x\to0^+$;
+\item\label{h:dm} $\Mdi(r)\le\Mbi(r)/10$ for all $i$ and all $r>0$.
+\end{enumerate}
+\end{definition}
+
+Clauses \ref{h:boost}--\ref{h:deep} encode Milgrom's proposal: dynamics is boosted relative to Newton, Newtonian at high acceleration and deep-MOND at low acceleration. Since $\sqrt{a_0x}>x$ exactly when $x<a_0$, the scale $a_0$ marks the transition, and \ref{h:deep} fixes $a_0$ uniquely. The clauses are pure limits without rates, so they do not force the transition to happen near $a_0$. Clause~\ref{h:dm} encodes ``little or no dark matter''. The window for $a_0$ contains the conventional value $1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$~\cite{famaey2012}. Only~\ref{h:deep}, \ref{h:dm} and $a_0>0$ are used below.
+
+The Lean file proves that the hypothesis is satisfiable in the model. The witness has $\law(x)=x+\sqrt{a_0x}$ with $a_0=1.2\times10^{-10}$, unit baryonic mass in every galaxy and no dark matter. The file also proves that the model does not imply the hypothesis: a Newtonian world with a growing dark halo violates~\ref{h:dm}.
+
+\subsection{Orders of magnitude}
+
+The following numbers are computed from~\eqref{eq:btfr} with $a_0=1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$, $G=6.674\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$, $M_\odot=1.989\times10^{30}\,\mathrm{kg}$ and $1\,\mathrm{kpc}=3.086\times10^{19}\,\mathrm m$. They illustrate the formulas and are not data. Take an isolated galaxy with $M=10^{11}M_\odot\approx2.0\times10^{41}\,\mathrm{kg}$ and no dark matter. Then $V^4=a_0GM\approx1.6\times10^{21}\,\mathrm{m^4\,s^{-4}}$, so $V\approx200\,\mathrm{km\,s^{-1}}$. The Newtonian acceleration equals $a_0$ at $r=\sqrt{GM/a_0}\approx3.3\times10^{20}\,\mathrm m\approx11\,\mathrm{kpc}$. At $r=100\,\mathrm{kpc}$ we have $GM/r^2\approx1.4\times10^{-12}\,\mathrm{m\,s^{-2}}\ll a_0$; taking $v(r)\approx V$ there, $rV^2/G\approx9.3\times10^{11}M_\odot$, so the apparent dark mass is $H\approx8.3\times10^{11}M_\odot$. Two isolated galaxies of $5\times10^{10}M_\odot$ each have $V^2$ smaller by $\sqrt2$, so $H\approx6.1\times10^{11}M_\odot$ each and $1.2\times10^{12}M_\odot$ together. At $100\,\mathrm{kpc}$ the single galaxy therefore shows about $0.68$ of the pair's summed apparent dark mass. As $r\to\infty$ the ratio tends to $1/\sqrt2\approx0.71$. The figure $0.68$ rests on the approximation $v(r)\approx V$ and depends on the interpolating function: for $\law(x)=x+\sqrt{a_0x}$ one has exactly $v(r)^2=V^2+GM/r$, hence $H(r)=rV^2/G$, and the ratio is already $1/\sqrt2$ at $100\,\mathrm{kpc}$, a difference of a few percent.
+
+\section{Main theorem}\label{sec:main}
+
+\begin{definition}[Apparent dark mass]
+For galaxy $i$ and radius $r$, let $H_i(r)=r\,v_i(r)^2/G-\Mbi(r)$. For $r>0$, write $e_i(r)=v_i(r)^2-G\Mbi(r)/r$, so that
+\begin{equation}\label{eq:He}
+H_i(r)=\frac rG\,e_i(r).
+\end{equation}
+\end{definition}
+
+$H_i$ is not truncated at zero. In a Newtonian world ($\law=\mathrm{id}$) it equals $\Mdi(r)$ exactly for $r>0$.
+
+\begin{theorem}\label{thm:main}
+Assume the hypothesis of Definition~\ref{def:hyp}. Let $S\subset\mathbb N$ be finite with $N=|S|$, let $k\in\mathbb N$, let $s\in\mathbb R$, and let $m_i=\lim_{r\to\infty}\Mbi(r)$. Suppose
+\[
+m_k=\sum_{i\in S}m_i\qquad\text{and}\qquad m_i\le s\,m_k\ \text{ for all } i\in S.
+\]
+Then there is $R$ such that for all $r\ge R$:
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+\item\label{c:pos} $H_k(r)>0$;
+\item\label{c:up} $H_k(r)<1.1\sqrt s\,\sum_{i\in S}H_i(r)$;
+\item\label{c:lo} $0.9\sum_{i\in S}H_i(r)<\sqrt N\,H_k(r)$.
+\end{enumerate}
+\end{theorem}
+
+The radius $R$ may depend on $S$, $k$, $s$ (and the world); no uniformity is claimed. Nothing guarantees that a galaxy $k$ with exactly the summed mass exists; the theorem applies to any such galaxy if there is one. Since all $m_i>0$, the hypotheses force $S\ne\emptyset$ and $s\ge1/N>0$. In particular $N\ge1$, so \ref{c:lo} is equivalent to $\tfrac{0.9}{\sqrt N}\sum_SH_i(r)<H_k(r)$.
+
+The proof has two steps. The first is a two-sided Tully--Fisher bracket.
+
+\begin{lemma}[Bracketed baryonic Tully--Fisher relation]\label{lem:btfr}
+Assume~\ref{h:deep} and~\ref{h:dm} with $a_0>0$. Then for every galaxy $i$,
+\[
+a_0GM_i\le V_i^4\le1.1\,a_0GM_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and put $T(r)=\Mbi(r)+\Mdi(r)$ and $x(r)=GT(r)/r^2$. By~\ref{h:dm}, $0\le T(r)\le1.1\,\Mbi(r)$ for $r>0$. Since $\Mbi(r)\to M_i$, we get $x(r)\to0$. Since $M_i>0$, eventually $\Mbi(r)>0$, hence $T(r)>0$ and $x(r)>0$. So $x(r)\to0^+$.
+
+Define $q(r)=\law(x(r))/\sqrt{a_0x(r)}$ wherever $x(r)>0$. By~\ref{h:deep}, $q(r)\to1$. Eventually $\sqrt{a_0x(r)}=\sqrt{a_0GT(r)}/r$, and~\eqref{eq:orbit} gives $v_i(r)^2=r\,\law(x(r))=q(r)\sqrt{a_0GT(r)}$. Squaring, the radius cancels:
+\[
+v_i(r)^4=q(r)^2\,a_0G\,T(r).
+\]
+Using $\Mbi\le T\le1.1\,\Mbi$,
+\[
+q(r)^2a_0G\,\Mbi(r)\ \le\ v_i(r)^4\ \le\ q(r)^2a_0G\cdot1.1\,\Mbi(r)
+\]
+for all large $r$. Letting $r\to\infty$ and using $q\to1$, $\Mbi\to M_i$, $v_i\to V_i$ gives the claim.
+\end{proof}
+
+The second step is an inequality about positive numbers.
+
+\begin{lemma}\label{lem:alg}
+Let $K>0$, and let $m_i>0$ and $W_i>0$ satisfy $Km_i\le W_i^2\le1.1\,Km_i$ for all $i$. Let $S$ be finite with $N=|S|$, $m_k=\sum_{i\in S}m_i$ and $m_i\le s\,m_k$ for $i\in S$. Then
+\[
+W_k<1.1\sqrt s\sum_{i\in S}W_i\qquad\text{and}\qquad 0.9\sum_{i\in S}W_i<\sqrt N\,W_k.
+\]
+\end{lemma}
+
+\begin{proof}
+As noted after Theorem~\ref{thm:main}, $S\neq\emptyset$ and $s>0$.
+
+\emph{Upper bound.} Put $t=\sqrt{Km_k}>0$. For $i\in S$, $\sqrt{Km_i}\le W_i$ and $\sqrt{Km_i}\le\sqrt{sKm_k}=\sqrt s\,t$, so
+\[
+Km_i=\sqrt{Km_i}\cdot\sqrt{Km_i}\le\sqrt s\,t\,W_i.
+\]
+Summing over $S$ gives $t^2=Km_k\le\sqrt s\,t\sum_SW_i$, hence $t\le\sqrt s\sum_SW_i$. Also $W_k^2\le1.1\,t^2<1.21\,t^2$, so $W_k<1.1\,t$. Combining, $W_k<1.1\sqrt s\sum_SW_i$.
+
+\emph{Lower bound.} By the Cauchy--Schwarz inequality and the hypotheses,
+\[
+\Big(\sum_SW_i\Big)^2\le N\sum_SW_i^2\le1.1\,N\,K\sum_Sm_i=1.1\,N\,Km_k\le1.1\,N\,W_k^2.
+\]
+Suppose $\sqrt N\,W_k\le0.9\sum_SW_i$. Squaring gives $NW_k^2\le0.81(\sum_SW_i)^2\le0.891\,NW_k^2$, which contradicts $NW_k^2>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Limits are unique, so $m_i=M_i>0$ for every $i$. By Lemma~\ref{lem:btfr}, with $K=a_0G$ and $W_i=V_i^2$, the hypotheses of Lemma~\ref{lem:alg} hold. Hence
+\begin{equation}\label{eq:limits}
+V_k^2<1.1\sqrt s\sum_SV_i^2,\qquad 0.9\sum_SV_i^2<\sqrt N\,V_k^2.
+\end{equation}
+For each $i$, $e_i(r)=v_i(r)^2-G\Mbi(r)/r\to V_i^2$, because $\Mbi$ is bounded at large $r$. A finite sum of convergent functions converges to the sum of the limits, so $\sum_Se_i(r)\to\sum_SV_i^2$. If two functions converge to limits in strict order, they are in the same strict order at all large $r$. By~\eqref{eq:limits} and $V_k^2>0$ there is therefore $R>0$ such that for $r\ge R$
+\[
+e_k(r)>0,\qquad e_k(r)<1.1\sqrt s\sum_Se_i(r),\qquad 0.9\sum_Se_i(r)<\sqrt N\,e_k(r).
+\]
+Multiplying by $r/G>0$ and using~\eqref{eq:He} gives \ref{c:pos}--\ref{c:lo}.
+\end{proof}
+
+\subsection{Consequences}
+
+The following statements are \textbf{not machine-checked}; they are proved here on paper.
+
+\begin{corollary}[Equal galaxies]\label{cor:equal}
+Assume the hypothesis, and let $S$ consist of $N$ galaxies of equal total baryonic mass $\mu$ and $k$ a galaxy of total baryonic mass $N\mu$. Then for all large $r$, $\sum_SH_i(r)>0$ and
+\[
+\frac{0.9}{\sqrt N}<\frac{H_k(r)}{\sum_{i\in S}H_i(r)}<\frac{1.1}{\sqrt N}.
+\]
+For $N=2$ the ratio lies in $(0.636,0.778)$; for $N=100$ it lies in $(0.09,0.11)$.
+\end{corollary}
+
+\begin{proof}
+Take $s=1/N$ in Theorem~\ref{thm:main}. Each $e_i(r)\to V_i^2>0$, so eventually every $H_i(r)>0$ for $i\in S$, and the sum is positive. Divide \ref{c:up} and \ref{c:lo} by it.
+\end{proof}
+
+\begin{proposition}[Sharper asymptotics]\label{prop:sharp}
+Under the hypotheses of Theorem~\ref{thm:main}, put
+\[
+\rho=\frac{\sqrt{m_k}}{\sum_{i\in S}\sqrt{m_i}}.
+\]
+Then
+\[
+\lim_{r\to\infty}\frac{H_k(r)}{\sum_SH_i(r)}=\frac{V_k^2}{\sum_SV_i^2}\in\Big[\frac{\rho}{\sqrt{1.1}},\ \sqrt{1.1}\,\rho\Big].
+\]
+If $\Md\equiv0$, the limit equals $\rho$. In general $1/\sqrt N\le\rho\le\min(1,\sqrt s)$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:He} the ratio equals $e_k(r)/\sum_Se_i(r)$ for $r>0$, which tends to $V_k^2/\sum_SV_i^2$ because the denominator's limit is positive. By Lemma~\ref{lem:btfr}, $\sqrt K\sqrt{m_i}\le V_i^2\le\sqrt{1.1}\sqrt K\sqrt{m_i}$ with $K=a_0G$, which gives the bracket. If $\Md\equiv0$, the proof of Lemma~\ref{lem:btfr} gives $V_i^4=a_0GM_i$ exactly. Next, $(\sum_S\sqrt{m_i})^2\ge\sum_Sm_i=m_k$ gives $\rho\le1$, and Cauchy--Schwarz gives $\sum_S\sqrt{m_i}\le\sqrt{N m_k}$, so $\rho\ge1/\sqrt N$. Finally $\sqrt{m_i}\ge m_i/\sqrt{s m_k}$, because $m_i\le s m_k$. Summing gives $\sum_S\sqrt{m_i}\ge\sqrt{m_k/s}$, so $\rho\le\sqrt s$.
+\end{proof}
+
+Since $\sqrt{1.1}\approx1.049<1.1$ and $1/\sqrt{1.1}\approx0.953>0.9$, Proposition~\ref{prop:sharp} implies the limiting form of Theorem~\ref{thm:main}. The constants $1.1$ and $0.9$ in the formal statement leave room for the ten percent dark-mass allowance.
+
+\begin{remark}[Larger dark-mass allowances]\label{rem:allow}
+Replace~\ref{h:dm} by $\Mdi(r)\le f\,\Mbi(r)$ with $f\ge0$. The proof of Lemma~\ref{lem:btfr} then gives $a_0GM_i\le V_i^4\le(1+f)\,a_0GM_i$, and the proof of Proposition~\ref{prop:sharp} places the limit of $H_k/\sum_SH_i$ in $[\rho/\sqrt{1+f},\sqrt{1+f}\,\rho]$. With $\rho\le\sqrt s$ and $\rho\ge1/\sqrt N$, the upper bound of Theorem~\ref{thm:main} survives asymptotically whenever $\sqrt{1+f}<1.1$, that is $f<0.21$, and the lower bound whenever $1/\sqrt{1+f}>0.9$, that is $f<1/0.81-1\approx0.23$. Example~\ref{ex:noH4} below shows that both thresholds are sharp. This remark is proved on paper only.
+\end{remark}
+
+\section{Why the hypothesis is needed, and what it does not test}\label{sec:why}
+
+\paragraph{A Newtonian counterexample.} The Lean theorem \texttt{needs} constructs a world that satisfies every modelling assumption, including flat rotation curves, but has $\law=\mathrm{id}$ and real dark halos proportional to baryons. Galaxy $i$ has $\Mbi\equiv c_i$, $\Mdi(r)=c_i\max(r,0)$ and $v_i(r)=\sqrt{c_i(G/r+G)}$, with $c_4=4$ and $c_i=1$ otherwise. These are toy numbers in SI units, chosen only to make the algebra exact. Then $rv_i^2/G=c_i(1+r)$, so $H_i(r)=c_ir$. Take $S=\{0,1,2,3\}$, $k=4$ and $s=1/4$. The apparent dark masses add exactly: $H_k=4r=\sum_SH_i$. Part~\ref{c:up} would require $4r<1.1\cdot\tfrac12\cdot4r=2.2\,r$, which is false. So the conclusion does not follow from the modelling assumptions and flat rotation curves alone.
+
+\paragraph{Which clauses do the work.} The proof uses the deep-MOND limit~\ref{h:deep} with one $a_0$ shared by all galaxies, and the dark-mass cap~\ref{h:dm}. Together they give Lemma~\ref{lem:btfr}. Without~\ref{h:dm}, dark halos can break either ratio bound even when~\ref{h:boost}--\ref{h:deep} hold, as the following example shows. The boost condition~\ref{h:boost}, the Newtonian limit~\ref{h:newt} and the numerical window for $a_0$ are not used, beyond $a_0>0$. The theorem therefore tests the deep-MOND scaling together with the near absence of dark matter, not the value of $a_0$. Part~\ref{c:pos} holds in every world, from flatness alone.
+
+\begin{example}[MOND law with unconstrained halos; proved on paper, not machine-checked]\label{ex:noH4}
+Let $\law(x)=x+\sqrt{a_0x}$ with $a_0=1.2\times10^{-10}$; the Lean file proves (in \texttt{sat}) that this law satisfies~\ref{h:boost}--\ref{h:deep}. Give galaxy $i$ constant masses $\Mbi\equiv c_i>0$ and $\Mdi\equiv d_i\ge0$, put $T_i=c_i+d_i$, and let $v_i(r)=\big(GT_i/r+\sqrt{a_0GT_i}\big)^{1/2}$. For $r>0$, $\law(GT_i/r^2)=GT_i/r^2+\sqrt{a_0GT_i}/r=v_i(r)^2/r$, so~\eqref{eq:orbit} holds, and $v_i\to(a_0GT_i)^{1/4}>0$, so flatness holds. Here $H_i(r)=d_i+r\sqrt{a_0GT_i}/G$, hence
+\[
+\frac{H_k(r)}{\sum_SH_i(r)}\ \longrightarrow\ \frac{\sqrt{T_k}}{\sum_{i\in S}\sqrt{T_i}}\qquad(r\to\infty).
+\]
+Take $S$ of $N$ galaxies with $c_i=1$, $c_k=N$, $s=1/N$. If $d_i=0$ for $i\in S$ and $d_k=fN$, the limit is $\sqrt{1+f}/\sqrt N$, which exceeds $1.1/\sqrt N$ when $f>0.21$, so~\ref{c:up} fails at all large $r$. If $d_k=0$ and $d_i=f$ for $i\in S$, the limit is $1/(\sqrt{1+f}\sqrt N)$, which is below $0.9/\sqrt N$ when $f>1/0.81-1\approx0.23$, so~\ref{c:lo} fails at all large $r$. In both cases only~\ref{h:dm} is violated.
+\end{example}
+
+\paragraph{The result does not single out MOND.} Parts \ref{c:up} and \ref{c:lo} concern only the asymptotic speeds through~\eqref{eq:limits}. Any world in which $V_i^4$ is proportional to $M_i$, up to a factor $1.1$, with one constant for all galaxies, satisfies them, whatever the cause. A dark-matter universe that obeyed the baryonic Tully--Fisher relation~\cite{mcgaugh2000} that tightly, with halos not proportional to baryons, would show the same $1/\sqrt N$ behaviour. The Newtonian counterexample excludes only halos that scale linearly with baryons. In a Newtonian world, apparent dark mass is the actual halo of each galaxy, and for galaxies matched only in baryonic mass it need not add. ``Dark matter would give $100\%$'' holds for halos proportional to baryons, or for a merger that conserves halo mass, not in general.
+
+\paragraph{Isolation and grouping.} The theorem compares different galaxies, each isolated and each obeying its own orbit relation. It contains no process of gathering baryons, and it does not model a collision. It applies to a merger remnant only if the baryons are retained and the remnant has settled into rotational support. The $1/\sqrt N$ deficit concerns $N$ mutually isolated galaxies measured one by one and then summed. The theorem says nothing about $N$ galaxies that form one bound group seen from far outside; the model has no notion of grouping, and we make no claim about that case (see Question~\ref{q:group}). The model also omits the external field effect~\cite{chae2020}, which in MOND makes the internal dynamics of a galaxy depend on the field it is embedded in.
+
+\paragraph{Related work.} The ingredients are standard: the asymptotic relation~\eqref{eq:btfr}~\cite{milgrom1983,famaey2012,milgrom2014}, its empirical counterpart~\cite{mcgaugh2000,lelli2016,mcgaugh2016}, and the nonlinearity of MOND. Bílek~\cite{bilek2024} computes the apparent dark matter that weak lensing would infer under QUMOND around point masses and pairs; among other findings, there is a region of negative apparent dark matter density between two point masses. Scarpa, Falomo and Treves~\cite{scarpa2022} give MOND predictions for the orbital velocities of isolated galaxy pairs. Literature searches on phantom-mass scaling, non-additivity of apparent halos, merger remnants and galaxy pairs did not find the $\sqrt s$ and $1/\sqrt N$ bounds of Theorem~\ref{thm:main} stated explicitly. Some relevant reviews could not be consulted in full. Because the derivation from~\eqref{eq:btfr} is short, the statement may well exist as a remark in the MOND literature or be regarded as folklore. We present it as a clean corollary of the MOND Tully--Fisher relation, not as a new prediction.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The Lean kernel checks only the theorem \texttt{main : Hypothesis → Result}, stated below; nothing else in this paper is certified by it. The toolchain is \texttt{leanprover/lean4:v4.36.0} and the Mathlib commit is
+\path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo}. Its code, without the docstrings (which appear in Appendix~\ref{app:lean}), is
+
+\begin{Verbatim}[fontsize=\footnotesize]
+structure World : Type where
+  G : ℝ
+  hG : 0 < G
+  Mb : ℕ → ℝ → ℝ
+  Md : ℕ → ℝ → ℝ
+  v : ℕ → ℝ → ℝ
+  law : ℝ → ℝ
+  Mb_nonneg : ∀ i r, 0 ≤ Mb i r
+  Md_nonneg : ∀ i r, 0 ≤ Md i r
+  v_nonneg : ∀ i r, 0 ≤ v i r
+  law_zero : law 0 = 0
+  law_mono : Monotone law
+  orbit : ∀ i r, 0 < r →
+    (v i r) ^ 2 / r = law (G * (Mb i r + Md i r) / r ^ 2)
+  flat : ∀ i, ∃ M V : ℝ, 0 < M ∧ 0 < V ∧
+    Filter.Tendsto (Mb i) Filter.atTop (nhds M) ∧
+    Filter.Tendsto (v i) Filter.atTop (nhds V)
+
+def Hypothesis (w : World) : Prop :=
+  ∃ a₀ : ℝ, (1.0e-10 : ℝ) ≤ a₀ ∧ a₀ ≤ (1.5e-10 : ℝ) ∧
+    (∀ x : ℝ, 0 < x → x ≤ w.law x) ∧
+    Filter.Tendsto (fun x => w.law x / x) Filter.atTop (nhds 1) ∧
+    Filter.Tendsto (fun x => w.law x / Real.sqrt (a₀ * x))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) ∧
+    (∀ i r, 0 < r → w.Md i r ≤ w.Mb i r / 10)
+\end{Verbatim}
+
+\noindent The fields of \texttt{World} are the data of Section~\ref{sec:model}: \texttt{orbit} is~\eqref{eq:orbit} and \texttt{flat} is flatness. The six conjuncts of \texttt{Hypothesis} are the window for $a_0$ and clauses \ref{h:boost}--\ref{h:dm}; the filter \texttt{nhdsWithin 0 (Set.Ioi 0)} expresses $x\to0^+$. The units exist only in comments: the structure fixes no physical constants, so the physical reading of the fields is an interpretation and is not machine-checked. The result and the main theorem are
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def apparentDark (w : World) (i : ℕ) (r : ℝ) : ℝ :=
+  r * (w.v i r) ^ 2 / w.G - w.Mb i r
+
+def Result (w : World) : Prop :=
+  ∀ (S : Finset ℕ) (k : ℕ) (m : ℕ → ℝ) (s : ℝ),
+    (∀ i, Filter.Tendsto (w.Mb i) Filter.atTop (nhds (m i))) →
+    m k = ∑ i ∈ S, m i →
+    (∀ i ∈ S, m i ≤ s * m k) →
+    ∀ᶠ r : ℝ in Filter.atTop,
+      0 < apparentDark w k r ∧
+      apparentDark w k r < 11 / 10 * Real.sqrt s * ∑ i ∈ S, apparentDark w i r ∧
+      9 / 10 * ∑ i ∈ S, apparentDark w i r
+        < Real.sqrt (S.card : ℝ) * apparentDark w k r
+
+theorem main : ∀ w : World, Hypothesis w → Result w
+\end{Verbatim}
+
+\noindent Here \texttt{apparentDark} is $H_i$, and \texttt{Result} is Theorem~\ref{thm:main}, with $\forall^{\mathsf f}\,r$ in \texttt{atTop} meaning ``for all sufficiently large $r$''. A few points about the match:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item The function \texttt{m} is quantified, but the first premise forces it to be the true limiting baryonic masses, since limits are unique.
+\item \texttt{S} is a finite set of distinct indices. The case $k\in S$ is allowed; it forces $S=\{k\}$ and $s\ge1$, and the conclusion then reduces essentially to~\ref{c:pos}.
+\item $s>1$ is allowed despite the word ``fraction''; it only weakens the upper bound. In Lean \texttt{Real.sqrt} of a negative number is $0$, but negative $s$ contradicts the premises.
+\item The third conjunct is written as $0.9\sum_SH_i<\sqrt N\,H_k$. It is equivalent to the form $\tfrac{0.9}{\sqrt N}\sum_SH_i<H_k$ used in the introduction, because the premises force $S\neq\emptyset$, so $N\ge1$.
+\item All galaxies are compared at the same radius $r$, and the threshold radius may depend on all the data.
+\end{itemize}
+
+The proof (Appendix~\ref{app:lean}) follows Section~\ref{sec:main}. The lemma \texttt{btfr} is Lemma~\ref{lem:btfr}; \texttt{keyAlg} is the cancellation of the radius in its proof; \texttt{mergeBounds} is Lemma~\ref{lem:alg}, using Mathlib's \path{sq_sum_le_card_mul_sum_sq} for Cauchy--Schwarz; \texttt{excess} is $e_i$, \texttt{darkAlg} is~\eqref{eq:He}, \texttt{sumTendsto} is the limit of finite sums, and \texttt{main} assembles them. The same file contains \texttt{sat} (the hypothesis is satisfiable in the model), \texttt{notAlways} (the model does not imply it) and \texttt{needs} (the counterexample of Section~\ref{sec:why}). They are compiled in the same build, but the certified target of the pipeline is \texttt{main}. Corollary~\ref{cor:equal}, Proposition~\ref{prop:sharp}, Remark~\ref{rem:allow}, Example~\ref{ex:noH4} and the numerical illustrations are not part of the formal statement and are not machine-checked.
+
+\paragraph{Build.} The \texttt{.lean} file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib}; the statement module imports the hypothesis module and the proof module imports the statement module. Each block also gets \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore has no \texttt{import} line, by design, and it builds at the pinned Mathlib commit above. A final verification run rebuilt the result from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel.
+
+\section{Conclusion}
+
+In a simple model of isolated, rotationally supported galaxies, Milgrom's hypothesis turns the asymptotic relation $V^4\approx a_0GM$ into a statement about what a Newtonian observer would infer. Apparent dark mass is not additive over galaxies matched in baryonic mass. A galaxy holding the baryons of $N$ equal isolated galaxies shows about $1/\sqrt N$ of their summed apparent dark mass, while halos proportional to baryons would show all of it. The argument is short. Its value is that the conditional statement is exact, quantitative and machine-checked, and that the Lean file also shows the conclusion fails without the hypothesis. We do not claim that the hypothesis is true.
+
+\begin{question}
+Can the comparison be stated as an observable test, for example through galaxy--galaxy lensing stacked in bins of baryonic mass, while accounting for the external field effect and for the nonlinearity of grouped systems?
+\end{question}
+
+\begin{question}\label{q:group}
+In a field-theoretic formulation such as QUMOND~\cite{milgrom2010}, what replaces the algebraic orbit relation in Theorem~\ref{thm:main}? In particular, for $N$ galaxies in one bound group, how does the summed apparent dark mass interpolate between the isolated value and that of a single galaxy of the combined mass as the separation shrinks?
+\end{question}
+
+\begin{question}
+Remark~\ref{rem:allow} settles the asymptotic thresholds for the dark-mass allowance ($f<0.21$ for the upper bound, $f<0.23$ for the lower). What about the finite-radius statement? Can the threshold radius $R$ of Theorem~\ref{thm:main} be bounded explicitly in terms of convergence rates in~\ref{h:deep} and of $\Mbi$ and $v_i$, and can it be chosen uniformly in $N$ for equal galaxies?
+\end{question}
+
+\paragraph{Data availability.} The Lean source, the write-up and the check reports are at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{physics/daily/2026-12-16/}. The frozen hypothesis is in \path{physics/formal/H078.lean}. The file builds with toolchain \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The repository records the commit of each result.
+
+\begin{thebibliography}{99}
+\bibitem{banik2022} I.~Banik and H.~Zhao. From galactic bars to the Hubble tension: weighing up the astrophysical evidence for Milgromian gravity. \emph{Symmetry} 14 (2022), 1331. doi:10.3390/sym14071331. arXiv:2110.06936.
+\bibitem{bekenstein1984} J.~Bekenstein and M.~Milgrom. Does the missing mass problem signal the breakdown of Newtonian gravity? \emph{Astrophys.\ J.} 286 (1984), 7--14. doi:10.1086/162570.
+\bibitem{bilek2024} M.~B\'ilek. Peculiar dark matter halos inferred from gravitational lensing as a manifestation of modified gravity. \emph{Astron.\ Astrophys.} 690 (2024), A364. doi:10.1051/0004-6361/202450154. arXiv:2408.02725.
+\bibitem{boufourou2026} H.~Boufourou. Estimator forensics for the wide-binary gravity test: the eccentricity-triple coupling manufactures a pseudo-signal, and a pre-registered protocol for Gaia DR4. arXiv:2608.24556 (2026).
+\bibitem{chae2023} K.-H.~Chae. Breakdown of the Newton--Einstein standard gravity at low acceleration in internal dynamics of wide binary stars. \emph{Astrophys.\ J.} 952 (2023), 128. doi:10.3847/1538-4357/ace101. arXiv:2305.04613.
+\bibitem{chae2020} K.-H.~Chae, F.~Lelli, H.~Desmond, S.~S.~McGaugh, P.~Li and J.~M.~Schombert. Testing the strong equivalence principle: detection of the external field effect in rotationally supported galaxies. \emph{Astrophys.\ J.} 904 (2020), 51. doi:10.3847/1538-4357/abbb96. arXiv:2009.11525.
+\bibitem{cookson2026} S.~A.~Cookson, I.~Banik, K.~El-Badry, W.~Sutherland, Z.~Penoyre, C.~Pittordis and C.~J.~Clarke. A quality framework for testing gravity with wide binaries: no evidence for MOND. \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} 547 (2026), stag342. doi:10.1093/mnras/stag342. arXiv:2602.24035.
+\bibitem{famaey2012} B.~Famaey and S.~McGaugh. Modified Newtonian Dynamics (MOND): observational phenomenology and relativistic extensions. \emph{Living Rev.\ Relativ.} 15 (2012), 10. doi:10.12942/lrr-2012-10. arXiv:1112.3960.
+\bibitem{hernandez2026} X.~Hernandez. A detailed MOND modelling of the Bullet Cluster. Accepted in \emph{Astrophys.\ J.\ Lett.} arXiv:2604.10811 (2026).
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{lelli2016} F.~Lelli, S.~S.~McGaugh and J.~M.~Schombert. SPARC: mass models for 175 disk galaxies with Spitzer photometry and accurate rotation curves. \emph{Astron.\ J.} 152 (2016), 157. doi:10.3847/0004-6256/152/6/157. arXiv:1606.09251.
+\bibitem{lopez2021} M.~L\'opez-Corredoira and J.~E.~Betancort-Rijo. Exact semianalytical calculation of rotation curves with Bekenstein--Milgrom nonrelativistic MOND. \emph{Astrophys.\ J.} 909 (2021), 137. doi:10.3847/1538-4357/abe381. arXiv:2103.01142.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{mcgaugh2016} S.~McGaugh, F.~Lelli and J.~Schombert. The radial acceleration relation in rotationally supported galaxies. \emph{Phys.\ Rev.\ Lett.} 117 (2016), 201101. doi:10.1103/PhysRevLett.117.201101. arXiv:1609.05917.
+\bibitem{mcgaugh2000} S.~S.~McGaugh, J.~M.~Schombert, G.~D.~Bothun and W.~J.~G.~de~Blok. The baryonic Tully--Fisher relation. \emph{Astrophys.\ J.} 533 (2000), L99--L102. doi:10.1086/312628. arXiv:astro-ph/0003001.
+\bibitem{milgrom1983} M.~Milgrom. A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis. \emph{Astrophys.\ J.} 270 (1983), 365--370. doi:10.1086/161130.
+\bibitem{milgrom2010} M.~Milgrom. Quasi-linear formulation of MOND. \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} 403 (2010), 886. doi:10.1111/j.1365-2966.2009.16184.x. arXiv:0911.5464.
+\bibitem{milgrom2014} M.~Milgrom. MOND laws of galactic dynamics. \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} 437 (2014), 2531--2541. doi:10.1093/mnras/stt2066. arXiv:1212.2568.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{rubin1980} V.~C.~Rubin, W.~K.~Ford Jr.\ and N.~Thonnard. Rotational properties of 21 Sc galaxies with a large range of luminosities and radii, from NGC 4605 ($R=4$ kpc) to UGC 2885 ($R=122$ kpc). \emph{Astrophys.\ J.} 238 (1980), 471--487. doi:10.1086/158003.
+\bibitem{scarpa2022} R.~Scarpa, R.~Falomo and A.~Treves. On the orbital velocity of isolated galaxy pairs: II accurate MOND predictions. \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} 512 (2022), 544--547. doi:10.1093/mnras/stac564. arXiv:2202.13766.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled (in the folder \path{physics/daily/2026-12-16/}). The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.lean}
+
+\end{document}

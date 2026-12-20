@@ -4,6 +4,7 @@
 - Date: 2026-12-16
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.lean](078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.lean)
+- Paper (preprint): [078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.pdf](078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.pdf) ([LaTeX source](078-far-out-a-galaxy-with-the-baryons-of-n-equal-galaxies-shows.tex)), DOI [10.5281/zenodo.25438888](https://doi.org/10.5281/zenodo.25438888)
 
 ## Result
 
