@@ -1,0 +1,344 @@
+%% ZENODO-TITLE: Short-Distance Dimensional Reduction Implies Finite Massless One-Loop Proper-Time Integrals in a Window of Critical Dimensions and a Spectral-Dimension Sum Rule
+%% ZENODO-KEYWORDS: spectral dimension; dimensional reduction; quantum gravity; proper-time integral; Mellin transform; formal verification; Lean
+%% ZENODO-ABSTRACT: Several approaches to quantum gravity suggest that the spectral dimension d_S of spacetime, defined from a diffusion return probability P(σ), falls from 4 at long distances to 2 near the Planck scale. We assume d_S(σ) → 2 as σ → 0⁺, with the modelling assumption d_S(σ) → 4 as σ → ∞, and study ∫₀^∞ σ^(d/2−1) P(σ) dσ. Once the flat heat kernel is replaced by P, a modelling step we do not derive, this integral stands for a massless one-loop integral at zero external momentum with critical dimension d. For every real d with 2 < d < 4 the integral is finite and positive, without cutoff or mass; for every d < 2 it diverges. When P′ is continuous, the average of d_S over diffusion scales, weighted by the loop integrand, is exactly d. The proof combines a scaling identity for σ^q P(σ) with one integration by parts. The sum rule holds for any short-distance dimension below 4; the hypothesis fixes the lower edge of the window at 2. Lean 4 with Mathlib checks only the formal implication, not its physical reading. The result, proof and formalization were produced by an automated AI pipeline and have not been refereed by a human.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}[Scale=0.80]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+
+% Glyphs that may be missing from the monospaced font: render them explicitly.
+\newunicodechar{ᵐ}{\textsuperscript{m}}
+\newunicodechar{ᶠ}{\textsuperscript{f}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dS}{d_S}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\W}{W_d}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\paperdoi}{10.5281/zenodo.25439357}
+
+\title{\textbf{Short-Distance Dimensional Reduction Implies Finite Massless\\One-Loop Proper-Time Integrals in a Window of Critical Dimensions\\and a Spectral-Dimension Sum Rule}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Several approaches to quantum gravity suggest that the spectral dimension $\dS$ of spacetime, defined from a diffusion return probability $P(\sigma)$, falls from $4$ at long distances to $2$ near the Planck scale. We assume $\dS(\sigma)\to2$ as $\sigma\to0^+$, with the modelling assumption $\dS(\sigma)\to4$ as $\sigma\to\infty$, and study $\int_0^\infty\sigma^{d/2-1}P(\sigma)\,\dd\sigma$. Once the flat heat kernel is replaced by $P$, a modelling step we do not derive, this integral stands for a massless one-loop integral at zero external momentum with critical dimension $d$. For every real $d$ with $2<d<4$ the integral is finite and positive, without cutoff or mass; for every $d<2$ it diverges. When $P'$ is continuous, the average of $\dS$ over diffusion scales, weighted by the loop integrand, is exactly $d$. The proof combines a scaling identity for $\sigma^qP(\sigma)$ with one integration by parts. The sum rule holds for any short-distance dimension below $4$; the hypothesis fixes the lower edge of the window at $2$. Lean~4 with Mathlib checks only the formal implication, not its physical reading. The result, proof and formalization were produced by an automated AI pipeline and have not been refereed by a human.
+\end{abstract}
+
+\noindent\textbf{Keywords:} spectral dimension, dimensional reduction, quantum gravity, proper-time integral, Mellin transform, formal verification, Lean.
+
+\section{Introduction}
+
+A recurring observation in quantum gravity is that spacetime at very short distances may behave as if it were effectively two-dimensional. Carlip has reviewed the evidence~\cite{carlip2017}, and earlier summarized it in~\cite{carlip2009}. In causal dynamical triangulations, Ambj\o rn, Jurkiewicz and Loll found that the spectral dimension decreases smoothly from four at large scales to about two at short distances, and they argued that quantum gravity may be ``self-renormalizing'' at the Planck scale through this dynamical dimensional reduction~\cite{ajl2005}. Lauscher and Reuter argued that asymptotically safe gravity predicts an effective dimension of $2$ on sub-Planckian distances~\cite{lr2005}. Ho\v{r}ava showed that gravity in $3+1$ dimensions with dynamical critical exponent $z=3$ in the ultraviolet has spectral dimension flowing from $4$ at large scales to $2$ at short distances~\cite{horava2009}. Scale-dependent spectral dimensions also appear in spacetimes with quantum-group symmetry~\cite{benedetti2009} and in multifractional spacetimes~\cite{calcagni2012}. At the same time, the diffusion picture has been examined critically: positivity of the solutions of quantum-improved diffusion equations is not automatic~\cite{ces2013}. As far as we are aware, no direct observational test of short-distance dimensional reduction is currently available.
+
+The most common measure in this literature is the \emph{spectral dimension}. Let a test particle diffuse for a diffusion time $\sigma$ and let $P(\sigma)$ be its return probability, read as the heat-kernel trace (Section~\ref{sec:prelim} fixes the normalization). Then
+\[
+\dS(\sigma)=-2\,\frac{\dd\log P}{\dd\log\sigma}=-\frac{2\sigma P'(\sigma)}{P(\sigma)}.
+\]
+In flat $n$-dimensional space $P(\sigma)=(4\pi\sigma)^{-n/2}$, so $\dS\equiv n$. Since $\sigma$ has dimensions of length squared, small $\sigma$ probes short distances, and the Planckian regime is $\sigma\lesssim\ell_P^2$ with $\ell_P$ the Planck length.
+
+This paper records a consequence of the hypothesis $\dS\to2$ for the simplest loop integrals of quantum field theory. In Schwinger's proper-time representation~\cite{schwinger1951}, a massless one-loop integral at zero external momentum with total propagator power $s$ becomes, up to $1/\Gamma(s)$, an integral of $\sigma^{s-1}$ against the heat-kernel trace. In flat space of any fixed dimension this integral has no scale and diverges for every $s$. We replace the flat heat kernel by a general $P$ and ask what the hypothesis implies.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional theorem} (Theorem~\ref{thm:main}). Assume $\dS\to4$ at long distances and $\dS\to2$ at short distances. Then the proper-time integral $\int_0^\infty\sigma^{d/2-1}P\,\dd\sigma$ is finite and positive for every real $d\in(2,4)$, and it diverges for every $d<2$. If $P'$ is continuous, the $\W$-weighted average of $\dS$ is exactly $d$, whatever the shape or location of the crossover.
+\item \textbf{Formal proof.} The implication is proved in Lean~4 with Mathlib, with no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{Role of the hypothesis} (Section~\ref{sec:why}). The modelling assumptions alone do not give the result. Among worlds whose spectral dimension has a short-distance limit, finite or infinite, the conclusion holds exactly when that limit is $2$ (Proposition~\ref{prop:iff}). The conclusion is strictly weaker than the hypothesis: a world with log-periodic oscillations of $\dS$ near $\sigma=0$ satisfies it (Proposition~\ref{prop:osc}). The sum rule alone holds for any finite short-distance dimension below $4$ (Proposition~\ref{prop:general}), and the continuity of $P'$ cannot simply be dropped (Remark~\ref{rem:cont}).
+\item \textbf{Explicit examples} (Example~\ref{ex:w1} and Remark~\ref{rem:edges}) in which every quantity is computed in closed form.
+\end{enumerate}
+
+We stress at the outset that the mathematics is elementary. In the language of Mellin transforms, the window $2<d<4$ is the open strip $1<\operatorname{Re}s<2$ of the Mellin transform $\mathcal M[P]$, with $s=d/2$, and the sum rule is the derivative rule (Section~\ref{sec:why}). We present the result as a short, checked corollary of the hypothesis, not as a new mechanism.
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human physicist has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below.
+
+\section{Preliminaries and the formal model}\label{sec:prelim}
+
+\begin{definition}[World]\label{def:world}
+A \emph{world} is a pair of functions $P,P':\R\to\R$ such that
+\begin{enumerate}[label=(W\arabic*),leftmargin=*,itemsep=1pt]
+\item $P(\sigma)>0$ for every $\sigma>0$;
+\item $P$ is differentiable at every $\sigma>0$, with derivative $P'(\sigma)$;
+\item $\dS(\sigma):=-2\sigma P'(\sigma)/P(\sigma)$ tends to $4$ as $\sigma\to\infty$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Hypothesis]\label{def:hyp}
+A world satisfies the \emph{hypothesis} (H) if $\dS(\sigma)\to2$ as $\sigma\to0^+$.
+\end{definition}
+
+\paragraph{Physical reading and idealizations.} $P(\sigma)$ stands for the heat-kernel trace of an effective Euclidean geometry, read as the return probability of a random walker after diffusion time $\sigma$; heat-kernel methods are the standard tool for one-loop divergences~\cite{vassilevich2003}. The Lean docstring calls $P$ simply ``the heat-kernel trace'', while in the text we read it per unit volume, so that flat space gives $(4\pi\sigma)^{-n/2}$. The difference is immaterial here: replacing $P$ by $cP$ with $c>0$ changes neither $\dS$, nor integrability, nor the ratio in Theorem~\ref{thm:main}(ii). The model is deliberately thin:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item There is no manifold, metric, Laplacian, Planck length or split into space and time. Only the function $P$ is kept.
+\item $P$ need not be at most $1$, normalized or decreasing; in flat space it is in fact a density. The word ``probability'' is commentary.
+\item Positivity (W1) is assumed. For quantum-improved diffusion equations, positivity of the solutions is not guaranteed~\cite{ces2013}; such models fall outside the formal model.
+\item (W3) says that spacetime looks classical and four-dimensional at long distances. It is an input, not derived.
+\item (H) is a pure limit. It says nothing about monotonicity, the scale of the crossover, or whether $\dS$ ever equals $2$.
+\end{itemize}
+None of this physical reading is machine-checked. Only the implication between the formal statements is.
+
+\paragraph{Loops in proper time.} For $s>0$ and $k^2>0$, $(k^2)^{-s}=\Gamma(s)^{-1}\int_0^\infty\sigma^{s-1}e^{-\sigma k^2}\,\dd\sigma$. Inserting this into $\int \dd^nk\,(2\pi)^{-n}(k^2)^{-s}$ and exchanging integrals formally produces $\Gamma(s)^{-1}\int_0^\infty\sigma^{s-1}(4\pi\sigma)^{-n/2}\,\dd\sigma$, where $(4\pi\sigma)^{-n/2}$ is the flat return probability. The integrand is a pure power, so the integral diverges at $0$ or at $\infty$ for every $n$. When $n=2s$ it diverges logarithmically at both ends. We call $d=2s$ the \emph{critical dimension} of the loop. The modelling step, which is not derived here, is to replace the flat heat kernel by the effective $P$ of a quantum spacetime. A related idea, reinterpreting the spectral dimension as the scaling of an effective self-energy transition amplitude in quantum field theory, is developed in~\cite{cmn2016}.
+
+\begin{definition}[Loop weight]
+For a world and $d\in\R$, the \emph{loop weight} is $\W(\sigma)=\sigma^{d/2-1}P(\sigma)$ for $\sigma>0$. The factor $1/\Gamma(d/2)$ is dropped.
+\end{definition}
+
+The family $\W$ covers only one-loop integrals at zero external momentum with a single proper time. Integrals with external momenta or several proper-time parameters are not functionals of $P$ alone, and they are not addressed.
+
+\section{Main theorem}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+Let $(P,P')$ be a world satisfying (H).
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item For every real $d$ with $2<d<4$, $\W$ is Lebesgue integrable on $(0,\infty)$ and $\int_0^\infty\W\,\dd\sigma>0$.
+\item If moreover $P'$ is continuous on $(0,\infty)$, then for every $d\in(2,4)$ the function $\W\dS$ is integrable on $(0,\infty)$ and
+\[
+\langle\dS\rangle_d:=\frac{\int_0^\infty\W(\sigma)\,\dS(\sigma)\,\dd\sigma}{\int_0^\infty\W(\sigma)\,\dd\sigma}=d.
+\]
+\item For every real $d<2$, $\W$ is not integrable on $(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+For example, when $P'$ is continuous, the loop with $s=3/2$ always sees average dimension $3$. The cases $d=2$ and $d\ge4$ are not covered (Remark~\ref{rem:edges}). In the Lean statement, part (ii) is an implication whose premise is the continuity of $P'$ on $(0,\infty)$; when $P'$ is not continuous there, that conjunct is vacuously true and says nothing about the average (see Remark~\ref{rem:cont}).
+
+\begin{lemma}[Scaling identity]\label{lem:scale}
+For every $q\in\R$ and $\sigma>0$,
+\[
+\frac{\dd}{\dd\sigma}\bigl(\sigma^qP(\sigma)\bigr)=\sigma^{q-1}P(\sigma)\Bigl(q-\frac{\dS(\sigma)}2\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The product rule gives $q\sigma^{q-1}P+\sigma^qP'$. By the definition of $\dS$ and (W1), $\sigma P'=-\tfrac12\dS P$, so $\sigma^qP'=\sigma^{q-1}(\sigma P')=-\tfrac12\sigma^{q-1}P\dS$.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+Let $0<a\le b$ and $q\in\R$. If $\dS\le2q$ on $[a,b]$ then $a^qP(a)\le b^qP(b)$. If $\dS\ge2q$ on $[a,b]$ then $b^qP(b)\le a^qP(a)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:scale} and (W1), the derivative of $\sigma^qP$ has the sign of $q-\dS/2$ on $[a,b]$. Apply the mean value theorem.
+\end{proof}
+
+\begin{lemma}[Short-distance bound]\label{lem:uv}
+Assume (H) and $2<d<4$, and put $q_0=(2+d)/4$. There are $\delta>0$ and $C>0$ such that, for $0<\sigma\le\delta$, we have $0<\dS(\sigma)<5$ and $P(\sigma)\le C\sigma^{-q_0}$.
+\end{lemma}
+\begin{proof}
+Since $2\in(0,(2+d)/2)$, (H) gives $\delta>0$ with $0<\dS<(2+d)/2=2q_0$ on $(0,\delta]$; in particular $\dS<5$. For $0<\sigma\le\delta$, Lemma~\ref{lem:mono} on $[\sigma,\delta]$ gives $\sigma^{q_0}P(\sigma)\le\delta^{q_0}P(\delta)=:C$.
+\end{proof}
+
+\begin{lemma}[Long-distance bound]\label{lem:ir}
+Assume $2<d<4$ and put $q_1=(4+d)/4$. There are $R>0$ and $K>0$ such that, for $\sigma\ge R$, we have $0<\dS(\sigma)<5$ and $P(\sigma)\le K\sigma^{-q_1}$.
+\end{lemma}
+\begin{proof}
+Since $d<4$, the interval $((4+d)/2,5)$ contains $4$, so (W3) gives $R\ge1$ with $2q_1<\dS<5$ on $[R,\infty)$. For $\sigma\ge R$, Lemma~\ref{lem:mono} on $[R,\sigma]$ gives $\sigma^{q_1}P(\sigma)\le R^{q_1}P(R)=:K$.
+\end{proof}
+
+Lemma~\ref{lem:ir} uses only the modelling assumption (W3); Lemma~\ref{lem:uv} is where the hypothesis enters.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{(i) Integrability.} Fix $d\in(2,4)$ and take $\delta,C,R,K$ from Lemmas~\ref{lem:uv} and~\ref{lem:ir}. On $(0,\delta]$,
+\[
+0<\W(\sigma)\le C\sigma^{d/2-1-q_0}=C\sigma^{(d-6)/4},
+\]
+and $(d-6)/4>-1$ because $d>2$. On $[R,\infty)$,
+\[
+0<\W(\sigma)\le K\sigma^{d/2-1-q_1}=K\sigma^{(d-8)/4},
+\]
+and $(d-8)/4<-1$ because $d<4$. On $[\delta,R]$, $\W$ is continuous by (W2), hence bounded. So $\W$ is integrable on $(0,\infty)$.
+
+\emph{(i) Positivity.} $\W$ is continuous and strictly positive on $[1,2]$, so $\int_1^2\W>0$, and $\W\ge0$ elsewhere on $(0,\infty)$.
+
+\emph{(ii) Sum rule.} If $P'$ is continuous then $\dS$ is continuous on $(0,\infty)$, and so is $\W\dS$. Near both ends $0<\dS<5$, so $|\W\dS|\le5\W$ on $(0,\delta]\cup[R,\infty)$, and $\W\dS$ is bounded on $[\delta,R]$. Hence $\W\dS$ is integrable. Let $f(\sigma)=\sigma^{d/2}P(\sigma)$. By Lemma~\ref{lem:scale} with $q=d/2$,
+\[
+f'(\sigma)=\tfrac d2\,\W(\sigma)-\tfrac12\,\W(\sigma)\dS(\sigma),
+\]
+which is integrable on $(0,\infty)$. By the two lemmas, $0<f(\sigma)\le C\sigma^{(d-2)/4}\to0$ as $\sigma\to0^+$ and $0<f(\sigma)\le K\sigma^{(d-4)/4}\to0$ as $\sigma\to\infty$. The fundamental theorem of calculus on $(0,\infty)$ therefore gives
+\[
+0=\int_0^\infty f'(\sigma)\,\dd\sigma=\frac d2\int_0^\infty\W\,\dd\sigma-\frac12\int_0^\infty\W\dS\,\dd\sigma .
+\]
+Divide by the positive number $\int_0^\infty\W$.
+
+\emph{(iii) Divergence.} Let $d<2$. Since $2\in(d,\infty)$, (H) gives $\delta>0$ with $\dS>d$ on $(0,\delta]$. By Lemma~\ref{lem:mono} with $q=d/2$, $\sigma^{d/2}P(\sigma)\ge c:=\delta^{d/2}P(\delta)>0$ for $0<\sigma\le\delta$. Hence $\W(\sigma)=\sigma^{-1}\cdot\sigma^{d/2}P(\sigma)\ge c/\sigma$ there, which is not integrable on $(0,\delta]$.
+\end{proof}
+
+The proof uses the hypothesis from both sides. Values of $\dS$ slightly above $2$ give convergence for every $d>2$ (part (i)), and values slightly below $2$ give divergence for every $d<2$ (part (iii)).
+
+\begin{remark}[Why $P'$ is assumed continuous in part (ii); not machine-checked]\label{rem:cont}
+(H) and (W3) control $\dS$ only near $0$ and near $\infty$. On a compact middle interval, $P'$ can be a derivative that is not Lebesgue integrable. Let $P_1(\sigma)=1/(\sigma(1+\sigma))$ (Example~\ref{ex:w1}), let $\chi$ be a smooth function supported in $[1/2,3/2]$ with $0\le\chi\le1$ and $\chi(1)=1$, and put $P=P_1+\varepsilon\chi(\sigma)\,(\sigma-1)^2\sin\bigl((\sigma-1)^{-2}\bigr)$, with the bump set to $0$ at $\sigma=1$. For small $\varepsilon>0$ one checks that $P>0$, that $P$ is differentiable everywhere on $(0,\infty)$, and that $P=P_1$ outside $[1/2,3/2]$, so (W1)--(W3) and (H) hold. Near $\sigma=1$, however, $P'$ contains the term $-2\varepsilon\chi(\sigma)(\sigma-1)^{-1}\cos\bigl((\sigma-1)^{-2}\bigr)$; the substitution $u=(\sigma-1)^{-2}$ turns its absolute integral into a multiple of $\int^\infty|\cos u|\,u^{-1}\,\dd u=\infty$. Since $\W\dS=-2\sigma^{d/2}P'$, the numerator of $\langle\dS\rangle_d$ is then not a Lebesgue integral and the average is undefined. For such a world the conclusion of part (ii), and the corresponding conjunct of the Lean \texttt{Result}, says nothing.
+\end{remark}
+
+\begin{example}[An explicit world]\label{ex:w1}
+Let $P_1(\sigma)=1/(\sigma(1+\sigma))$, the function used in the frozen hypothesis file. Then $\dS(\sigma)=4-2/(1+\sigma)$, which decreases from $4$ to $2$ as $\sigma$ goes from $\infty$ to $0$, so (W1)--(W3) and (H) hold. Two related facts are machine-checked: the definition \texttt{w1}, which packages $P_1$ as a \texttt{World} and thereby checks (W1)--(W3) for it, and the theorem \texttt{sat}, whose statement is the existential \texttt{∃ w, Hypothesis w} and which is proved with \texttt{w1} as the witness. The statement of \texttt{sat} itself does not name \texttt{w1}. The following computation is not machine-checked. Put $a=d/2-1$. With the Beta integrals $\int_0^\infty x^{a-1}(1+x)^{-1}\dd x=\pi/\sin(\pi a)$ and $\int_0^\infty x^{a-1}(1+x)^{-2}\dd x=\Gamma(a)\Gamma(2-a)=(1-a)\pi/\sin(\pi a)$, both valid exactly for $0<a<1$, that is $2<d<4$, we get
+\[
+\int_0^\infty\W=\frac{\pi}{\sin(\pi a)},\qquad
+\int_0^\infty\W\dS=\frac{\pi}{\sin(\pi a)}\bigl(4-2(1-a)\bigr),
+\]
+so $\langle\dS\rangle_d=2+2a=d$, as Theorem~\ref{thm:main} predicts. The convergence region of the first integral is exactly the window $(2,4)$.
+\end{example}
+
+\begin{remark}[The edges; not machine-checked]\label{rem:edges}
+The edges $d=2$ and $d=4$ are not decided by the assumptions, and they include the integer powers $s=1$ and $s=2$. Two explicit worlds show this. For $P_1$ of Example~\ref{ex:w1}, $W_2=1/(\sigma(1+\sigma))\ge1/(2\sigma)$ on $(0,1]$ and $W_4=1/(1+\sigma)$, so both edge integrals diverge. Now let
+\[
+P_3(\sigma)=\frac{1}{\sigma(1+\sigma)(1+\log^2\sigma)},\qquad
+\dS(\sigma)=2+\frac{2\sigma}{1+\sigma}+\frac{4\log\sigma}{1+\log^2\sigma}.
+\]
+$P_3$ is positive and smooth on $(0,\infty)$, and the displayed $\dS$ follows by differentiating $\log P_3$. As $\sigma\to0^+$ the last two terms tend to $0$, so (H) holds, and as $\sigma\to\infty$ they tend to $2$ and $0$, so (W3) holds. Here $W_2=P_3\le1/(\sigma\log^2\sigma)$ near $0$ and $W_2\le\sigma^{-2}$ at infinity, while $W_4=1/((1+\sigma)(1+\log^2\sigma))\le1$ near $0$ and $W_4\le1/(\sigma\log^2\sigma)$ at infinity. Since $\int \dd\sigma/(\sigma\log^2\sigma)=-1/\log\sigma$ converges at both ends, both edge integrals converge for $P_3$. The answer at the edges depends on how fast $\dS$ approaches its limits, and the assumptions do not control that.
+\end{remark}
+
+\section{Why the hypothesis is needed, and how strong the result is}\label{sec:why}
+
+The results in this section are proved on paper. Only the existence of a world violating the conclusion is also formalized: the Lean theorem \texttt{needs} states \texttt{∃ w, ¬ Result w} and is proved with \texttt{w2}, the world $P=\sigma^{-2}$, as the witness.
+
+\paragraph{The modelling assumptions do not suffice.} The world $P(\sigma)=\sigma^{-2}$ is four-dimensional at every scale and satisfies (W1)--(W3). For $d=3$, $\W(\sigma)=\sigma^{-3/2}\ge\sigma^{-1}$ on $(0,1]$, so the integral diverges and there is nothing to average. The long-distance assumption supplies only the upper edge $4$ of the window. The lower edge, and hence the existence of the window, comes from the short-distance limit.
+
+\begin{proposition}[The value 2 is forced; not machine-checked]\label{prop:iff}
+Let $(P,P')$ be a world for which the limit $D=\lim_{\sigma\to0^+}\dS(\sigma)$ exists in $[-\infty,+\infty]$. Then parts (i) and (iii) of Theorem~\ref{thm:main} hold if and only if $D=2$.
+\end{proposition}
+\begin{proof}
+If $D=2$, apply Theorem~\ref{thm:main}. Suppose $D>2$, including $D=+\infty$, and choose $d\in(2,\min(D,4))$. Near $0$ we have $\dS>d$, and the argument of part (iii) gives $\W\ge c/\sigma$ near $0$, contradicting part (i). Suppose $D<2$, including $D=-\infty$. Choose $d\in(\max(D,0),2)$ and a real $D'$ with $D<D'<d$, and put $q=(D'+d)/4$. Near $0$ we have $\dS<D'<2q$, and Lemma~\ref{lem:mono} gives $P\le C\sigma^{-q}$ there. Then $\W\le C\sigma^{(d-D')/4-1}$ is integrable near $0$. Since $d<4$, the proof of Lemma~\ref{lem:ir} (which needs only $-4<d<4$) gives integrability at infinity. Continuity handles the middle, so $\W$ is integrable, contradicting part (iii).
+\end{proof}
+
+\begin{proposition}[The conclusion is strictly weaker than (H); not machine-checked]\label{prop:osc}
+Let $P(\sigma)=g(\sigma)/(\sigma(1+\sigma))$ with $g(\sigma)=2+\sin(\log\sigma)/(1+\sigma)$, for $\sigma>0$. This world satisfies (W1)--(W3), $P'$ is continuous, and all three parts of Theorem~\ref{thm:main} hold, but $\dS$ has no limit as $\sigma\to0^+$.
+\end{proposition}
+\begin{proof}
+Since $1\le g\le3$, $P>0$, and $P$ is smooth on $(0,\infty)$. A direct computation gives
+\[
+\dS(\sigma)=2+\frac{2\sigma}{1+\sigma}-\frac{2\sigma g'(\sigma)}{g(\sigma)},\qquad
+\sigma g'(\sigma)=\frac{\cos(\log\sigma)}{1+\sigma}-\frac{\sigma\sin(\log\sigma)}{(1+\sigma)^2}.
+\]
+As $\sigma\to\infty$, $\sigma g'\to0$ and $g\to2$, so $\dS\to4$ and (W3) holds. As $\sigma\to0^+$, $\dS(\sigma)=2-2\cos(\log\sigma)/(2+\sin(\log\sigma))+o(1)$. Along $\sigma_k=e^{-2\pi k}$ this tends to $1$, and along $\sigma_k=e^{-(2k+1)\pi}$ it tends to $3$, so there is no limit. Moreover $\dS$ is bounded on $(0,\infty)$: it is continuous there, it stays bounded as $\sigma\to0^+$ because $|\cos(\log\sigma)/(2+\sin(\log\sigma))|\le1$ in the expansion above, and it tends to $4$ as $\sigma\to\infty$.
+
+Write $P_1(\sigma)=1/(\sigma(1+\sigma))$, so $P_1\le P\le3P_1$. For $2<d<4$, integrability and positivity of $\W$ follow from Example~\ref{ex:w1} by comparison. Since $\dS$ is bounded and continuous, $\W\dS$ is integrable. The boundary terms satisfy $\sigma^{d/2}P\le3\sigma^{d/2-1}/(1+\sigma)\to0$ at both ends. The integration by parts in the proof of Theorem~\ref{thm:main}(ii) then gives $\langle\dS\rangle_d=d$. For $d<2$, $\W\ge\sigma^{d/2-2}/2$ on $(0,1]$ with $d/2-2<-1$, so $\W$ is not integrable.
+\end{proof}
+
+Log-periodic oscillations of the spectral dimension are not an artefact of this construction: they are reported for Laplacians on the quantum sphere~\cite{et2020}. Proposition~\ref{prop:osc} shows that the loop integrals of Theorem~\ref{thm:main} cannot detect such oscillations: they see only the averaged behaviour.
+
+\begin{proposition}[General short-distance dimension; not machine-checked]\label{prop:general}
+Let $(P,P')$ be a world with $\dS(\sigma)\to D$ as $\sigma\to0^+$ for some real $D<4$, and with $P'$ continuous. Then for every $d\in(\max(D,-4),4)$ the integral $\int_0^\infty\W$ is finite and positive and $\langle\dS\rangle_d=d$.
+\end{proposition}
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm:main}(i)--(ii) with $q_0=(D+d)/4$. Near $0$, $\dS$ lies in a bounded interval around $D$ below $2q_0$, so $P\le C\sigma^{-q_0}$, $\W\le C\sigma^{(d-D)/4-1}$, $|\W\dS|\le M\W$ for some constant $M$, and $\sigma^{d/2}P\le C\sigma^{(d-D)/4}\to0$. The long-distance part is unchanged, because it needs only $-4<d<4$.
+\end{proof}
+
+So the identity $\langle\dS\rangle_d=d$ is not specific to dimension two. The hypothesis contributes exactly two things: it places the lower edge of the window at $2$, and it guarantees that the average exists for every $d\in(2,4)$ when $P'$ is continuous. The phrase ``each loop sees its own critical dimension'' should also be read with care, because $d$ enters through the weight $\sigma^{d/2-1}$ itself. The sum rule is a consistency identity, not an observable prediction.
+
+\paragraph{Mellin-transform view.} $\int_0^\infty\W\,\dd\sigma$ is the Mellin transform $\mathcal M[P](s)=\int_0^\infty\sigma^{s-1}P(\sigma)\,\dd\sigma$ at $s=d/2$. Under (W3) and (H), $P=\sigma^{-1+o(1)}$ near $0$ and $P=\sigma^{-2+o(1)}$ at infinity, so $\mathcal M[P](s)$ converges on the open strip $1<\operatorname{Re}s<2$, which corresponds to the window $2<d<4$. On the edge lines $\operatorname{Re}s=1$ and $\operatorname{Re}s=2$ the assumptions do not decide convergence (Remark~\ref{rem:edges}). Since $\W\dS=-2\sigma^{d/2}P'$, the sum rule is the derivative rule $\mathcal M[\sigma P'](s)=-s\,\mathcal M[P](s)$, divided by $\mathcal M[P](s)$. The derivative rule comes from integrating by parts, and it is valid here because the boundary terms $\sigma^sP(\sigma)$ vanish as $\sigma\to0^+$ and as $\sigma\to\infty$; in the Lean proof these are the lemmas \texttt{bdry\_zero} and \texttt{bdry\_top}. Both the strip and the derivative rule are standard tools of Mellin-transform asymptotics, surveyed in~\cite{fgd1995}. In physics language the window is ordinary power counting.
+
+\paragraph{Related work.} The possibility that short-distance dimensional reduction improves the ultraviolet behaviour of quantum gravity is raised in the causal dynamical triangulations paper~\cite{ajl2005}, as possible ``self-renormalization'', and the evidence for dimensional reduction is reviewed by Carlip~\cite{carlip2009,carlip2017}. Calcagni, Modesto and Nardelli reinterpret the spectral dimension as the scaling of an effective self-energy transition amplitude in quantum field theory~\cite{cmn2016}, and Sotiriou, Visser and Weinfurtner show how to assign a spectral dimension to any dispersion relation~\cite{svw2011}. Calcagni, Eichhorn and Saueressig point out that manifestly different diffusion processes can lead to the same spectral dimension~\cite{ces2013}. Eckstein and Trze\'sniewski use the dimension spectrum to study the ultraviolet behaviour of the spectral dimension~\cite{et2020}; the dimension spectrum is a zeta-function notion closely tied to the Mellin transform of the heat trace. Literature searches combining scale-averaged spectral dimensions, sum rules, heat-kernel Mellin transforms, proper-time convergence and dimensional reduction did not turn up the window $(2,4)$ with the identity $\langle\dS\rangle_d=d$ in this form. We could consult only the abstracts of~\cite{ajl2005,benedetti2009,calcagni2012,carlip2009,carlip2017,ces2013,cmn2016,et2020,horava2009,lr2005,svw2011}, so every attribution to these works rests on their abstracts; this includes the statements about positivity and about different diffusion processes sharing one spectral dimension~\cite{ces2013}, and about log-periodic oscillations on the quantum sphere~\cite{et2020}. Since the ingredients are standard, a specialist may regard the statement as a short exercise, and it may well appear somewhere we did not find.
+
+\begin{question}
+Is there a natural observable built from $P$ alone that distinguishes $\dS\to2$ from the log-periodic behaviour of Proposition~\ref{prop:osc}? For example, can multi-propagator or nonzero-momentum integrals in a fixed effective geometry detect the limit itself and not only its average?
+\end{question}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}, using toolchain \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The Lean kernel checks only one statement on which this paper relies, namely \texttt{theorem main : ∀ w : World, Hypothesis w → Result w}, that is, $\texttt{Hypothesis}\to\texttt{Result}$ for every world. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{physics/formal/H016.lean}. Besides the definitions below, the hypothesis block also contains \texttt{P1}, \texttt{P1'}, \texttt{w1}, \texttt{sat}, \texttt{P2}, \texttt{w2} and \texttt{notAlways} (with their auxiliary lemmas). Its core definitions, verbatim, are:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def specDimOf (P P' : ℝ → ℝ) (σ : ℝ) : ℝ := -2 * σ * P' σ / P σ
+
+structure World : Type where
+  P : ℝ → ℝ
+  P' : ℝ → ℝ
+  P_pos : ∀ σ : ℝ, 0 < σ → 0 < P σ
+  P_deriv : ∀ σ : ℝ, 0 < σ → HasDerivAt P (P' σ) σ
+  ir_four : Filter.Tendsto (specDimOf P P') Filter.atTop (nhds 4)
+
+def specDim (w : World) : ℝ → ℝ := specDimOf w.P w.P'
+
+def Hypothesis (w : World) : Prop :=
+  Filter.Tendsto (specDim w) (nhdsWithin 0 (Set.Ioi 0)) (nhds 2)
+\end{Verbatim}
+
+(Docstrings are omitted here; they appear in Appendix~\ref{app:lean}.) The fields \texttt{P\_pos}, \texttt{P\_deriv} and \texttt{ir\_four} are (W1), (W2) and (W3), and \texttt{Hypothesis} is (H): the limit is taken along $\sigma\to0$ with $\sigma>0$. The docstring of the field \texttt{P} describes it as a return probability, and the file header as the heat-kernel trace; the normalization is discussed in Section~\ref{sec:prelim}. The result is
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def loopWeight (w : World) (d : ℝ) (σ : ℝ) : ℝ := σ ^ (d / 2 - 1) * w.P σ
+
+def Result (w : World) : Prop :=
+  (∀ d : ℝ, 2 < d → d < 4 →
+    MeasureTheory.IntegrableOn (loopWeight w d) (Set.Ioi 0) ∧
+    (0 < (∫ σ in Set.Ioi (0:ℝ), loopWeight w d σ)) ∧
+    (ContinuousOn w.P' (Set.Ioi 0) →
+      MeasureTheory.IntegrableOn (fun σ : ℝ => loopWeight w d σ * specDim w σ) (Set.Ioi 0) ∧
+      (∫ σ in Set.Ioi (0:ℝ), loopWeight w d σ * specDim w σ) /
+        (∫ σ in Set.Ioi (0:ℝ), loopWeight w d σ) = d)) ∧
+  (∀ d : ℝ, d < 2 → ¬ MeasureTheory.IntegrableOn (loopWeight w d) (Set.Ioi 0))
+
+theorem main : ∀ w : World, Hypothesis w → Result w
+\end{Verbatim}
+
+\paragraph{Correspondence with the English statement.} \texttt{loopWeight} is $\W$, with real exponent $d/2-1$, so there is no truncation to integers. The integrals are Lebesgue integrals over $(0,\infty)$. The three conjuncts are parts (i), (ii) and (iii) of Theorem~\ref{thm:main}, and the continuity of $P'$ on $(0,\infty)$ is assumed only in part (ii), exactly as in the English statement; as noted after Theorem~\ref{thm:main}, that conjunct is vacuous when $P'$ is not continuous. Three conventions deserve comment.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Lean's integral of a non-integrable function is $0$. This cannot make the statement true spuriously, because integrability is asserted explicitly and the denominator is asserted to be positive.
+\item \texttt{specDimOf} and \texttt{World} constrain nothing at $\sigma\le0$, where $P$ and $P'$ are arbitrary. Since every integral and limit in \texttt{Hypothesis} and \texttt{Result} lives on $(0,\infty)$, these values never matter.
+\item The integrability claim and the positivity claim in part (i) are logically redundant given $\W>0$, and part (iii) also covers $d\le0$, where the ``loop'' reading has no clear physical meaning.
+\end{itemize}
+The words ``massless'', ``loop'' and ``zero external momentum'' are interpretation only.
+
+\paragraph{The proof.} The Lean proof (Appendix~\ref{app:lean}) follows Section~\ref{sec:main}: \texttt{scale\_deriv} is Lemma~\ref{lem:scale}, \texttt{scale\_le} and \texttt{scale\_ge} are Lemma~\ref{lem:mono}, \texttt{uv\_all} and \texttt{ir\_all} are Lemmas~\ref{lem:uv} and~\ref{lem:ir}, \texttt{weight\_int} and \texttt{weight\_integral\_pos} give part (i), \texttt{weight\_dim\_int}, \texttt{bdry\_zero}, \texttt{bdry\_top} and \texttt{sum\_rule} give part (ii), and \texttt{weight\_not\_int} gives part (iii).
+
+\paragraph{Build.} The \texttt{.lean} file consists of three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib} (the statement block imports the hypothesis block, and the proof block imports the statement block), together with \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore contains no import line by design, and it builds at the pinned Mathlib commit above. The final check rebuilt the file from a clean state, ran an axiom check (only Lean's standard axioms are allowed) and replayed the proof in the kernel. The repository records the commit of each result.
+
+\paragraph{What is and is not checked.} The kernel-checked claim on which this paper rests is \texttt{main}. The same build also compiles three existential theorems. In the frozen hypothesis block, \texttt{sat} states \texttt{∃ w, Hypothesis w} and is proved with \texttt{w1} (the world $P_1$ of Example~\ref{ex:w1}) as the witness, and \texttt{notAlways} states \texttt{∃ w, ¬ Hypothesis w} and is proved with \texttt{w2} (the world $P=\sigma^{-2}$) as the witness. In the proof block, \texttt{needs} states \texttt{∃ w, ¬ Result w} and is proved with \texttt{w2} as the witness. None of these statements names a specific world; \texttt{w1} and \texttt{w2} appear only inside the proofs. The Beta-integral computation of Example~\ref{ex:w1}, Remarks~\ref{rem:cont} and~\ref{rem:edges}, and Propositions~\ref{prop:iff}--\ref{prop:general} are not formalized. The physical interpretation of \texttt{World} and \texttt{loopWeight} is not, and cannot be, checked by Lean.
+
+\section{Conclusion}
+
+Suppose the spectral dimension of spacetime runs from $4$ at long distances to $2$ at short distances, and suppose the flat heat kernel in the proper-time representation is replaced by the effective return probability $P$, a modelling step that we do not derive. Then every massless one-loop proper-time integral at zero external momentum with critical dimension strictly between $2$ and $4$ is finite without a cutoff. Each such integral defines a positive, normalizable weight over diffusion scales, and when $P'$ is continuous the average spectral dimension under this weight is exactly the critical dimension. Below $2$ the integrals diverge. Among worlds with a short-distance limit, this behaviour singles out the value $2$. The conclusion is still strictly weaker than the hypothesis, and the sum rule itself is an integration-by-parts identity valid for any short-distance dimension below $4$. Open problems include the edge cases $d=2$ and $d=4$, which contain the integer propagator powers and which the assumptions leave undecided, and extending the analysis to integrals with external momenta, where the full heat kernel and not only its trace enters.
+
+\paragraph{Data availability.} The Lean source and the write-up of this result are at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{physics/daily/2026-12-16/}; the frozen hypothesis is \path{physics/formal/H016.lean}. The build uses \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, and the repository records the commit of each result.
+
+\begin{thebibliography}{99}
+\bibitem{ajl2005} J.~Ambj\o rn, J.~Jurkiewicz and R.~Loll. Spectral dimension of the universe is scale dependent. \emph{Phys.\ Rev.\ Lett.} 95 (2005), 171301. doi:10.1103/PhysRevLett.95.171301. arXiv:hep-th/0505113.
+\bibitem{benedetti2009} D.~Benedetti. Fractal properties of quantum spacetime. \emph{Phys.\ Rev.\ Lett.} 102 (2009), 111303. arXiv:0811.1396.
+\bibitem{calcagni2012} G.~Calcagni. Diffusion in quantum geometry. \emph{Phys.\ Rev.\ D} 86 (2012), 044021. arXiv:1204.2550.
+\bibitem{ces2013} G.~Calcagni, A.~Eichhorn and F.~Saueressig. Probing the quantum nature of spacetime by diffusion. \emph{Phys.\ Rev.\ D} 87 (2013), 124028. doi:10.1103/PhysRevD.87.124028. arXiv:1304.7247.
+\bibitem{cmn2016} G.~Calcagni, L.~Modesto and G.~Nardelli. Quantum spectral dimension in quantum field theory. \emph{Int.\ J.\ Mod.\ Phys.\ D} 25 (2016), 1650058. doi:10.1142/S0218271816500589. arXiv:1408.0199.
+\bibitem{carlip2009} S.~Carlip. Spontaneous dimensional reduction in short-distance quantum gravity? \emph{AIP Conf.\ Proc.} 1196 (2009), 72. arXiv:0909.3329.
+\bibitem{carlip2017} S.~Carlip. Dimension and dimensional reduction in quantum gravity. \emph{Class.\ Quantum Grav.} 34 (2017), 193001. arXiv:1705.05417.
+\bibitem{et2020} M.~Eckstein and T.~Trze\'sniewski. Spectral dimensions and dimension spectra of quantum spacetimes. \emph{Phys.\ Rev.\ D} 102 (2020), 086003. doi:10.1103/PhysRevD.102.086003. arXiv:2005.14210.
+\bibitem{fgd1995} P.~Flajolet, X.~Gourdon and P.~Dumas. Mellin transforms and asymptotics: harmonic sums. \emph{Theoret.\ Comput.\ Sci.} 144 (1995), 3--58. doi:10.1016/0304-3975(95)00002-E. Preprint at \url{https://hal.archives-ouvertes.fr/inria-00074307}.
+\bibitem{horava2009} P.~Ho\v{r}ava. Spectral dimension of the universe in quantum gravity at a Lifshitz point. \emph{Phys.\ Rev.\ Lett.} 102 (2009), 161301. doi:10.1103/PhysRevLett.102.161301. arXiv:0902.3657.
+\bibitem{lr2005} O.~Lauscher and M.~Reuter. Fractal spacetime structure in asymptotically safe gravity. \emph{JHEP} 10 (2005), 050. arXiv:hep-th/0508202.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{schwinger1951} J.~Schwinger. On gauge invariance and vacuum polarization. \emph{Phys.\ Rev.} 82 (1951), 664--679.
+\bibitem{svw2011} T.~P.~Sotiriou, M.~Visser and S.~Weinfurtner. From dispersion relations to spectral dimension -- and back again. \emph{Phys.\ Rev.\ D} 84 (2011), 104018. doi:10.1103/PhysRevD.84.104018. arXiv:1105.6098.
+\bibitem{vassilevich2003} D.~V.~Vassilevich. Heat kernel expansion: user's manual. \emph{Phys.\ Rep.} 388 (2003), 279. doi:10.1016/j.physrep.2003.09.002. arXiv:hep-th/0306138.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled. It is the \texttt{.lean} file in the folder \path{physics/daily/2026-12-16/} of the repository. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.lean}
+
+\end{document}

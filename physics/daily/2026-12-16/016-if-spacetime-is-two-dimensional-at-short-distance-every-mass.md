@@ -4,6 +4,7 @@
 - Date: 2026-12-16
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.lean](016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.lean)
+- Paper (preprint): [016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.pdf](016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.pdf) ([LaTeX source](016-if-spacetime-is-two-dimensional-at-short-distance-every-mass.tex)), DOI [10.5281/zenodo.25439357](https://doi.org/10.5281/zenodo.25439357)
 
 ## Result
 
