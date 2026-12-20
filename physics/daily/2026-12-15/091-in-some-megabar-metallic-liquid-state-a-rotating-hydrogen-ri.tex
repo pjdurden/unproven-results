@@ -1,0 +1,375 @@
+%% ZENODO-TITLE: If Metallic Hydrogen Is a Superconducting Superfluid, a Flux-Tuned Rotating Ring Has an Exact, Universal Rotation Period
+%% ZENODO-KEYWORDS: metallic hydrogen; two-component superconductivity; superfluidity; rotating ring; Ginzburg-Landau theory; formal verification; Lean
+%% ZENODO-ABSTRACT: Babaev, Sudbø and Ashcroft proposed that liquid metallic hydrogen at megabar pressure may host coexisting electronic and protonic Cooper-pair condensates, coupled only through the electromagnetic gauge field. In a homogeneous Ginzburg-Landau model of this proposal we consider a thin ring of radius R rotating at angular velocity Ω, and minimise its energy over the magnetic flux through the ring, the winding numbers and both condensate densities. Assuming the hypothesis, we prove that there is a megabar metallic liquid state in which, for every R > 0, the periods of this flux-minimised energy as a function of Ω are exactly the integer multiples of Ω₀ = ħ/(2(m_e + m_p)R²). With the physical masses this is about 315 rad/s for R = 10 µm. The proof removes the flux from a mass-weighted sum of the two slip velocities. It then shows that away from multiples of Ω₀ one species must slip by a fixed amount, and that slipping costs a fixed energy even when the densities deplete. If either species is uncondensed, the flux hides every rotation and the energy is constant. The implication Hypothesis → Result is machine-checked in Lean 4 with Mathlib; its physical reading is not. The work was produced by an AI pipeline and has not been refereed by a human.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\me}{m_e}
+\newcommand{\mpr}{m_p}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\paperdoi}{10.5281/zenodo.25439590}
+
+\title{\textbf{If Metallic Hydrogen Is a Superconducting Superfluid,\\a Flux-Tuned Rotating Ring Has an Exact,\\Universal Rotation Period}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Babaev, Sudb{\o} and Ashcroft proposed that liquid metallic hydrogen at megabar pressure may host coexisting electronic and protonic Cooper-pair condensates, coupled only through the electromagnetic gauge field. In a homogeneous Ginzburg--Landau model of this proposal we consider a thin ring of radius $R$ rotating at angular velocity $\Omega$, and minimise its energy over the magnetic flux through the ring, the winding numbers and both condensate densities. Assuming the hypothesis, we prove that there is a megabar metallic liquid state in which, for every $R>0$, the periods of this flux-minimised energy as a function of $\Omega$ are exactly the integer multiples of $\Omega_0=\hbar/(2(\me+\mpr)R^2)$. With the physical masses this is about $315$~rad/s for $R=10~\mu$m. The proof removes the flux from a mass-weighted sum of the two slip velocities. It then shows that away from multiples of $\Omega_0$ one species must slip by a fixed amount, and that slipping costs a fixed energy even when the densities deplete. If either species is uncondensed, the flux hides every rotation and the energy is constant. The implication $\textsf{Hypothesis}\to\textsf{Result}$ is machine-checked in Lean~4 with Mathlib; its physical reading is not. The work was produced by an AI pipeline and has not been refereed by a human.
+\end{abstract}
+
+\noindent\textbf{Keywords:} metallic hydrogen, two-component superconductivity, superfluidity, rotating ring, Ginzburg--Landau theory, formal verification, Lean.
+
+\section{Introduction}
+
+Wigner and Huntington~\cite{wh1935} proposed in 1935 that hydrogen becomes a metal under sufficient compression. Ashcroft~\cite{ashcroft1968} argued in 1968 that metallic hydrogen should be a high-temperature superconductor. The reasons were the high phonon frequencies of the light protons and the strong electron--phonon coupling that comes from having no core electrons. Hydrogen at extreme conditions is reviewed by McMahon, Morales, Pierleoni and Ceperley~\cite{mcmahon2012}. The experimental situation is still unsettled. Dias and Silvera reported metallic solid hydrogen at about $495$~GPa~\cite{dias2017}, a claim that has been disputed (see, for example, the technical comment of Goncharov and Struzhkin~\cite{goncharov2017}). Loubeyre, Occelli and Dumas reported infrared evidence of a \emph{probable} transition to metallic solid hydrogen above $400$~GPa near $80$~K~\cite{loubeyre2020}. Celliers et al.\ observed metal-like reflectivity in dynamically compressed \emph{fluid} deuterium~\cite{celliers2018}.
+
+In 2004 Bonev, Schwegler, Ogitsu and Galli~\cite{bonev2004} found from first-principles simulations that the melting curve of hydrogen has a maximum. They suggested that at pressures of several megabar hydrogen could become a metallic liquid at low temperature. In the same issue of \emph{Nature}, Babaev, Sudb{\o} and Ashcroft~\cite{bsa2004} argued that such a liquid fits neither the category of superconductor nor that of superfluid. If both electrons and protons form Cooper pairs, the system carries two condensates of opposite charge coupled through one vector potential. A magnetic field could then drive transitions between superconducting and superfluid ordered states. Monte Carlo evidence for such a ``metallic superfluid'' was reported by Sm{\o}rgrav, Smiseth, Babaev and Sudb{\o}~\cite{smorgrav2005}, and experimental signatures were discussed in~\cite{bsa2005}. Babaev and Ashcroft~\cite{ba2007} studied the rotational response of such two-component systems. They showed that the London law and Onsager--Feynman velocity quantization are violated, and proposed rotation as an experimental route to identifying these states.
+
+We take this proposal as an unproved hypothesis:
+
+\begin{conjecture}[Babaev--Sudb{\o}--Ashcroft]\label{conj:bsa}
+At some pressure of at least $1$~Mbar ($10^{11}$~Pa) and some positive temperature, hydrogen is a metallic liquid in which electrons and protons are both condensed (both form Cooper-pair condensates).
+\end{conjecture}
+
+This paper derives one sharp, in-principle observable consequence of Conjecture~\ref{conj:bsa} in a minimal model. Take a thin ring of the liquid with radius $R$, rotating at angular velocity $\Omega$. At each $\Omega$, choose the magnetic flux through the ring, the winding numbers of both condensates and their densities so as to minimise the energy. Call the minimum $G(\Omega)$. For a single-component superconductor, flux can always cancel the effect of rotation, so $G$ is constant in $\Omega$. When both oppositely charged condensates are present, one flux cannot cancel both slips at once, except at multiples of the rate $\Omega_0$ below. As a result $G$ depends on $\Omega$, and its periods are exactly the integer multiples of
+\begin{equation}\label{eq:omega0}
+\Omega_0(R)=\frac{\hbar}{2(\me+\mpr)R^2}.
+\end{equation}
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional theorem} (Theorem~\ref{thm:main}). In the model of Section~\ref{sec:model}, Conjecture~\ref{conj:bsa} implies a megabar metallic liquid state in which, for every $R>0$, the set of periods of $G$ is exactly $\Z\,\Omega_0(R)$. Depletion of the condensate densities by the flow is included.
+\item \textbf{Formal proof.} The implication is proved in Lean~4 with Mathlib with no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{Necessity and converse} (Propositions~\ref{prop:const} and~\ref{prop:converse}, proved on paper). If either species is uncondensed, $G$ is constant, so every real number is a period. Within the model, the exact period set is therefore equivalent to simultaneous condensation.
+\item \textbf{Discussion} (Section~\ref{sec:why}) of what the hypothesis contributes, what comes from modelling alone, and how the result relates to the work of Babaev and Ashcroft~\cite{ba2007}.
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human physicist has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}. The other results are proved on paper below, and the physical interpretation of the formal model is not machine-checked.
+
+\section{The model}\label{sec:model}
+
+\subsection{Physical picture}
+
+We consider two species of Cooper pairs. Electron pairs have mass $2\me$ and charge $-2e$, and proton pairs have mass $2\mpr$ and charge $+2e$. Each has a complex order parameter whose squared modulus $\rho\ge0$ we call its (pair) density. As in~\cite{bsa2004}, the two condensates do not interact directly; they couple only through the common vector potential. In a homogeneous state the free-energy density of each species is the Ginzburg--Landau expression
+\begin{equation}\label{eq:gl}
+g(\rho)=\alpha\rho+\tfrac{\beta}{2}\rho^2,\qquad \beta>0,
+\end{equation}
+with coefficients $(\alpha_e,\beta_e)$ and $(\alpha_p,\beta_p)$ that depend on the thermodynamic state $(P,T)$.
+
+Now put the liquid in a thin ring of radius $R$ that rotates at angular velocity $\Omega$, with magnetic flux $\Phi=f\,\Phi_0$ through the hole, where $\Phi_0=h/2e$. Single-valuedness of the order parameters forces integer phase windings $n$ (electrons) and $k$ (protons). The canonical momentum of a pair of charge $q$ is $2mv+qA$. Integrating around the ring gives the pair velocities $\hbar(n+f)/(2\me R)$ for electron pairs and $\hbar(k-f)/(2\mpr R)$ for proton pairs. Subtracting the wall velocity $\Omega R$ gives the \emph{slip velocities}
+\begin{equation}\label{eq:slips}
+s_e=\frac{\hbar(n+f)}{2\me R}-\Omega R,\qquad
+s_p=\frac{\hbar(k-f)}{2\mpr R}-\Omega R .
+\end{equation}
+In a liquid at $T>0$ the ``wall'' need not be a solid container: in the usual two-fluid picture its role is played by the normal (uncondensed) component, which we assume rotates rigidly with the ring at angular velocity $\Omega$. The slips~\eqref{eq:slips} are then the superflow velocities relative to the normal component.
+
+In the rotating frame, the energy density of the ring is the Ginzburg--Landau energy of each condensate plus its kinetic energy $\tfrac12(2m)\rho s^2$ relative to the wall:
+\begin{equation}\label{eq:energy}
+\mathcal E(f,n,k,\rho_e,\rho_p)=g_e(\rho_e)+\me\rho_e s_e^2+g_p(\rho_p)+\mpr\rho_p s_p^2 .
+\end{equation}
+Both $\mathcal E$ and the quantity $G$ defined next are energies per unit volume of the ring material. For brevity we call them ``energies'' below.
+
+\begin{definition}[Flux-minimised energy]\label{def:G}
+For fixed $(P,T)$, $R>0$ and $\Omega\in\R$, let
+\[
+G(\Omega)=\inf\{\mathcal E(f,n,k,\rho_e,\rho_p):\ f\in\R,\ n,k\in\Z,\ \rho_e,\rho_p\ge0\}.
+\]
+A real number $\tau$ is a \emph{period} of $G$ if $G(\Omega+\tau)=G(\Omega)$ for all $\Omega\in\R$.
+\end{definition}
+
+Write $M=\me+\mpr$, so that $\Omega_0=\hbar/(2MR^2)$.
+
+\paragraph{Idealizations.} The model makes the following simplifications, all of which are reflected in the Lean definitions.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item The ring is thin and the flow is uniform; there are no vortices in the wall and no gradients across it.
+\item The two condensates couple only through the gauge field. There is no density--density coupling, Josephson coupling or current--current (drag) coupling.
+\item The flux $f$ is a free parameter that is optimised. The magnetic field energy, the self-inductance of the ring and the centrifugal energy of the total mass are left out. The centrifugal term, $-\tfrac12\rho_{\mathrm{tot}}\Omega^2R^2$ per unit volume with $\rho_{\mathrm{tot}}$ the total mass density, depends on $\Omega$ and is not periodic. If $\rho_{\mathrm{tot}}$ is fixed, it does not depend on $(f,n,k,\rho_e,\rho_p)$, so it only adds a known function of $\Omega$ to $G$ and does not affect the minimisation; $G$ as defined is the energy with this background subtracted. If the total mass density varied with the condensate densities, the term would enter the minimisation and the argument below would need revision.
+\item Each density is minimised over, so depletion of a condensate by flow is included. Thermal and quantum fluctuations are not included, and the temperature enters only through the coefficients.
+\item The predicates ``liquid'' and ``metallic'' are uninterpreted labels attached to states $(P,T)$; nothing in the model derives them.
+\end{itemize}
+The periodicity statement is about this idealized energy. Whether a real ring of megabar hydrogen could be built and spun is a separate question that we do not address.
+
+\subsection{Condensation}
+
+Following the formal hypothesis, a species with coefficients $(\alpha,\beta)$ is \emph{condensed} if $\rho=0$ does not minimise $g$ on $[0,\infty)$, that is, if $g(\sigma)<g(0)=0$ for some $\sigma\ge0$.
+
+\begin{lemma}\label{lem:cond}
+Let $\beta>0$. The species is condensed if and only if $\alpha<0$. In that case $r=-\alpha/\beta>0$ is the unique minimiser of $g$ on $\R$, and
+\begin{equation}\label{eq:square}
+g(\rho)=g(r)+\tfrac{\beta}{2}(\rho-r)^2\qquad\text{for all }\rho\in\R .
+\end{equation}
+If the species is not condensed, $\rho=0$ minimises $g$ on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+If $\alpha\ge0$ and $\sigma\ge0$, then $g(\sigma)=\alpha\sigma+\frac\beta2\sigma^2\ge0=g(0)$, so the species is not condensed. If $\alpha<0$, put $r=-\alpha/\beta>0$, so $\alpha=-\beta r$. Expanding gives~\eqref{eq:square}, so $g(r)<0=g(0)$ and the species is condensed. The last sentence restates the definition.
+\end{proof}
+
+We call $r_e,r_p$ the \emph{rest densities}. They are $-\alpha/\beta$ for a condensed species and $0$ otherwise. In every case, $g(r)\le g(\sigma)$ for all $\sigma\ge0$.
+
+\section{The main theorem}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+Assume Conjecture~\ref{conj:bsa} in the form of Section~\ref{sec:lean}. Then there are $P\ge10^{11}$~Pa and $T>0$, with the state $(P,T)$ liquid and metallic, such that for every $R>0$ and every $\tau\in\R$
+\[
+\tau\text{ is a period of }G\quad\Longleftrightarrow\quad \tau\in\Z\,\Omega_0(R).
+\]
+\end{theorem}
+
+The proof uses five lemmas. Throughout, $(P,T)$ is a state at which both species are condensed, so $\alpha_e,\alpha_p<0$ by Lemma~\ref{lem:cond}, and $R>0$ is fixed.
+
+\begin{lemma}[Floor]\label{lem:floor}
+For every $\Omega$, every element of the set in Definition~\ref{def:G} is at least $E_*:=g_e(r_e)+g_p(r_p)$. Moreover $G(0)=E_*$, and this value is attained.
+\end{lemma}
+\begin{proof}
+The kinetic terms are nonnegative, and $g_e(\rho_e)\ge g_e(r_e)$ and $g_p(\rho_p)\ge g_p(r_p)$ for $\rho_e,\rho_p\ge0$. At $\Omega=0$, choosing $f=0$ and $n=k=0$ gives $s_e=s_p=0$, and $\rho_e=r_e$, $\rho_p=r_p$ gives the value $E_*$.
+\end{proof}
+
+\begin{lemma}[Flux elimination]\label{lem:sum}
+For all $f$, $n$ and $k$,
+\[
+2\me R\,s_e+2\mpr R\,s_p=\hbar(n+k)-2MR^2\,\Omega .
+\]
+\end{lemma}
+\begin{proof}
+Multiply~\eqref{eq:slips} by $2\me R$ and $2\mpr R$ and add; the terms $\pm\hbar f$ cancel.
+\end{proof}
+
+The flux drops out because the two pair species carry opposite charges. Lemma~\ref{lem:sum} is the ring version of the statement that the sum of the two phases is neutral and does not couple to the vector potential.
+
+\begin{lemma}[Some species slips]\label{lem:slipgap}
+Suppose $\Omega\notin\Z\,\Omega_0$. Then there is $\kappa>0$ such that for all $f\in\R$ and $n,k\in\Z$,
+\[
+\me s_e^2\ge\kappa\quad\text{or}\quad \mpr s_p^2\ge\kappa .
+\]
+\end{lemma}
+\begin{proof}
+Write $\Omega=x\,\Omega_0$ with $x\notin\Z$, and let $Q=(x-\operatorname{round}(x))^2>0$, so $(x-m)^2\ge Q$ for every integer $m$. By Lemma~\ref{lem:sum} and $2MR^2\Omega_0=\hbar$, the quantity $S:=2\me Rs_e+2\mpr Rs_p$ equals $\hbar(n+k-x)$, so $S^2\ge\hbar^2Q$. Set $\kappa=\hbar^2Q/(8R^2M)$. The identity
+\[
+S^2+(2\me Rs_e-2\mpr Rs_p)^2=8R^2\big(\me\cdot \me s_e^2+\mpr\cdot\mpr s_p^2\big)
+\]
+holds. If both $\me s_e^2<\kappa$ and $\mpr s_p^2<\kappa$, its right side would be less than $8R^2(\me+\mpr)\kappa=\hbar^2Q\le S^2$, which is impossible.
+\end{proof}
+
+\begin{lemma}[Slipping costs energy]\label{lem:gap}
+Let $\beta>0$, $r>0$, $\alpha=-\beta r$ and $\kappa>0$, and set $\delta=\min(\kappa r/2,\ \beta r^2/8)>0$. Then for all $\rho\ge0$ and all $c\ge\kappa$,
+\[
+g(\rho)+c\rho\ \ge\ g(r)+\delta .
+\]
+\end{lemma}
+\begin{proof}
+If $\rho\ge r/2$, then $c\rho\ge\kappa r/2\ge\delta$ and $g(\rho)\ge g(r)$ by~\eqref{eq:square}. If $0\le\rho<r/2$, then $(\rho-r)^2\ge r^2/4$, so~\eqref{eq:square} gives $g(\rho)\ge g(r)+\beta r^2/8\ge g(r)+\delta$, and $c\rho\ge0$.
+\end{proof}
+
+The point of Lemma~\ref{lem:gap} is that a slipping species cannot avoid the cost by depleting its density. Lowering $\rho$ reduces the kinetic term but raises the condensation energy, and the minimum of the two costs stays bounded away from zero.
+
+\begin{lemma}[Strict increase]\label{lem:lt}
+If $\Omega\notin\Z\,\Omega_0$, then $G(\Omega)>G(0)$.
+\end{lemma}
+\begin{proof}
+Take $\kappa$ from Lemma~\ref{lem:slipgap}, and let $\delta_e,\delta_p$ be the constants of Lemma~\ref{lem:gap} for the two species with this $\kappa$. Consider any admissible $(f,n,k,\rho_e,\rho_p)$. If $\me s_e^2\ge\kappa$, apply Lemma~\ref{lem:gap} to the electrons with $c=\me s_e^2$; the proton terms are at least $g_p(r_p)$. Then $\mathcal E\ge E_*+\delta_e$. Symmetrically, if $\mpr s_p^2\ge\kappa$ then $\mathcal E\ge E_*+\delta_p$. Hence every admissible energy is at least $E_*+\min(\delta_e,\delta_p)$, and so is the infimum. By Lemma~\ref{lem:floor}, $G(\Omega)\ge G(0)+\min(\delta_e,\delta_p)>G(0)$.
+\end{proof}
+
+\begin{lemma}[Multiples are periods]\label{lem:shift}
+For every $j\in\Z$ and every $\Omega$, $G(\Omega+j\Omega_0)=G(\Omega)$. This holds whether or not either species is condensed.
+\end{lemma}
+\begin{proof}
+Replace $(\Omega,f,n,k)$ by $(\Omega+j\Omega_0,\ f+j\me/M,\ n,\ k+j)$. In $s_e$ the velocity term gains $\hbar j(\me/M)/(2\me R)=\hbar j/(2MR)$, and the wall term gains $j\Omega_0R=\hbar j/(2MR)$, so $s_e$ is unchanged. In $s_p$ the velocity term gains $\hbar j(1-\me/M)/(2\mpr R)=\hbar j/(2MR)$, which again cancels the change in the wall term. Hence every energy available at $\Omega$ is available at $\Omega+j\Omega_0$. Applying the same argument with $-j$ gives the reverse inclusion, so the two sets of energies, and hence their infima, coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Conjecture~\ref{conj:bsa} supplies $P\ge10^{11}$, $T>0$ with $(P,T)$ liquid and metallic and both species condensed. Fix $R>0$. If $\tau\in\Z\,\Omega_0$, then $\tau$ is a period by Lemma~\ref{lem:shift}. Conversely, let $\tau$ be a period. Then $G(\tau)=G(0+\tau)=G(0)$. If $\tau\notin\Z\,\Omega_0$, Lemma~\ref{lem:lt} would give $G(\tau)>G(0)$, which is a contradiction.
+\end{proof}
+
+\begin{example}[Orders of magnitude]\label{ex:size}
+The formal theorem leaves $\me$ and $\mpr$ arbitrary subject to $0<\me<\mpr$. Inserting the CODATA 2018 values~\cite{codata2018} $\hbar=1.054571817\times10^{-34}$~J\,s, $\me=9.1093837\times10^{-31}$~kg and $\mpr=1.67262192\times10^{-27}$~kg gives $2M\approx3.347\times10^{-27}$~kg, close to the mass of two hydrogen atoms. Then
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$R$ & $1~\mu$m & $10~\mu$m & $100~\mu$m\\
+\midrule
+$\Omega_0$ (rad/s) & $3.15\times10^{4}$ & $315$ & $3.15$\\
+$\Omega_0/2\pi$ (turns/s) & $5.0\times10^{3}$ & $50$ & $0.50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These numbers illustrate scale only; they are not part of the machine-checked statement.
+\end{example}
+
+\begin{remark}
+The period contains no density, temperature, pressure or Ginzburg--Landau coefficient. Only the hypothesis that both coefficients $\alpha_e$ and $\alpha_p$ are negative is used, not their values. The size of the energy step $G(\Omega)-G(0)$ does depend on the coefficients, through $\delta_e,\delta_p$, and the theorem says nothing about whether it would be measurable.
+\end{remark}
+
+\section{Why the hypothesis is needed}\label{sec:why}
+
+The two directions of Theorem~\ref{thm:main} have different status. Lemma~\ref{lem:shift} holds in every model state: the value of $\Omega_0$ and the fact that its multiples are periods come from the modelling assumptions alone. These are the opposite pair charges, integer windings and coupling only through the gauge field. The hypothesis is needed only for the exclusion of all other periods. The following two propositions are proved on paper here. Lean proofs of both (\texttt{ground\_const} and \texttt{reverse}) are in the same file, compile with it and are replayed by the kernel with it. The pipeline's axiom gate and certification, however, are applied only to \texttt{main}, because by design the certified claim of each result is the single implication $\textsf{Hypothesis}\to\textsf{Result}$ with its statement fixed in advance. We therefore do not count the other theorems as certified.
+
+\begin{proposition}[not machine-certified]\label{prop:const}
+If at $(P,T)$ at least one species is not condensed, then for every $R>0$ the function $G$ is constant, equal to $g_e(r_e)+g_p(r_p)$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:floor} (whose first part does not use condensation), every admissible energy is at least $E_*=g_e(r_e)+g_p(r_p)$. Suppose the protons are not condensed, so $r_p=0$. Choose $n=k=0$ and $f=2\me R^2\Omega/\hbar$. Then $s_e=\hbar f/(2\me R)-\Omega R=0$. With $\rho_e=r_e$ and $\rho_p=0$ the energy is exactly $E_*$, so $G(\Omega)=E_*$ for every $\Omega$. If instead the electrons are not condensed, take $f=-2\mpr R^2\Omega/\hbar$, which gives $s_p=0$, together with $\rho_e=0$ and $\rho_p=r_p$.
+\end{proof}
+
+Physically, a species with zero equilibrium density pays nothing for slipping. The single remaining condensate behaves like an ordinary superconductor whose slip is cancelled by a suitable flux, so the flux hides the rotation completely. Then every real number is a period, and the ``only multiples'' direction of Theorem~\ref{thm:main} fails.
+
+\begin{proposition}[converse; not machine-certified]\label{prop:converse}
+In the model, the conclusion of Theorem~\ref{thm:main} implies Conjecture~\ref{conj:bsa} in its formal form.
+\end{proposition}
+\begin{proof}
+Take the state $(P,T)$ given by the conclusion. If not both species were condensed there, Proposition~\ref{prop:const} with $R=1$ would make $\tau=\Omega_0(1)/2$ a period. The conclusion would then give $\Omega_0(1)/2=j\,\Omega_0(1)$ for some $j\in\Z$, so $2j=1$, which is impossible.
+\end{proof}
+
+So within this model the exact period set is equivalent to simultaneous condensation at the same state. We read Theorem~\ref{thm:main} as an exact \emph{observable signature} of the hypothesis rather than as independent evidence for it. It translates two sign conditions on Ginzburg--Landau coefficients into the period spectrum of a rotating ring, and the translation requires the flux elimination, the uniform slip gap and the depletion-proof energy gap above.
+
+The Lean file also contains a world (\texttt{needs}) that is liquid and metallic at every state, with condensed electrons and uncondensed protons, in which the result fails. Like \texttt{ground\_const} and \texttt{reverse}, this theorem compiles in the same file but is not counted as certified. The failure is caused by the missing proton condensate, not by the liquid or metallic labels. Those labels, and the pressure and temperature bounds, are simply carried from hypothesis to result and do no work in the proof. The result tests two-species condensation in general; nothing in the argument is specific to hydrogen or to megabar pressure.
+
+\paragraph{Relation to known results.} Periodicity in flux is classical. Byers and Yang~\cite{byers1961} showed that the free energy of a superconducting ring is periodic in the enclosed flux with period $h/2e$ in SI units ($hc/2e$ in the Gaussian units of the original paper) when electrons are paired, and Little and Parks~\cite{littleparks1962} observed the corresponding oscillation of the transition temperature of a thin cylinder. Babaev~\cite{babaev2002} showed that two-component superconductors admit vortices carrying arbitrary fractions of the flux quantum. Closest to the present work is Babaev and Ashcroft~\cite{ba2007}, who treat the rotational response of liquid metallic hydrogen and show that velocity quantization becomes fractional in two-component superconductors. Their analysis contains the ingredients used here, in particular the neutral mode not coupled to the vector potential. They also give an estimate of the rotation rate at which vortices enter a rotating bulk sample of radius $R$, $\Omega_c\approx\log(R/a)/[R^2(\me+\mpr)]$ in units with $\hbar=1$, where $a$ is a short-distance cutoff. This has the same mass sum and the same $R^{-2}$ scaling as $\Omega_0$, but it is a different quantity: $\Omega_c$ is an approximate threshold for vortex entry into the bulk, whereas $\Omega_0$ is an exact period of the flux-minimised energy of a thin ring, in which vortices in the wall are excluded by assumption. A specialist could plausibly derive the period $\Omega_0$ from~\cite{ba2007} in a few lines, so we regard Theorem~\ref{thm:main} as a short exact corollary of known two-component physics, not as a new effect. We could not consult every related paper in full. Literature searches combining rotating rings, two-component condensates, the mass sum $\me+\mpr$ and the period $\hbar/(2(\me+\mpr)R^2)$ did not turn up the exact period set, the flux-minimised ring energy or the version with density depletion.
+
+\begin{question}
+How large is the energy step $G(\Omega)-G(0)$ for realistic coefficient estimates, and does it survive thermal fluctuations, field energy and inter-component drag? Does a version of the theorem hold for thick rings, where vortices can enter the wall?
+\end{question}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{physics/formal/H091.lean}. Its definitions are reproduced verbatim:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def glFree (α β ρ : ℝ) : ℝ := α * ρ + β / 2 * ρ ^ 2
+
+def GLCondensed (α β : ℝ) : Prop :=
+  ¬ ∀ σ : ℝ, 0 ≤ σ → glFree α β 0 ≤ glFree α β σ
+
+structure World : Type where
+  αe : ℝ → ℝ → ℝ
+  βe : ℝ → ℝ → ℝ
+  αp : ℝ → ℝ → ℝ
+  βp : ℝ → ℝ → ℝ
+  βe_pos : ∀ P T, 0 < βe P T
+  βp_pos : ∀ P T, 0 < βp P T
+  me : ℝ
+  mp : ℝ
+  me_pos : 0 < me
+  me_lt_mp : me < mp
+  isLiquid : ℝ → ℝ → Prop
+  isMetal : ℝ → ℝ → Prop
+
+def Hypothesis (w : World) : Prop :=
+  ∃ P T : ℝ, 1e11 ≤ P ∧ 0 < T ∧ w.isLiquid P T ∧ w.isMetal P T ∧
+    GLCondensed (w.αe P T) (w.βe P T) ∧ GLCondensed (w.αp P T) (w.βp P T)
+\end{Verbatim}
+
+(The docstrings are omitted here; the full block is in Appendix~\ref{app:lean}.) \texttt{glFree} is~\eqref{eq:gl}, and \texttt{GLCondensed} is the definition of condensation in Section~\ref{sec:model}. A \texttt{World} holds four coefficient functions of $(P,T)$, with $\beta_e,\beta_p>0$ everywhere, two masses with $0<\me<\mpr$, and two uninterpreted predicates. Units appear only in comments: $P$ is read in pascals, so \texttt{1e11} is $1$~Mbar, and $T$ in kelvin. There are no continuity, thermodynamic or hydrogen-specific constraints. Since $\beta>0$, \texttt{GLCondensed} amounts to $\alpha<0$ (Lemma~\ref{lem:cond}). The hypothesis block also proves \texttt{sat}, which shows that some world satisfies \texttt{Hypothesis}, and \texttt{notAlways}, which shows that some world does not. The latter witness fails only because nothing in it is labelled liquid. The statement block is:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+/-- Reduced Planck constant in SI units. -/
+def hbar : ℝ := 6.62607015e-34 / (2 * Real.pi)
+
+/-- Velocity, relative to a ring of radius `R` rotating at angular velocity `Ω`, of electron
+    pairs (mass `2 me`, charge `-2e`) with winding number `n`, when the flux through the
+    ring is `f` in units of `h / 2e`. -/
+def slipE (w : World) (R Ω f : ℝ) (n : ℤ) : ℝ :=
+  hbar * ((n : ℝ) + f) / (2 * w.me * R) - Ω * R
+
+/-- The same for proton pairs (mass `2 mp`, charge `+2e`) with winding number `k`. -/
+def slipP (w : World) (R Ω f : ℝ) (k : ℤ) : ℝ :=
+  hbar * ((k : ℝ) - f) / (2 * w.mp * R) - Ω * R
+
+/-- Energy density of the ring in the rotating frame: the GL free energy of each condensate
+    plus its kinetic energy `(1/2) (2 m) ρ s^2` relative to the ring. -/
+def ringEnergy (w : World) (P T R Ω f : ℝ) (n k : ℤ) (ρe ρp : ℝ) : ℝ :=
+  (glFree (w.αe P T) (w.βe P T) ρe + w.me * ρe * slipE w R Ω f n ^ 2) +
+    (glFree (w.αp P T) (w.βp P T) ρp + w.mp * ρp * slipP w R Ω f k ^ 2)
+
+/-- All energies available at rotation rate `Ω`, over every flux, all winding numbers and
+    all condensate densities `≥ 0`. -/
+def energies (w : World) (P T R Ω : ℝ) : Set ℝ :=
+  {E | ∃ (f : ℝ) (n k : ℤ) (ρe ρp : ℝ), 0 ≤ ρe ∧ 0 ≤ ρp ∧
+    E = ringEnergy w P T R Ω f n k ρe ρp}
+
+/-- Lowest energy of the rotating ring when the flux is tuned as well as possible. -/
+def groundEnergy (w : World) (P T R Ω : ℝ) : ℝ := sInf (energies w P T R Ω)
+
+/-- The rotation rate `ħ / (2 (me + mp) R^2)`. -/
+def stepRate (w : World) (R : ℝ) : ℝ := hbar / (2 * (w.me + w.mp) * R ^ 2)
+
+/-- In some megabar metallic liquid state, for every ring radius `R`, the periods of the
+    flux-minimised energy as a function of rotation rate are exactly the integer
+    multiples of `ħ / (2 (me + mp) R^2)`. -/
+def Result (w : World) : Prop :=
+  ∃ P T : ℝ, 1e11 ≤ P ∧ 0 < T ∧ w.isLiquid P T ∧ w.isMetal P T ∧
+    ∀ R : ℝ, 0 < R → ∀ τ : ℝ,
+      (∀ Ω : ℝ, groundEnergy w P T R (Ω + τ) = groundEnergy w P T R Ω) ↔
+        ∃ j : ℤ, τ = (j : ℝ) * stepRate w R
+
+theorem main : ∀ w : World, Hypothesis w → Result w
+\end{Verbatim}
+
+\paragraph{Correspondence with the English statement.} \texttt{slipE} and \texttt{slipP} are~\eqref{eq:slips}, \texttt{ringEnergy} is the energy density~\eqref{eq:energy}, \texttt{groundEnergy} is $G$ of Definition~\ref{def:G}, and \texttt{stepRate} is~\eqref{eq:omega0}. \texttt{hbar} uses the exact SI value of $h$; Lean attaches no units to it. The quantifier order in \texttt{Result} matches Theorem~\ref{thm:main}: one state $(P,T)$ is chosen first and must work for all radii. The biconditional expresses ``exactly the integer multiples''. In Mathlib the real \texttt{sInf} returns $0$ on sets that are empty or unbounded below. This does not arise here: the set of energies is nonempty and bounded below by $E_*$, and in the proof the infimum is pinned down by \texttt{IsLeast.csInf\_eq} (Lemma~\ref{lem:floor}) and by \texttt{le\_csInf} (Lemma~\ref{lem:lt}). Division by zero, which Lean defines as $0$, is never reached because $R>0$ and $\me+\mpr>0$.
+
+\paragraph{Map of the proof.} \texttt{cond\_neg}, \texttt{exists\_rest}, \texttt{glFree\_eq} and \texttt{rest\_min} give Lemma~\ref{lem:cond}. \texttt{ground\_eq} and \texttt{ground\_zero} give Lemma~\ref{lem:floor}, \texttt{slip\_sum} gives Lemma~\ref{lem:sum}, and \texttt{dist\_int}, \texttt{core} and \texttt{slip\_gap} give Lemma~\ref{lem:slipgap}. \texttt{gap} is Lemma~\ref{lem:gap} and \texttt{ground\_lt} is Lemma~\ref{lem:lt}. \texttt{slipE\_shift}, \texttt{slipP\_shift}, \texttt{energies\_sub} and \texttt{ground\_shift} give Lemma~\ref{lem:shift}. \texttt{main} assembles them.
+
+\paragraph{Build.}\label{par:build} The toolchain is \texttt{leanprover/lean4:v4.36.0} with Mathlib at commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The \texttt{.lean} file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib} (Stmt imports Hyp, and Proof imports Stmt), together with \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore has no import line by design, and it builds at the pinned commit. A later check rebuilt the file from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel. The certified statement is \texttt{main}. The physical reading of \texttt{World}, of the slip velocities and of the ring energy is not machine-checked, and neither are Propositions~\ref{prop:const} and~\ref{prop:converse} or Example~\ref{ex:size}.
+
+\section{Conclusion}
+
+If liquid metallic hydrogen is a superconducting superfluid in the sense of Babaev, Sudb{\o} and Ashcroft, then in a minimal Ginzburg--Landau model a thin rotating ring of it has a flux-minimised energy whose periods in the rotation rate are exactly the multiples of $\hbar/(2(\me+\mpr)R^2)$, about $50$ turns per second for $R=10~\mu$m. If only one species condenses, the energy does not depend on rotation at all. Within the model this signature is equivalent to the hypothesis, so it is a way of testing the claim rather than support for it. The open questions are physical: whether the energy step is large enough to detect, whether it survives the effects omitted here, and whether any geometry accessible at megabar pressure could realise the thought experiment.
+
+\paragraph{Data availability.} The Lean source, the write-up and the check reports for this result are at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{physics/daily/2026-12-15/}. The frozen hypothesis is \path{physics/formal/H091.lean}. The repository records the commit of each result. The toolchain and the pinned Mathlib commit are given in the \emph{Build} paragraph of Section~\ref{sec:lean}.
+
+\begin{thebibliography}{99}
+\bibitem{ashcroft1968} N.~W.~Ashcroft. Metallic hydrogen: a high-temperature superconductor? \emph{Phys.\ Rev.\ Lett.} 21 (1968), 1748--1749. doi:10.1103/PhysRevLett.21.1748.
+\bibitem{babaev2002} E.~Babaev. Vortices with fractional flux in two-gap superconductors and in extended Faddeev model. \emph{Phys.\ Rev.\ Lett.} 89 (2002), 067001. doi:10.1103/PhysRevLett.89.067001. arXiv:cond-mat/0111192.
+\bibitem{ba2007} E.~Babaev and N.~W.~Ashcroft. Violation of the London law and Onsager--Feynman quantization in multicomponent superconductors. \emph{Nature Physics} 3 (2007), 530--533. doi:10.1038/nphys646. arXiv:0706.2411.
+\bibitem{bsa2004} E.~Babaev, A.~Sudb{\o} and N.~W.~Ashcroft. A superconductor to superfluid phase transition in liquid metallic hydrogen. \emph{Nature} 431 (2004), 666--668. doi:10.1038/nature02910. arXiv:cond-mat/0410408.
+\bibitem{bsa2005} E.~Babaev, A.~Sudb{\o} and N.~W.~Ashcroft. Observability of a projected new state of matter: a metallic superfluid. \emph{Phys.\ Rev.\ Lett.} 95 (2005), 105301. doi:10.1103/PhysRevLett.95.105301. arXiv:cond-mat/0507605.
+\bibitem{bonev2004} S.~A.~Bonev, E.~Schwegler, T.~Ogitsu and G.~Galli. A quantum fluid of metallic hydrogen suggested by first-principles calculations. \emph{Nature} 431 (2004), 669--672. doi:10.1038/nature02968. arXiv:cond-mat/0410425.
+\bibitem{byers1961} N.~Byers and C.~N.~Yang. Theoretical considerations concerning quantized magnetic flux in superconducting cylinders. \emph{Phys.\ Rev.\ Lett.} 7 (1961), 46--49. doi:10.1103/PhysRevLett.7.46.
+\bibitem{celliers2018} P.~M.~Celliers et al. Insulator-metal transition in dense fluid deuterium. \emph{Science} 361 (2018), 677--682. doi:10.1126/science.aat0970.
+\bibitem{dias2017} R.~P.~Dias and I.~F.~Silvera. Observation of the Wigner--Huntington transition to metallic hydrogen. \emph{Science} 355 (2017), 715--718. doi:10.1126/science.aal1579. arXiv:1610.01634.
+\bibitem{goncharov2017} A.~F.~Goncharov and V.~V.~Struzhkin. Comment on ``Observation of the Wigner--Huntington transition to metallic hydrogen''. \emph{Science} (2017), technical comment. doi:10.1126/science.aam9736. arXiv:1702.04246.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{littleparks1962} W.~A.~Little and R.~D.~Parks. Observation of quantum periodicity in the transition temperature of a superconducting cylinder. \emph{Phys.\ Rev.\ Lett.} 9 (1962), 9--12. doi:10.1103/PhysRevLett.9.9.
+\bibitem{loubeyre2020} P.~Loubeyre, F.~Occelli and P.~Dumas. Synchrotron infrared spectroscopic evidence of the probable transition to metal hydrogen. \emph{Nature} 577 (2020), 631--635. doi:10.1038/s41586-019-1927-3.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{mcmahon2012} J.~M.~McMahon, M.~A.~Morales, C.~Pierleoni and D.~M.~Ceperley. The properties of hydrogen and helium under extreme conditions. \emph{Rev.\ Mod.\ Phys.} 84 (2012), 1607--1653. doi:10.1103/RevModPhys.84.1607.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{smorgrav2005} E.~Sm{\o}rgrav, J.~Smiseth, E.~Babaev and A.~Sudb{\o}. Observation of a metallic superfluid in a numerical experiment. \emph{Phys.\ Rev.\ Lett.} 95 (2005), 135301. doi:10.1103/PhysRevLett.95.135301. arXiv:cond-mat/0508286.
+\bibitem{codata2018} E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell and B.~N.~Taylor. CODATA recommended values of the fundamental physical constants: 2018. \emph{Rev.\ Mod.\ Phys.} 93 (2021), 025010. doi:10.1103/RevModPhys.93.025010.
+\bibitem{wh1935} E.~Wigner and H.~B.~Huntington. On the possibility of a metallic modification of hydrogen. \emph{J.\ Chem.\ Phys.} 3 (1935), 764--770. doi:10.1063/1.1749590.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled. It is in the folder \path{physics/daily/2026-12-15/} of the repository under the name \path{091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.lean}. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.lean}
+
+\end{document}

@@ -4,6 +4,7 @@
 - Date: 2026-12-15
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; Lean also proves the converse, so result and hypothesis are equivalent; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.lean](091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.lean)
+- Paper (preprint): [091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.pdf](091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.pdf) ([LaTeX source](091-in-some-megabar-metallic-liquid-state-a-rotating-hydrogen-ri.tex)), DOI [10.5281/zenodo.25439590](https://doi.org/10.5281/zenodo.25439590)
 
 ## Result
 
