@@ -4,6 +4,7 @@
 - Date: 2026-12-15
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean](071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean)
+- Paper (preprint): [071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.pdf](071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.pdf) ([LaTeX source](071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.tex)), DOI [10.5281/zenodo.25471718](https://doi.org/10.5281/zenodo.25471718)
 
 ## Result
 Let every gravitationally coupled species have any mass between 0 and the quantum gravity cutoff. No symmetry, pattern or probability distribution is assumed for the masses.

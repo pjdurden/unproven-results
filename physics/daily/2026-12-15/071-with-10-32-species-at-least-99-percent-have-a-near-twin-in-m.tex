@@ -1,0 +1,315 @@
+%% ZENODO-TITLE: Dvali's Species Hypothesis Forces Near-Degenerate Mass Twins for 99 Percent of Species
+%% ZENODO-KEYWORDS: species bound; large number of species; hierarchy problem; quantum gravity cutoff; mass degeneracy; formal verification; Lean
+%% ZENODO-ABSTRACT: Dvali proposed that about 10^32 particle species couple to gravity, so that the species bound Λ²N = M_P² lowers the quantum-gravity cutoff Λ to the TeV range. Assume 10^31 ≤ N ≤ 10^33 and give the species arbitrary masses in [0, Λ], with no symmetry or distribution assumed. Call a different species j a twin of i if an equal superposition of i and j at rest keeps survival probability at least 90 percent throughout the first ten seconds of free evolution. We show that for every such spectrum at most one species in a hundred lacks a twin. The proof is a pigeonhole argument: the cutoff is at most 3900 GeV, fewer than 10^29 mass bins of width 4×10^-26 GeV fit below it, and two species in one bin stay in phase for ten seconds. Conversely, the statement fails in the model for every N ≤ 10^29. The Lean 4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result, not its physical reading. The statement, proofs and formalization were produced by an automated AI pipeline and have not been refereed by a human.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MP}{M_{\mathrm{P}}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\paperdoi}{10.5281/zenodo.25471718}
+
+\title{\textbf{Dvali's Species Hypothesis Forces\\Near-Degenerate Mass Twins for 99 Percent of Species}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Dvali proposed that about $10^{32}$ particle species couple to gravity, so that the species bound $\Lambda^2N=\MP^2$ lowers the quantum-gravity cutoff $\Lambda$ to the TeV range. Assume $10^{31}\le N\le10^{33}$ and give the species arbitrary masses in $[0,\Lambda]$, with no symmetry or distribution assumed. Call a different species $j$ a \emph{twin} of $i$ if an equal superposition of $i$ and $j$ at rest keeps survival probability at least $90$ percent throughout the first ten seconds of free evolution. We show that for every such spectrum at most one species in a hundred lacks a twin. The proof is a pigeonhole argument: the cutoff is at most $3900\GeV$, fewer than $10^{29}$ mass bins of width $4\times10^{-26}\GeV$ fit below it, and two species in one bin stay in phase for ten seconds. Conversely, the statement fails in the model for every $N\le10^{29}$. The Lean~4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result, not its physical reading. The statement, proofs and formalization were produced by an automated AI pipeline and have not been refereed by a human.
+\end{abstract}
+
+\noindent\textbf{Keywords:} species bound, large number of species, hierarchy problem, quantum gravity cutoff, mass degeneracy, formal verification, Lean.
+
+\section{Introduction}
+
+Gravity is much weaker than the other known interactions. Put differently, the Planck mass $\MP\approx1.22\times10^{19}\GeV$ is far above the weak scale. One way to address this hierarchy is to lower the true scale of quantum gravity. Large extra dimensions are one route to this~\cite{add1998}. A different route, proposed by Dvali~\cite{dvali2007} and developed by Dvali and Redi~\cite{dvaliredi2008}, uses black hole physics to argue that a theory with $N$ gravitationally coupled particle species has a gravitational cutoff
+\begin{equation}\label{eq:species}
+\Lambda\simeq\frac{\MP}{\sqrt N},
+\end{equation}
+above which semiclassical gravity cannot be trusted. Dvali and Redi observe that about $10^{32}$ species would bring $\Lambda$ down to the TeV scale and so account for the stability of the weak scale~\cite{dvaliredi2008}. Follow-up work studied the phenomenology of $10^{32}$ hidden copies of the Standard Model related by an exact permutation symmetry~\cite{dvaliredi2009}, and the bearing of $10^{32}$ copies on the strong CP problem~\cite{dvalifarrar2008}.
+
+\begin{conjecture}[Dvali's species hypothesis, in the form used here]\label{conj:species}
+Roughly $10^{32}$ particle species couple to gravity. Concretely, their number $N$ satisfies $10^{31}\le N\le10^{33}$, and the quantum-gravity cutoff obeys~\eqref{eq:species}.
+\end{conjecture}
+
+The large-$N$ species proposal originates with Dvali~\cite{dvali2007}. The TeV-scale version with about $10^{32}$ species was developed with Redi~\cite{dvaliredi2008}, and the Lean file refers to it under both names.
+
+This is a hypothesis about nature, not a theorem. A direct signature of a TeV-scale gravitational cutoff would be microscopic black holes at collider energies. Searches at the LHC have found none~\cite{cms2018,atlas2024}, and the resulting lower limits on the black hole mass threshold in specific benchmark models lie in the multi-TeV range. In the model studied here the cutoff is at most $3900\GeV$ throughout the hypothesis range (Lemma~\ref{lem:cutoff}). Whether this conflicts with the searches depends on how black hole production and decay are modelled in a theory with many species, which we do not analyse. We do not claim that the hypothesis is true.
+
+This paper records a consequence of Conjecture~\ref{conj:species} that concerns the \emph{mass spectrum} of the species, not their number. The large number of species does two things at once. It lowers the ceiling $\Lambda$ under which the species live, and it supplies the crowd that has to fit under that ceiling. The mean spacing is therefore of order $\Lambda/N\simeq\MP N^{-3/2}$, which falls faster than $1/N$. We turn this into a worst-case statement. Whatever the masses are, almost every species has a partner so close in mass that the two stay in quantum phase for ten seconds.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional theorem} (Theorem~\ref{thm:main}). Under Conjecture~\ref{conj:species}, take any assignment of masses in $[0,\Lambda]$ to the species. Then at most $N/100$ species lack a twin. Here a twin is a different species whose equal superposition with the given one keeps survival probability $\ge0.9$ for all $t\in[0,10\,\mathrm{s}]$. The proof produces twins whose masses agree to within $4\times10^{-26}\GeV=4\times10^{-17}\eV$.
+\item \textbf{Formal proof.} The implication from the formal hypothesis to the formal result is proved in Lean~4 with Mathlib. It uses no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and the appendix).
+\item \textbf{The hypothesis is needed} (Proposition~\ref{prop:converse}, proved on paper). In the same model, the statement fails for every $N\le10^{29}$. We also explain why each of the two uses of the large $N$ is necessary (Section~\ref{sec:why}).
+\item \textbf{Honest modelling.} We spell out what the formal model idealizes and how the numerical thresholds depend on order-one factors in~\eqref{eq:species} (Section~\ref{sec:model}).
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human physicist has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}. The other results are proved on paper below, and the physical interpretation of the formal objects is not machine-checked.
+
+\section{The model and its idealizations}\label{sec:model}
+
+We use natural units $\hbar=c=1$. Energies and masses are in GeV and times are in $\mathrm{GeV}^{-1}$. With $\hbar=6.582\times10^{-25}\GeV\,\mathrm{s}$~\cite{pdg2024}, one second is $1.519\times10^{24}\GeV^{-1}$.
+
+\begin{definition}[World]\label{def:world}
+A \emph{world} consists of real numbers $\MP,\Lambda,\Lambda_{\mathrm{BH}}$ and a natural number $N$ such that
+\[
+\MP=1.22\times10^{19},\qquad N\ge1,\qquad \Lambda>0,\qquad \Lambda^2N=\MP^2,\qquad \Lambda_{\mathrm{BH}}=\Lambda .
+\]
+Here $\MP$ is the observed (non-reduced) Planck mass, $N$ the number of gravitationally coupled species, $\Lambda$ the cutoff of quantum gravity, and $\Lambda_{\mathrm{BH}}$ the lowest energy at which microscopic black holes form.
+\end{definition}
+
+The constraints force $\Lambda=\MP/\sqrt N$, so a world is determined by $N$. The \emph{hypothesis} for a world is $10^{31}\le N\le10^{33}$.
+
+\paragraph{Idealizations.} The following choices are built into the model. None of them is checked by Lean.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Exact species bound.} In~\cite{dvali2007,dvaliredi2008} relation~\eqref{eq:species} holds up to order-one factors. The model takes it as an exact equality with the non-reduced Planck mass. Suppose instead that $\Lambda=c\,\MP/\sqrt N$ for a constant $c$. The argument below needs $\Lambda<4000\GeV$ at $N=10^{31}$, so it goes through unchanged for $c\le1.03$. A smaller $c$, for example the one obtained by using the reduced Planck mass $2.4\times10^{18}\GeV$~\cite{pdg2024}, only strengthens the conclusion. For noticeably larger $c$ the numerical thresholds in Theorem~\ref{thm:main} would have to be relaxed.
+\item \emph{Black hole threshold.} The field $\Lambda_{\mathrm{BH}}$ records the identification of the black hole threshold with $\Lambda$. Neither the hypothesis nor the result uses it, so the result says nothing about black holes.
+\item \emph{Masses below the cutoff.} The result concerns spectra with every mass in $[0,\Lambda]$. The species bound counts species lighter than $\Lambda$, so restricting the masses to $[0,\Lambda]$ is a modelling choice consistent with it, as is usual in the species bound. It is not a consequence of the bound. Massless species and coincident masses are allowed.
+\item \emph{Free evolution at rest.} Coherence is measured by the survival probability of a superposition of two rest-frame states that evolve freely. Decay, interactions, momentum and gravitational effects are ignored. Superselection rules may forbid superposing two particular species, for example species with different conserved charges. In that case, read the statement as one about the relative phase of their rest-frame clocks $e^{-im_it}$ and $e^{-im_jt}$.
+\item \emph{Thresholds.} The duration of ten seconds, the survival level $0.9$ and the fraction $99$ percent are not natural physical scales. They were chosen so that the argument fits within the margin available at $N=10^{31}$.
+\end{itemize}
+
+\begin{definition}[Survival probability, twins]\label{def:twin}
+For masses $a,b$ and time $t$ let
+\[
+P(a,b,t)=\Bigl|\tfrac12\bigl(e^{-iat}+e^{-ibt}\bigr)\Bigr|^2 .
+\]
+Let $T=1.52\times10^{25}\GeV^{-1}$, which is about $10.0$ seconds. A \emph{spectrum} for a world is a map $m:\{1,\dots,N\}\to[0,\Lambda]$. Species $j$ is a \emph{twin} of species $i$ if $j\ne i$ and $P(m_i,m_j,t)\ge9/10$ for every $t\in[0,T]$.
+\end{definition}
+
+The twin relation is symmetric but not transitive, and one species may be the twin of many others. It is not a pairing.
+
+\begin{lemma}[Closed form]\label{lem:closed}
+$P(a,b,t)=\tfrac12\bigl(1+\cos((a-b)t)\bigr)=\cos^2\bigl(\tfrac12(a-b)t\bigr)$.
+\end{lemma}
+\begin{proof}
+$|e^{-iat}+e^{-ibt}|^2=2+e^{-i(a-b)t}+e^{i(a-b)t}=2+2\cos((a-b)t)$. Divide by $4$.
+\end{proof}
+
+\begin{remark}[Exact twin criterion; paper only]\label{rem:exact}
+Let $\varepsilon=\arccos(0.8)/T\approx4.23\times10^{-26}\GeV$. By Lemma~\ref{lem:closed}, $P\ge0.9$ is equivalent to $\cos((a-b)t)\ge0.8$. If $|a-b|\,T\le\arccos 0.8$, then $|a-b|t$ stays in $[0,\arccos0.8]$ for $t\in[0,T]$, where the cosine is at least $0.8$. If $|a-b|\,T>\arccos0.8$, choose $t\in(0,T]$ with $\arccos0.8<|a-b|t<\pi$. There the cosine is below $0.8$. So $j$ is a twin of $i$ exactly when $j\ne i$ and $|m_i-m_j|\le\varepsilon$. The proof of Theorem~\ref{thm:main} uses only the sufficient condition with the slightly smaller width $4\times10^{-26}\GeV$. This remark is not machine-checked.
+\end{remark}
+
+\section{The main theorem}\label{sec:main}
+
+\begin{lemma}[Low cutoff]\label{lem:cutoff}
+In every world with $N\ge10^{31}$ we have $\Lambda\le3900\GeV$.
+\end{lemma}
+\begin{proof}
+If $\Lambda>3900$, then $\Lambda^2N>3900^2\cdot10^{31}=1.521\times10^{38}$. But $\Lambda^2N=\MP^2=1.4884\times10^{38}$, a contradiction.
+\end{proof}
+
+The exact value at $N=10^{31}$ is $\Lambda=3858\GeV$, and at $N=10^{33}$ it is $386\GeV$.
+
+\begin{lemma}[Close masses stay in phase]\label{lem:close}
+Let $\delta=4\times10^{-26}\GeV$. If $|a-b|\le\delta$, then $P(a,b,t)\ge9/10$ for all $t\in[0,T]$.
+\end{lemma}
+\begin{proof}
+For $t\in[0,T]$, $x=|(a-b)t|\le\delta T=0.608\le0.61$. Since $\cos x\ge1-x^2/2$ and $0.61^2\le0.38$, we get $\cos((a-b)t)\ge0.81$. Lemma~\ref{lem:closed} then gives $P\ge0.905\ge0.9$.
+\end{proof}
+
+\begin{lemma}[Bins]\label{lem:bin}
+Let $d>0$ and $a,b\ge0$. If $\lfloor a/d\rfloor=\lfloor b/d\rfloor$, then $|a-b|\le d$.
+\end{lemma}
+\begin{proof}
+Both $a/d$ and $b/d$ lie in $[k,k+1)$ for the common floor $k$. So $|a/d-b/d|<1$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Assume Conjecture~\ref{conj:species} in the form of Section~\ref{sec:model}, that is, consider a world with $10^{31}\le N\le10^{33}$. Then for every spectrum $m:\{1,\dots,N\}\to[0,\Lambda]$,
+\[
+100\cdot\#\{i: i \text{ has no twin}\}\le N .
+\]
+In words, at least $99$ percent of the species have a twin, whatever the masses below the cutoff.
+\end{theorem}
+
+\begin{proof}
+Fix a spectrum $m$ and let $U$ be the set of species without a twin. Put $\delta=4\times10^{-26}\GeV$ and $f(i)=\lfloor m_i/\delta\rfloor\in\mathbb N$.
+
+\emph{Range.} By Lemma~\ref{lem:cutoff}, $m_i\le\Lambda\le3900<4000=10^{29}\delta$. Hence $f(i)\le m_i/\delta<10^{29}$, so $f$ takes values in $\{0,1,\dots,10^{29}-1\}$.
+
+\emph{Injectivity on $U$.} Suppose $i,j\in U$, $i\ne j$ and $f(i)=f(j)$. By Lemma~\ref{lem:bin}, $|m_i-m_j|\le\delta$. By Lemma~\ref{lem:close}, $j$ is then a twin of $i$, which contradicts $i\in U$.
+
+So $|U|\le10^{29}$, and $100|U|\le10^{31}\le N$.
+\end{proof}
+
+The proof uses only the lower bound $N\ge10^{31}$. The upper bound $10^{33}$ is idle. The twins it produces lie in a common bin, so their masses differ by at most $4\times10^{-26}\GeV=4\times10^{-17}\eV$. For comparison, the $K_L$--$K_S$ mass difference is $3.484\times10^{-6}\eV$~\cite{pdg2024}, which is about $9\times10^{10}$ times larger. This sets a measured splitting beside a worst-case pigeonhole bound, so it is only an order-of-scale illustration. In particle physics, near-degeneracy on such a scale usually reflects a symmetry. Here it is forced by crowding under the lowered cutoff.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$N$ & $\Lambda=\MP/\sqrt N$ (GeV) & mean spacing $\Lambda/N$ (GeV) & bins $\Lambda/\delta$\\
+\midrule
+$10^{29}$ & $3.86\times10^{4}$ & $3.9\times10^{-25}$ & $9.6\times10^{29}$\\
+$10^{31}$ & $3.86\times10^{3}$ & $3.9\times10^{-28}$ & $9.6\times10^{28}$\\
+$10^{32}$ & $1.22\times10^{3}$ & $1.2\times10^{-29}$ & $3.1\times10^{28}$\\
+$10^{33}$ & $3.86\times10^{2}$ & $3.9\times10^{-31}$ & $9.6\times10^{27}$\\
+\bottomrule
+\end{tabular}
+\caption{Cutoff, mean spacing and number of bins of width $\delta=4\times10^{-26}\GeV$ in the model, by arithmetic from Definition~\ref{def:world}. The pigeonhole argument forces twins once the number of bins is at most $N/100$.}
+\end{table}
+
+\section{Why the hypothesis is needed}\label{sec:why}
+
+\begin{proposition}[Converse; proved on paper]\label{prop:converse}
+In every world with $N\le10^{29}$ there is a spectrum in which \emph{no} species has a twin. In particular the conclusion of Theorem~\ref{thm:main} fails, and the conclusion forces $N>10^{29}$.
+\end{proposition}
+
+\begin{proof}
+From $\Lambda^2=\MP^2/N\ge1.4884\times10^{38}/10^{29}$ we get $\Lambda\ge38580>38000\GeV$. Let $s=\Lambda/N\ge3.8\times10^{-25}\GeV$, so that $sT\ge5.77>\pi$. Take the evenly spaced spectrum $m_i=(i-1)s$ for $i=1,\dots,N$. All masses lie in $[0,\Lambda)$. For $i\ne j$ we have $|m_i-m_j|\ge s$, and $t^*=\pi/|m_i-m_j|$ satisfies $0<t^*\le\pi/s<T$. By Lemma~\ref{lem:closed}, $P(m_i,m_j,t^*)=\tfrac12(1+\cos\pi)=0$. So no species has a twin, and $100N\le N$ fails because $N\ge1$.
+\end{proof}
+
+A Lean version of Proposition~\ref{prop:converse} (\texttt{reverse\_bound}) appears in the same file. So does the existence of a world with $N=10^{29}$ that violates the result (\texttt{needs}), together with checks that the formal hypothesis is satisfiable (\texttt{sat}) and not automatic (\texttt{notAlways}). These are not part of the certified target statement, and we rely on the paper proof given here.
+
+\paragraph{The large $N$ is used twice.} Both uses are essential.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Lower ceiling.} Suppose the masses were allowed up to $\MP$, so that the species bound is ignored. Then $10^{31}$ species could be spaced evenly about $1.2\times10^{-12}\GeV$ apart, and the argument of Proposition~\ref{prop:converse} shows that no twins are forced. With the ceiling at $\MP$ there are about $3\times10^{44}$ bins.
+\item \emph{Crowding.} With the ceiling at $\Lambda$ but only modestly many species, Proposition~\ref{prop:converse} applies. Ordinary particle content, with $N$ of order $100$, is far from enough.
+\end{itemize}
+
+\paragraph{How sharp is the threshold?} The following is an estimate, not a proved statement. By Remark~\ref{rem:exact}, species without twins have pairwise mass gaps larger than $\varepsilon$. So there are at most about $\Lambda/\varepsilon+1$ of them. An adversary can essentially reach this, by spacing that many species just over $\varepsilon$ apart and putting the rest on top of one of them. The conclusion therefore holds roughly when $\Lambda/\varepsilon\lesssim N/100$, that is, $N^{3/2}\gtrsim100\,\MP/\varepsilon$, or $N\gtrsim9\times10^{30}$. The hypothesis floor $10^{31}$ is close to this value, which reflects how the thresholds were chosen.
+
+\paragraph{Relation to known results.} The species bound goes back to~\cite{dvali2007} and was developed into the TeV-scale scenario in~\cite{dvaliredi2008}. In the phenomenology of $10^{32}$ dark sectors~\cite{dvaliredi2009}, the copies are related by an exact permutation symmetry. In that setting, degeneracy is imposed, and Theorem~\ref{thm:main} adds nothing. Its content lies in generic spectra with no symmetry. Davoudiasl, Denton and McGady postulate many nearly degenerate fermion species in order to weaken the Tremaine--Gunn bound on fermionic dark matter~\cite{ddm2021}. There, near-degeneracy appears, from the abstract, to enter as an assumption of the scenario. We could not consult that paper in full, and it may contain related observations; a reader should check it before treating the present statement as new. The estimate that the mean spacing is $\Lambda/N$ is elementary and will be obvious to experts. What we add is the worst-case statement over all spectra below the cutoff, the explicit coherence time, and the failure below $10^{29}$. Literature searches combining the species bound with near-degeneracy, pigeonhole arguments on mass spectra, mass splittings of order $\MP N^{-3/2}$ and oscillation or coherence among $10^{32}$ species did not find the statement of Theorem~\ref{thm:main}.
+
+\paragraph{What the theorem does not say.} The result does not predict an observable oscillation signal. Most species may be unstable, may be forbidden from superposing with one another, or may interact. The result is a kinematic statement about mass gaps under the stated idealizations. It also does not recover the hypothesis: the converse gives only $N>10^{29}$, not the range $[10^{31},10^{33}]$.
+
+\begin{question}
+Can one identify the optimal threshold in the formal model, namely the least $N$ for which at least $99$ percent of species have a twin for every spectrum, and prove it rigorously? How does the guaranteed fraction of twinned species depend on $N$, $T$ and the survival level? Do the conclusions persist when each species has a decay width, which caps the useful coherence time?
+\end{question}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The build is pinned as follows.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Toolchain: \path{leanprover/lean4:v4.36.0}.
+\item Mathlib commit: \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+\end{itemize}
+The hypothesis is stated once and frozen in the repository~\cite{repo} (as \path{physics/formal/H071.lean}). Its core is the following, verbatim.
+
+\begin{Verbatim}[fontsize=\small]
+structure World : Type where
+  /-- observed (reduced-by-nothing) Planck mass, in GeV -/
+  planckMass : ℝ
+  /-- number of particle species that couple to gravity -/
+  numSpecies : ℕ
+  /-- true cutoff scale of quantum gravity, in GeV -/
+  cutoff : ℝ
+  /-- smallest energy at which microscopic black holes form, in GeV -/
+  bhThreshold : ℝ
+  planck_val : planckMass = 122 * 10 ^ 17
+  species_pos : 0 < numSpecies
+  cutoff_pos : 0 < cutoff
+  /-- species bound: gravity's strength is shared among `N` species -/
+  species_bound : cutoff ^ 2 * (numSpecies : ℝ) = planckMass ^ 2
+  /-- microscopic black holes form at the quantum-gravity cutoff -/
+  bh_at_cutoff : bhThreshold = cutoff
+
+/-- The wild claim: roughly 1e32 gravitationally coupled species exist. -/
+def Hypothesis (w : World) : Prop :=
+  (10 : ℝ) ^ 31 ≤ (w.numSpecies : ℝ) ∧ (w.numSpecies : ℝ) ≤ (10 : ℝ) ^ 33
+\end{Verbatim}
+
+This is Definition~\ref{def:world} with the hypothesis of Conjecture~\ref{conj:species}. Units appear only in comments, and $1.22\times10^{19}$ is written as \texttt{122 * 10 \^{} 17}. The frozen block also defines \texttt{mkWorld}, the unique world with $N$ species, and proves \texttt{sat} and \texttt{notAlways}. The statement block is the following, verbatim.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+/-- Ten seconds in GeV^-1, using hbar = 6.58e-25 GeV s. -/
+def tenSeconds : ℝ := 152 * 10 ^ 23
+
+/-- Survival probability at time `t` of an equal superposition of two states at rest
+with masses `a` and `b`. This is the squared modulus of
+`(exp (-i a t) + exp (-i b t)) / 2`, written as real part squared plus
+imaginary part squared. -/
+def survival (a b t : ℝ) : ℝ :=
+  ((Real.cos (a * t) + Real.cos (b * t)) / 2) ^ 2 +
+    ((Real.sin (a * t) + Real.sin (b * t)) / 2) ^ 2
+
+/-- An arbitrary assignment of masses to the species, all between 0 and the cutoff. -/
+def IsSpectrum (w : World) (m : Fin w.numSpecies → ℝ) : Prop :=
+  ∀ i, 0 ≤ m i ∧ m i ≤ w.cutoff
+
+/-- Species `i` has a different species `j` as a twin: their equal superposition keeps
+survival probability at least 90 percent throughout the first ten seconds. -/
+def HasTwin (w : World) (m : Fin w.numSpecies → ℝ) (i : Fin w.numSpecies) : Prop :=
+  ∃ j : Fin w.numSpecies, j ≠ i ∧
+    ∀ t : ℝ, 0 ≤ t → t ≤ tenSeconds → 9 / 10 ≤ survival (m i) (m j) t
+
+/-- For every mass spectrum below the cutoff, at most 1 species in 100 has no twin. -/
+def Result (w : World) : Prop :=
+  ∀ m : Fin w.numSpecies → ℝ, IsSpectrum w m →
+    100 * (Nat.card {i : Fin w.numSpecies // ¬ HasTwin w m i} : ℝ) ≤ (w.numSpecies : ℝ)
+\end{Verbatim}
+
+\noindent The checked theorem, from the proof block, is
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem main : ∀ w : World, Hypothesis w → Result w
+\end{Verbatim}
+
+\paragraph{Match with the English statement.} \texttt{survival a b t} is $(\mathrm{Re})^2+(\mathrm{Im})^2$ of $\tfrac12(e^{-iat}+e^{-ibt})$, which is $P(a,b,t)$ of Definition~\ref{def:twin}. \texttt{tenSeconds} is $T$. \texttt{IsSpectrum} requires every mass to lie in $[0,\Lambda]$, endpoints included. \texttt{HasTwin} is the twin relation, with $j\ne i$ as indices, so equal-mass species count as twins. Lean defines \texttt{HasTwin} through the survival probability only; the reading of twins as near-degenerate \emph{in mass}, used in the title, rests on Remark~\ref{rem:exact} and Lemma~\ref{lem:bin}, which are proved on paper and not machine-checked as statements about twins. \texttt{Result} quantifies over \emph{every} spectrum and bounds the number of twinless species by $N/100$. The count \texttt{Nat.card} is taken over a subtype of the finite type \texttt{Fin N}, so it is a genuine count, and $N\ge1$ excludes the empty case. The theorem \texttt{main} is Theorem~\ref{thm:main}. Its proof follows Section~\ref{sec:main}: \texttt{survival\_eq} is Lemma~\ref{lem:closed}, \texttt{close\_survival} is Lemma~\ref{lem:close}, \texttt{close\_of\_floor} is Lemma~\ref{lem:bin}, \texttt{cutoff\_le} is Lemma~\ref{lem:cutoff}, and \texttt{card\_le\_of\_inj} is the pigeonhole step.
+
+\paragraph{Build.} The \texttt{.lean} file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib}, where Stmt imports Hyp and Proof imports Stmt. To each module it adds
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \texttt{set\_option autoImplicit false},
+\item \texttt{noncomputable section},
+\item \texttt{namespace Wild}.
+\end{itemize}
+The file therefore has no import line by design, and it builds at the pinned Mathlib commit above. A later verification pass rebuilt the file from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel. All three steps passed. The repository records the commit of each result.
+
+\paragraph{Scope of the check.} The kernel certifies only \texttt{main}, the implication between the formal hypothesis and the formal result. It does not certify that the \texttt{World} structure models nature, that the species bound holds, that the hypothesis is true, or that the physical reading in Section~\ref{sec:model} is correct. Remark~\ref{rem:exact}, Proposition~\ref{prop:converse} and the threshold estimate of Section~\ref{sec:why} are proved or argued on paper and are not part of the certified statement.
+
+\section{Conclusion}
+
+If roughly $10^{32}$ species couple to gravity and the species bound holds, then the spectrum below the cutoff is so crowded that, whatever the masses are, at least $99$ percent of the species have a partner within $4\times10^{-17}\eV$. The two stay in quantum phase for ten seconds of free evolution at rest. The argument is elementary, but the hypothesis is essential: the statement fails in the same model for $N\le10^{29}$, and it needs both the lowered ceiling and the crowd beneath it. Open directions include the exact threshold in $N$, a version that includes decay widths, and whether any realistic subset of species could be superposed, so that this kinematic degeneracy has observable consequences.
+
+\paragraph{Data availability.} The Lean source, the frozen hypothesis and the result write-up are at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{physics/daily/2026-12-15/} (frozen hypothesis in \path{physics/formal/}). The build uses the toolchain \path{leanprover/lean4:v4.36.0} and the Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The repository commit that records this result is the one that added the folder \path{physics/daily/2026-12-15/}; it can be found in the history of that folder.
+
+\begin{thebibliography}{99}
+\bibitem{add1998} N.~Arkani-Hamed, S.~Dimopoulos and G.~Dvali. The hierarchy problem and new dimensions at a millimeter. \emph{Phys.\ Lett.\ B} 429 (1998), 263--272. arXiv:hep-ph/9803315.
+\bibitem{atlas2024} ATLAS Collaboration. Search for quantum black hole production in lepton+jet final states using proton-proton collisions at $\sqrt{s}=13$~TeV with the ATLAS detector. \emph{Phys.\ Rev.\ D} 109 (2024), 032010. arXiv:2307.14967. doi:10.1103/PhysRevD.109.032010.
+\bibitem{cms2018} CMS Collaboration. Search for black holes and sphalerons in high-multiplicity final states in proton-proton collisions at $\sqrt{s}=13$~TeV. \emph{JHEP} 11 (2018), 042. arXiv:1805.06013.
+\bibitem{ddm2021} H.~Davoudiasl, P.~B.~Denton and D.~A.~McGady. Ultralight fermionic dark matter. \emph{Phys.\ Rev.\ D} 103 (2021), 055014. arXiv:2008.06505. doi:10.1103/PhysRevD.103.055014.
+\bibitem{dvali2007} G.~Dvali. Black holes and large N species solution to the hierarchy problem. \emph{Fortschr.\ Phys.} 58 (2010), 528--536. arXiv:0706.2050. doi:10.1002/prop.201000009.
+\bibitem{dvalifarrar2008} G.~Dvali and G.~R.~Farrar. Strong CP problem with $10^{32}$ Standard Model copies. \emph{Phys.\ Rev.\ Lett.} 101 (2008), 011801. arXiv:0712.3170.
+\bibitem{dvaliredi2008} G.~Dvali and M.~Redi. Black hole bound on the number of species and quantum gravity at LHC. \emph{Phys.\ Rev.\ D} 77 (2008), 045027. arXiv:0710.4344. doi:10.1103/PhysRevD.77.045027.
+\bibitem{dvaliredi2009} G.~Dvali and M.~Redi. Phenomenology of $10^{32}$ dark sectors. \emph{Phys.\ Rev.\ D} 80 (2009), 055001. arXiv:0905.1709.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{pdg2024} S.~Navas et al.\ (Particle Data Group). Review of particle physics. \emph{Phys.\ Rev.\ D} 110 (2024), 030001. doi:10.1103/PhysRevD.110.030001.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled (the \texttt{.lean} file with prefix \texttt{071-} in the folder \path{physics/daily/2026-12-15/}). The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{071-with-10-32-species-at-least-99-percent-have-a-near-twin-in-m.lean}
+
+\end{document}
