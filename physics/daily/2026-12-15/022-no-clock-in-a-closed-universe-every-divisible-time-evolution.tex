@@ -1,0 +1,395 @@
+%% ZENODO-TITLE: A One-Dimensional Real Closed-Universe Hilbert Space Freezes Every Divisible-Time Evolution of Prepared States
+%% ZENODO-KEYWORDS: closed universe; quantum gravity; one-dimensional Hilbert space; problem of time; real quantum mechanics; formal verification; Lean
+%% ZENODO-ABSTRACT: Harlow, Usatyuk and Zhao start from the statement that the nonperturbative Hilbert space of quantum gravity in a closed universe is one-dimensional and real. Assuming this, we work in a formal model where closed-universe states are path-integral preparations labelled by natural numbers, with a positive semidefinite inner product G. Consider any evolution law that sends prepared states to prepared states, preserves equal-time overlaps and composes correctly up to null states, with times in an abelian group in which every element can be halved. Then every two-time overlap equals the time-zero overlap, G(U_s a, U_t b) = G(a, b), so no overlap records elapsed time, not even through a phase. The proof has five lemmas: an exchange identity for rank-one Gram matrices, reality and symmetry of overlaps, nullity of zero-norm states, squaring of overlap-preserving maps to the identity modulo null states, and removal of the remaining sign by halving time. A one-dimensional complex model has a working clock, so reality is needed. The Lean 4 kernel checks only the implication between the formal statements, not their physical reading. The work was produced by an AI pipeline and has not been refereed by a human.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paperdoi}{10.5281/zenodo.25472119}
+
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{A One-Dimensional Real Closed-Universe Hilbert Space\\Freezes Every Divisible-Time Evolution of Prepared States}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Harlow, Usatyuk and Zhao start from the statement that the nonperturbative Hilbert space of quantum gravity in a closed universe is one-dimensional and real. Assuming this, we work in a formal model where closed-universe states are path-integral preparations labelled by natural numbers, with a positive semidefinite inner product $G$. Consider any evolution law that sends prepared states to prepared states, preserves equal-time overlaps and composes correctly up to null states, with times in an abelian group in which every element can be halved. Then every two-time overlap equals the time-zero overlap, $G(U_s a,U_t b)=G(a,b)$, so no overlap records elapsed time, not even through a phase. The proof has five lemmas: an exchange identity for rank-one Gram matrices, reality and symmetry of overlaps, nullity of zero-norm states, squaring of overlap-preserving maps to the identity modulo null states, and removal of the remaining sign by halving time. A one-dimensional complex model has a working clock, so reality is needed. The Lean~4 kernel checks only the implication between the formal statements, not their physical reading. The work was produced by an AI pipeline and has not been refereed by a human.
+\end{abstract}
+
+\noindent\textbf{Keywords:} closed universe, quantum gravity, one-dimensional Hilbert space, problem of time, real quantum mechanics, formal verification, Lean.
+
+\section{Introduction}
+
+Several recent works argue that, once nonperturbative effects of the gravitational path integral are included, the Hilbert space of quantum gravity in a closed universe collapses to a single state. Usatyuk, Wang and Zhao~\cite{uwz2024} study closed universes in Jackiw--Teitelboim (JT) gravity coupled to matter and in a simpler topological model. They find that, once nonperturbative effects are included, there is a unique closed-universe state in each theory. Usatyuk and Zhao~\cite{uz2025} argue that, within a fixed theory, factorization implies a single closed-universe state, while averaging over an ensemble of theories can produce distinct ones. Both build on the baby-universe and spacetime-wormhole framework of Marolf and Maxfield~\cite{mm2020}, in which many a priori independent states differ only by null states.
+
+Harlow, Usatyuk and Zhao~\cite{huz2025} start from the statement that the Hilbert space of quantum gravity in a closed universe is one-dimensional and real. The reality comes from $\mathcal{CRT}$ being a gauge symmetry, which gives the closed-universe theory a natural real structure. They then propose that an observer inside the universe can be described approximately by a quantum-mechanical theory with a much larger Hilbert space. According to its abstract, the work of Nomura and Ugajin~\cite{nu2025} starts from the suggestion that the nonperturbative Hilbert space of a closed universe is one-dimensional in each $\alpha$-sector, and argues that classical observables emerge from partial observability, because observers access only a subsystem. Abdalla, Antonini, Iliesiu and Levine~\cite{aail2025} argue that the closed-universe Hilbert space including an observer is not one-dimensional, with a dimension that grows exponentially in the inverse Newton constant.
+
+We take the following as an unproved hypothesis.
+
+\begin{conjecture}[one-dimensional real closed universe; discussed in~\cite{huz2025}]\label{conj:huz}
+The nonperturbative Hilbert space of quantum gravity in a closed universe is one-dimensional and real.
+\end{conjecture}
+
+We do not claim that Conjecture~\ref{conj:huz} is true. Its status is open. The arguments for it rest on the gravitational path integral, and its interpretation is debated~\cite{huz2025,aail2025,nu2025}.
+
+A one-dimensional Hilbert space leaves little room for dynamics. Wei~\cite{wei2025} remarks that with only one state ``it is impossible to construct a nontrivial unitary operator other than a pure phase''. A pure phase $e^{-iEt}$ is still a phase, though, and relative phases between states at different times are in principle visible in overlaps. This paper asks what the word \emph{real} in Conjecture~\ref{conj:huz} adds. In a real one-dimensional space the only norm-preserving maps are $\pm1$. If time can be halved, even the sign disappears.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{A formal model} (Section~\ref{sec:prelim}) of closed-universe states as path-integral preparations. The model has a positive semidefinite inner product $G$, and Conjecture~\ref{conj:huz} is stated as rank conditions on complex and real Gram matrices. Under positive semidefiniteness this is equivalent to $G(a,b)=r_ar_b$ for a real function $r$ that is not identically zero (Remark~\ref{rem:equiv}; proved on paper, not machine-checked).
+\item \textbf{Main theorem} (Theorem~\ref{thm:main}). Under Conjecture~\ref{conj:huz}, take any evolution law on preparations that preserves equal-time overlaps and composes correctly up to null states, with times in an abelian group where every element is a double. Then all two-time overlaps equal the time-zero overlaps. No continuity, Hamiltonian or explicit invertibility is assumed.
+\item \textbf{Formal proof.} The implication is proved in Lean~4 with Mathlib, using no axioms beyond Lean's standard ones (Section~\ref{sec:lean}, Appendix~\ref{app:lean}).
+\item \textbf{Necessity of the ingredients} (Section~\ref{sec:why}). Lean certifies that some world in the model violates the conclusion. On paper (not machine-checked) we show that this world is one-dimensional over $\C$ but violates the reality clause, so complex dimension one alone does not freeze evolution. Also on paper, a one-dimensional real model with integer time has a sign-flipping clock, so divisibility is needed too.
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was checked as described in Section~\ref{sec:lean}, and the text was re-read by separate AI agents. \textbf{No human physicist has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below.
+
+\section{Preliminaries and the formal model}\label{sec:prelim}
+
+\subsection{Prepared states and the nonperturbative inner product}
+
+In the gravitational path integral, a closed-universe state is prepared by a choice of boundary conditions and matter insertions, for example a Euclidean preparation. We label the preparations by $a\in\N$. We assume that the path integral fixes each prepared state completely, phase included, so the labelled family carries more information than its span: no basis or phase convention is chosen.
+
+\begin{definition}[Gram matrices]
+For a kernel $K:\N\times\N\to\C$, an integer $n\ge0$ and a family $f:\{0,\dots,n-1\}\to\N$ (repetitions allowed), the \emph{Gram matrix} is the $n\times n$ complex matrix $\big(K(f(i),f(j))\big)_{i,j}$, with indices $i,j\in\{0,\dots,n-1\}$. The \emph{real Gram matrix} is the real matrix $\big(\Re K(f(i),f(j))\big)_{i,j}$.
+\end{definition}
+
+\begin{definition}[World]\label{def:world}
+A \emph{world} consists of:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item a perturbative kernel $\mathrm{pert}:\N\times\N\to\C$ such that, for every $n$, some injective family of $n$ preparations has a positive definite $\mathrm{pert}$-Gram matrix. Physically: semiclassically (quantum field theory on the background) the closed universe has infinitely many independent states;
+\item a nonperturbative kernel $G:\N\times\N\to\C$, read as the inner product computed by the full gravitational path integral including spacetime wormholes, such that every finite $G$-Gram matrix is Hermitian positive semidefinite.
+\end{itemize}
+\end{definition}
+
+The nonperturbative Hilbert space is the span of the prepared states modulo the null states of $G$. Its complex dimension is the supremum of the ranks of finite $G$-Gram matrices. Throughout, a complex inner product $\langle\psi,\phi\rangle$ is linear in the first argument and conjugate-linear in the second. This matches the Lean kernel \texttt{featKernel}, $K(a,b)=\sum_m v_a(m)\,\overline{v_b(m)}$. If the prepared states are realized as vectors $\psi_a$ in a complex Hilbert space with $G(a,b)=\langle\psi_a,\psi_b\rangle$, then $\Re G$ is the inner product of the underlying real Hilbert space. The rank of a real Gram matrix is therefore the real dimension of the real span of the corresponding vectors.
+
+Positive semidefiniteness gives, for all $a,b$,
+\begin{equation}\label{eq:herm}
+G(b,a)=\overline{G(a,b)},\qquad G(a,a)\in\R_{\ge0},\qquad |G(a,b)|^2\le G(a,a)\,G(b,b).
+\end{equation}
+The first two follow from the $1\times1$ and $2\times2$ Gram matrices being Hermitian with nonnegative diagonal. The third is the nonnegativity of the $2\times2$ determinant.
+
+\begin{definition}[Formal hypothesis]\label{def:hyp}
+A world satisfies the \emph{Hypothesis} if
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item some preparation has nonzero norm: $G(a,a)\ne0$ for some $a$;
+\item every finite $G$-Gram matrix has complex rank at most $1$;
+\item every finite real Gram matrix $\Re G$ has real rank at most $1$.
+\end{enumerate}
+\end{definition}
+
+Clause (i) says the space is nonzero. Clause (ii) says it has complex dimension at most one. Clause (iii) says every prepared state is a real multiple of a single state, which is how we read ``real''.
+
+\subsection{What the model idealizes}
+
+The physical reading of Definitions~\ref{def:world} and~\ref{def:hyp} is \emph{not} machine-checked; only the implication between the formal statements is. We list the idealizations.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Preparations form a countable family, and $G$ is specified on labels rather than on an abstract Hilbert space.
+\item The words ``path integral'', ``wormholes'' and ``nonperturbative'' appear only in the interpretation. No condition links $\mathrm{pert}$ to $G$, and $\mathrm{pert}$ plays no role in the theorem.
+\item Reality is a property of the labelled family. A common phase on all states changes nothing, but rephasing individual states can destroy clause (iii). The condition is meaningful only because the path integral is assumed to fix each state's phase.
+\item The model contains no Hamiltonian, constraint, observer or superselection-sector decomposition. If the one-dimensional and real property is meant sector by sector (the abstract of~\cite{nu2025} describes one-dimensionality in each $\alpha$-sector), the model should be read inside a single sector.
+\end{itemize}
+
+\subsection{Evolution laws}
+
+\begin{definition}[Evolution law]\label{def:evol}
+Let $T$ be an abelian group, written additively. An \emph{evolution law} with times in $T$ is a map $U:T\times\N\to\N$, $(t,a)\mapsto U_t a$, with
+\begin{align}
+G(U_t a,U_t b)&=G(a,b) &&\text{for all } t\in T,\ a,b\in\N, \label{eq:overlap}\\
+G(U_{s+t}a,c)&=G(U_s U_t a,c) &&\text{for all } s,t\in T,\ a,c\in\N. \label{eq:comp}
+\end{align}
+\end{definition}
+
+Equation~\eqref{eq:overlap} says equal-time overlaps are preserved. Equation~\eqref{eq:comp} says that evolving by $t$ and then by $s$ gives the same state as evolving by $s+t$, modulo null states. We call $T$ \emph{2-divisible} if every $t\in T$ equals $s+s$ for some $s$. Examples are $\Q$, $\R$, the trivial group and finite groups of odd order; $\Z$ and $\Z/2$ are not 2-divisible. The group $T$ carries no order or topology, so calling it ``time'' is interpretation.
+
+\begin{remark}[Invertibility modulo null states; on paper, not machine-checked]\label{rem:inv}
+Invertibility is not assumed explicitly, but since $T$ is a group, \eqref{eq:overlap} and \eqref{eq:comp} already make each $U_t$ invertible modulo null states, in every world. First, $U_0$ acts as the identity modulo null states: for all $a,b$,
+\[
+G(a,b)\overset{\eqref{eq:overlap}}{=}G(U_0a,U_0b)\overset{\eqref{eq:comp}}{=}G(U_0U_0a,U_0b)\overset{\eqref{eq:overlap}}{=}G(U_0a,b),
+\]
+where the middle step is~\eqref{eq:comp} with $s=t=0$ and $c=U_0b$, and the last step is~\eqref{eq:overlap} applied to the pair $(U_0a,b)$. Then~\eqref{eq:comp} with $(s,t)=(t,-t)$ and $(-t,t)$ gives $G(U_tU_{-t}a,c)=G(U_0a,c)=G(a,c)$ and $G(U_{-t}U_ta,c)=G(a,c)$ for all $a,c$. So $U_{-t}$ is an inverse of $U_t$ modulo null states.
+\end{remark}
+
+The requirement that $U_t$ sends prepared states to prepared states, phase included, is strong. In a one-dimensional real space, a generic phase $e^{-iEt}$ applied to a prepared state is not a real multiple of it and is therefore not representable in this framework. The theorem below explains what remains under this requirement; it does not address evolutions that leave the prepared family.
+
+\section{The main theorem}
+
+\begin{theorem}\label{thm:main}
+Assume a world satisfies the Hypothesis of Definition~\ref{def:hyp}. Let $T$ be a 2-divisible abelian group and $U$ an evolution law with times in $T$. Then
+\[
+G(U_s a,U_t b)=G(a,b)\qquad\text{for all } s,t\in T \text{ and all } a,b\in\N.
+\]
+Clause (i) of the Hypothesis is not needed for this conclusion.
+\end{theorem}
+
+The proof goes through five lemmas.
+
+\begin{lemma}[Exchange identity]\label{lem:exch}
+Let $A$ be an $m\times m$ matrix over a field with $\rank A\le1$. Then $A_{ij}A_{kl}=A_{il}A_{kj}$ for all indices $i,j,k,l$.
+\end{lemma}
+\begin{proof}
+The column space has dimension at most one, so there is a vector $v$ and scalars $c_j$ with $A_{rj}=c_jv_r$ for all $r,j$. Then $A_{ij}A_{kl}=c_jc_lv_iv_k=A_{il}A_{kj}$.
+\end{proof}
+
+Applying Lemma~\ref{lem:exch} to the $4\times4$ Gram matrices of the family $(a,b,c,d)$, indexed by $0,1,2,3$, with $(i,j,k,l)=(0,1,2,3)$ (the indices used in the Lean proof), clauses (ii) and (iii) give, for all $a,b,c,d\in\N$,
+\begin{align}
+G(a,b)\,G(c,d)&=G(a,d)\,G(c,b), \label{eq:cross}\\
+\Re G(a,b)\,\Re G(c,d)&=\Re G(a,d)\,\Re G(c,b). \label{eq:crossre}
+\end{align}
+
+\begin{lemma}[Overlaps are real and symmetric]\label{lem:real}
+Under the Hypothesis, $\Im G(a,b)=0$ and $G(a,b)=G(b,a)$ for all $a,b$.
+\end{lemma}
+\begin{proof}
+Put $(c,d)=(b,a)$ in~\eqref{eq:cross} and use~\eqref{eq:herm}: $|G(a,b)|^2=G(a,b)G(b,a)=G(a,a)G(b,b)$. Put $(c,d)=(b,a)$ in~\eqref{eq:crossre}, use $\Re G(b,a)=\Re G(a,b)$ and that the diagonal is real: $(\Re G(a,b))^2=G(a,a)G(b,b)$. Subtracting gives $(\Im G(a,b))^2=0$. Then $G(b,a)=\overline{G(a,b)}=G(a,b)$.
+\end{proof}
+
+\begin{lemma}[Zero norm means null]\label{lem:null}
+Under the Hypothesis, if $G(x,x)=0$ then $G(x,c)=0$ for every $c$.
+\end{lemma}
+\begin{proof}
+Apply~\eqref{eq:cross} with $(a,b,c,d)=(x,c,c,x)$ and use Lemma~\ref{lem:real}:
+\[
+G(x,c)^2=G(x,c)\,G(c,x)=G(x,x)\,G(c,c)=0.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Overlap-preserving maps square to the identity modulo null states]\label{lem:sq}
+Under the Hypothesis, let $\varphi:\N\to\N$ satisfy $G(\varphi a,\varphi b)=G(a,b)$ for all $a,b$. Then $G(\varphi\varphi a,c)=G(a,c)$ for all $a,c$; that is, $\varphi\varphi a$ and $a$ agree modulo null states, though not necessarily as labels.
+\end{lemma}
+\begin{proof}
+Fix $a$ and write $y=\varphi a$, $x=\varphi y$. Preservation gives $G(x,x)=G(y,y)=G(a,a)$.
+
+\emph{Case $G(y,y)=0$.} Then $x$ and $a$ both have zero norm, and Lemma~\ref{lem:null} gives $G(x,c)=0=G(a,c)$.
+
+\emph{Case $G(y,y)\ne0$.} Preservation and symmetry give $G(x,y)=G(\varphi y,\varphi a)=G(y,a)=G(a,y)$. By~\eqref{eq:cross},
+\[
+G(x,c)\,G(y,y)=G(x,y)\,G(y,c),\qquad G(a,c)\,G(y,y)=G(a,y)\,G(y,c).
+\]
+The right-hand sides agree, so $G(x,c)G(y,y)=G(a,c)G(y,y)$. Cancel $G(y,y)$.
+\end{proof}
+
+\begin{lemma}[Frozen evolution]\label{lem:frozen}
+Under the hypotheses of Theorem~\ref{thm:main}, $G(U_t a,c)=G(a,c)$ for all $t,a,c$.
+\end{lemma}
+\begin{proof}
+Choose $s$ with $s+s=t$. By~\eqref{eq:comp}, $G(U_ta,c)=G(U_sU_sa,c)$. By~\eqref{eq:overlap}, $U_s$ satisfies the assumption of Lemma~\ref{lem:sq}, so $G(U_sU_sa,c)=G(a,c)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Using Lemma~\ref{lem:frozen} in the first slot, Lemma~\ref{lem:real}, Lemma~\ref{lem:frozen} again and Lemma~\ref{lem:real} again,
+\[
+G(U_sa,U_tb)=G(a,U_tb)=G(U_tb,a)=G(b,a)=G(a,b).\qedhere
+\]
+\end{proof}
+
+\begin{remark}[Clause (i) is unused]\label{rem:clausei}
+None of Lemmas~\ref{lem:exch}--\ref{lem:frozen} uses clause (i). In the Lean proof (Appendix~\ref{app:lean}), the hypothesis \texttt{h} enters only through \texttt{h.2.1} (in \texttt{cross}) and \texttt{h.2.2} (in \texttt{crossRe}); the first conjunct \texttt{h.1} is never used. This is visible by inspection of the source; the kernel does not certify it as a separate statement.
+\end{remark}
+
+Lemma~\ref{lem:frozen} says that every 2-divisible evolution acts as the identity on states modulo null states. It does not say $U_ta=a$ as labels. Because the times $s$ and $t$ in Theorem~\ref{thm:main} are unrelated, evolving one state while leaving the other untouched cannot be detected by any overlap. In this precise sense, and only in this sense, no prepared state can serve as a clock. The statement says nothing about relational clocks, observer-relative descriptions, discrete time, or evolutions that leave the prepared family.
+
+\subsection{A structural view (not machine-checked)}
+
+The following proposition explains the theorem as the triviality of a sign homomorphism. It uses clause (i). It is proved here on paper and is not part of the Lean statement.
+
+\begin{proposition}\label{prop:sign}
+Under the Hypothesis, there is a function $r:\N\to\R$, not identically zero, with $G(a,b)=r_ar_b$ for all $a,b$. For every evolution law $U$ with times in an abelian group $T$ there is a homomorphism $\varepsilon:T\to\{\pm1\}$ with $r_{U_ta}=\varepsilon(t)\,r_a$ for all $t,a$. If $T$ is 2-divisible then $\varepsilon\equiv1$.
+\end{proposition}
+\begin{proof}
+By clause (i) and~\eqref{eq:herm} pick $a_0$ with $G(a_0,a_0)>0$, and set $r_a=G(a,a_0)/\sqrt{G(a_0,a_0)}$. This is real by Lemma~\ref{lem:real}. By~\eqref{eq:cross} and Lemma~\ref{lem:real}, $G(a,b)G(a_0,a_0)=G(a,a_0)G(a_0,b)$, hence $G(a,b)=r_ar_b$; also $r_{a_0}\ne0$.
+
+By~\eqref{eq:overlap}, $r_{U_ta}r_{U_tb}=r_ar_b$ for all $a,b$. With $a=b=a_0$ this gives $r_{U_ta_0}^2=r_{a_0}^2$, so $\varepsilon(t):=r_{U_ta_0}/r_{a_0}\in\{\pm1\}$. With $a=a_0$ it gives $\varepsilon(t)r_{a_0}r_{U_tb}=r_{a_0}r_b$, hence $r_{U_tb}=\varepsilon(t)r_b$. By~\eqref{eq:comp} with $a=c=a_0$: $\varepsilon(s+t)r_{a_0}^2=\varepsilon(s)\varepsilon(t)r_{a_0}^2$, so $\varepsilon$ is a homomorphism. If $t=s+s$ then $\varepsilon(t)=\varepsilon(s)^2=1$.
+\end{proof}
+
+Together with $G(a,b)=r_ar_b$, Proposition~\ref{prop:sign} gives Theorem~\ref{thm:main} at once:
+\[
+G(U_sa,U_tb)=r_{U_sa}\,r_{U_tb}=\varepsilon(s)\varepsilon(t)\,r_ar_b=r_ar_b=G(a,b).
+\]
+The proof of the proposition already allows $r_a=0$ for some $a$, so it handles null states, and it uses~\eqref{eq:comp} only as an equality of $G$-values, so composition is needed only modulo null states. So, once the Hypothesis has reduced each evolution to a sign, the remaining content is that a 2-divisible group has no nontrivial homomorphism to $\{\pm1\}$. The only respect in which Theorem~\ref{thm:main} is more general is that it does not assume clause (i). That gain is cosmetic: if clause (i) fails then $G(a,a)=0$ for all $a$, so $G\equiv0$ by~\eqref{eq:herm} and the conclusion is trivial.
+
+\begin{remark}[Redundancy of clause (ii); not machine-checked]\label{rem:redundant}
+Given positive semidefiniteness, clause (iii) implies clause (ii). By Lemma~\ref{lem:exch} for the real Gram matrix and~\eqref{eq:herm}, $(\Re G(a,b))^2=G(a,a)G(b,b)\ge|G(a,b)|^2$, so $\Im G(a,b)=0$. Every $G$-Gram matrix is then a real matrix, and its complex rank equals its real rank, which is at most $1$. The Lean proof uses clause (ii) directly for~\eqref{eq:cross}. The operative assumption is therefore that the real span of the prepared states is at most one-dimensional.
+\end{remark}
+
+\begin{remark}[Equivalent form of the Hypothesis; not machine-checked]\label{rem:equiv}
+Proposition~\ref{prop:sign} has a converse. If $r:\N\to\R$ is not identically zero and $G(a,b)=r_ar_b$, then every $G$-Gram matrix is $rr^{\mathsf T}$ restricted to the family, which is real, positive semidefinite and of rank at most $1$, and $G(a,a)=r_a^2\ne0$ for some $a$. So, for a world, the Hypothesis holds exactly when $G(a,b)=r_ar_b$ for some real $r$ that is not identically zero. A reader may take this as the working assumption of Theorem~\ref{thm:main} and skip the Gram-rank formalism; the rank form is kept because it is what the frozen Lean hypothesis states.
+\end{remark}
+
+\section{Why the hypothesis is needed}\label{sec:why}
+
+\subsection{The model alone does not freeze evolution}
+
+That Theorem~\ref{thm:main} genuinely depends on the Hypothesis is already certified by the Lean theorem \texttt{needs} (Section~\ref{sec:clock}), which exhibits a world violating its conclusion. The following example, which is not machine-checked, is a simpler illustration on paper. Take $\mathrm{pert}$ and $G$ both equal to the Kronecker delta ($1$ if $a=b$, else $0$). Each $G$-Gram matrix is the Gram matrix of standard basis vectors $e_{f(i)}$, hence positive semidefinite, so this is a world. Fix a bijection $\N\cong\Q$ and let $T=\Q$ act by translation. Equal-time overlaps are preserved and composition is exact. However, $G(U_1a,U_0a)=0\ne1=G(a,a)$.
+
+\subsection{Dimension one without reality allows a clock}\label{sec:clock}
+
+\paragraph{What Lean certifies.} The theorem \texttt{needs} in the Lean file states only $\exists\,w,\ \neg\,\texttt{Result}\ w$: some world violates the conclusion of Theorem~\ref{thm:main}. Its witness is the world \texttt{clockWorld} described next. Inside that proof, Lean also checks that the shift below is an evolution law (the definition \texttt{clockEvolution}) and computes the offending overlap. Nothing in the file states which clauses of the Hypothesis this world satisfies or violates.
+
+\paragraph{The witness.} The Lean file identifies $\N$ with $\Q$ through Mathlib's bijection \texttt{Denumerable.eqv}; write $q_a$ for the rational attached to $a$. Take $\mathrm{pert}$ to be the Kronecker delta and
+\[
+G(a,b)=e^{i\pi q_a}\,\overline{e^{i\pi q_b}}=e^{i\pi(q_a-q_b)},
+\]
+the overlaps of the unit vectors $e^{i\pi q_a}$ in $\C$ with the convention of Section~\ref{sec:prelim} (linear in the first slot). Let $U_t$ shift $q$ by $t\in\Q$. Overlaps are preserved, composition is exact and $\Q$ is 2-divisible. For any preparation $a$,
+\[
+G(U_1a,U_0a)=e^{i\pi(q_a+1-q_a)}=-1\ne1=G(a,a).
+\]
+The Lean proof uses the label $a=0$, whose rational value $q_0$ is whatever \texttt{Denumerable.eqv} assigns to it; since only the shift by $1$ enters, the value of $q_0$ is irrelevant.
+
+\paragraph{Which clauses hold (on paper, not machine-checked).} Every Gram matrix is $vv^*$ with $v_i=e^{i\pi q_{f(i)}}$, so it has complex rank at most $1$; this is the instance $r=1$ of the Lean lemma \texttt{featKernel\_rank}, although the file never states it for \texttt{clockWorld}. Hence clause (ii) holds, and clause (i) holds because $G(a,a)=1$. Clause (iii) fails: take labels $a,b$ with $q_a=0$ and $q_b=1/2$. Then $G(a,a)=G(b,b)=1$ and $G(a,b)=e^{-i\pi/2}=-i$, so the real Gram matrix of $(a,b)$ is the $2\times2$ identity, of rank $2$. So, by this paper argument, the world is one-dimensional over $\C$ but not real, and complex dimension one alone leaves a phase clock. The claim that the space is \emph{real}, which is part of Conjecture~\ref{conj:huz}, is what removes it.
+
+\subsection{Reality without divisibility allows a sign clock (not machine-checked)}
+
+Identify $\N$ with $\Z$ by a bijection $a\mapsto z_a$, set $r_a=(-1)^{z_a}$ and $G(a,b)=r_ar_b$, and take $\mathrm{pert}$ to be the Kronecker delta. By Remark~\ref{rem:equiv} the Hypothesis holds. Let $T=\Z$ act by $z\mapsto z+t$. Then $G(U_ta,U_tb)=(-1)^{z_a+z_b+2t}=G(a,b)$, and composition is exact, but $G(U_1a,U_0a)=-1\ne1$. Hence the 2-divisibility assumption cannot be dropped: with discrete time, a closed universe satisfying the Hypothesis can still carry a sign that alternates with each step.
+
+\subsection{Relation to known results}
+
+\paragraph{The frozen formalism.} In canonical quantum gravity the Hamiltonian constraint already removes ordinary time evolution for a closed universe. The Wheeler--DeWitt equation is given in DeWitt's canonical theory~\cite{dewitt1967}, and Isham's review~\cite{isham1993} discusses the resulting problem of time. One relational approach is the mechanism of Page and Wootters~\cite{pw1983}, in which dynamics is described by stationary observables. Theorem~\ref{thm:main} is therefore not surprising as a physical slogan. Its point is narrower: inside the path-integral framework in which Conjecture~\ref{conj:huz} is discussed, the residual phase left by a one-dimensional space is removed exactly by the reality condition.
+
+\paragraph{One-dimensional Hilbert spaces and frozen dynamics.} Abdalla, Antonini, Iliesiu and Levine~\cite{aail2025} note that a one-dimensional closed-universe Hilbert space implies that all observables are trivially multiples of the identity, and they describe the Wheeler--DeWitt evolution governing bulk dynamics as pure gauge. That is the same ``frozen'' message as ours, reached on other grounds; their main point is that including an observer gives a much larger Hilbert space. Wei~\cite{wei2025} remarks that with a single state the only unitary is a pure phase. Theorem~\ref{thm:main} sharpens that remark in a specific model: with reality and 2-divisible time, even the phase is invisible in every two-time overlap. Harlow, Usatyuk and Zhao~\cite{huz2025} start from the one-dimensional and real property. According to its abstract, the work of Nomura and Ugajin~\cite{nu2025} starts from one-dimensionality in each $\alpha$-sector. Usatyuk, Wang and Zhao~\cite{uwz2024} and Usatyuk and Zhao~\cite{uz2025} give evidence for uniqueness of the closed-universe state. According to its abstract, the work of Mori and Yoshida~\cite{mori2025} asks whether a semiclassical closed baby universe in AdS/CFT must have a trivial one-dimensional Hilbert space, and proposes that it consists of logical degrees of freedom, accessible from neither boundary alone, through a random encoding. According to its abstract, McBride~\cite{mcbride2026} argues from a philosophical standpoint that recent semiclassical work relies on an observer to obtain a nontrivial closed-universe Hilbert space, and advocates accepting the incompatibility between observer-dependent and observer-free descriptions. Theorem~\ref{thm:main} says nothing about observer-relative or encoded descriptions, nor about relational clocks of Page--Wootters type.
+
+\paragraph{Real quantum theory.} Whether quantum theory needs complex numbers has been studied in other settings: Renou et al.~\cite{renou2021} argue that real and complex quantum theory make different predictions in network scenarios with independent sources. Our use of ``real'' is different. It concerns the span of the closed-universe states, not the formalism as a whole.
+
+\paragraph{Novelty.} Literature searches combining one-dimensional or real closed-universe Hilbert spaces with trivial evolution, clocks, sign symmetries and divisible time groups did not find the statement of Theorem~\ref{thm:main}. We could not consult~\cite{huz2025} and~\cite{wei2025} in full, and know~\cite{nu2025},~\cite{mori2025} and~\cite{mcbride2026} only from their abstracts, so an equivalent remark may already appear in one of them. In particular, we could not check whether~\cite{nu2025}, which works with a one-dimensional space in each $\alpha$-sector, also discusses reality or two-time overlaps. The result should be read as a small refinement of the known observation that a single state admits only a phase, not as the discovery that closed universes have no clock.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The hypothesis is stated once and frozen in the repository~\cite{repo} (folder \path{physics/formal/}, file \path{H022.lean}). Its core definitions are shown below. They are verbatim except for three omissions, all visible in Appendix~\ref{app:lean}: the two opening lines \texttt{open scoped ComplexOrder} and \texttt{open scoped Matrix}, the explanatory comment block, and the doc comments.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def prepGram (K : ℕ → ℕ → ℂ) {k : ℕ} (f : Fin k → ℕ) : Matrix (Fin k) (Fin k) ℂ :=
+  Matrix.of fun i j => K (f i) (f j)
+
+def prepReGram (K : ℕ → ℕ → ℂ) {k : ℕ} (f : Fin k → ℕ) : Matrix (Fin k) (Fin k) ℝ :=
+  Matrix.of fun i j => (K (f i) (f j)).re
+
+structure World : Type where
+  pert : ℕ → ℕ → ℂ
+  pert_indep : ∀ k : ℕ, ∃ f : Fin k → ℕ, Function.Injective f ∧ (prepGram pert f).PosDef
+  G : ℕ → ℕ → ℂ
+  G_psd : ∀ (k : ℕ) (f : Fin k → ℕ), (prepGram G f).PosSemidef
+
+def Hypothesis (w : World) : Prop :=
+  (∃ a, w.G a a ≠ 0) ∧
+  (∀ (k : ℕ) (f : Fin k → ℕ), (prepGram w.G f).rank ≤ 1) ∧
+  (∀ (k : ℕ) (f : Fin k → ℕ), (prepReGram w.G f).rank ≤ 1)
+\end{Verbatim}
+
+\noindent The correspondence with Section~\ref{sec:prelim} is as follows. The Lean family size \texttt{k} is the $n$ of the paper.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{prepGram} is the Gram matrix and \texttt{prepReGram} the real Gram matrix.
+\item \texttt{World} is Definition~\ref{def:world}; Mathlib's \texttt{PosSemidef} includes Hermiticity.
+\item The three conjuncts of \texttt{Hypothesis} are clauses (i)--(iii) of Definition~\ref{def:hyp}.
+\end{itemize}
+
+\noindent The statement block is shown next. It is verbatim except that the doc comments on \texttt{Evolution}, on its fields and on \texttt{Result} are omitted. The last line gives the statement of \texttt{main} from the proof block, with its proof omitted.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+structure Evolution (w : World) (T : Type) [AddCommGroup T] where
+  U : T → ℕ → ℕ
+  overlap : ∀ (t : T) (a b : ℕ), w.G (U t a) (U t b) = w.G a b
+  comp : ∀ (s t : T) (a c : ℕ), w.G (U (s + t) a) c = w.G (U s (U t a)) c
+
+def Result (w : World) : Prop :=
+  ∀ (T : Type) [AddCommGroup T], (∀ t : T, ∃ s : T, s + s = t) →
+    ∀ (E : Evolution w T) (s t : T) (a b : ℕ),
+      w.G (E.U s a) (E.U t b) = w.G a b
+
+theorem main : ∀ w : World, Hypothesis w → Result w
+\end{Verbatim}
+
+\texttt{Evolution} is Definition~\ref{def:evol}, with \texttt{overlap} and \texttt{comp} being~\eqref{eq:overlap} and~\eqref{eq:comp}. \texttt{Result} quantifies over every 2-divisible abelian group \texttt{T}, every evolution law and all $s,t,a,b$. One difference from Theorem~\ref{thm:main}: \texttt{T : Type} restricts the groups to Lean's lowest universe. The paper proof does not depend on universe levels, and the restriction still covers $\Q$, $\R$ and every group used in this paper. The proof in Appendix~\ref{app:lean} follows Section~3:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{exchange\_of\_rank} is Lemma~\ref{lem:exch};
+\item \texttt{cross} and \texttt{crossRe} are~\eqref{eq:cross} and~\eqref{eq:crossre}, obtained with the indices \texttt{0 1 2 3};
+\item \texttt{overlap\_im} and \texttt{overlap\_symm} are Lemma~\ref{lem:real};
+\item \texttt{null\_of\_norm} is Lemma~\ref{lem:null};
+\item \texttt{symmetry\_sq} is Lemma~\ref{lem:sq}, and \texttt{frozen} is Lemma~\ref{lem:frozen}.
+\end{itemize}
+
+\paragraph{Build.} As recorded in the repository, the toolchain is \texttt{leanprover/lean4:v4.36.0}, with Mathlib at commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The repository's checker compiles each block as its own module with the header \texttt{import Mathlib}; Stmt imports Hyp and Proof imports Stmt. Each module also receives the lines
+\begin{Verbatim}[fontsize=\footnotesize]
+set_option autoImplicit false
+noncomputable section
+namespace Wild
+\end{Verbatim}
+\noindent The file therefore has no import line by design, and it builds at the pinned commit above. A separate scheduled check then rebuilt it from clean, ran an axiom check allowing only Lean's standard axioms, and replayed the proof in the kernel. The repository records the commit of each result.
+
+\paragraph{What is and is not certified.} The kernel check that matters is the one for \texttt{theorem main}: for every world, \texttt{Hypothesis w} implies \texttt{Result w}. Among the other theorems in the file, compiled in the same build, three are worth noting. \texttt{sat} gives a world satisfying \texttt{Hypothesis}, so the hypothesis is not vacuous in the model. \texttt{notAlways} gives a world violating it. \texttt{needs} states only that some world violates \texttt{Result}; the facts that its witness satisfies clauses (i) and (ii) and violates clause (iii) are shown on paper in Section~\ref{sec:why}. The pipeline's acceptance criterion is \texttt{main} alone. Remark~\ref{rem:inv}, Proposition~\ref{prop:sign}, Remarks~\ref{rem:clausei}, \ref{rem:redundant} and~\ref{rem:equiv}, the translation example, the clause analysis of the clock world and the integer-time example are not formalized. The physical identification of \texttt{G} with the nonperturbative path-integral inner product, and of \texttt{T} with time, is outside the formal statement.
+
+\section{Conclusion}
+
+If the Hilbert space of a closed universe is one-dimensional and real, then every evolution law that maps path-integral preparations to preparations, preserves overlaps and composes correctly up to null states is invisible in all two-time overlaps, provided time can be halved. Complex dimension one is not enough. The reality condition removes the residual phase, and divisibility of time removes the residual sign. The lemma is modest; its use is to isolate exactly which part of Conjecture~\ref{conj:huz} rules out a phase clock.
+
+\begin{question}
+Does an analogue of Theorem~\ref{thm:main} hold, approximately, for the observer-inclusive Hilbert spaces of~\cite{huz2025,aail2025}? Can the requirement that evolution maps preparations to preparations be weakened to evolutions that act on the nonperturbative space but leave the prepared family?
+\end{question}
+
+\begin{question}
+In the topological and JT models of~\cite{uwz2024}, which explicit boundary-time or matter-insertion maps on preparations satisfy~\eqref{eq:overlap} and~\eqref{eq:comp}, and do any of them realize the sign homomorphism of Proposition~\ref{prop:sign} with integer time?
+\end{question}
+
+\paragraph{Data availability.} The Lean source and the frozen hypothesis are at \url{https://github.com/pjdurden/unproven-results}, in the folders \path{physics/daily/2026-12-15/} and \path{physics/formal/}. The repository records the commit of each result. The build uses \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; see Section~\ref{sec:lean} for the module setup.
+
+\begin{thebibliography}{99}
+\bibitem{aail2025} A.~I.~Abdalla, S.~Antonini, L.~V.~Iliesiu and A.~Levine. The gravitational path integral from an observer's point of view. \emph{JHEP} 05 (2025) 059. doi:\path{10.1007/JHEP05(2025)059}. arXiv:2501.02632.
+\bibitem{dewitt1967} B.~S.~DeWitt. Quantum theory of gravity. I. The canonical theory. \emph{Phys.\ Rev.} 160 (1967), 1113--1148. doi:\path{10.1103/PhysRev.160.1113}.
+\bibitem{huz2025} D.~Harlow, M.~Usatyuk and Y.~Zhao. Quantum mechanics and observers for gravity in a closed universe. \emph{JHEP} 02 (2026) 108. doi:\path{10.1007/JHEP02(2026)108}. arXiv:2501.02359.
+\bibitem{isham1993} C.~J.~Isham. Canonical quantum gravity and the problem of time. Lectures at the NATO Advanced Study Institute, Salamanca, 1992. doi:\path{10.1007/978-94-011-1980-1_6}. arXiv:gr-qc/9210011.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{mm2020} D.~Marolf and H.~Maxfield. Transcending the ensemble: baby universes, spacetime wormholes, and the order and disorder of black hole information. \emph{JHEP} 08 (2020) 044. doi:\path{10.1007/JHEP08(2020)044}. arXiv:2002.08950.
+\bibitem{mcbride2026} S.~McBride. The observer paradigm in semiclassical gravity: a postmodern perspective. arXiv:2604.00139 (2026).
+\bibitem{mori2025} T.~Mori and B.~Yoshida. Baby universe as logical qubits: information recovery in random encoding. arXiv:2511.20747 (2025).
+\bibitem{nu2025} Y.~Nomura and T.~Ugajin. Nonperturbative quantum gravity in a closed Lorentzian universe. \emph{JHEP} 10 (2025) 166. doi:\path{10.1007/JHEP10(2025)166}. arXiv:2505.20390.
+\bibitem{pw1983} D.~N.~Page and W.~K.~Wootters. Evolution without evolution: dynamics described by stationary observables. \emph{Phys.\ Rev.\ D} 27 (1983), 2885--2892. doi:\path{10.1103/PhysRevD.27.2885}.
+\bibitem{renou2021} M.-O.~Renou, D.~Trillo, M.~Weilenmann, T.~P.~Le, A.~Tavakoli, N.~Gisin, A.~Ac\'in and M.~Navascu\'es. Quantum theory based on real numbers can be experimentally falsified. \emph{Nature} 600 (2021), 625--629. doi:\path{10.1038/s41586-021-04160-4}. arXiv:2101.10873.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{uwz2024} M.~Usatyuk, Z.-Y.~Wang and Y.~Zhao. Closed universes in two dimensional gravity. \emph{SciPost Phys.} 17 (2024), 051. doi:\path{10.21468/SciPostPhys.17.2.051}. arXiv:2402.00098.
+\bibitem{uz2025} M.~Usatyuk and Y.~Zhao. Closed universes, factorization, and ensemble averaging. \emph{JHEP} 02 (2025) 052. doi:\path{10.1007/JHEP02(2025)052}. arXiv:2403.13047.
+\bibitem{wei2025} Z.~Wei. Observers and timekeepers: from the Page--Wootters mechanism to the gravitational path integral. arXiv:2506.21489 (2025).
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled (file \path{022-no-clock-in-a-closed-universe-every-divisible-time-evolution.lean} in the folder \path{physics/daily/2026-12-15/}). The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof. As explained in Section~\ref{sec:lean}, the checker supplies \texttt{import Mathlib} and the other module headers, so the file has no import line. The frozen comment block at the top calls both dimension notions ``basis- and phase-invariant''. That overstates it: only a common phase of all states leaves them unchanged, and rephasing individual states can break clause (iii), as noted in Section~\ref{sec:prelim}.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{022-no-clock-in-a-closed-universe-every-divisible-time-evolution.lean}
+
+\end{document}

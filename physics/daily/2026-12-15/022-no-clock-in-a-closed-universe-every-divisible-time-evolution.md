@@ -4,6 +4,7 @@
 - Date: 2026-12-15
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [022-no-clock-in-a-closed-universe-every-divisible-time-evolution.lean](022-no-clock-in-a-closed-universe-every-divisible-time-evolution.lean)
+- Paper (preprint): [022-no-clock-in-a-closed-universe-every-divisible-time-evolution.pdf](022-no-clock-in-a-closed-universe-every-divisible-time-evolution.pdf) ([LaTeX source](022-no-clock-in-a-closed-universe-every-divisible-time-evolution.tex)), DOI [10.5281/zenodo.25472119](https://doi.org/10.5281/zenodo.25472119)
 
 ## Result
 
