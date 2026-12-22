@@ -4,6 +4,7 @@
 - Date: 2026-11-26
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.lean](025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.lean)
+- Paper (preprint): [025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.pdf](025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.pdf) ([LaTeX source](025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.tex)), DOI [10.5281/zenodo.25513810](https://doi.org/10.5281/zenodo.25513810)
 
 ## Result
 There is a polynomial k with coefficients in the field 𝔽₂ = ZMod 2 with this property: for every n ≥ 0, the polynomial k·Xⁿ + 1 is divisible in 𝔽₂[X] by a cyclotomic polynomial Φ_m, where m is odd and m > 1.

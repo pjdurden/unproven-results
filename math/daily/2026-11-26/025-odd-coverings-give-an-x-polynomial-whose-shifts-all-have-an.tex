@@ -1,0 +1,289 @@
+%% ZENODO-TITLE: Odd Coverings Give an 𝔽₂[X] Polynomial Whose Shifts All Have an Odd Cyclotomic Factor
+%% ZENODO-KEYWORDS: covering systems; Erdős–Selfridge problem; odd covering; cyclotomic polynomials; polynomials over finite fields; formal verification; Lean
+%% ZENODO-ABSTRACT: An odd covering system is a finite set of congruence classes with distinct odd moduli greater than 1 whose union is ℤ. Whether one exists is an open question of Erdős and Selfridge. We show that if an odd covering exists, then there is a polynomial k over 𝔽₂ such that, for every n ≥ 0, the polynomial k·Xⁿ + 1 is divisible by a cyclotomic polynomial Φ_m with m odd and m > 1. The proof transfers Schinzel's link between coverings and reducibility to characteristic 2. Distinct odd m give pairwise coprime Φ_m over 𝔽₂, the Chinese remainder theorem gives k ≡ X^(−a_m) modulo each Φ_m, and since 2 = 0 every covered exponent yields a full cyclotomic factor. The Lean 4 kernel, with Mathlib, checks only this implication from the hypothesis to the result. On paper, and not machine-checked, we also show that for fixed k and odd m the admissible exponents form at most one residue class modulo m. Hence an odd covering exists if and only if the same conclusion holds with a uniform bound on m. The work was produced by an automated AI pipeline and has not been refereed by a human mathematician.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}[Scale=0.80]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+
+% Fallback for the few characters in the Lean source that the monospaced
+% font Menlo lacks. Only these single glyphs are taken from the fallback;
+% all other characters, including indentation, stay in monospaced Menlo.
+\newfontfamily\leanfallback{latinmodern-math.otf}[Scale=0.9]
+\newunicodechar{⟨}{{\leanfallback ⟨}}
+\newunicodechar{⟩}{{\leanfallback ⟩}}
+\newunicodechar{𝔽}{{\leanfallback 𝔽}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\paperdoi}{10.5281/zenodo.25513810}
+
+\title{\textbf{Odd Coverings Give an $\mathbb{F}_2[X]$ Polynomial Whose Shifts\\All Have an Odd Cyclotomic Factor}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An \emph{odd covering system} is a finite set of congruence classes with distinct odd moduli greater than $1$ whose union is $\Z$. Whether one exists is an open question of Erd\H{o}s and Selfridge. We show that \emph{if an odd covering exists}, then there is a polynomial $k\in\F[X]$ such that, for every $n\ge0$, the polynomial $kX^n+1$ is divisible by a cyclotomic polynomial $\Phi_m$ with $m$ odd and $m>1$. The proof transfers Schinzel's link between coverings and reducibility to characteristic~$2$. Distinct odd $m$ give pairwise coprime $\Phi_m$ over $\F$, the Chinese remainder theorem gives $k\equiv X^{-a_m}\pmod{\Phi_m}$ for each modulus, and since $2=0$ every covered exponent yields a full cyclotomic factor. The Lean~4 kernel, with Mathlib, checks only this implication from the hypothesis to the result. On paper, and not machine-checked, we also show that for fixed $k$ and odd $m$ the admissible exponents form at most one residue class modulo $m$. Hence an odd covering exists if and only if the same conclusion holds with a uniform bound on $m$. The work was produced by an automated AI pipeline and has not been refereed by a human mathematician.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, Erd\H{o}s--Selfridge problem, odd covering, cyclotomic polynomials, polynomials over finite fields, formal verification, Lean.\\
+\textbf{MSC 2020:} 11B25 (primary); 11T06, 11A07, 68V15.
+
+\section{Introduction}
+
+A \emph{covering system} is a finite family of congruence classes $a_1 \bmod m_1,\dots,a_s\bmod m_s$ whose union is $\Z$. Erd\H{o}s introduced covering systems in 1950~\cite{erdos1950} to study integers of the form $2^k+p$, and they have been studied ever since. Two of the oldest questions about coverings with \emph{distinct} moduli are the following. Can the least modulus be arbitrarily large? Hough answered this in the negative~\cite{hough2015}. Balister, Bollob\'as, Morris, Sahasrabudhe and Tiba later gave an expository account of this circle of ideas~\cite{bbmst2020}. Can all the moduli be odd? This second question remains open.
+
+\begin{conjecture}[Odd covering hypothesis]\label{conj:odd}
+There is a covering system of $\Z$ whose moduli are distinct, odd and greater than $1$.
+\end{conjecture}
+
+The question is due to Erd\H{o}s and Selfridge. It is called the Erd\H{o}s--Selfridge problem in~\cite{bbmst2021} and the odd covering problem in~\cite{houghnielsen2019}. Recent partial results restrict what an odd covering could look like. Hough and Nielsen~\cite{houghnielsen2019} proved that every covering with distinct moduli greater than $1$ has a modulus divisible by $2$ or by $3$. Hence an odd covering, if one exists, has a modulus divisible by $3$. Balister, Bollob\'as, Morris, Sahasrabudhe and Tiba~\cite{bbmst2021} proved that every covering with distinct square-free moduli greater than $1$ has an even modulus. Hence the moduli of an odd covering cannot all be square-free. We treat Conjecture~\ref{conj:odd} as a hypothesis. We do not claim it is true.
+
+Covering systems have long been linked to polynomials and to Sierpi\'nski-type phenomena. Sierpi\'nski~\cite{sierpinski1960} showed that there are infinitely many integers $k$ for which $k\cdot2^n+1$ is composite for every $n$. Schinzel~\cite{schinzel1967} connected covering systems with the reducibility of polynomials of the form $f(x)x^n+1$ over $\Z$. Later work on this connection is surveyed briefly in Section~\ref{sec:why}.
+
+This paper records a characteristic-$2$ form of the direction from coverings to reducibility: an odd covering produces a polynomial over $\F$ whose shifts $kX^n+1$ all contain a full cyclotomic factor of odd order greater than $1$. Over $\F$ the construction is simpler than over $\Z$, because $-1=1$ removes all sign issues. The one subtlety is coprimality. Over $\mathbb{Q}$, distinct cyclotomic polynomials are always coprime. Over $\F$ this fails in general, since $\Phi_{2m}=\Phi_m$ in $\F[X]$ for odd $m$. It does hold among odd indices, and an odd covering supplies exactly odd, distinct indices.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional theorem} (Theorem~\ref{thm:main}). Assume Conjecture~\ref{conj:odd}. Then there is $k\in\F[X]$ such that, for every $n\ge0$, some $\Phi_m$ with $m$ odd and $m>1$ divides $kX^n+1$ in $\F[X]$.
+\item \textbf{Formal proof.} The implication from Conjecture~\ref{conj:odd} to the conclusion of Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib. The proof uses no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{Rigidity and a partial converse} (Proposition~\ref{prop:class} and Theorem~\ref{thm:equiv}, proved on paper only). For fixed $k$ and odd $m>1$, the exponents $n$ with $\Phi_m\mid kX^n+1$ form either the empty set or one residue class modulo~$m$. As a consequence, Conjecture~\ref{conj:odd} is \emph{equivalent} to the conclusion of Theorem~\ref{thm:main} with a uniform bound on $m$.
+\item \textbf{Discussion} (Section~\ref{sec:why}) of why the hypothesis appears to be needed, including the failure of the obvious candidates $k=X^j$ (Example~\ref{ex:monomial}).
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human mathematician has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}. The other results are proved on paper below.
+
+\section{Preliminaries}
+
+Throughout, $\F=\Z/2\Z$ and $\N=\{0,1,2,\dots\}$. For $m\ge1$, $\Phi_m\in\Z[X]$ denotes the $m$-th cyclotomic polynomial, and we write $\Phi_m$ also for its image in $\F[X]$. It is monic of degree $\varphi(m)$, so reduction does not change its degree. For odd $m>1$ we have $\varphi(m)\ge2$, so $\Phi_m$ is not a unit in $\F[X]$. The identity
+\begin{equation}\label{eq:prod}
+X^N-1=\prod_{d\mid N}\Phi_d\qquad(N\ge1)
+\end{equation}
+holds in $\Z[X]$ and therefore also in $\F[X]$. Standard background on cyclotomic polynomials over finite fields is in~\cite{lidl}.
+
+\begin{definition}[Odd covering]
+An \emph{odd covering} is a finite set $S$ of odd integers greater than $1$ together with residues $a_m\in\Z$ ($m\in S$) such that every $x\in\Z$ satisfies $x\equiv a_m\pmod m$ for at least one $m\in S$. The moduli are distinct because $S$ is a set.
+\end{definition}
+
+\begin{lemma}\label{lem:sep}
+If $N\ge1$ is odd, then $X^N-1$ is squarefree in $\F[X]$.
+\end{lemma}
+\begin{proof}
+Let $f=X^N-1$. Since $N$ is odd, $f'=NX^{N-1}=X^{N-1}$ in $\F[X]$. From $X\cdot X^{N-1}-f=1$ we get $\gcd(f,f')=1$. Suppose $p^2\mid f$ for a nonconstant $p$, and write $f=p^2g$. Then $f'=p(2p'g+pg')$, so $p\mid\gcd(f,f')$, which is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:coprime}
+If $m\neq m'$ are odd positive integers, then $\Phi_m$ and $\Phi_{m'}$ are coprime in $\F[X]$. That is, there are $u,v\in\F[X]$ with $u\Phi_m+v\Phi_{m'}=1$.
+\end{lemma}
+\begin{proof}
+Both $m$ and $m'$ are divisors of $mm'$, and they are distinct. By~\eqref{eq:prod}, $\Phi_m\Phi_{m'}$ divides $X^{mm'}-1$. The number $mm'$ is odd, so by Lemma~\ref{lem:sep} $\Phi_m\Phi_{m'}$ is squarefree. If an irreducible $p$ divided both $\Phi_m$ and $\Phi_{m'}$, then $p^2$ would divide $\Phi_m\Phi_{m'}$, which is impossible. So $\gcd(\Phi_m,\Phi_{m'})=1$, and B\'ezout's identity holds in the principal ideal domain $\F[X]$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:coprime} does not require $m,m'>1$; the case $m=1$ (where $\Phi_1=X+1$) is included. It is stated in this generality to match the Lean lemma \texttt{cyc\_coprime}, which assumes only that $m$ and $m'$ are odd and distinct.
+\end{remark}
+
+\begin{lemma}\label{lem:crt}
+Let $S$ be a finite set of odd positive integers. For $m\in S$ put $Q_m=\prod_{j\in S\setminus\{m\}}\Phi_j$. Then there are $u_m,v_m\in\F[X]$ with $u_mQ_m+v_m\Phi_m=1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:coprime}, $\Phi_m$ is coprime to each factor of $Q_m$. A product of polynomials coprime to $\Phi_m$ is coprime to $\Phi_m$.
+\end{proof}
+
+\begin{lemma}\label{lem:div}
+If $m\ge1$ and $m\mid N$ with $N\ge1$, then $\Phi_m\mid X^N-1$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:prod}, $\Phi_m\mid X^m-1$. Writing $N=mt$, we have $X^m-1\mid (X^m)^t-1$.
+\end{proof}
+
+\section{The conditional theorem}\label{sec:main}
+
+\begin{theorem}[machine-checked]\label{thm:main}
+Assume Conjecture~\ref{conj:odd}. Then there is a polynomial $k\in\F[X]$ such that for every $n\in\N$ there is an odd integer $m>1$ with
+\[
+\Phi_m\ \big|\ kX^n+1\qquad\text{in }\F[X].
+\]
+\end{theorem}
+
+\begin{proof}
+Let $S$ and $(a_m)_{m\in S}$ be an odd covering. Take $u_m$, $v_m$ and $Q_m$ as in Lemma~\ref{lem:crt}. For $m\in S$, let $e_m\in\{0,1,\dots,m-1\}$ be the least nonnegative residue of $-a_m$ modulo $m$. Define
+\[
+k=\sum_{j\in S}X^{e_j}\,u_j\,Q_j .
+\]
+
+\emph{Step 1: $\Phi_m\mid k-X^{e_m}$ for every $m\in S$.} If $j\ne m$, then $\Phi_m$ is a factor of $Q_j$, so $\Phi_m$ divides the term $X^{e_j}u_jQ_j$. For the remaining term, Lemma~\ref{lem:crt} gives
+\[
+X^{e_m}u_mQ_m-X^{e_m}=X^{e_m}(u_mQ_m-1)=-X^{e_m}v_m\Phi_m .
+\]
+Therefore $k-X^{e_m}$ is a sum of multiples of $\Phi_m$.
+
+\emph{Step 2: the covering.} Let $n\in\N$. Since the classes cover $\Z$, there is $m\in S$ with $n\equiv a_m\pmod m$. This $m$ is odd and greater than $1$. Since $e_m\equiv-a_m\pmod m$, we have $e_m+n\equiv0\pmod m$. If $e_m+n\ge1$, Lemma~\ref{lem:div} gives $\Phi_m\mid X^{e_m+n}-1$. If $e_m+n=0$, then $X^{e_m+n}-1=0$, and the divisibility holds trivially.
+
+\emph{Step 3: characteristic $2$.} In $\F[X]$ we have $-1=1$, so
+\[
+kX^n+1=(k-X^{e_m})X^n+\bigl(X^{e_m+n}-1\bigr).
+\]
+By Step~1 the first summand is divisible by $\Phi_m$, and by Step~2 so is the second. Hence $\Phi_m\mid kX^n+1$.
+\end{proof}
+
+\begin{remark}
+The argument uses all of the covering data. The residues $a_m$ become the congruences $k\equiv X^{-a_m}\pmod{\Phi_m}$. These make sense because $X$ is a unit modulo $\Phi_m$ and its order divides $m$. Distinctness and oddness of the moduli give the coprimality needed for the Chinese remainder theorem, and the identity $-1=1$ in characteristic~$2$ removes any sign bookkeeping. If Conjecture~\ref{conj:odd} holds, the results of~\cite{houghnielsen2019,bbmst2021} imply that the moduli used in the construction include a multiple of $3$ and at least one non-square-free number.
+\end{remark}
+
+\section{Rigidity and a partial converse}\label{sec:conv}
+
+The results of this section are unconditional. They are proved here on paper and are \emph{not} part of the Lean development.
+
+For $k\in\F[X]$ and odd $m>1$ put
+\[
+N_m(k)=\{n\in\N:\ \Phi_m\mid kX^n+1\}.
+\]
+
+\begin{proposition}[not machine-checked]\label{prop:class}
+Let $m>1$ be odd and $k\in\F[X]$. Then $N_m(k)$ is either empty or of the form $\{n\in\N: n\equiv r\pmod m\}$ for some $r$.
+\end{proposition}
+
+\begin{proof}
+Let $R=\F[X]/(\Phi_m)$ and let $x$ be the image of $X$ in $R$. Since $\Phi_m\mid X^m-1$, we have $x^m=1$, so $x$ is a unit. We claim that $x$ has order exactly $m$. Suppose $x^d=1$ with $1\le d<m$, and let $g=\gcd(d,m)$. Then $g$ is a proper divisor of $m$. Since $x^d=x^m=1$ and $x$ is a unit, B\'ezout's identity for the exponents gives $x^g=1$, that is, $\Phi_m\mid X^g-1$. By~\eqref{eq:prod}, $X^g-1=\prod_{e\mid g}\Phi_e$. Every such $e$ is odd and different from $m$, so $\Phi_m$ is coprime to $X^g-1$ by Lemma~\ref{lem:coprime}. A polynomial that divides a polynomial it is coprime to is a unit. This contradicts $\deg\Phi_m\ge2$.
+
+Now $n\in N_m(k)$ means $kx^n=-1=1$ in $R$, that is, $k\equiv x^{-n}$ in $R$. If $n,n'\in N_m(k)$, then $x^{n-n'}=1$, so $m\mid n-n'$. Conversely, if $n\in N_m(k)$ and $n'\in\N$ satisfies $n'\equiv n\pmod m$, then $x^{n'}=x^{n}$, so $n'\in N_m(k)$.
+\end{proof}
+
+\begin{theorem}[not machine-checked]\label{thm:equiv}
+The following are equivalent.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item Conjecture~\ref{conj:odd} holds.
+\item There are $k\in\F[X]$ and $B\in\N$ such that for every $n\in\N$ there is an odd $m$ with $1<m\le B$ and $\Phi_m\mid kX^n+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii). In the proof of Theorem~\ref{thm:main}, every modulus $m$ that occurs belongs to the finite set $S$, so $B=\max S$ works.
+
+(ii)$\Rightarrow$(i). Let $M$ be the set of odd $m$ with $1<m\le B$ and $N_m(k)\neq\emptyset$. By Proposition~\ref{prop:class}, for each $m\in M$ there is $r_m$ with $N_m(k)=\{n\in\N:n\equiv r_m\pmod m\}$. By (ii), the sets $N_m(k)$, $m\in M$, cover $\N$. In particular $M\neq\emptyset$. Let $L=\operatorname{lcm}(M)$, and let $x\in\Z$. Choose $t$ with $n=x+tL\ge0$. Then $n\in N_m(k)$ for some $m\in M$, so $n\equiv r_m\pmod m$. Since $m\mid L$, also $x\equiv r_m\pmod m$. Hence the classes $r_m\bmod m$, $m\in M$, form an odd covering of $\Z$.
+\end{proof}
+
+Theorem~\ref{thm:equiv} shows how far the conclusion of Theorem~\ref{thm:main} is from Conjecture~\ref{conj:odd}. The two statements differ only in whether $m$ may be unbounded as $n$ varies.
+
+\begin{example}[monomials; not machine-checked]\label{ex:monomial}
+Let $k=X^j$ with $j\in\N$ and put $N=j+n$. If $N=0$, then $kX^n+1=1+1=0$, and every $\Phi_m$ divides it. For $N\ge1$, write $N=2^st$ with $t$ odd. In characteristic $2$,
+\[
+kX^n+1=X^N-1=(X^t-1)^{2^s}.
+\]
+Let $m>1$ be odd. By Lemma~\ref{lem:sep}, $\Phi_m$ is squarefree. So $\Phi_m\mid (X^t-1)^{2^s}$ holds if and only if every irreducible factor of $\Phi_m$ divides $X^t-1$, that is, if and only if $\Phi_m\mid X^t-1$. As in the proof of Proposition~\ref{prop:class} (for one direction) and by Lemma~\ref{lem:div} (for the other), this happens if and only if $m\mid t$. Such an $m$ exists if and only if $t>1$, that is, if and only if $N$ is not a power of $2$. As $n$ runs over $\N$, $N=j+n$ meets powers of $2$. So $k=X^j$ fails exactly at those $n$ for which $j+n$ is a power of $2$.
+\end{example}
+
+\begin{example}[not machine-checked]\label{ex:small}
+Let $k=X^2+X$ and $n=1$. Then $kX+1=X^3+X^2+1$, which has no root in $\F$ and is therefore irreducible of degree $3$. An odd $m>1$ with $\varphi(m)\le3$ must be $m=3$, and $\Phi_3=X^2+X+1$ does not divide an irreducible cubic. So no odd cyclotomic polynomial divides $kX+1$. Over $\F$ we have $\Phi_7=(X^3+X+1)(X^3+X^2+1)$. So $X^3+X^2+1$ is an irreducible factor of $\Phi_7$, but $\Phi_7$ does not divide it.
+\end{example}
+
+\section{Is the hypothesis needed?}\label{sec:why}
+
+We know of no unconditional proof of the conclusion of Theorem~\ref{thm:main}. The automated pipeline's attempts to prove that conclusion without the hypothesis also failed. That is evidence that the problem is hard, not a proof that it is open. The following observations show where the difficulty lies.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \emph{Unbounded moduli are forced unless an odd covering exists.} By Theorem~\ref{thm:equiv}, if Conjecture~\ref{conj:odd} is false, then any $k$ satisfying the conclusion of Theorem~\ref{thm:main} must use cyclotomic factors $\Phi_m$ of unboundedly large odd order as $n$ varies.
+\item \emph{The combinatorics is not the obstacle.} The set $\N$ can easily be covered by infinitely many classes with distinct odd moduli. For instance, assign to each $n$ its own large odd modulus. The difficulty is to realise infinitely many such classes with \emph{one} polynomial $k$. If Conjecture~\ref{conj:odd} is false, then by the previous item and the proof of Proposition~\ref{prop:class}, such a $k$ would have to be congruent to a power of $X$ modulo $\Phi_m$ for infinitely many odd $m$, with the corresponding classes covering $\N$. We know no construction of such a $k$, and we know no argument that rules one out.
+\item \emph{Natural candidates fail.} Monomials fail exactly at the exponents that make $j+n$ a power of $2$ (Example~\ref{ex:monomial}). Small polynomials can fail because their shifts are divisible only by part of a cyclotomic polynomial (Example~\ref{ex:small}).
+\item \emph{Full cyclotomic factors matter.} Over $\F$, every nonzero element of an algebraic closure $\overline{\mathbb{F}}_2$ lies in some finite field $\mathbb{F}_{2^r}$. Its multiplicative order therefore divides $2^r-1$ and is odd. Suppose a shift $kX^n+1$ has a root $\alpha\in\overline{\mathbb{F}}_2$ with $\alpha\notin\{0,1\}$, and let $m$ be the order of $\alpha$. Then $m$ is odd and $m>1$. Also $\alpha$ is a primitive $m$-th root of unity, hence a root of $\Phi_m$, so the minimal polynomial of $\alpha$ is a common factor of the shift and $\Phi_m$. When $n\ge1$ the shift has constant term $1$, so $0$ is never a root. In that case the condition is only that the shift is not of the form $(X+1)^j$ with $j\ge0$; the case $j=0$ is the constant polynomial $1$, which has no roots at all. (At $n=0$ the shift $k+1$ may have $0$ as a root. For example, $k=X+1$ gives $k+1=X$, which shares no factor with any $\Phi_m$.) So sharing an irreducible factor with some $\Phi_m$, $m$ odd, $m>1$, is a weak condition. The content of the statement lies in requiring all of $\Phi_m$ to divide the shift. This requirement is what forces the single-class rigidity of Proposition~\ref{prop:class}.
+\end{itemize}
+
+\begin{remark}
+If Conjecture~\ref{conj:odd} is false, then Theorem~\ref{thm:main} says nothing about its conclusion, and that conclusion remains unsettled.
+\end{remark}
+
+\paragraph{Related work.} We could not consult the papers~\cite{schinzel1967,ffk2000,jones2009,filasetaharrington2012} in full, so we describe them only at the level of their topics and do not reproduce their exact hypotheses. The method is that of Schinzel~\cite{schinzel1967}, who related covering systems to the reducibility of $f(x)x^n+1$ over $\Z$. As this link is usually described, an odd covering yields $f\in\Z[x]$ with $f(x)x^n+1$ reducible for every $n\ge0$, and a converse holds under additional conditions on $f$. The paper of Filaseta, Ford and Konyagin~\cite{ffk2000} concerns, as its title states, an irreducibility theorem of Schinzel associated with coverings of the integers. Jones~\cite{jones2009} and Filaseta and Harrington~\cite{filasetaharrington2012} studied polynomial variations of Sierpi\'nski's problem. One of these papers may already contain a statement close to Theorem~\ref{thm:main}. In any case, the characteristic-$2$ statement of Theorem~\ref{thm:main} is likely known to experts or follows routinely from the methods of~\cite{schinzel1967}. We therefore present it as a clean, formalized transfer rather than as a new idea. Covering systems of the ring $\mathbb{F}_q[x]$ itself, a different notion, are studied in~\cite{lwwy2024}. Literature searches that combined odd coverings, Sierpi\'nski-type polynomials, cyclotomic factors and $\F[X]$ did not find the statement of Theorem~\ref{thm:main} or of Theorem~\ref{thm:equiv}.
+
+\begin{question}
+Does the conclusion of Theorem~\ref{thm:main} hold unconditionally? Conversely, does it imply Conjecture~\ref{conj:odd}? By Theorem~\ref{thm:equiv}, the converse would follow from this statement: for every $k\in\F[X]$, whenever the sets $N_m(k)$ with $m$ odd and $m>1$ cover $\N$, finitely many of them already cover $\N$.
+\end{question}
+
+\section{Formal verification}\label{sec:lean}
+
+The conclusion of Theorem~\ref{thm:main} was derived from the hypothesis in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The toolchain is \path{leanprover/lean4:v4.36.0}, and the Mathlib commit is \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{math/formal/H025.lean}:
+
+\begin{Verbatim}[fontsize=\small]
+/-- An odd covering system: a finite set `S` of distinct moduli, each odd and greater
+than 1, together with a choice of residue `a n` for each modulus `n ∈ S`, such that every
+integer lies in at least one class `a n mod n`. Distinctness comes from `S` being a
+`Finset`. -/
+def Hypothesis : Prop :=
+  ∃ S : Finset ℕ, (∀ n ∈ S, Odd n ∧ 1 < n) ∧
+    ∃ a : ℕ → ℤ, ∀ x : ℤ, ∃ n ∈ S, x ≡ a n [ZMOD (n : ℤ)]
+\end{Verbatim}
+
+This is Conjecture~\ref{conj:odd}. The moduli form a \texttt{Finset}, which makes them finite in number and distinct. Each modulus is odd and greater than $1$, which excludes the degenerate moduli $0$ and $1$. The residue function $a$ is total on $\N$, but only its values on $S$ matter, and they need not be reduced. The congruence \texttt{Int.ModEq} means equality of remainders modulo $n$. Taking $x=0$ forces $S\neq\emptyset$. The result is stated as follows. We omit its docstring here; the full text is in Appendix~\ref{app:lean}. The last line shows only the signature of \texttt{main}. Its proof body is in Appendix~\ref{app:lean}.
+
+\begin{Verbatim}[fontsize=\small]
+def Result : Prop :=
+  ∃ k : Polynomial (ZMod 2), ∀ n : ℕ, ∃ m : ℕ, Odd m ∧ 1 < m ∧
+    Polynomial.cyclotomic m (ZMod 2) ∣ k * Polynomial.X ^ n + 1
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+Here \texttt{ZMod 2} is $\F$, and \texttt{Polynomial.cyclotomic m (ZMod 2)} is Mathlib's $m$-th cyclotomic polynomial over $\F$, which is the reduction of the integer $\Phi_m$. The quantifier order matches Theorem~\ref{thm:main}: one $k$ for all $n$, and $m$ may depend on $n$. The case $n=0$ is included. The conditions \texttt{Odd m} and \texttt{1 < m} exclude Mathlib's convention $\Phi_0=1$, which would make the statement trivial. They also exclude $\Phi_2=X+1$. The statement requires divisibility by the whole of $\Phi_m$, which is often reducible over $\F$, and not just by one of its irreducible factors.
+
+The proof (Appendix~\ref{app:lean}) follows Section~\ref{sec:main}. The lemma \texttt{cyc\_coprime} is Lemma~\ref{lem:coprime}. It uses Mathlib's separability of $X^N-C(1)$ when $N\ne0$ in the field, the factorization~\eqref{eq:prod}, and the fact that separable polynomials have coprime factors. In \texttt{main}, the step \texttt{hcop} is Lemma~\ref{lem:crt}, \texttt{key} is Step~1, \texttt{hdiv} and \texttt{hXdvd} are Step~2, and \texttt{hsub}, which uses $2=0$, is Step~3. The exponent $e_m$ is defined as the natural number $((-a_m)\bmod m)$. Proposition~\ref{prop:class}, Theorem~\ref{thm:equiv} and Examples~\ref{ex:monomial} and~\ref{ex:small} are not part of the formal development.
+
+\paragraph{Build.} The \texttt{.lean} file consists of three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The build compiles each block as its own module with the header \texttt{import Mathlib}, where \texttt{Stmt} imports \texttt{Hyp} and \texttt{Proof} imports \texttt{Stmt}. Each module also gets \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore contains no \texttt{import} line, by design. It builds with toolchain \path{leanprover/lean4:v4.36.0} at the pinned Mathlib commit above. In an automated clean rebuild, the result was compiled from a clean state, an axiom check confirmed that only Lean's standard axioms are used, and the proof was replayed in the kernel. The Lean kernel checks exactly the implication \texttt{theorem main : Hypothesis → Result} and nothing more.
+
+\section{Conclusion}
+
+An odd covering, if one exists, yields a single polynomial $k$ over $\F$ such that every shift $kX^n+1$ contains a full cyclotomic polynomial of odd order greater than $1$. This is a characteristic-$2$ form of Schinzel's link between coverings and reducibility, and the implication is machine-checked. On paper we showed that each odd modulus can account for at most one residue class of exponents. As a result, the existence of an odd covering is equivalent to the same statement with uniformly bounded orders. Two questions remain open: whether the unbounded version holds unconditionally, and whether it implies the existence of an odd covering.
+
+\paragraph{Data availability.} The Lean source for this result, dated 2026-11-26, is at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{math/daily/2026-11-26/}. The frozen hypothesis is \path{math/formal/H025.lean}. The repository records the commit of each result. The build uses toolchain \path{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+
+\begin{thebibliography}{99}
+\bibitem{bbmst2020} P.~Balister, B.~Bollob\'as, R.~Morris, J.~Sahasrabudhe and M.~Tiba. Erd\H{o}s covering systems. \emph{Acta Math.\ Hungar.} 161 (2020), no.~2, 540--549. doi:10.1007/s10474-020-01048-z. arXiv:2211.01417.
+\bibitem{bbmst2021} P.~Balister, B.~Bollob\'as, R.~Morris, J.~Sahasrabudhe and M.~Tiba. The Erd\H{o}s--Selfridge problem with square-free moduli. \emph{Algebra Number Theory} 15 (2021), no.~3, 609--626. doi:10.2140/ant.2021.15.609. arXiv:1901.11465.
+\bibitem{erdos1950} P.~Erd\H{o}s. On integers of the form $2^k+p$ and some related problems. \emph{Summa Brasil.\ Math.} 2 (1950), 113--123.
+\bibitem{filasetaharrington2012} M.~Filaseta and J.~Harrington. A polynomial investigation inspired by work of Schinzel and Sierpi\'nski. \emph{Acta Arith.} 155 (2012), no.~2, 149--161. doi:10.4064/aa155-2-3.
+\bibitem{ffk2000} M.~Filaseta, K.~Ford and S.~Konyagin. On an irreducibility theorem of A.~Schinzel associated with coverings of the integers. \emph{Illinois J.\ Math.} 44 (2000), no.~3, 633--643. doi:10.1215/ijm/1256060421.
+\bibitem{hough2015} R.~Hough. Solution of the minimum modulus problem for covering systems. \emph{Ann.\ of Math.} 181 (2015), no.~1, 361--382. doi:10.4007/annals.2015.181.1.6. arXiv:1307.0874.
+\bibitem{houghnielsen2019} R.~D.~Hough and P.~P.~Nielsen. Covering systems with restricted divisibility. \emph{Duke Math.\ J.} 168 (2019), no.~17, 3261--3295. doi:10.1215/00127094-2019-0058. arXiv:1703.02133.
+\bibitem{jones2009} L.~Jones. Polynomial variations on a theme of Sierpi\'nski. \emph{Int.\ J.\ Number Theory} 5 (2009), no.~6, 999--1015. doi:10.1142/S1793042109002511.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{lwwy2024} H.~Li, B.~Wang, C.~Wang and S.~Yi. On covering systems of polynomial rings over finite fields. \emph{Proc.\ Amer.\ Math.\ Soc.} 152 (2024), no.~9, 3731--3742. doi:10.1090/proc/16864. arXiv:2308.05378.
+\bibitem{lidl} R.~Lidl and H.~Niederreiter. \emph{Finite Fields}. 2nd ed., Encyclopedia of Mathematics and its Applications 20, Cambridge University Press (1997). doi:10.1017/CBO9780511525926.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{schinzel1967} A.~Schinzel. Reducibility of polynomials and covering systems of congruences. \emph{Acta Arith.} 13 (1967), 91--101. doi:10.4064/aa-13-1-91-101.
+\bibitem{sierpinski1960} W.~Sierpi\'nski. Sur un probl\`eme concernant les nombres $k\cdot2^n+1$. \emph{Elem.\ Math.} 15 (1960), 73--74.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+This is the complete Lean file for this result as compiled. It is in the folder \path{math/daily/2026-11-26/} under the file name \path{025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.lean}. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{025-odd-coverings-give-an-x-polynomial-whose-shifts-all-have-an.lean}
+
+\end{document}
