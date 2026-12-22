@@ -4,6 +4,7 @@
 - Date: 2026-12-15
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); Lean also proves the converse, so result and hypothesis are equivalent; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.lean](034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.lean)
+- Paper (preprint): [034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.pdf](034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.pdf) ([LaTeX source](034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.tex)), DOI [10.5281/zenodo.25542671](https://doi.org/10.5281/zenodo.25542671)
 
 ## Result
 

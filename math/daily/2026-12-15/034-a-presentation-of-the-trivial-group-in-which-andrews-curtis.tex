@@ -1,0 +1,410 @@
+%% ZENODO-TITLE: If the Andrews–Curtis Conjecture Fails, Some Counterexample Admits No Partial Elimination of Generators
+%% ZENODO-KEYWORDS: Andrews–Curtis conjecture; balanced presentations of the trivial group; minimal counterexample; free groups; formal verification; Lean
+%% ZENODO-ABSTRACT: Assuming that the unstabilized Andrews–Curtis conjecture fails, we show that some balanced presentation of the trivial group on n ≥ 2 generators has the following property. After any finite sequence of Andrews–Curtis moves, no block of k relators with 0 < k < n has the same normal closure as a system of equations x_j = w_j that solves for k generators in terms of the others. In particular, no reachable freely reduced relator contains some generator exactly once. The proof takes a counterexample of minimal rank and uses minimality twice, in ranks n − k and k. It relies on two lemmas: an entry can absorb the normal closure of other entries, and moves lift through retractions of free groups. The conclusion also implies the hypothesis. The Lean 4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result; the converse and the corollaries are proved on paper. The work was produced by an automated AI pipeline and has not been refereed by a human mathematician.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}[Scale=0.80]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{⧸}{\ensuremath{/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ncl}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\reach}{\Rightarrow^{*}}
+\newcommand{\upd}[3]{#1[#2\mapsto #3]}
+\newcommand{\paperdoi}{10.5281/zenodo.25542671}
+
+\title{\textbf{If the Andrews--Curtis Conjecture Fails, Some Counterexample\\Admits No Partial Elimination of Generators}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main implication machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Assuming that the unstabilized Andrews--Curtis conjecture fails, we show that some balanced presentation of the trivial group on $n\ge2$ generators has the following property. After any finite sequence of Andrews--Curtis moves, no block of $k$ relators with $0<k<n$ has the same normal closure as a system of equations $x_j=w_j$ that solves for $k$ generators in terms of the others. In particular, no reachable freely reduced relator contains some generator exactly once. The proof takes a counterexample of minimal rank and uses minimality twice, in ranks $n-k$ and $k$. It relies on two lemmas: an entry can absorb the normal closure of other entries, and moves lift through retractions of free groups. The conclusion also implies the hypothesis. The Lean~4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result; the converse and the corollaries are proved on paper. The work was produced by an automated AI pipeline and has not been refereed by a human mathematician.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Andrews--Curtis conjecture, balanced presentations, trivial group, minimal counterexample, free groups, formal verification, Lean.\\
+\textbf{MSC 2020:} 20F05 (primary); 20E05, 57M20, 68V15.
+
+\section{Introduction}
+
+A presentation $\langle x_1,\dots,x_n\mid r_1,\dots,r_n\rangle$ is \emph{balanced} if it has as many relators as generators. Andrews and Curtis~\cite{andrewscurtis1965} asked whether every balanced presentation of the trivial group can be turned into the trivial presentation $\langle x_1,\dots,x_n\mid x_1,\dots,x_n\rangle$ by a finite sequence of elementary moves on the relators. The moves are: invert a relator, multiply one relator by another, and conjugate a relator by an element of the free group.
+
+\begin{conjecture}[Andrews--Curtis, 1965]\label{conj:ac}
+Every balanced presentation of the trivial group can be reduced to the trivial presentation by Andrews--Curtis moves.
+\end{conjecture}
+
+The conjecture comes from low-dimensional topology. Through the standard 2-complex of a presentation it is linked to 3-deformations of contractible 2-complexes, a circle of questions that also includes Zeeman's work on the dunce hat~\cite{zeeman1964}. Burns and Macedo\'nska~\cite{burnsmacedonska1993} survey the group-theoretic side. Hog-Angeloni and Metzler~\cite{hogmetzler1993} survey the conjecture and its generalizations in the setting of two-dimensional homotopy theory. Miasnikov~\cite{miasnikov1999} notes that the conjecture is believed to be false, but no counterexample is known. Well-known potential counterexamples include the Akbulut--Kirby presentations~\cite{akbulutkirby1985} and the family of two-generator presentations of the trivial group of Miller and Schupp~\cite{millerschupp1999}.
+
+Much of the work on the conjecture is computational. Miasnikov applied genetic algorithms to the conjecture and reported that all known balanced presentations of the trivial group with total relator length at most~$12$ satisfy it, including the potential counterexample $\langle x,y\mid xyx=yxy,\ x^2=y^3\rangle$~\cite{miasnikov1999}. Miasnikov and Myasnikov then described \emph{all} two-generator balanced presentations of the trivial group of total length at most~$12$ and showed that every one of them satisfies the conjecture~\cite{mm2001}. Myasnikov, Myasnikov and Shpilrain showed that some previously proposed potential counterexamples are not counterexamples. They also gave two general methods for constructing balanced presentations of the trivial group~\cite{mms2002}. Panteleev and Ushakov developed new computational methods for studying potential counterexamples, in particular the Akbulut--Kirby presentations~\cite{panteleevushakov2019}. Shehper et al.\ used the conjecture as a test case for reinforcement learning, and resolved several open questions about presentations in the Akbulut--Kirby and Miller--Schupp series~\cite{shehper2024}.
+
+On the complexity side, Bridson~\cite{bridson2015} proved large lower bounds, starting in rank~$4$, on the number of moves needed to trivialize certain balanced presentations. Lishak~\cite{lishak2015} built a sequence of balanced presentations of the trivial group with two generators and two relators. For these, the number of relations needed to show that a generator is trivial grows faster than any fixed-height tower of exponentials in the length of the presentation. Ivanov showed that the conjecture is equivalent to a version in which conjugations are replaced by cyclic permutations~\cite{ivanov2018}. Barmak disproved a strong version of the conjecture~\cite{barmak2018}.
+
+This paper asks a structural question: if the conjecture fails, what must a counterexample look like? Our answer is that some counterexample is \emph{irreducible} in a strong sense. No sequence of moves ever makes a proper block of its relators equivalent, at the level of normal closures, to a system that solves for some of the generators.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional structure theorem} (Theorem~\ref{thm:main}). If Conjecture~\ref{conj:ac} fails, there are $n\ge2$ and a balanced presentation $r$ of the trivial group of rank $n$ with the following property. For every presentation $s$ reachable from $r$ by moves and every $0<k<n$, no $k$ relators of $s$ eliminate $k$ generators (Definition~\ref{def:elim}).
+\item \textbf{A concrete special case} (Corollary~\ref{cor:once}). For the same $r$, no reachable relator has the form $u\,x_j^{\pm1}v$ with $u$ and $v$ in the subgroup generated by the other generators.
+\item \textbf{A descent principle} (Proposition~\ref{prop:descent}). Suppose the conjecture holds in all ranks below $n$. Then a rank-$n$ balanced presentation of the trivial group that admits a partial elimination after some moves is AC-trivial. In rank~$2$ the assumption always holds (Corollary~\ref{cor:rank2}).
+\item \textbf{Converse} (Proposition~\ref{prop:converse}). The conclusion of Theorem~\ref{thm:main} implies that the conjecture fails; see Section~\ref{sec:why}.
+\item \textbf{Formal proof.} The implication from the failure of the conjecture to Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and separate AI agents re-read the text. \textbf{No human mathematician has refereed this work.} The only statement certified by the Lean kernel is the formal implication shown in Section~\ref{sec:lean}. All other statements in this paper (the lemmas as stated here, Proposition~\ref{prop:converse} and the corollaries) are proved on paper below and are not machine-checked as stated.
+
+\section{Preliminaries}
+
+Throughout, $F_n$ is the free group on $x_1,\dots,x_n$. More generally, $F(Y)$ is the free group on a set $Y$, with basis elements $x_y$ ($y\in Y$). The Lean formalization indexes generators and relators by \texttt{Fin n}, that is by $\{0,\dots,n-1\}$ rather than $\{1,\dots,n\}$. This shift is purely notational. For a subset $A$ of a group $G$, $\ncl{A}$ is its normal closure. For a tuple $p\colon\iota\to G$ we write $\ncl{p}$ for the normal closure of its entries, and $\upd{p}{i}{a}$ for the tuple that agrees with $p$ except that its $i$-th entry is $a$.
+
+\begin{definition}[Moves]\label{def:moves}
+Let $G$ be a group and $\iota$ a set. A \emph{move} transforms a tuple $p\colon\iota\to G$ into one of the following:
+\begin{enumerate}[label=(M\arabic*),leftmargin=*,itemsep=1pt]
+\item $\upd{p}{i}{p_i^{-1}}$ for some $i$ (inversion);
+\item $\upd{p}{i}{p_i\,p_j}$ for some $i\ne j$ (right multiplication);
+\item $\upd{p}{i}{g\,p_i\,g^{-1}}$ for some $i$ and $g\in G$ (conjugation);
+\item $p\circ(i\;j)$ for some $i,j$ (swap of two entries).
+\end{enumerate}
+We write $p\reach q$ if $q$ arises from $p$ by finitely many moves, possibly none. For $G=F_n$ and $\iota=\{1,\dots,n\}$ these are the Andrews--Curtis moves. A tuple $r\colon\{1,\dots,n\}\to F_n$ \emph{presents the trivial group} if $\ncl{r}=F_n$. It is \emph{AC-trivial} if $r\reach(x_1,\dots,x_n)$.
+\end{definition}
+
+\begin{remark}\label{rem:moves}
+Move (M2) allows only right multiplication by $p_j$ itself. The usual Andrews--Curtis moves also replace $p_i$ by $p_i\,p_j^{-1}$, $p_j\,p_i$ or $p_j^{-1}p_i$ ($i\ne j$). All of these, and also the swaps (M4), can be built from (M1)--(M3). We write only the entries at positions $i$ and $j$; all other entries stay fixed.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Left multiplication.} Apply (M2) to get $p_ip_j$, then conjugate it by $p_j$ with (M3): $p_j(p_ip_j)p_j^{-1}=p_jp_i$.
+\item \emph{Multiplication by $p_j^{-1}$.} Invert $p_j$ with (M1), multiply $p_i$ on the right by the new entry $p_j^{-1}$ with (M2), and invert entry $j$ back with (M1). This gives $p_ip_j^{-1}$ with entry $j$ restored. Left multiplication by $p_j^{-1}$ is obtained in the same way from left multiplication.
+\item \emph{Swap.} Writing $(a,b)$ for the entries at positions $(i,j)$:
+\[
+(a,b)\to(ab,b)\to(ab,b^{-1})\to(ab,b^{-1}ab)\to(ab,a)\to(aba^{-1},a)\to(b,a).
+\]
+The steps are (M2), (M1), (M2) on entry $j$, conjugation of entry $j$ by $b$, multiplication of entry $i$ by $a^{-1}$ (built above), and conjugation of entry $i$ by $a^{-1}$.
+\end{itemize}
+Conversely, (M1)--(M4) are all usual Andrews--Curtis moves or (for swaps) composites of them. So $\reach$ on $F_n$ is exactly the usual Andrews--Curtis equivalence, and ``$r$ is AC-trivial'' has its usual meaning. The proofs in Section~3 do not need these facts. They are used in Section~\ref{sec:lean} to identify the Lean \texttt{Hypothesis} with the failure of Conjecture~\ref{conj:ac}. No stabilization moves are allowed, so everything in this paper concerns the original (unstabilized) conjecture.
+\end{remark}
+
+\begin{lemma}\label{lem:top}
+If $p\reach q$ and $\ncl{p}=G$, then $\ncl{q}=G$.
+\end{lemma}
+\begin{proof}
+It suffices to treat one move and to show that every $p_k$ lies in $\ncl{q}$. Entries that the move leaves unchanged are entries of $q$. Under (M1), $p_i=q_i^{-1}$. Under (M2), $p_i=q_i\,q_j^{-1}$, because $q_j=p_j$. Under (M3), $p_i=g^{-1}q_i\,g$. Under (M4), $p_k=q_{(i\,j)(k)}$.
+\end{proof}
+
+\begin{definition}[Elimination]\label{def:elim}
+Let $s\colon\{1,\dots,n\}\to F_n$ and $I,J\subseteq\{1,\dots,n\}$. The relators $s_i$, $i\in I$, \emph{eliminate} the generators $x_j$, $j\in J$, if $|I|=|J|$ and there are elements $w_j$ ($j\in J$) of the subgroup generated by $\{x_c: c\notin J\}$ such that
+\[
+\ncl{s_i : i\in I}=\ncl{w_j^{-1}x_j : j\in J}.
+\]
+\end{definition}
+
+In words, the chosen relators have the same normal closure as the equations $x_j=w_j$, which express each $x_j$, $j\in J$, through the generators outside $J$. If $J=\emptyset$ the condition always holds. If $J$ is everything, it says exactly that $s$ presents the trivial group. Both extreme cases are excluded below. The Lean version takes a family $w$ indexed by all of $\{1,\dots,n\}$, but its values at $j\notin J$ are neither constrained nor used, so this makes no difference (Section~\ref{sec:lean}).
+
+\section{The main theorem}
+
+\begin{theorem}[machine-checked in Lean]\label{thm:main}
+Assume that Conjecture~\ref{conj:ac} fails. Then there are $n\ge2$ and a tuple $r\colon\{1,\dots,n\}\to F_n$ presenting the trivial group with the following property. For every $s$ with $r\reach s$ and all $I,J\subseteq\{1,\dots,n\}$ with $J\ne\emptyset$ and $J\ne\{1,\dots,n\}$, the relators $s_i$, $i\in I$, do not eliminate the generators $x_j$, $j\in J$.
+\end{theorem}
+
+Elimination requires $|I|=|J|$, so the only cases with content are blocks of size $k$ with $0<k<n$. The proof fills the rest of this section. It uses a sequence of lemmas about moves in an arbitrary group $G$ over an arbitrary finite index set $\iota$. These lemmas are proved on paper here. Their Lean counterparts are auxiliary results inside the formal proof of Theorem~\ref{thm:main} (Section~\ref{sec:lean}).
+
+\subsection{Absorption}
+
+The first lemma drives the proof. Moves on one entry let it absorb any element of the normal closure of some of the \emph{other} entries, and those other entries stay fixed throughout.
+
+\begin{lemma}[Absorption]\label{lem:absorb}
+Let $p\colon\iota\to G$, $i\in\iota$, and $A\subseteq\{p_k: k\neq i\}$. Then for every $c\in\ncl{A}$ and every $a\in G$,
+\[
+\upd{p}{i}{a}\reach\upd{p}{i}{a\,c}.
+\]
+\end{lemma}
+\begin{proof}
+Call $c\in G$ \emph{good} if, for every $a\in G$, both $\upd{p}{i}{a}\reach\upd{p}{i}{ac}$ and $\upd{p}{i}{a}\reach\upd{p}{i}{ac^{-1}}$. All tuples below agree with $p$ away from index $i$, so their $k$-th entry is $p_k$ for $k\ne i$. We show that the good elements form a normal subgroup containing every $p_k$ with $k\neq i$, which gives the lemma.
+
+\emph{Identity and inverses.} The element $1$ is good, using zero moves. The definition is symmetric in $c$ and $c^{-1}$.
+
+\emph{Products.} If $c,d$ are good, then $a\reach ac\reach acd$ and $a\reach ad^{-1}\reach ad^{-1}c^{-1}=a(cd)^{-1}$. Here we write only the $i$-th entry.
+
+\emph{Conjugates.} Let $c$ be good and $g\in G$. Conjugate the $i$-th entry by $g^{-1}$, use that $c$ is good, and conjugate back by $g$:
+\[
+a\;\reach\; g^{-1}ag\;\reach\; g^{-1}ag\,c\;\reach\; g(g^{-1}agc)g^{-1}=a\,(gcg^{-1}).
+\]
+The same argument with $c^{-1}$ gives $a\reach a(gcg^{-1})^{-1}$.
+
+\emph{Other entries.} Let $k\ne i$. One move (M2) gives $a\reach a\,p_k$. Also
+\[
+a\;\reach\; a^{-1}\;\reach\; a^{-1}p_k\;\reach\; p_k(a^{-1}p_k)p_k^{-1}=p_ka^{-1}\;\reach\;(p_ka^{-1})^{-1}=a\,p_k^{-1},
+\]
+using (M1), (M2), (M3) and (M1). So $p_k$ is good.
+\end{proof}
+
+\begin{lemma}[Absorbing into several entries]\label{lem:absorball}
+Let $p\colon\iota\to G$, $P\subseteq\iota$ and $A\subseteq\{p_k:k\in P\}$. Let $S\subseteq\iota$ be finite and disjoint from $P$. Let $q\colon\iota\to G$ agree with $p$ outside $S$ and satisfy $p_i^{-1}q_i\in\ncl{A}$ for all $i\in S$. Then $p\reach q$.
+\end{lemma}
+\begin{proof}
+Induction on $|S|$. If $S=\emptyset$ then $q=p$. Otherwise write $S=S'\cup\{a\}$ with $a\notin S'$, and let $q'=\upd{q}{a}{p_a}$. Then $q'$ agrees with $p$ outside $S'$, so $p\reach q'$ by induction. Every element of $A$ has the form $p_k=q_k=q'_k$ with $k\in P$, and $k\ne a$ because $P\cap S=\emptyset$. Lemma~\ref{lem:absorb}, applied to $q'$ at index $a$ with $c=p_a^{-1}q_a$, gives $q'=\upd{q'}{a}{p_a}\reach\upd{q'}{a}{p_a\,p_a^{-1}q_a}=q$.
+\end{proof}
+
+\subsection{Lifting and change of index sets}
+
+\begin{lemma}[Lifting]\label{lem:lift}
+Let $f\colon G\to H$ be a surjective homomorphism, $e\colon\kappa\to\iota$ an injective map and $p\colon\iota\to G$. Suppose that $u,v\colon\kappa\to H$ satisfy $u\reach v$ and $f(p_{e(k)})=u_k$ for all $k$. Then there is $q\colon\iota\to G$ such that $p\reach q$, $f(q_{e(k)})=v_k$ for all $k$, and $q_i=p_i$ for every $i$ outside the image of $e$.
+\end{lemma}
+\begin{proof}
+Induction on the number of moves from $u$ to $v$. Each move on $u$ is mirrored by a move on the current lift $q$. Inversion at $k$ becomes inversion at $e(k)$. Multiplying entry $k$ by entry $l\ne k$ becomes multiplying entry $e(k)$ by entry $e(l)$, and $e(k)\neq e(l)$ by injectivity. Conjugation by $h\in H$ becomes conjugation by some $g$ with $f(g)=h$, which exists by surjectivity. The swap $(k\;l)$ becomes the swap $(e(k)\;e(l))$, and injectivity gives $(e(k)\;e(l))\circ e=e\circ(k\;l)$. In every case the relation $f(q_{e(\cdot)})=(\text{current }u)$ is preserved, and entries outside the image of $e$ are never touched.
+\end{proof}
+
+\begin{lemma}[Change of index sets]\label{lem:transport}
+Suppose that every tuple $r\colon\{1,\dots,m\}\to F_m$ presenting the trivial group is AC-trivial. Let $\alpha$ be a finite set with $|\alpha|=m$, and let $e\colon\alpha\to\beta$ be a bijection. Then every $p\colon\alpha\to F(\beta)$ with $\ncl{p}=F(\beta)$ satisfies $p\reach(x_{e(a)})_{a\in\alpha}$.
+\end{lemma}
+\begin{proof}
+Choose a bijection $\theta\colon\alpha\to\{1,\dots,m\}$, and let $\Phi\colon F(\beta)\to F_m$ be the isomorphism with $\Phi(x_b)=x_{\theta(e^{-1}(b))}$. The tuple $r_k=\Phi(p_{\theta^{-1}(k)})$ presents the trivial group, since $\Phi$ is an isomorphism and therefore maps $\ncl{p}=F(\beta)$ onto the normal closure of the entries of $r$, which is thus $F_m$. So $r\reach(x_1,\dots,x_m)$. Lemma~\ref{lem:lift}, with $f=\Phi$ and the injection $\theta^{-1}$, gives $q$ with $p\reach q$ and $\Phi(q_a)=x_{\theta(a)}$ for all $a$. Hence $q_a=\Phi^{-1}(x_{\theta(a)})=x_{e(a)}$.
+\end{proof}
+
+\subsection{Kill, retract, reduce, lift and absorb}
+
+The next lemma packages one step of the descent.
+
+\begin{lemma}\label{lem:step}
+Let $\iota$ be finite, $P\subseteq\iota$, and $s\colon\iota\to G$ with $\ncl{s}=G$. Put $N=\ncl{s_i:i\in P}$. Let $\rho\colon G\to F(Y)$ and $\sigma\colon F(Y)\to G$ be homomorphisms with $\rho\circ\sigma=\mathrm{id}$ such that
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $\rho(s_i)=1$ for every $i\in P$, and
+\item $g^{-1}\sigma(\rho(g))\in N$ for every $g\in G$.
+\end{enumerate}
+Let $e\colon\iota\setminus P\to Y$ be a map such that every tuple $\iota\setminus P\to F(Y)$ with normal closure $F(Y)$ reaches $(x_{e(i)})_{i\notin P}$. Then $s\reach t$, where $t_i=s_i$ for $i\in P$ and $t_i=\sigma(x_{e(i)})$ for $i\notin P$.
+\end{lemma}
+\begin{proof}
+The map $\rho$ is surjective because $\rho\sigma=\mathrm{id}$. Let $u_i=\rho(s_i)$ for $i\notin P$. The preimage $\rho^{-1}(\ncl{u})$ is a normal subgroup containing every $s_i$: for $i\in P$ by~(a), and for $i\notin P$ by definition. So it contains $\ncl{s}=G$, and $\ncl{u}=F(Y)$ by surjectivity. By assumption $u\reach(x_{e(i)})_{i\notin P}$. Lemma~\ref{lem:lift}, applied with $f=\rho$ and the inclusion $\iota\setminus P\hookrightarrow\iota$, gives $q$ with $s\reach q$, $q_i=s_i$ for $i\in P$, and $\rho(q_i)=x_{e(i)}$ for $i\notin P$.
+
+Now apply Lemma~\ref{lem:absorball} to $q$, with the set $P$, $A=\{s_i:i\in P\}=\{q_i:i\in P\}$ and $S=\iota\setminus P$. The target $t$ agrees with $q$ on $P$. For $i\notin P$, condition~(b) gives
+\[
+q_i^{-1}t_i=q_i^{-1}\sigma(x_{e(i)})=q_i^{-1}\sigma(\rho(q_i))\in N=\ncl{A}.
+\]
+Hence $q\reach t$, and so $s\reach t$.
+\end{proof}
+
+\begin{lemma}\label{lem:congr}
+Let $N$ be a normal subgroup of $F(X)$ and $\varphi$ an endomorphism of $F(X)$ with $x^{-1}\varphi(x)\in N$ for every basis element $x$. Then $g^{-1}\varphi(g)\in N$ for all $g\in F(X)$.
+\end{lemma}
+\begin{proof}
+Let $\pi\colon F(X)\to F(X)/N$ be the quotient map. The homomorphisms $\pi\circ\varphi$ and $\pi$ agree on a basis, so they are equal.
+\end{proof}
+
+\begin{lemma}\label{lem:perm}
+For every permutation $\pi$ of a finite set $\iota$ and every $p\colon\iota\to G$, we have $p\reach p\circ\pi$. Moreover, if $I,J\subseteq\{1,\dots,n\}$ satisfy $|I|=|J|$, there is a permutation $\pi$ of $\{1,\dots,n\}$ with $\pi(I)=J$.
+\end{lemma}
+\begin{proof}
+Every permutation is a product of transpositions, and each transposition is a move (M4). For the second claim, extend a bijection $I\to J$ by a bijection between the complements, which have the same size.
+\end{proof}
+
+\begin{lemma}[Ranks at most one]\label{lem:small}
+If $n\le1$, every $r\colon\{1,\dots,n\}\to F_n$ presenting the trivial group is AC-trivial.
+\end{lemma}
+\begin{proof}
+For $n=0$ the empty tuple is the trivial presentation. For $n=1$, $F_1$ is infinite cyclic on $x=x_1$, so $r_1=x^k$ for some $k\in\mathbb Z$. Let $\varphi\colon F_1\to\mathbb Z$ send $x$ to $1$. The preimage of $k\mathbb Z$ is a normal subgroup containing $r_1$, so it equals $F_1$. Hence $1\in k\mathbb Z$ and $k=\pm1$. If $k=1$ there is nothing to do. If $k=-1$, one inversion finishes.
+\end{proof}
+
+\subsection{Descent and the proof of Theorem~\ref{thm:main}}
+
+\begin{proposition}[Descent]\label{prop:descent}
+Let $n\ge1$. Suppose that for every $m<n$, every tuple $\{1,\dots,m\}\to F_m$ presenting the trivial group is AC-trivial. Let $s\colon\{1,\dots,n\}\to F_n$ present the trivial group, and suppose that the relators $s_i$, $i\in I$, eliminate the generators $x_j$, $j\in J$, where $J\neq\emptyset$ and $J\ne\{1,\dots,n\}$. Then $s$ is AC-trivial.
+\end{proposition}
+
+\begin{proof}
+Let $k=|I|=|J|$, so $0<k<n$, and let $C=\{1,\dots,n\}\setminus J$. By Lemma~\ref{lem:perm} choose a permutation $\pi$ with $\pi(I)=J$. Then $\pi$ also maps $I^c:=\{1,\dots,n\}\setminus I$ onto $C$. Both $I$ and $I^c$ are nonempty. Let $w_j$ ($j\in J$) be the elements from Definition~\ref{def:elim}, and put $N_I=\ncl{s_i:i\in I}=\ncl{w_j^{-1}x_j:j\in J}$.
+
+\emph{First descent: kill the block $I$.} Let $\sigma_1\colon F(C)\to F_n$ be the natural inclusion. Each $w_j$ lies in the subgroup generated by the $x_c$ ($c\in C$), which is the image of $\sigma_1$, so we can choose $v_j\in F(C)$ with $\sigma_1(v_j)=w_j$. Let $\rho_1\colon F_n\to F(C)$ send $x_j\mapsto v_j$ for $j\in J$ and $x_c\mapsto x_c$ for $c\in C$. Then $\rho_1\sigma_1=\mathrm{id}$, since the two maps agree on a basis. We check the hypotheses of Lemma~\ref{lem:step} with $P=I$, $Y=C$ and $N=N_I$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $\rho_1(w_j^{-1}x_j)=\rho_1(\sigma_1(v_j))^{-1}v_j=1$, so $N_I\subseteq\ker\rho_1$. In particular $\rho_1(s_i)=1$ for $i\in I$.
+\item For $j\in J$, $x_j^{-1}\sigma_1\rho_1(x_j)=x_j^{-1}w_j=(w_j^{-1}x_j)^{-1}\in N_I$. For $c\in C$, $x_c^{-1}\sigma_1\rho_1(x_c)=1$. Lemma~\ref{lem:congr} extends this to all $g$.
+\end{enumerate}
+Let $e(i)=\pi(i)$ for $i\in I^c$, a bijection $I^c\to C$. Since $|I^c|=n-k<n$, the assumption and Lemma~\ref{lem:transport} show that every tuple $I^c\to F(C)$ with full normal closure reaches $(x_{\pi(i)})_{i\in I^c}$. Lemma~\ref{lem:step} now gives $s\reach t$, where
+\[
+t_i=s_i\quad(i\in I),\qquad t_i=x_{\pi(i)}\quad(i\notin I).
+\]
+
+\emph{Second descent: kill the generators outside $J$.} Let $\sigma_2\colon F(J)\to F_n$ be the natural inclusion, and let $\rho_2\colon F_n\to F(J)$ send $x_c\mapsto1$ for $c\in C$ and $x_j\mapsto x_j$ for $j\in J$. Then $\rho_2\sigma_2=\mathrm{id}$. By Lemma~\ref{lem:top}, $\ncl{t}=F_n$. We apply Lemma~\ref{lem:step} to $t$ with $P=I^c$, $Y=J$ and $N_2=\ncl{t_i:i\notin I}=\ncl{x_c:c\in C}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item For $i\notin I$, $\rho_2(t_i)=\rho_2(x_{\pi(i)})=1$, because $\pi(i)\in C$.
+\item For $c\in C$, $x_c^{-1}\sigma_2\rho_2(x_c)=x_c^{-1}\in N_2$. For $j\in J$ the expression is $1$. Lemma~\ref{lem:congr} extends this to all $g$.
+\end{enumerate}
+Let $e(i)=\pi(i)$ for $i\in I$, a bijection $I\to J$. Since $|I|=k<n$, the assumption and Lemma~\ref{lem:transport} give the reduction hypothesis. Lemma~\ref{lem:step} yields $t\reach(x_{\pi(i)})_{i}$: the entries indexed by $I^c$ are kept, and the entries indexed by $I$ become $\sigma_2(x_{\pi(i)})=x_{\pi(i)}$.
+
+\emph{Conclusion.} By Lemma~\ref{lem:perm}, $(x_{\pi(i)})_i\reach(x_{\pi(\pi^{-1}(i))})_i=(x_1,\dots,x_n)$. Altogether $s\reach t\reach(x_{\pi(i)})_i\reach(x_1,\dots,x_n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By assumption some rank has a balanced presentation of the trivial group that is not AC-trivial. Let $n$ be the least such rank and $r\colon\{1,\dots,n\}\to F_n$ such a presentation. By minimality, every balanced presentation of the trivial group of rank $m<n$ is AC-trivial. By Lemma~\ref{lem:small}, $n\ge2$. Suppose that $r\reach s$ and that the relators $s_i$, $i\in I$, eliminate the generators $x_j$, $j\in J$, with $J$ nonempty and proper. By Lemma~\ref{lem:top}, $s$ presents the trivial group. Proposition~\ref{prop:descent} gives $s\reach(x_1,\dots,x_n)$, hence $r\reach(x_1,\dots,x_n)$, a contradiction.
+\end{proof}
+
+The proof shows slightly more: \emph{every} non-AC-trivial presentation of minimal rank has the property in Theorem~\ref{thm:main}.
+
+\subsection{Consequences}
+
+The following statements are proved on paper and are \emph{not} machine-checked.
+
+\begin{corollary}\label{cor:once}
+Assume that Conjecture~\ref{conj:ac} fails, and let $n$ and $r$ be as in Theorem~\ref{thm:main}. If $r\reach s$, then no entry $s_i$ can be written as $u\,x_j^{\varepsilon}v$ with $\varepsilon=\pm1$ and $u,v$ in the subgroup generated by $\{x_c:c\ne j\}$. In particular, no freely reduced relator of $s$ contains some generator exactly once, counting $x_j$ and $x_j^{-1}$ together.
+\end{corollary}
+\begin{proof}
+Suppose $s_i=u\,x_jv$. Then $s_i=u(x_jvu)u^{-1}$ and $x_jvu=x_j(vu\,x_j)x_j^{-1}$, so $\ncl{s_i}=\ncl{(vu)x_j}=\ncl{w^{-1}x_j}$ with $w=(vu)^{-1}$. Here $w$ lies in the subgroup generated by the $x_c$, $c\ne j$. So $\{s_i\}$ eliminates $\{x_j\}$, and $\{j\}$ is nonempty and proper because $n\ge2$. This contradicts Theorem~\ref{thm:main}. If $s_i=u\,x_j^{-1}v$, apply the same argument to $s_i^{-1}=v^{-1}x_ju^{-1}$, which has the same normal closure.
+\end{proof}
+
+\begin{corollary}[unconditional, rank $2$]\label{cor:rank2}
+Let $r=(r_1,r_2)$ be a balanced presentation of the trivial group on $x_1,x_2$. Suppose that some $s$ with $r\reach s$ has an entry $s_i$ that eliminates a generator $x_j$, that is, $\ncl{s_i}=\ncl{x_c^{-m}x_j}$ for some $m\in\mathbb Z$, where $\{c,j\}=\{1,2\}$. Then $r$ is AC-trivial. This applies in particular when $s_i$ or $s_i^{-1}$ has the form $x_c^{a}\,x_j\,x_c^{b}$ with $a,b\in\mathbb Z$; in that case $m=-(a+b)$.
+\end{corollary}
+\begin{proof}
+Ranks $0$ and $1$ satisfy the conjecture by Lemma~\ref{lem:small}, so Proposition~\ref{prop:descent} applies with $n=2$. By Lemma~\ref{lem:top}, $s$ presents the trivial group. With $I=\{i\}$ and $J=\{j\}$, which is nonempty and proper, Proposition~\ref{prop:descent} gives $s\reach(x_1,x_2)$, and so $r\reach s\reach(x_1,x_2)$. Equivalently, this is the case $n=2$ of the remark after the proof of Theorem~\ref{thm:main}: a non-AC-trivial rank-$2$ presentation has minimal rank, so it admits no such elimination. For the last claim, the computation in the proof of Corollary~\ref{cor:once} with $u=x_c^a$ and $v=x_c^b$ gives $\ncl{s_i}=\ncl{x_c^{a+b}x_j}$, which is the stated form with $m=-(a+b)$.
+\end{proof}
+
+Section~\ref{sec:why} compares Corollary~\ref{cor:rank2} with a primitive-relator criterion.
+
+\section{Is the hypothesis needed? Relation to known results}\label{sec:why}
+
+\begin{proposition}[Converse; proved on paper]\label{prop:converse}
+If the conclusion of Theorem~\ref{thm:main} holds, then Conjecture~\ref{conj:ac} fails. More precisely, the tuple $r$ in that conclusion is not AC-trivial.
+\end{proposition}
+\begin{proof}
+Suppose $r\reach(x_1,\dots,x_n)$. Take $s=(x_1,\dots,x_n)$, $I=J=\{1\}$ and $w_1=1$. Then $\ncl{s_1}=\ncl{x_1}=\ncl{w_1^{-1}x_1}$, so $\{s_1\}$ eliminates $\{x_1\}$. Since $n\ge2$, $J=\{1\}$ is nonempty and proper. This contradicts the conclusion.
+\end{proof}
+
+The Lean file also contains a theorem \texttt{reverse} that formalizes this argument. It compiles with the rest of the file but is not the gated statement (Section~\ref{sec:lean}).
+
+\paragraph{What the equivalence means.} By Proposition~\ref{prop:converse}, Theorem~\ref{thm:main} cannot be proved unconditionally without refuting the Andrews--Curtis conjecture, and its conclusion is logically equivalent to the failure of the conjecture. The two statements still differ in content. The hypothesis says only that one presentation misses one endpoint. The conclusion rules out every partial elimination, for every block size and along every sequence of moves. The witness may also have to change. We do not know whether \emph{every} counterexample has the property in Theorem~\ref{thm:main}. The proof gives it only for counterexamples of minimal rank, and it uses minimality twice, in the complementary ranks $n-k$ and $k$. The result is therefore modest, and it gives no evidence for or against the conjecture itself.
+
+\begin{question}\label{q:every}
+Assume Conjecture~\ref{conj:ac} fails. Does every balanced presentation of the trivial group that is not AC-trivial satisfy the conclusion of Theorem~\ref{thm:main}? Equivalently, can a non-AC-trivial presentation admit a proper eliminating block after moves when the conjecture also fails in some lower rank?
+\end{question}
+
+\paragraph{What the result says about searches.} Proposition~\ref{prop:descent} is a reduction principle. Suppose the conjecture holds in all ranks below $n$. Then a rank-$n$ candidate is not a counterexample if moves can bring it to a form with a relator $u\,x_j^{\pm1}v$ (with $u,v$ free of $x_j$), or more generally to a form with a proper eliminating block.
+
+\paragraph{Related work.} Two criteria are often mentioned in connection with the conjecture, and both are close to special cases of Proposition~\ref{prop:descent}. We could not trace either one to a source that we could consult in full. We therefore state them without attribution and do not rely on them.
+
+The first concerns rank~$2$. If one relator of a two-generator balanced presentation of the trivial group is primitive, the presentation is AC-equivalent to the standard one. The entry $x_c^ax_jx_c^b$ in Corollary~\ref{cor:rank2} is conjugate to $x_c^{a+b}x_j$, which is primitive in $F_2$, so that part of the corollary would be an instance of this criterion. More generally, rank~$1$ satisfies the conjecture, so every rank-$2$ counterexample, if one exists, is of minimal rank and already satisfies the conclusion of Theorem~\ref{thm:main}. The case $n=2$ of our results therefore adds little beyond the primitive-relator criterion.
+
+The second criterion concerns rank~$n$. It suffices that moves bring a presentation to one in which $n-1$ of the relators form part of a basis of $F_n$. This is close to, but not literally the same as, the case $k=n-1$ of Proposition~\ref{prop:descent}. Our condition asks that the $n-1$ relators have the same normal closure as the partial basis $\{x_c^{-m_j}x_j : j\in J\}$, where $x_c$ is the single generator outside $J$. The criterion asks that the relators themselves form part of a basis.
+
+Taking these two criteria into account, any new content lies in the intermediate block sizes $1<k<n-1$, the normal-closure form of elimination in Definition~\ref{def:elim}, and the single statement covering all $k$ through a minimal-rank argument with two descents. Our literature searches did not find these statements. The older literature on 3-deformations of 2-complexes, surveyed in~\cite{hogmetzler1993}, was not checked in detail, and a specialist may regard the statement as folklore. We make no claim of novelty.
+
+\paragraph{Scope.} Everything here concerns the unstabilized conjecture. We claim nothing about the stable version. The distinction can matter. Ivanov~\cite{ivanov2018} also studies a more restrictive ``cancellative'' version of the cyclic form of the conjecture: with stabilizations allowed, this restriction does not change the conjecture, while without stabilizations it makes the conjecture false.
+
+\section{Formal verification}\label{sec:lean}
+
+The implication from the failure of Conjecture~\ref{conj:ac} to Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} (toolchain \texttt{leanprover/lean4:v4.36.0}) with Mathlib~\cite{mathlib} at commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo}, in \path{math/formal/H034.lean}. Without its docstrings it reads:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def ACStep {n : ℕ} (r s : Fin n → FreeGroup (Fin n)) : Prop :=
+  (∃ i, s = Function.update r i (r i)⁻¹) ∨
+  (∃ i j, i ≠ j ∧ s = Function.update r i (r i * r j)) ∨
+  (∃ i, ∃ g : FreeGroup (Fin n), s = Function.update r i (g * r i * g⁻¹)) ∨
+  (∃ i j, s = r ∘ Equiv.swap i j)
+
+def PresentsTrivial {n : ℕ} (r : Fin n → FreeGroup (Fin n)) : Prop :=
+  Subgroup.normalClosure (Set.range r) = ⊤
+
+def Hypothesis : Prop :=
+  ∃ n : ℕ, ∃ r : Fin n → FreeGroup (Fin n),
+    PresentsTrivial r ∧ ¬ Relation.ReflTransGen ACStep r (fun i => FreeGroup.of i)
+\end{Verbatim}
+
+Here \texttt{ACStep} is one move of Definition~\ref{def:moves} on \texttt{Fin n}, and \texttt{PresentsTrivial} says $\ncl{r}=F_n$. The relation \path{Relation.ReflTransGen} is the reflexive-transitive closure, that is, $\reach$. By Remark~\ref{rem:moves}, $\reach$ is the usual Andrews--Curtis equivalence, so \texttt{Hypothesis} says exactly that Conjecture~\ref{conj:ac}, in its unstabilized form, fails in some rank. The target is the trivial tuple in its natural order, which costs nothing because swaps are available. We do not claim that \texttt{Hypothesis} is true; it is an open problem. The result, again without docstrings, is:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def Eliminates {n : ℕ} (s : Fin n → FreeGroup (Fin n)) (I J : Finset (Fin n)) : Prop :=
+  I.card = J.card ∧ ∃ w : Fin n → FreeGroup (Fin n),
+    (∀ j ∈ J, w j ∈ Subgroup.closure
+      {g : FreeGroup (Fin n) | ∃ k, k ∉ J ∧ g = FreeGroup.of k}) ∧
+    Subgroup.normalClosure (s '' (I : Set (Fin n))) =
+      Subgroup.normalClosure
+        {g : FreeGroup (Fin n) | ∃ j, j ∈ J ∧ g = (w j)⁻¹ * FreeGroup.of j}
+
+def Result : Prop :=
+  ∃ n : ℕ, 2 ≤ n ∧ ∃ r : Fin n → FreeGroup (Fin n), PresentsTrivial r ∧
+    ∀ s : Fin n → FreeGroup (Fin n), Relation.ReflTransGen ACStep r s →
+      ∀ I J : Finset (Fin n), J.Nonempty → J ≠ Finset.univ → ¬ Eliminates s I J
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+\texttt{Eliminates} is Definition~\ref{def:elim}. The family \texttt{w} is indexed by all of \texttt{Fin n}, but only its values at $j\in J$ are constrained or used. The image \texttt{s '' I} is the set of relators $s_i$, $i\in I$. Repeated relators do not change a normal closure, so this is harmless. \texttt{Result} is Theorem~\ref{thm:main}. The conditions \texttt{J.Nonempty} and \texttt{J ≠ Finset.univ}, together with \texttt{I.card = J.card}, give exactly the blocks with $0<k<n$. The bound $2\le n$ excludes the ranks where the condition would be vacuous.
+
+The proof (Appendix~\ref{app:lean}) follows Section~3. It works with a general move relation \texttt{Move} on tuples $\iota\to G$ in an arbitrary group. For $\iota=$ \texttt{Fin n} and $G=F_n$, \texttt{Move} has the same four clauses as \texttt{ACStep}. The correspondence with the paper is as follows:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{top\_move} and \texttt{top\_reach}: Lemma~\ref{lem:top};
+\item \texttt{Good}, \texttt{goodSub} and \texttt{absorb}: Lemma~\ref{lem:absorb};
+\item \texttt{absorb\_all}: Lemma~\ref{lem:absorball};
+\item \texttt{lift\_reach}: Lemma~\ref{lem:lift};
+\item \texttt{transport} and \texttt{use\_min}: Lemma~\ref{lem:transport} together with the size count;
+\item \texttt{step}: Lemma~\ref{lem:step};
+\item \texttt{congr\_gen}: Lemma~\ref{lem:congr};
+\item \texttt{reach\_perm} and \texttt{exists\_perm}: Lemma~\ref{lem:perm};
+\item \texttt{small}: Lemma~\ref{lem:small};
+\item \texttt{descent}: Proposition~\ref{prop:descent};
+\item \texttt{main}: picks the least rank with \texttt{Nat.find};
+\item \texttt{reverse}: Proposition~\ref{prop:converse}.
+\end{itemize}
+
+\paragraph{Build and checks.} The Lean file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib}. The statement block imports the hypothesis block, and the proof block imports the statement block. Each module also gets \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. For this reason the file has no import line, by design. It builds at the pinned Mathlib commit above. A separate verification run rebuilt it from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel. The repository records the commit of each result.
+
+\paragraph{What is certified.} The gated statement, which the Lean kernel checks, is only \texttt{theorem main : Hypothesis → Result}. The proof block also contains \texttt{theorem reverse : Result → Hypothesis}, a formal counterpart of Proposition~\ref{prop:converse}. It is compiled with the rest of the file, but it is not the gated statement, and the axiom check and the claims of this paper concern \texttt{main}. We therefore treat \texttt{reverse} as supporting material and give a complete paper proof of Proposition~\ref{prop:converse} above. The lemmas of Section~3, as stated in this paper, Remark~\ref{rem:moves}, and Corollaries~\ref{cor:once} and~\ref{cor:rank2} are proved on paper only and are not machine-checked as stated.
+
+\section{Conclusion}
+
+If the Andrews--Curtis conjecture fails, then every counterexample of minimal rank $n$ (necessarily $n\ge2$) is irreducible in the following sense. No sequence of moves brings it to a form where $k$ of its relators, $0<k<n$, solve for $k$ generators. In particular, it never acquires a relator containing some generator exactly once. The proof is a minimal-counterexample argument built on absorption and lifting, and its main implication is machine-checked. Section~\ref{sec:why} explains the limits of the result: its equivalence with the failure of the conjecture, and how little it adds in rank~$2$.
+
+Two questions remain open. The first is Question~\ref{q:every}: is every counterexample irreducible in this sense, and not only one of minimal rank? The second is whether an analogous statement holds for the stable conjecture. There the rank is not fixed, so a minimal-rank argument is not directly available.
+
+\paragraph{Data availability.} The Lean source is in the repository \url{https://github.com/pjdurden/unproven-results}, in the folder \path{math/daily/2026-12-15/}. The frozen hypothesis is in \path{math/formal/}. The file builds with the toolchain \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. It must be compiled through the block structure described in Section~\ref{sec:lean}, because it has no import line of its own. The repository records the commit of each result.
+
+\begin{thebibliography}{99}
+\bibitem{akbulutkirby1985} S.~Akbulut and R.~Kirby. A potential smooth counterexample in dimension~4 to the Poincar\'e conjecture, the Schoenflies conjecture, and the Andrews--Curtis conjecture. \emph{Topology} 24 (1985), no.~4, 375--390.
+\bibitem{andrewscurtis1965} J.~J.~Andrews and M.~L.~Curtis. Free groups and handlebodies. \emph{Proc.\ Amer.\ Math.\ Soc.} 16 (1965), 192--195. doi:10.1090/S0002-9939-1965-0173241-8.
+\bibitem{barmak2018} J.~A.~Barmak. A counterexample to a strong version of the Andrews--Curtis conjecture. arXiv:1806.11493 (2018).
+\bibitem{bridson2015} M.~R.~Bridson. The complexity of balanced presentations and the Andrews--Curtis conjecture. arXiv:1504.04187 (2015).
+\bibitem{burnsmacedonska1993} R.~G.~Burns and O.~Macedo\'nska. Balanced presentations of the trivial group. \emph{Bull.\ London Math.\ Soc.} 25 (1993), no.~6, 513--526.
+\bibitem{hogmetzler1993} C.~Hog-Angeloni and W.~Metzler. The Andrews--Curtis conjecture and its generalizations. In \emph{Two-dimensional homotopy and combinatorial group theory}, London Math.\ Soc.\ Lecture Note Ser.\ 197, Cambridge Univ.\ Press (1993), 365--380.
+\bibitem{ivanov2018} S.~V.~Ivanov. On conjectures of Andrews and Curtis. \emph{Proc.\ Amer.\ Math.\ Soc.} 146 (2018), no.~6, 2283--2298. doi:10.1090/proc/13710. arXiv:1606.08196.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{lishak2015} B.~Lishak. Balanced finite presentations of the trivial group. \emph{J.\ Topol.\ Anal.} 9 (2017), no.~2, 363--378. doi:10.1142/S1793525317500182. arXiv:1504.00418.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{miasnikov1999} A.~D.~Miasnikov. Genetic algorithms and the Andrews--Curtis conjecture. \emph{Internat.\ J.\ Algebra Comput.} 9 (1999), no.~6, 671--686. arXiv:math/0304306.
+\bibitem{mm2001} A.~D.~Miasnikov and A.~G.~Myasnikov. Balanced presentations of the trivial group on two generators and the Andrews--Curtis conjecture. In W.~Kantor and \'A.~Seress (eds.), \emph{Groups and Computation III}, de Gruyter, Berlin (2001), 257--264. doi:10.1515/9783110872743.257. arXiv:math/0304305.
+\bibitem{millerschupp1999} C.~F.~Miller~III and P.~E.~Schupp. Some presentations of the trivial group. In \emph{Groups, languages and geometry (South Hadley, MA, 1998)}, Contemp.\ Math.\ 250, Amer.\ Math.\ Soc.\ (1999), 113--115.
+\bibitem{mms2002} A.~D.~Myasnikov, A.~G.~Myasnikov and V.~Shpilrain. On the Andrews--Curtis equivalence. In \emph{Combinatorial and geometric group theory (New York, 2000/Hoboken, NJ, 2001)}, Contemp.\ Math.\ 296, Amer.\ Math.\ Soc.\ (2002), 183--198. arXiv:math/0302080.
+\bibitem{panteleevushakov2019} D.~Panteleev and A.~Ushakov. Conjugacy search problem and the Andrews--Curtis conjecture. \emph{Groups Complex.\ Cryptol.} 11 (2019), no.~1, 43--60. doi:10.1515/gcc-2019-2005. arXiv:1609.00325.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{shehper2024} A.~Shehper, A.~M.~Medina-Mardones, L.~Fagan, B.~Lewandowski, A.~Gruen, Y.~Qiu, P.~Kucharski, Z.~Wang and S.~Gukov. What makes math problems hard for reinforcement learning: a case study. In \emph{Advances in Neural Information Processing Systems 38 (NeurIPS 2025)}. arXiv:2408.15332.
+\bibitem{zeeman1964} E.~C.~Zeeman. On the dunce hat. \emph{Topology} 2 (1964), 341--358. doi:10.1016/0040-9383(63)90014-4.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+This is the complete Lean file for this result, as compiled. It is stored in the folder \path{math/daily/2026-12-15/} of the repository. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{034-a-presentation-of-the-trivial-group-in-which-andrews-curtis.lean}
+
+\end{document}
