@@ -4,6 +4,7 @@
 - Date: 2026-11-28
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean](056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean)
+- Paper (preprint): [056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.pdf](056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.pdf) ([LaTeX source](056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.tex)), DOI [10.5281/zenodo.25513384](https://doi.org/10.5281/zenodo.25513384)
 
 ## Result
 

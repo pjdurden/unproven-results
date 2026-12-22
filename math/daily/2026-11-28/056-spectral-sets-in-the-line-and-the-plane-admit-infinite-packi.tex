@@ -1,0 +1,358 @@
+%% ZENODO-TITLE: Fuglede's conjecture in dimensions 1 and 2 implies infinite packings by translates
+%% ZENODO-KEYWORDS: Fuglede conjecture; spectral sets; translational tiling; packing; weak tiling; formal verification; Lean
+%% ZENODO-ABSTRACT: Fuglede's conjecture asserts that a measurable set of finite positive measure in ℝ^d is spectral (has an orthogonal basis of exponentials) exactly when it tiles ℝ^d by translations; it fails for every d ≥ 3 and is open for d = 1 and d = 2. We show that if the conjecture holds in dimensions 1 and 2, then every spectral set Ω in ℝ or ℝ² has an infinite set T of translation vectors such that Ω+s and Ω+t meet in a null set for all distinct s, t in T. The proof is that the translates in a tiling are pairwise almost disjoint, and there must be infinitely many of them because Ω has finite measure and ℝ^d does not. For bounded Ω the conclusion is elementary, so the content concerns unbounded spectral sets of finite measure, which exist; for example, under the conjecture no dense open set of finite measure in ℝ or ℝ² is spectral. The Lean 4 kernel, with Mathlib, checks only the implication from the formalized conjecture to the formalized result; the other statements are proved on paper. The work was produced by an automated AI pipeline, and no human mathematician has refereed it.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}[Scale=0.80]
+\usepackage{newunicodechar}
+\newunicodechar{ᵐ}{\textsuperscript{m}}
+\newunicodechar{ᶜ}{\textsuperscript{c}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\paperdoi}{10.5281/zenodo.25513384}
+
+\title{\textbf{Fuglede's conjecture in dimensions 1 and 2\\implies infinite packings by translates}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Fuglede's conjecture asserts that a measurable set of finite positive measure in $\R^d$ is spectral (has an orthogonal basis of exponentials) exactly when it tiles $\R^d$ by translations; it fails for every $d\ge3$ and is open for $d=1$ and $d=2$. We show that if the conjecture holds in dimensions $1$ and $2$, then every spectral set $\Omega$ in $\R$ or $\R^2$ has an \emph{infinite} set $T$ of translation vectors such that $\Omega+s$ and $\Omega+t$ meet in a null set for all distinct $s,t\in T$. The proof is that the translates in a tiling are pairwise almost disjoint, and there must be infinitely many of them because $\Omega$ has finite measure and $\R^d$ does not. For bounded $\Omega$ the conclusion is elementary, so the content concerns unbounded spectral sets of finite measure, which exist; for example, under the conjecture no dense open set of finite measure in $\R$ or $\R^2$ is spectral. The Lean~4 kernel, with Mathlib, checks only the implication from the formalized conjecture to the formalized result; the other statements are proved on paper. The work was produced by an automated AI pipeline, and no human mathematician has refereed it.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Fuglede conjecture, spectral sets, translational tiling, packing, weak tiling, formal verification, Lean.\\
+\textbf{MSC 2020:} 42C15 (primary); 52C22, 52C17, 68V15.
+
+\section{Introduction}
+
+For $\lambda\in\R^d$ write $e_\lambda(x)=\e^{2\pi i\langle\lambda,x\rangle}$. A measurable set $\Omega\subset\R^d$ of finite positive Lebesgue measure is \emph{spectral} if there is a set $\Lambda\subset\R^d$ such that $\{e_\lambda|_\Omega:\lambda\in\Lambda\}$ is an orthogonal basis of $L^2(\Omega)$. It \emph{tiles $\R^d$ by translations} if there is a set $T\subset\R^d$ such that almost every point of $\R^d$ lies in exactly one of the translates $\Omega+t$, $t\in T$. Fuglede posed the following problem in~\cite{fuglede1974}.
+
+\begin{conjecture}[Fuglede, 1974]\label{conj:fuglede}
+A measurable set $\Omega\subset\R^d$ with $0<|\Omega|<\infty$ is spectral if and only if it tiles $\R^d$ by translations.
+\end{conjecture}
+
+Both directions of the conjecture are false in every dimension $d\ge3$. For the direction spectral $\Rightarrow$ tile, Tao~\cite{tao2004} gave a spectral set in $\R^5$ that does not tile, Matolcsi~\cite{matolcsi2005} brought this down to $\R^4$, and Kolountzakis and Matolcsi~\cite{km2006b} brought it down to $\R^3$. For the direction tile $\Rightarrow$ spectral, Kolountzakis and Matolcsi~\cite{km2006} gave tiles without a spectrum in $\R^d$ for $d\ge5$, and Farkas, Matolcsi and M\'ora~\cite{fmm2006} gave non-spectral tiles in $\R^3$. In dimensions $1$ and $2$ the conjecture is open, though many special cases are known. For a union of two intervals it was proved by {\L}aba~\cite{laba2001}. Iosevich and Kolountzakis~\cite{ik2013} proved that every spectrum of a bounded measurable set in $\R$ is periodic, and Lagarias and Wang~\cite{lw1996} described the structure of tilings of the line by a bounded tile. For convex planar domains the conjecture was proved by Iosevich, Katz and Tao~\cite{ikt2003}. Lev and Matolcsi~\cite{lm2022} proved it for convex bodies in all dimensions. Their proof introduced \emph{weak tiling}, a geometric necessary condition for spectrality, which was studied further in~\cite{klm2023,klm2025,klms2024}.
+
+Almost all of these results concern bounded sets. A measurable set of finite measure need not be bounded, and it can be quite wild: it may be open and dense, or nowhere dense. Unbounded spectral sets of finite measure do exist, even closed nowhere dense ones, in every dimension: Proposition~\ref{prop:unbounded} below gives a short self-contained construction, and a one-dimensional construction of the same kind appears in~\cite[Section~6.3]{klm2023}. For general sets of this kind, very little is known about how spectrality constrains the geometry.
+
+This paper records one geometric consequence of the conjecture in dimensions $1$ and $2$. It concerns \emph{packings}: families of translates of $\Omega$ that pairwise overlap only in null sets.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional packing theorem} (Theorem~\ref{thm:main}). If Conjecture~\ref{conj:fuglede} holds for $d\in\{1,2\}$, then every spectral set $\Omega\subset\R^d$, $d\in\{1,2\}$, has an infinite set $T$ of translations whose translates $\Omega+t$ are pairwise almost disjoint.
+\item \textbf{Formal proof.} The implication is proved in Lean~4 with Mathlib, with no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{Scope and examples} (Propositions~\ref{prop:unbounded} and~\ref{prop:bounded}, Corollary~\ref{cor:dense}). Unbounded, closed, nowhere dense spectral sets of finite measure exist in every dimension, so the theorem is not about an empty class. For bounded sets the conclusion holds without the conjecture. Under the conjecture, no dense open set of finite measure in $\R$ or $\R^2$ is spectral. These statements are proved on paper only.
+\item \textbf{Discussion} (Section~\ref{sec:why}) of what weak tiling would give if it were available for unbounded sets, and of the hypotheses under which it is stated in the literature.
+\end{enumerate}
+
+The theorem is a short corollary of the fact that a tiling is an infinite packing, and we make no claim that it is deep. Its interest is that it isolates a simple, purely spatial property of spectral sets that the conjecture forces, and that we did not find an unconditional proof of it once boundedness is dropped.
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human mathematician has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below and are not machine-checked.
+
+\section{Preliminaries}
+
+Throughout, $d\ge1$, $|\cdot|$ is Lebesgue (outer) measure on $\R^d$, and ``null'' means of measure zero. For $A\subset\R^d$ and $t\in\R^d$ we write $A+t=\{a+t:a\in A\}$, so that $x\in A+t$ if and only if $x-t\in A$. Lebesgue measure is translation invariant: $|A+t|=|A|$. We write $\Omega^c=\R^d\setminus\Omega$.
+
+\begin{definition}[Spectral set]\label{def:spectral}
+Let $\Omega\subset\R^d$ be measurable with $0<|\Omega|<\infty$. Then $\Omega$ is \emph{spectral} if there is $\Lambda\subset\R^d$ such that
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\int_\Omega e_\lambda(x)\overline{e_\mu(x)}\,dx=0$ for all distinct $\lambda,\mu\in\Lambda$, and
+\item if $f\in L^2(\Omega)$ and $\int_\Omega f(x)\overline{e_\lambda(x)}\,dx=0$ for every $\lambda\in\Lambda$, then $f=0$ almost everywhere on $\Omega$.
+\end{enumerate}
+\end{definition}
+
+Condition (i) is orthogonality and (ii) is completeness. The exponentials are not normalized ($\|e_\lambda\|_{L^2(\Omega)}^2=|\Omega|$), which does not matter for an orthogonal basis.
+
+\begin{definition}[Translational tile]\label{def:tile}
+A measurable set $\Omega\subset\R^d$ \emph{tiles $\R^d$ by translations} if there is a set $T\subset\R^d$ such that
+\begin{equation}\label{eq:tile}
+N_T(x):=\sum_{t\in T}\one_\Omega(x-t)=1\qquad\text{for almost every }x\in\R^d.
+\end{equation}
+The sum is taken in $[0,\infty]$, so it always exists, and $N_T(x)$ is the number of $t\in T$ with $x\in\Omega+t$.
+\end{definition}
+
+No countability or measurability of $T$ is assumed. The formal counterparts of both definitions are discussed in Section~\ref{sec:lean}.
+
+\begin{definition}[Packing]
+A set $T\subset\R^d$ is a \emph{packing set} for $\Omega$ if $|(\Omega+s)\cap(\Omega+t)|=0$ for all distinct $s,t\in T$. Note that
+\[
+(\Omega+s)\cap(\Omega+t)=\{x\in\R^d:\ x-s\in\Omega\ \text{and}\ x-t\in\Omega\}.
+\]
+\end{definition}
+
+The following unconditional proposition shows that unbounded spectral sets of finite measure exist in every dimension, including $d=1,2$. It is not machine-checked.
+
+\begin{proposition}\label{prop:unbounded}
+For every $d\ge1$ there is an unbounded, closed, nowhere dense set $\Omega\subset\R^d$ with $|\Omega|=1$ that tiles $\R^d$ by $\Z^d$ and is spectral with spectrum $\Lambda=\Z^d$.
+\end{proposition}
+
+\begin{proof}
+Let $Q=[0,1)^d$ and $e_1=(1,0,\dots,0)$.
+
+\emph{Step 1: a partition of $Q$ into nowhere dense compact pieces.} Every open set $U\subset\R^d$ with $0<|U|<\infty$ contains a compact nowhere dense set $K$ with $|K|\ge|U|/2$. Indeed, by inner regularity choose a compact $C\subset U$ with $|C|>3|U|/4$; let $\{r_j\}$ be a countable dense subset of $\R^d$ and choose open balls $B_j\ni r_j$ with $\sum_j|B_j|<|U|/4$. Then $K=C\setminus\bigcup_jB_j$ is compact, $|K|>|U|/2$, and $K$ has empty interior because it misses the dense open set $\bigcup_jB_j$. Put $U_0=(0,1)^d$, and for $k\ge1$ choose such a $K_k\subset U_{k-1}$ and put $U_k=U_{k-1}\setminus K_k$, which is open. (If some $|U_{k-1}|=0$, stop; this does not happen for open $U_{k-1}\ne\emptyset$, and if $U_{k-1}=\emptyset$ the construction is already complete.) The $K_k$ are pairwise disjoint, $|U_k|\le2^{-k}$, and $Q\setminus\bigcup_kK_k\subset(Q\setminus U_0)\cup\bigcap_kU_k$ is null.
+
+\emph{Step 2: the set.} Let $\Omega=\bigcup_{k\ge1}(K_k+k\,e_1)$. The piece $K_k+k\,e_1$ lies in the cube $Q+k\,e_1$, these cubes are pairwise disjoint, and a bounded set meets only finitely many of them. Hence $\Omega$ is a locally finite union of closed sets, so it is closed; it is nowhere dense, since an open ball contained in $\Omega$ could be shrunk to meet only finitely many pieces and would then lie in a finite union of closed nowhere dense sets, which is nowhere dense. Each $K_k$ is nonempty, so $\Omega$ is unbounded, and $|\Omega|=\sum_k|K_k|=|Q|=1$.
+
+\emph{Step 3: tiling by $\Z^d$.} Every $x\in\R^d$ is uniquely $x=y+m$ with $y\in Q$, $m\in\Z^d$. For $n\in\Z^d$ we have $x-n\in K_k+k\,e_1$ if and only if $y+(m-n-k\,e_1)\in K_k\subset Q$, which holds if and only if $n=m-k\,e_1$ and $y\in K_k$, since $Q$ meets each coset of $\Z^d$ in exactly one point. As the $K_k$ are disjoint, $\sum_{n\in\Z^d}\one_\Omega(x-n)=1$ when $y\in\bigcup_kK_k$, and the exceptional set is contained in $(Q\setminus\bigcup_kK_k)+\Z^d$, a countable union of null sets.
+
+\emph{Step 4: spectrality.} Let $\pi:\Omega\to Q$ send $x$ to the point $y\in Q$ with $x-y\in\Z^d$. On $K_k+k\,e_1$ it is the translation by $-k\,e_1$, and the images $K_k$ are disjoint with union of full measure in $Q$. So $\pi$ is injective, measure preserving, and onto a set of full measure, and $f\mapsto f\circ\pi^{-1}$ is a unitary map $L^2(\Omega)\to L^2(Q)$. For $\lambda\in\Z^d$, $e_\lambda$ is $\Z^d$-periodic, so $e_\lambda|_\Omega$ is carried to $e_\lambda|_Q$. Since $\{e_\lambda|_Q:\lambda\in\Z^d\}$ is an orthonormal basis of $L^2(Q)$ (multiple Fourier series), $\{e_\lambda|_\Omega:\lambda\in\Z^d\}$ is an orthonormal basis of $L^2(\Omega)$.
+\end{proof}
+
+Step~4 is an instance of the lattice case treated by Fuglede~\cite{fuglede1974}; we included the argument to keep the paper self-contained. The sets of Proposition~\ref{prop:unbounded} tile, so they satisfy the conclusion of Theorem~\ref{thm:main} below unconditionally; their role is only to show that the class of sets on which that theorem has content is not empty.
+
+We will use the following form of the hypothesis.
+
+\begin{conjecture}[Fuglede conjecture in dimensions $1$ and $2$]\label{conj:12}
+For $d\in\{1,2\}$, a measurable set $\Omega\subset\R^d$ with $0<|\Omega|<\infty$ is spectral if and only if it tiles $\R^d$ by translations.
+\end{conjecture}
+
+We do not claim that Conjecture~\ref{conj:12} is true. Only the direction ``spectral $\Rightarrow$ tile'' will be used. This is the direction that fails for every $d\ge3$~\cite{tao2004,matolcsi2005,km2006b}.
+
+\section{Tilings are infinite packings}
+
+The two lemmas below are unconditional and hold in every dimension $d\ge1$. They are formalized as \texttt{pack\_of\_tile} and \texttt{infinite\_of\_tile}.
+
+\begin{lemma}[A tiling set is a packing set]\label{lem:pack}
+Let $\Omega\subset\R^d$ and let $T\subset\R^d$ satisfy~\eqref{eq:tile}. Then $|(\Omega+s)\cap(\Omega+t)|=0$ for all distinct $s,t\in T$.
+\end{lemma}
+
+\begin{proof}
+Let $E=\{x: N_T(x)\neq1\}$, which is null by~\eqref{eq:tile}. Fix distinct $s,t\in T$ and let $x\in(\Omega+s)\cap(\Omega+t)$. All terms of the sum defining $N_T(x)$ are nonnegative, so $N_T(x)$ is at least the partial sum over $\{s,t\}$:
+\[
+N_T(x)\ \ge\ \one_\Omega(x-s)+\one_\Omega(x-t)=1+1=2.
+\]
+Hence $N_T(x)\neq1$, that is, $x\in E$. So $(\Omega+s)\cap(\Omega+t)\subset E$, and by monotonicity of outer measure it is null.
+\end{proof}
+
+\begin{lemma}[A tiling set of a finite-measure set is infinite]\label{lem:inf}
+Let $\Omega\subset\R^d$ with $|\Omega|<\infty$, where $d\ge1$, and let $T\subset\R^d$ satisfy~\eqref{eq:tile}. Then $T$ is infinite.
+\end{lemma}
+
+\begin{proof}
+First, almost every point lies in some translate. If $x\notin\bigcup_{t\in T}(\Omega+t)$, then every term of $N_T(x)$ vanishes, so $N_T(x)=0\neq1$ and $x\in E$, with $E$ as above. Hence $U:=\bigcup_{t\in T}(\Omega+t)$ has null complement.
+
+Suppose $T$ were finite. By subadditivity and translation invariance,
+\[
+|\R^d|\ \le\ |U|+|\R^d\setminus U|\ =\ |U|\ \le\ \sum_{t\in T}|\Omega+t|\ =\ \#T\cdot|\Omega|\ <\ \infty .
+\]
+But $|\R^d|=\prod_{i=1}^d|\R|=\infty$ because $d\ge1$. This is a contradiction. (The case $T=\emptyset$ is included: then the bound reads $|\R^d|\le0$.)
+\end{proof}
+
+\begin{remark}\label{rem:countable}
+Assume in addition that $\Omega$ is \emph{measurable} and $|\Omega|>0$. Then a tiling set $T$ is also countable. This is not used below and is not machine-checked. Let $B_n$ be the ball of radius $n$ about the origin. For each $t\in T$ we have $|(\Omega+t)\cap B_n|>1/n$ for some $n$, since $|\Omega+t|>0$. For fixed $n$, the sets $(\Omega+t)\cap B_n$ are measurable (this is where measurability of $\Omega$ is used) and pairwise almost disjoint by Lemma~\ref{lem:pack}, so by finite additivity of Lebesgue measure on pairwise almost disjoint measurable sets, at most $n|B_n|$ of them have measure greater than $1/n$. Therefore $T$ is a countable union of finite sets. Together with Lemma~\ref{lem:inf}, a tiling set of a measurable set of finite positive measure in $\R^d$, $d\ge1$, is countably infinite.
+\end{remark}
+
+\section{The main theorem}
+
+\begin{theorem}[machine-checked]\label{thm:main}
+Assume Conjecture~\ref{conj:12}. Let $d\in\{1,2\}$ and let $\Omega\subset\R^d$ be a measurable spectral set with $0<|\Omega|<\infty$. Then there is an infinite set $T\subset\R^d$ such that
+\[
+|(\Omega+s)\cap(\Omega+t)|=0\qquad\text{for all distinct } s,t\in T.
+\]
+\end{theorem}
+
+\begin{proof}
+By Conjecture~\ref{conj:12} in dimension $d$, applied to $\Omega$, the set $\Omega$ tiles $\R^d$ by translations, so there is $T\subset\R^d$ satisfying~\eqref{eq:tile}. Since $d\ge1$ and $|\Omega|<\infty$, Lemma~\ref{lem:inf} shows that $T$ is infinite. By Lemma~\ref{lem:pack}, $T$ is a packing set for $\Omega$.
+\end{proof}
+
+The proof gives more than it states: the set $T$ it produces is a tiling set, so under Conjecture~\ref{conj:12} the conclusion is really ``$\Omega$ tiles $\R^d$ with a countably infinite translation set'' (Remark~\ref{rem:countable}). The formal \texttt{Result} (Section~\ref{sec:lean}) deliberately keeps only the packing half, the purely spatial property that can fail for wild sets of finite measure.
+
+\subsection{Scope: bounded sets}
+
+The following is unconditional, holds in every dimension, and is not machine-checked.
+
+\begin{proposition}\label{prop:bounded}
+If $\Omega\subset\R^d$ is bounded, then $\Omega$ has an infinite packing set.
+\end{proposition}
+
+\begin{proof}
+Choose $R>0$ with $\Omega\subset[-R,R]^d$, let $e_1$ be the first coordinate vector, and put $T=\{3Rk\,e_1:k\in\Z\}$. For each $k$ the first coordinates of points of $\Omega+3Rk\,e_1$ lie in $[3Rk-R,3Rk+R]$, and these intervals are disjoint for different $k$. So the translates are pairwise disjoint.
+\end{proof}
+
+So Theorem~\ref{thm:main} has content only for \emph{unbounded} measurable sets of finite measure, a class that contains spectral sets by Proposition~\ref{prop:unbounded}. To our knowledge, for these sets the conjecture is open even in $\R$: the one-dimensional results cited in the introduction assume boundedness~\cite{ik2013,lw1996} or treat a union of two intervals~\cite{laba2001}.
+
+\subsection{An example: dense open sets}
+
+A set of finite measure can fail badly to have even two almost disjoint translates.
+
+\begin{corollary}[not machine-checked]\label{cor:dense}
+Assume Conjecture~\ref{conj:12}. Let $d\in\{1,2\}$ and let $\Omega\subset\R^d$ be a dense open set with $|\Omega|<\infty$. Then $\Omega$ is not spectral.
+\end{corollary}
+
+\begin{proof}
+$\Omega$ is measurable, and $|\Omega|>0$ because $\Omega$ is a nonempty open set. For any $s\neq t$, the set $\Omega+s$ is open and dense and $\Omega+t$ is open and nonempty, so $(\Omega+s)\cap(\Omega+t)$ is a nonempty open set and has positive measure. Hence $\Omega$ has no packing set with two or more elements, and in particular no infinite one. By Theorem~\ref{thm:main}, $\Omega$ is not spectral.
+\end{proof}
+
+\begin{example}
+Enumerate $\mathbb{Q}^d=\{q_1,q_2,\dots\}$ and let $\Omega=\bigcup_{n\ge1}B(q_n,2^{-n})$, the union of open balls. Then $\Omega$ is open and dense with $0<|\Omega|\le\sum_n|B(0,2^{-n})|<\infty$. For $d\in\{1,2\}$, Corollary~\ref{cor:dense} says that $\Omega$ is not spectral if Conjecture~\ref{conj:12} holds.
+\end{example}
+
+By Lemmas~\ref{lem:pack} and~\ref{lem:inf}, a dense open set of finite measure is never a translational tile, in any dimension $d\ge1$, and this needs no hypothesis. The conditional part of Corollary~\ref{cor:dense} is the passage from ``not a tile'' to ``not spectral''. We did not find an unconditional proof that such sets are not spectral; Section~\ref{sec:why} explains how weak tiling would give one, and what is known about its hypotheses.
+
+\section{Is the hypothesis needed?}\label{sec:why}
+
+We do not know an unconditional proof of Theorem~\ref{thm:main}. Below are the natural approaches and where they stop. This is evidence, not a proof that the statement is open.
+
+\paragraph{The Fourier side.} Orthogonality in Definition~\ref{def:spectral} says that $\widehat{\one_\Omega}$ vanishes on $(\Lambda-\Lambda)\setminus\{0\}$. Kolountzakis~\cite{kol2000} showed that orthogonality of an exponential system can be viewed as a packing of frequency space by translates of a nonnegative function built from $\widehat{\one_\Omega}$, and that completeness says this packing is in fact a tiling. That is a packing in frequency space. Theorem~\ref{thm:main} asks for a packing of physical space by translates of $\Omega$ itself, and neither orthogonality nor completeness refers directly to the relative position of two translates of $\Omega$. For tiling by translates of a function, a setting that includes indicator functions of sets, and the role Fourier analysis plays there, see the survey of Kolountzakis and Lev~\cite{kl2021}.
+
+\paragraph{Weak tiling.} A measurable set $\Omega$ \emph{weakly tiles its complement} if there is a positive, locally finite Borel measure $\nu$ with $\one_\Omega*\nu=\one_{\Omega^c}$ almost everywhere. Lev and Matolcsi~\cite{lm2022} introduced this condition and showed that spectral sets satisfy it. In the restatement of their theorem by Kolountzakis, Lev and Matolcsi~\cite[Theorem~1.2]{klm2023}, the set $\Omega$ is assumed to be bounded, and the definition of a spectral set in~\cite{klm2023} also assumes boundedness; only the set being tiled, here $\Omega^c$, is allowed to be unbounded. We were not able to consult~\cite{lm2022} in full. In~\cite{klm2023} we found neither a version of weak tiling for unbounded spectral sets of finite measure nor a counterexample to such a version; its open problems concern bounded sets (for instance, whether a bounded nowhere dense set of positive measure can be spectral). In short, weak tiling is available to us only for bounded sets, and later references to this situation in the paper point back to this paragraph. Boundedness is exactly the case in which Theorem~\ref{thm:main} is trivial (Proposition~\ref{prop:bounded}).
+
+Suppose, for the sake of argument, that an unbounded spectral set $\Omega$ of finite measure weakly tiles its complement through a measure $\nu$. Put $\varphi(t)=|\Omega\cap(\Omega+t)|=\langle\one_\Omega,\one_{\Omega+t}\rangle_{L^2}$, a continuous function by continuity of translation in $L^2$. Integrating the weak tiling identity over $\Omega$ and using Tonelli's theorem gives
+\[
+\int_{\R^d}\varphi(t)\,d\nu(t)=\int_\Omega(\one_\Omega*\nu)(x)\,dx=|\Omega\cap\Omega^c|=0,
+\]
+so $\nu$ is carried by the closed symmetric set $G=\{t:\varphi(t)=0\}$, and the support of $\nu$ lies in $G$. Integrating the identity over all of $\R^d$ instead, Tonelli's theorem gives
+\[
+|\Omega|\cdot\nu(\R^d)=\int_{\R^d}(\one_\Omega*\nu)(x)\,dx=|\Omega^c|=\infty,
+\]
+and since $|\Omega|<\infty$, the measure $\nu$ has infinite total mass. Because $\nu$ is locally finite, it gives finite mass to every bounded set, so its support is unbounded, and hence $G$ is unbounded. Thus $\Omega$ would have many single translates almost disjoint from it. An infinite packing set, however, is an infinite set $T$ with $T-T\subset G\cup\{0\}$, that is, an infinite clique in the Cayley graph on $\R^d$ generated by $G$. Unboundedness of $G$ does not seem to force such a clique: $\nu$ may be diffuse, and translates by two points of its support may overlap. The fact that $\varphi$ tends to $0$ at infinity (as the convolution $\one_\Omega*\one_{-\Omega}$ of two $L^2$ functions) also does not make it vanish anywhere. We know of no measurable set of finite measure for which $G$ is unbounded but this Cayley graph has no infinite clique, so we cannot say whether the obstruction is genuine or only a limitation of the method.
+
+The same hypothetical argument would settle Corollary~\ref{cor:dense} unconditionally: for a dense open $\Omega$ we have $\varphi>0$ everywhere, so $G=\emptyset$, which is impossible since $\nu$ has infinite mass and so is nonzero. So the conditional content of Corollary~\ref{cor:dense} would disappear if weak tiling were known for unbounded spectral sets of finite measure, while the conditional content of Theorem~\ref{thm:main} would not obviously disappear.
+
+\paragraph{What the hypothesis supplies.} Conjecture~\ref{conj:12} turns spectrality into a genuine tiling, which is a discrete covering of multiplicity one. Multiplicity one gives almost disjointness (Lemma~\ref{lem:pack}), and the covering together with $|\Omega|<\infty=|\R^d|$ forces infinitely many pieces (Lemma~\ref{lem:inf}). As noted after Theorem~\ref{thm:main}, the proof in fact produces a countably infinite tiling set, and only the packing statement is part of the formal result. Theorem~\ref{thm:main} is therefore much weaker than the hypothesis, and it is far from a restatement of the conjecture.
+
+\paragraph{Related work.} Weak tiling and its consequences are developed in~\cite{lm2022,klm2023,klm2025}. In~\cite{klm2023} it is applied to convex bodies, non-convex polytopes, product domains and Cantor sets of positive measure. That paper also uses the notion of a packing region for a set $A$: a bounded measurable set $D$ whose essential difference set $\{t:|D\cap(D+t)|>0\}$ is contained in that of $A$. This is different from the packings by translates considered here, although the essential difference set of $\Omega$ is exactly the complement of the set $G$ above. In~\cite{klm2025} it is shown that a convex polytope that weakly tiles its complement is symmetric with symmetric facets, and a necessary condition is given on the gaps of a finite union of intervals in $\R$ that weakly tiles its complement. A set that weakly tiles its complement but is neither spectral nor a proper tile is constructed in~\cite{klms2024}. Literature searches combining spectral sets, unbounded sets of finite measure, weak tiling and packings by translates did not turn up the statement of Theorem~\ref{thm:main}. Since the deduction from the conjecture is short, a remark equivalent to it may already exist in the literature, for instance in~\cite{lm2022}. We therefore claim no priority.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}, using the toolchain \texttt{leanprover/lean4:v4.36.0} and Mathlib at commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{math/formal/H056.lean}. Its text is:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+open MeasureTheory
+
+/-- The exponential character `x ↦ exp(2πi ⟨l, x⟩)` on `ℝ^d` (modelled as `Fin d → ℝ`
+with Lebesgue measure). -/
+def expChar {d : ℕ} (l x : Fin d → ℝ) : ℂ :=
+  Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((∑ i, l i * x i : ℝ)) : ℂ))
+
+/-- `Ω` is spectral: there is a frequency set `Λ` such that the exponentials
+`{e_l | l ∈ Λ}` restricted to `Ω` form an orthogonal basis of `L²(Ω)`. In other words,
+they are pairwise orthogonal in `L²(Ω)`, and only the zero function (a.e.) in `L²(Ω)` is
+orthogonal to all of them. -/
+def IsSpectral {d : ℕ} (Ω : Set (Fin d → ℝ)) : Prop :=
+  ∃ Λ : Set (Fin d → ℝ),
+    (∀ l ∈ Λ, ∀ m ∈ Λ, l ≠ m →
+      ∫ x in Ω, expChar l x * starRingEnd ℂ (expChar m x) = 0) ∧
+    (∀ f : (Fin d → ℝ) → ℂ, MemLp f 2 (volume.restrict Ω) →
+      (∀ l ∈ Λ, ∫ x in Ω, f x * starRingEnd ℂ (expChar l x) = 0) →
+      f =ᵐ[volume.restrict Ω] 0)
+
+/-- `Ω` tiles `ℝ^d` by translations: there is a translation set `T` with
+`∑_{t ∈ T} 1_Ω(x - t) = 1` for almost every `x`. -/
+def IsTranslationalTile {d : ℕ} (Ω : Set (Fin d → ℝ)) : Prop :=
+  ∃ T : Set (Fin d → ℝ),
+    ∀ᵐ x ∂(volume : Measure (Fin d → ℝ)),
+      (∑' t : T, Ω.indicator (fun _ => (1 : ENNReal)) (x - (t : Fin d → ℝ))) = 1
+
+/-- Fuglede's conjecture in dimensions 1 and 2: a measurable set of finite positive
+Lebesgue measure in `ℝ` or `ℝ²` is spectral if and only if it tiles by translations. -/
+def Hypothesis : Prop :=
+  ∀ d : ℕ, (d = 1 ∨ d = 2) →
+    ∀ Ω : Set (Fin d → ℝ), MeasurableSet Ω →
+      0 < volume Ω → volume Ω < ⊤ →
+        (IsSpectral Ω ↔ IsTranslationalTile Ω)
+\end{Verbatim}
+
+The result and the checked theorem are:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+open MeasureTheory
+
+/-- Every spectral set of finite positive measure in `ℝ` or `ℝ²` admits an infinite family
+of translates that are pairwise almost disjoint. -/
+def Result : Prop :=
+  ∀ d : ℕ, (d = 1 ∨ d = 2) →
+    ∀ Ω : Set (Fin d → ℝ), MeasurableSet Ω →
+      0 < volume Ω → volume Ω < ⊤ → IsSpectral Ω →
+        ∃ T : Set (Fin d → ℝ), T.Infinite ∧
+          ∀ s ∈ T, ∀ t ∈ T, s ≠ t →
+            volume {x : Fin d → ℝ | x - s ∈ Ω ∧ x - t ∈ Ω} = 0
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+\paragraph{How the formal statement matches the English.} The space $\R^d$ is modelled as the type of functions \texttt{Fin d} $\to\R$, whose \texttt{volume} is the product of one-dimensional Lebesgue measures, that is, Lebesgue measure on $\R^d$; for $d=2$ this is $\R^2$. The function \texttt{expChar l x} is $e_l(x)=\e^{2\pi i\langle l,x\rangle}$. The Lean predicate \texttt{IsSpectral} agrees with Definition~\ref{def:spectral} under the side conditions that $\Omega$ is measurable and $0<|\Omega|<\infty$. These side conditions are not part of \texttt{IsSpectral} itself; in the formal statements they are supplied separately, as explicit hypotheses in \texttt{Hypothesis} and in \texttt{Result}. The first clause of \texttt{IsSpectral} is orthogonality and the second is completeness, with the \texttt{MemLp} condition (exponent $2$, Lebesgue measure restricted to $\Omega$) expressing $f\in L^2(\Omega)$. Mathlib's Bochner integral assigns the value $0$ to non-integrable functions, but under $|\Omega|<\infty$ every integrand in the definition is integrable on $\Omega$ (bounded continuous functions, and products of an $L^2$ function with a bounded one), so the integrals mean what they say. Likewise \texttt{IsTranslationalTile} agrees with Definition~\ref{def:tile} for measurable $\Omega$ (the Lean predicate does not itself require measurability): the unconditional sum (\texttt{tsum}) is taken in \texttt{ENNReal}, that is $[0,\infty]$, so it always converges and counts the translates containing $x$, and $T$ is an arbitrary set. \texttt{Hypothesis} is Conjecture~\ref{conj:12}, with the side conditions measurable and $0<|\Omega|<\infty$. In \texttt{Result}, the set of $x$ with $x-s\in\Omega$ and $x-t\in\Omega$ is $(\Omega+s)\cap(\Omega+t)$, its \texttt{volume} is its Lebesgue (outer) measure, and \texttt{T.Infinite} says that $T$ is infinite. So \texttt{Result} is exactly the conclusion of Theorem~\ref{thm:main}, with the same side conditions, and \texttt{main} is Theorem~\ref{thm:main}. The restriction $d\ge1$ matters: $\R^0$ is a point of measure $1$, where no infinite $T$ could exist.
+
+\paragraph{The proof.} The proof (Appendix~\ref{app:lean}) follows Sections~3 and~4. The lemma \texttt{vol\_univ\_pi} computes $|\R^d|=\infty$ for $d\neq0$ using \texttt{Measure.pi\_univ}. \texttt{pack\_of\_tile} is Lemma~\ref{lem:pack}, comparing the two-term partial sum with the full sum by \texttt{ENNReal.sum\_le\_tsum}. \texttt{infinite\_of\_tile} is Lemma~\ref{lem:inf}, using finite subadditivity and translation invariance (\texttt{measure\_preimage\_add}). Finally \texttt{main} applies the forward direction of the hypothesis's equivalence and combines the two lemmas. The reverse direction (tile $\Rightarrow$ spectral) is never used.
+
+\paragraph{Build.} The \texttt{.lean} file consists of three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}: the frozen hypothesis, the statement and the proof. The checker compiles each block as its own module with the header \texttt{import Mathlib} (the statement imports the hypothesis, and the proof imports the statement), adding \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore contains no \texttt{import} line, by design. It builds at the pinned Mathlib commit above. A separate verification run rebuilt the result from a clean state, ran an axiom check (only Lean's standard axioms are allowed) and replayed the proof in the kernel. All three passed. The repository records the commit of each result.
+
+The Lean kernel checks only \texttt{theorem main : Hypothesis} $\to$ \texttt{Result}. It does not check that the hypothesis is true, and we do not claim that it is. Propositions~\ref{prop:unbounded} and~\ref{prop:bounded}, Remark~\ref{rem:countable}, Corollary~\ref{cor:dense} and the discussion of Section~\ref{sec:why} are not part of the formal statement and are not machine-checked.
+
+\section{Conclusion}
+
+If Fuglede's conjecture holds in dimensions $1$ and $2$, every spectral set in the line or the plane packs infinitely many almost disjoint copies of itself by translation. This is a short corollary of the fact that a tiling is an infinite packing. For bounded sets the conclusion is elementary, so the statement is really about unbounded measurable sets of finite measure, a class that does contain spectral sets. For those sets it rules out, conditionally, spectral sets that behave like dense open sets. We did not find an unconditional proof of either statement. Weak tiling would give the dense-open-set statement if it were available for unbounded spectral sets of finite measure (see Section~\ref{sec:why} for what we could check). We end with some questions.
+
+\begin{question}
+Is Theorem~\ref{thm:main} true without the conjecture? More modestly, does every spectral set of finite measure in $\R$ have two almost disjoint translates, or an infinite packing set?
+\end{question}
+
+\begin{question}
+Does every spectral set of finite positive measure, bounded or not, weakly tile its complement? (Section~\ref{sec:why} describes the hypotheses under which we found the theorem stated.) By Section~\ref{sec:why}, a positive answer would show unconditionally that no dense open set of finite measure is spectral.
+\end{question}
+
+\begin{question}
+In dimensions $d\ge3$ the direction spectral $\Rightarrow$ tile fails, but the spectral non-tiles of~\cite{tao2004,matolcsi2005}, and the three-dimensional example of~\cite{km2006b}, are finite unions of unit cubes, hence bounded, so they have infinite packing sets by Proposition~\ref{prop:bounded}. Is there a spectral set of finite measure in some $\R^d$ with no infinite packing set?
+\end{question}
+
+\paragraph{Data availability.} The Lean source, the frozen hypothesis and the result write-up are at \url{https://github.com/pjdurden/unproven-results}, in the folders \path{math/daily/2026-11-28/} and \path{math/formal/}. The build used \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, and the repository records the commit of each result. No other data were produced.
+
+\begin{thebibliography}{99}
+\bibitem{fmm2006} B.~Farkas, M.~Matolcsi and P.~M\'ora. On Fuglede's conjecture and the existence of universal spectra. \emph{J. Fourier Anal. Appl.} 12 (2006), no.~5, 483--494. doi:10.1007/s00041-005-5069-7. arXiv:math/0612016.
+\bibitem{fuglede1974} B.~Fuglede. Commuting self-adjoint partial differential operators and a group theoretic problem. \emph{J. Funct. Anal.} 16 (1974), 101--121. doi:10.1016/0022-1236(74)90072-X.
+\bibitem{ik2013} A.~Iosevich and M.~N.~Kolountzakis. Periodicity of the spectrum in dimension one. \emph{Anal. PDE} 6 (2013), no.~4, 819--827. doi:10.2140/apde.2013.6.819. arXiv:1108.5689.
+\bibitem{ikt2003} A.~Iosevich, N.~Katz and T.~Tao. The Fuglede spectral conjecture holds for convex planar domains. \emph{Math. Res. Lett.} 10 (2003), no.~5, 559--569. doi:10.4310/MRL.2003.v10.n5.a1. arXiv:math/0104087.
+\bibitem{klms2024} G.~Kiss, I.~Londner, M.~Matolcsi and G.~Somlai. A lonely weak tile. arXiv:2410.04948 (2024).
+\bibitem{kol2000} M.~N.~Kolountzakis. Packing, tiling, orthogonality and completeness. \emph{Bull. London Math. Soc.} 32 (2000), 589--599. doi:10.1112/S0024609300007281. arXiv:math/9904066.
+\bibitem{kl2021} M.~N.~Kolountzakis and N.~Lev. Tiling by translates of a function: results and open problems. \emph{Discrete Analysis} 2021, Paper No.~12. doi:10.19086/da.28122. arXiv:2009.09410.
+\bibitem{klm2023} M.~N.~Kolountzakis, N.~Lev and M.~Matolcsi. Spectral sets and weak tiling. \emph{Sampl. Theory Signal Process. Data Anal.} 21 (2023), Paper No.~31. doi:10.1007/s43670-023-00070-w. arXiv:2209.04540.
+\bibitem{klm2025} M.~N.~Kolountzakis, N.~Lev and M.~Matolcsi. Geometric implications of weak tiling. arXiv:2506.23631 (2025).
+\bibitem{km2006b} M.~N.~Kolountzakis and M.~Matolcsi. Complex Hadamard matrices and the spectral set conjecture. \emph{Collect. Math.} 57 (2006), Vol. Extra, 281--291. arXiv:math/0411512.
+\bibitem{km2006} M.~N.~Kolountzakis and M.~Matolcsi. Tiles with no spectra. \emph{Forum Math.} 18 (2006), no.~3, 519--528. arXiv:math/0406127.
+\bibitem{laba2001} I.~{\L}aba. Fuglede's conjecture for a union of two intervals. \emph{Proc. Amer. Math. Soc.} 129 (2001), no.~10, 2965--2972. doi:10.1090/S0002-9939-01-06035-X. arXiv:math/0002067.
+\bibitem{lw1996} J.~C.~Lagarias and Y.~Wang. Tiling the line with translates of one tile. \emph{Invent. Math.} 124 (1996), 341--365. doi:10.1007/s002220050056.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{lm2022} N.~Lev and M.~Matolcsi. The Fuglede conjecture for convex domains is true in all dimensions. \emph{Acta Math.} 228 (2022), no.~2, 385--420. doi:10.4310/ACTA.2022.v228.n2.a3. arXiv:1904.12262.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{matolcsi2005} M.~Matolcsi. Fuglede's conjecture fails in dimension 4. \emph{Proc. Amer. Math. Soc.} 133 (2005), no.~10, 3021--3026. doi:10.1090/S0002-9939-05-07874-3. arXiv:math/0611936.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{tao2004} T.~Tao. Fuglede's conjecture is false in 5 and higher dimensions. \emph{Math. Res. Lett.} 11 (2004), no.~2--3, 251--258. doi:10.4310/MRL.2004.v11.n2.a8. arXiv:math/0306134.
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled (\path{056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean} in the folder \path{math/daily/2026-11-28/}). The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{056-spectral-sets-in-the-line-and-the-plane-admit-infinite-packi.lean}
+
+\end{document}
