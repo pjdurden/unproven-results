@@ -1,0 +1,27 @@
+{
+  "symbols": {
+    "L":    {"unit": "watt", "range": [5.0e22, 1.2e30]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.55]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0e6, 1.0e13]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {
+      "name": "annihilation of accreted ordinary matter on an antistar surface (equal mass of antimatter destroyed): L_gamma = 2 f Mdot c^2",
+      "lhs": "L",
+      "rhs": "2*f*Mdot*c**2"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["L/(Mdot*c**2)", "2*f"],
+      "eliminate": ["L"]
+    }
+  ],
+  "prediction": {
+    "expr": "2*f",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.43],
+    "source": "Radiative efficiency L/(Mdot c^2) of accretion in standard physics. Without annihilation it cannot exceed the binding energy at the innermost stable circular orbit of a maximally spinning Kerr black hole, 1 - 1/sqrt(3) ≈ 0.423: Bardeen, Press & Teukolsky 1972, ApJ 178, 347. With spin capped at a = 0.998 the limit is about 0.32: Thorne 1974, ApJ 191, 507. Nuclear fusion gives at most about 0.007. The gamma-ray-only efficiency is lower than the total, so [0, 0.43] is a conservative range. The range for f covers the share of p-pbar annihilation energy that ends up as photons through pi0 decay plus e+e- annihilation, roughly 0.3 to 0.5 (e.g. Backenstoss 1983, Rep. Prog. Phys. 52, 1989 review of antiproton annihilation at rest; von Ballmoos et al. 2014 / Dupourque et al. 2021, PRD 103, 083016)."
+  }
+}

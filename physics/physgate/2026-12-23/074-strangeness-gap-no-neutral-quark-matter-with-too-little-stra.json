@@ -1,0 +1,47 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second",        "range": [1.0545718169e-34, 1.0545718171e-34]},
+    "c":     {"unit": "meter/second",        "range": [299792457.9, 299792458.1]},
+    "B":     {"unit": "joule/meter**3",      "range": [1.0e34, 1.3665e34]},
+    "mu":    {"unit": "joule",               "range": [4.51e-11, 4.89e-11]},
+    "n_B":   {"unit": "1/meter**3",          "range": [2.94e44, 3.74e44]},
+    "eps":   {"unit": "joule/meter**3",      "range": [3.99e34, 5.47e34]},
+    "EA":    {"unit": "joule",               "range": [1.354e-10, 1.466e-10]},
+    "mu2":   {"unit": "joule",               "range": [4.99e-11, 5.41e-11]},
+    "n_B2":  {"unit": "1/meter**3",          "range": [2.66e44, 3.38e44]},
+    "eps2":  {"unit": "joule/meter**3",      "range": [3.99e34, 5.47e34]},
+    "EA2":   {"unit": "joule",               "range": [1.499e-10, 1.622e-10]}
+  },
+  "equations": [
+    {"name": "3-flavour (u,d,s massless) MIT bag: zero external pressure, sum_f mu^4/(4 pi^2 (hbar c)^3) = B, solved for the common Fermi energy mu",
+     "lhs": "mu", "rhs": "(4*pi**2*B*hbar**3*c**3/3)**(1/4)"},
+    {"name": "3-flavour baryon density: each flavour has 3 colours x 2 spins, so n_f = mu^3/(pi^2 (hbar c)^3), and n_B = (n_u+n_d+n_s)/3",
+     "lhs": "n_B", "rhs": "mu**3/(pi**2*hbar**3*c**3)"},
+    {"name": "3-flavour energy density at P = 0: eps = 3 P_quarks + B = 4B",
+     "lhs": "eps", "rhs": "4*B"},
+    {"name": "3-flavour (strange) quark matter energy per baryon",
+     "lhs": "EA", "rhs": "eps/n_B"},
+    {"name": "2-flavour (u,d) MIT bag, zero pressure: 2 mu2^4/(4 pi^2 (hbar c)^3) = B",
+     "lhs": "mu2", "rhs": "(4*pi**2*B*hbar**3*c**3/2)**(1/4)"},
+    {"name": "2-flavour baryon density: n_B2 = 2 mu2^3/(3 pi^2 (hbar c)^3)",
+     "lhs": "n_B2", "rhs": "2*mu2**3/(3*pi**2*hbar**3*c**3)"},
+    {"name": "2-flavour energy density at P = 0",
+     "lhs": "eps2", "rhs": "4*B"},
+    {"name": "2-flavour quark matter energy per baryon (background premise ud_unstable: must exceed E(56Fe)/A)",
+     "lhs": "EA2", "rhs": "eps2/n_B2"}
+  ],
+  "derivations": [
+    {"claim": ["EA", "(4*pi**2)**(1/4)*3**(3/4)*(B*hbar**3*c**3)**(1/4)"],
+     "eliminate": ["mu", "n_B", "eps"]},
+    {"claim": ["EA2", "3*(4*pi**2)**(1/4)*2**(-1/4)*(B*hbar**3*c**3)**(1/4)"],
+     "eliminate": ["mu2", "n_B2", "eps2"]},
+    {"claim": ["EA2", "(3/2)**(1/4)*EA"],
+     "eliminate": ["mu", "n_B", "eps", "mu2", "n_B2", "eps2"]}
+  ],
+  "prediction": {
+    "expr": "(4*pi**2)**(1/4)*3**(3/4)*(B*hbar**3*c**3)**(1/4)",
+    "unit": "joule",
+    "standard_range": [1.4906e-10, 1.0e-9],
+    "source": "If the hypothesis is false, no bulk quark matter has energy per baryon below 56Fe: E/A >= M(56Fe)c^2/56 = 55.93493633 u x 931.49410242 MeV/u / 56 = 930.41 MeV = 1.4907e-10 J (AME2020 atomic mass evaluation, M. Wang et al., Chinese Phys. C 45, 030003 (2021); CODATA 2018 u-to-MeV). The upper bound of 1e-9 J (about 6.2 GeV) is just a generous cap. In the hypothesis-false case there is no real upper limit. The prediction uses the bag-constant window B^(1/4) in [148, 160] MeV, i.e. B in [1.0e34, 1.3665e34] J/m^3. That window is where 3-flavour massless quark matter falls below 930 MeV while 2-flavour u,d matter stays above about 934 MeV, as in E. Farhi & R.L. Jaffe, Phys. Rev. D 30, 2379 (1984), which gives 145 to 162.8 MeV for m_s = 0, alpha_s = 0. A massive strange quark (m_s ~ 95 MeV, PDG 2024) or a nonzero alpha_s narrows the window and raises E/A, so 845 to 914 MeV is the massless-limit band."
+  }
+}

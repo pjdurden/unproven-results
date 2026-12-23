@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1.6e30, 2.4e30]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [2.0e-23, 2.0e-19]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "f":    {"unit": "dimensionless", "range": [0.3, 0.6]},
+    "Mdot": {"unit": "kilogram/second", "range": [1.0e3, 1.0e11]},
+    "L":    {"unit": "watt", "range": [1.0e19, 1.0e28]}
+  },
+  "equations": [
+    {"name": "Bondi-Hoyle accretion of interstellar matter onto a Sun-like (anti)star moving at relative speed v through gas of density rho", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"},
+    {"name": "Hypothesis: accreted matter annihilates with an equal mass of the antistar's surface, L_gamma = 2 f Mdot c^2 (Lean axiom `annihilation`, antimatter branch)", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"], "eliminate": ["Mdot", "L"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "watt",
+    "standard_range": [0, 1.0e13],
+    "source": "If the hypothesis is false, a Sun-like star has no annihilation luminosity. Its only gamma rays come from cosmic rays hitting the stellar disk. Fermi-LAT measured the quiescent solar disk flux above 100 MeV as (4.6 +/- 0.2)e-7 ph cm^-2 s^-1, which is about 1e11-1e12 W at 1 AU (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093). The upper bound of 1e13 W leaves an order of magnitude of margin. The accretion model and f (about 1/3 to 1/2 of p-pbar annihilation energy going to gamma rays via pi0 decay) follow Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016, arXiv:2103.10073. Constants: CODATA 2018 G = 6.67430(15)e-11 and exact c. ISM densities n ~ 0.01-100 cm^-3 and stellar velocities 10-100 km/s are from Ferriere 2001, Rev. Mod. Phys. 73, 1031."
+  }
+}

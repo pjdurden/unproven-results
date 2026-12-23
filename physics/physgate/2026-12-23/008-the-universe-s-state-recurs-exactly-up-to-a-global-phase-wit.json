@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "n":     {"unit": "dimensionless", "range": [2, 1024]},
+    "t_P":   {"unit": "second", "range": [5.3911e-44, 5.3915e-44]},
+    "T_max": {"unit": "second", "range": [1.0782e-43, 5.5209e-41]}
+  },
+  "equations": [
+    {"name": "Planck time (one automaton tick, per the hypothesis)", "lhs": "t_P", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "Result: exact recurrence within n ticks gives a maximum recurrence time", "lhs": "T_max", "rhs": "n*t_P"}
+  ],
+  "derivations": [
+    {"claim": ["T_max", "n*sqrt(hbar*G/c**5)"], "eliminate": ["t_P"]}
+  ],
+  "prediction": {
+    "expr": "n*sqrt(hbar*G/c**5)",
+    "unit": "second",
+    "standard_range": [0, 1e300],
+    "source": "Standard quantum mechanics puts no lower bound on the exact recurrence time of a finite-dimensional system. A state recurs exactly with period T whenever its occupied energy gaps are commensurate (E_j - E_k = 2*pi*hbar*m_jk/T, with m_jk integers), so any T > 0 can happen, including T <= n*t_P. For generic incommensurate spectra the state only comes back approximately. Bocchieri & Loinger, 'Quantum Recurrence Theorem', Phys. Rev. 107, 337 (1957); Hogg & Huberman, Phys. Rev. Lett. 48, 711 (1982). Constants are CODATA 2018 (hbar and c exact; G = 6.67430(15)e-11). Honest outcome: the predicted interval [~1.08e-43, ~5.52e-41] s sits inside the range standard physics allows, so the disjointness check should FAIL. The Result says recurrence always happens within n ticks, and that cannot be measured as a single number that standard QM forbids. To tell the two apart you would need to show that some state never recurs exactly, and no finite measurement can show that. n = 2 to 1024 stands in for a system of 1 to 10 qubits. Identifying one tick with the Planck time is an extra modelling assumption."
+  }
+}

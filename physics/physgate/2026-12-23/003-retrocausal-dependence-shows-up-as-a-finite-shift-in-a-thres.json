@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "V": {"unit": "dimensionless", "range": [0.85, 1.0]},
+    "S_QM": {"unit": "dimensionless", "range": [2.404163056034262, 2.8284271247461903]},
+    "S_retro": {"unit": "dimensionless", "range": [2.404163056034262, 2.8284271247461903]}
+  },
+  "equations": [
+    {"name": "standard_QM_CHSH_singlet_optimal_angles_with_visibility", "lhs": "S_QM", "rhs": "2*sqrt(2)*V"},
+    {"name": "hypothesis_agrees_field_forces_Born_statistics", "lhs": "S_retro", "rhs": "S_QM"}
+  ],
+  "derivations": [
+    {"claim": ["S_retro", "2*sqrt(2)*V"], "eliminate": ["S_QM"]}
+  ],
+  "prediction": {
+    "expr": "2*sqrt(2)*V",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8284271247461903],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Loophole-free test measured S = 2.42 +/- 0.20 (Hensen et al., Nature 526, 682 (2015)). In the World structure the 'agrees' field makes every observable statistic equal to the Born rule, and the Result (a threshold shift in the law of the hidden variable) is about an unobservable hidden state. So the retrocausal model predicts exactly the quantum CHSH value, and this interval is meant to fall inside standard_range: the gate should FAIL, which matches the stated status of the hypothesis, untestable with no distinguishing prediction (Price, arXiv:1002.0906)."
+  }
+}

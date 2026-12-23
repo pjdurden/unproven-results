@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "k_B":    {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "P_on":   {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "P_cut":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi":    {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "Q_exp":  {"unit": "dimensionless", "range": [0.6931471805599453, 0.6931471805599453]},
+    "S_exp":  {"unit": "joule/kelvin", "range": [9.5699e-24, 9.5700e-24]}
+  },
+  "equations": [
+    {"name": "intrinsic difference of the self-loop cut (cause and effect losses are equal; the other state has P = 0 and contributes 0)", "lhs": "Phi", "rhs": "P_on*log(P_on/P_cut)"},
+    {"name": "IIT hypothesis: quantity of experience equals Phi (in nats)", "lhs": "Q_exp", "rhs": "Phi"},
+    {"name": "expressing the nat quantity in SI entropy units", "lhs": "S_exp", "rhs": "k_B*Q_exp"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "log(2)"], "eliminate": ["P_on", "P_cut"]},
+    {"claim": ["Q_exp", "log(2)"], "eliminate": ["Phi", "P_on", "P_cut"]},
+    {"claim": ["S_exp", "k_B*log(2)"], "eliminate": ["Q_exp", "Phi", "P_on", "P_cut"]}
+  ],
+  "prediction": {
+    "expr": "k_B*P_on*log(P_on/P_cut)",
+    "unit": "joule/kelvin",
+    "standard_range": [9.5699e-24, 9.5700e-24],
+    "source": "Phi is a function of the system's transition probability matrix alone (Oizumi, Albantakis & Tononi 2014, PLoS Comput Biol 10:e1003588; Albantakis et al. 2023, PLoS Comput Biol 19:e1011465, IIT 4.0). So standard physics, without the hypothesis, gives the same value for this deterministic self-copying bit: one bit = ln 2 nats, which is k_B ln 2 = 9.56994e-24 J/K in SI units (k_B = 1.380649e-23 J/K, exact since the 2019 SI redefinition, CODATA 2018; Landauer 1961, IBM J. Res. Dev. 5:183). The hypothesis only says this number is an amount of experience. Nothing measurable changes, so the predicted interval falls inside standard_range and the gate should FAIL: the hypothesis makes no physical prediction that differs from standard physics."
+  }
+}

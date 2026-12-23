@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "m_a": {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_q": {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "m_c": {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "c":   {"unit": "meter/second", "range": [299792458, 299792458]},
+    "E_a": {"unit": "joule", "range": [8.1871057854e-14, 8.1871057906e-14]},
+    "E_c": {"unit": "joule", "range": [8.1871057854e-14, 8.1871057906e-14]},
+    "q_e": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q_a": {"unit": "coulomb", "range": [-1.602176634e-19, -1.602176634e-19]},
+    "Q_q": {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q_c": {"unit": "coulomb", "range": [-1.602176634e-19, -1.602176634e-19]}
+  },
+  "equations": [
+    {"name": "hypothesis: Joined a->q keeps mass (annihilation vertex)", "lhs": "m_q", "rhs": "m_a"},
+    {"name": "hypothesis: Joined q->c keeps mass (creation vertex)", "lhs": "m_c", "rhs": "m_q"},
+    {"name": "hypothesis: Joined a->q flips apparent charge", "lhs": "Q_q", "rhs": "-Q_a"},
+    {"name": "hypothesis: Joined q->c flips apparent charge", "lhs": "Q_c", "rhs": "-Q_q"},
+    {"name": "known physics: rest energy of electron a", "lhs": "E_a", "rhs": "m_a*c**2"},
+    {"name": "known physics: rest energy of electron c", "lhs": "E_c", "rhs": "m_c*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_c", "m_a"], "eliminate": ["m_q"]},
+    {"claim": ["Q_c", "Q_a"], "eliminate": ["Q_q"]},
+    {"claim": ["E_c", "E_a"], "eliminate": ["m_q", "m_c", "m_a"]}
+  ],
+  "prediction": {
+    "expr": "m_q/m_a",
+    "unit": "dimensionless",
+    "standard_range": [0.999999992, 1.000000008],
+    "source": "R.L. Workman et al. (Particle Data Group), Review of Particle Physics, PTEP 2022, 083C01 and 2024 update (S. Navas et al., Phys. Rev. D 110, 030001), electron listing: CPT test |m_e+ - m_e-|/m < 8e-9 (90% CL). Electron mass from CODATA 2022: m_e = 9.1093837139(28)e-31 kg. Standard QED with CPT invariance also predicts m(e+)/m(e-) = 1 exactly, so this interval contains the hypothesis's prediction. The gate is expected to FAIL the disjointness test: the derived Result (pair creation before pair annihilation, timelike separated, equal masses and opposite charges at each vertex) is ordinary QED kinematics and gives no number that differs from standard physics."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "p":   {"unit": "dimensionless", "range": [0.5000001, 1.0]},
+    "pc":  {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "Phi": {"unit": "dimensionless", "range": [0.0, 0.6931472]},
+    "Q":   {"unit": "dimensionless", "range": [0.0, 0.6931472]}
+  },
+  "equations": [
+    {"name": "cut mechanism: self-loop severed, input replaced by uniform noise, (p + (1 - p))/2", "lhs": "pc", "rhs": "(p + (1 - p))/2"},
+    {"name": "intrinsic difference on the dominant state (cause = effect, one admissible cut), in nats", "lhs": "Phi", "rhs": "p*log(p/pc)"},
+    {"name": "hypothesis (IIT identity): quantity of experience equals Phi", "lhs": "Q", "rhs": "Phi"}
+  ],
+  "derivations": [
+    {"claim": ["Phi", "p*log(2*p)"], "eliminate": ["pc", "Phi"]},
+    {"claim": ["Q", "p*log(2*p)"], "eliminate": ["pc", "Phi", "Q"]}
+  ],
+  "prediction": {
+    "expr": "p*log(2*p)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.6931472],
+    "source": "Albantakis L. et al., 'Integrated information theory (IIT) 4.0', PLoS Comput Biol 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465; Oizumi, Albantakis & Tononi, PLoS Comput Biol 10(5): e1003588 (2014). Phi is a function of the TPM alone, so standard physics with the hypothesis false gives the same value, p*ln(2p) in (0, ln 2] for 1/2 < p <= 1. The hypothesis only adds the identity 'experience quantity = Phi'. No physical measurement of experience exists that could separate the two cases. The predicted interval therefore equals standard_range by construction, and this gate is expected to FAIL: the result does not predict any physical quantity that differs from standard physics."
+  }
+}

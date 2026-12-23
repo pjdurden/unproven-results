@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M_E":   {"unit": "kilogram", "range": [5.9716e24, 5.9728e24]},
+    "f":     {"unit": "dimensionless", "range": [0.5, 20]},
+    "m":     {"unit": "kilogram", "range": [2.9858e24, 1.19456e26]},
+    "m_max": {"unit": "kilogram", "range": [1.19432e26, 1.19456e26]},
+    "r_s":   {"unit": "meter", "range": [4.4e-3, 0.1775]},
+    "R_max": {"unit": "meter", "range": [0.1772, 0.1776]}
+  },
+  "equations": [
+    {"name": "few_earth_masses (hypothesis: m = f M_E, 0.5 <= f <= 20)", "lhs": "m", "rhs": "f*M_E"},
+    {"name": "schwarzschild_radius (black hole: R <= 2 G m / c^2)", "lhs": "r_s", "rhs": "2*G*m/c**2"},
+    {"name": "upper_mass_of_proposal", "lhs": "m_max", "rhs": "20*M_E"},
+    {"name": "largest_allowed_radius", "lhs": "R_max", "rhs": "2*G*m_max/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["r_s", "2*G*f*M_E/c**2"], "eliminate": ["r_s", "m"]},
+    {"claim": ["R_max", "40*G*M_E/c**2"], "eliminate": ["m_max", "R_max"]}
+  ],
+  "prediction": {
+    "expr": "40*G*M_E/c**2",
+    "unit": "meter",
+    "standard_range": [3.0e6, 4.0e7],
+    "source": "If the hypothesis is false, Planet Nine is an ordinary planet of about 0.5-20 Earth masses. Its physical radius is then a few Earth radii, roughly 0.5-6 R_E (R_E = 6.371e6 m), which brackets everything from a dense rocky world to a body with a gas envelope like Neptune's. See Batygin, Adams, Brown & Becker 2019, Phys. Rep. 805, 1 (arXiv:1902.10103), Sec. 6, and Linder & Mordasini 2016, A&A 589, A134 (arXiv:1602.04535), who give ~3.7 R_E for 10 M_E. The black-hole bound 40 G M_E / c^2 is about 0.177 m."
+  }
+}

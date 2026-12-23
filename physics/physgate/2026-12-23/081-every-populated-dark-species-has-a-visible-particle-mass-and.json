@@ -1,0 +1,41 @@
+{
+  "symbols": {
+    "m_e":      {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p":      {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "e":        {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "eps0":     {"unit": "ampere**2*second**4/(kilogram*meter**3)", "range": [8.8541878e-12, 8.8541879e-12]},
+    "hbar":     {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "m_e_m":    {"unit": "kilogram", "range": [9.1093837e-31, 9.1093838e-31]},
+    "m_p_m":    {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "e_m":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176635e-19]},
+    "a0m":      {"unit": "meter", "range": [5.2917e-11, 5.2918e-11]},
+    "sigma":    {"unit": "meter**2", "range": [8.79e-21, 8.81e-21]},
+    "m_Hm":     {"unit": "kilogram", "range": [1.6735e-27, 1.6736e-27]},
+    "s_over_m": {"unit": "meter**2/kilogram", "range": [5.25e6, 5.27e6]}
+  },
+  "equations": [
+    {"name": "mirror twin electron has electron mass (hypothesis: equal-mass twins)", "lhs": "m_e_m", "rhs": "m_e"},
+    {"name": "mirror twin proton has proton mass (hypothesis: equal-mass twins)", "lhs": "m_p_m", "rhs": "m_p"},
+    {"name": "mirror electron carries copied charge under mirror EM (hypothesis: copied charges)", "lhs": "e_m", "rhs": "e"},
+    {"name": "Bohr radius of mirror hydrogen under mirror electromagnetism", "lhs": "a0m", "rhs": "4*pi*eps0*hbar**2/(m_e_m*e_m**2)"},
+    {"name": "geometric mirror-atom self-scattering cross section", "lhs": "sigma", "rhs": "pi*a0m**2"},
+    {"name": "mirror hydrogen mass (binding energy neglected, ~1e-8 relative)", "lhs": "m_Hm", "rhs": "m_p_m + m_e_m"},
+    {"name": "dark-matter self-interaction cross section per unit mass", "lhs": "s_over_m", "rhs": "sigma/m_Hm"}
+  ],
+  "derivations": [
+    {
+      "claim": ["a0m", "4*pi*eps0*hbar**2/(m_e*e**2)"],
+      "eliminate": ["a0m", "m_e_m", "e_m"]
+    },
+    {
+      "claim": ["s_over_m", "pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/(m_p + m_e)"],
+      "eliminate": ["s_over_m", "sigma", "a0m", "m_Hm", "m_e_m", "m_p_m", "e_m"]
+    }
+  ],
+  "prediction": {
+    "expr": "pi*(4*pi*eps0*hbar**2/(m_e*e**2))**2/(m_p + m_e)",
+    "unit": "meter**2/kilogram",
+    "standard_range": [0.0, 0.125],
+    "source": "Standard collisionless cold dark matter has sigma/m ~ 0; the observational upper bound from the Bullet Cluster is sigma/m < 1.25 cm^2/g = 0.125 m^2/kg (Randall, Markevitch, Clowe, Gonzalez & Bradac 2008, ApJ 679, 1173, arXiv:0704.0261). Constants: CODATA 2018 (Tiesinga et al. 2021, Rev. Mod. Phys. 93, 025010). Caveat: the geometric pi*a0^2 hard-sphere estimate is an order-of-magnitude stand-in for atom-atom elastic scattering. Mirror-matter models (Foot, arXiv:1401.3965) avoid the clash by using a dissipative ionized halo, not a collisionless atomic one."
+  }
+}

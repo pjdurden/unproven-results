@@ -1,0 +1,3 @@
+prediction interval: [-1.60218e-19, 1.60218e-19] coulomb
+FAIL units: net charge carried by the electron/positron sector of the observable universe (electron charge -e, positron charge +e, CODATA 2018 exact e): Dimension(charge, Q) vs Dimension(1)
+PHYS GATE FAILED

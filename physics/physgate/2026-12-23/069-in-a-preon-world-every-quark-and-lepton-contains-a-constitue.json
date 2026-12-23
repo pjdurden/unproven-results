@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "e":    {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "Q_u":  {"unit": "coulomb", "range": [1.0681177559e-19, 1.0681177561e-19]},
+    "n":    {"unit": "dimensionless", "range": [2, 3]},
+    "qavg": {"unit": "coulomb", "range": [3.5603925e-20, 5.3405888e-20]}
+  },
+  "equations": [
+    {"name": "up-type quark electric charge (known physics)", "lhs": "Q_u", "rhs": "2*e/3"},
+    {"name": "preon hypothesis: charge adds over n >= 2 constituents, qavg = mean constituent charge", "lhs": "Q_u", "rhs": "n*qavg"}
+  ],
+  "derivations": [
+    {"claim": ["qavg", "2*e/(3*n)"], "eliminate": ["Q_u", "qavg"]}
+  ],
+  "prediction": {
+    "expr": "2*e/(3*n)",
+    "unit": "coulomb",
+    "standard_range": [1.0681177559e-19, 1.0681177561e-19],
+    "source": "Standard Model: the up quark is a single pointlike field, so its only constituent carries its full charge +2e/3 (PDG, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, Quark summary tables). e = 1.602176634e-19 C is exact (CODATA 2018 / SI 2019). Under the hypothesis, the predicted value is an upper bound on the smallest constituent charge in the up quark, since min <= mean = Q_u/n. n in [2,3] covers two-body preon and three-body rishon models. Caveat: this is a structural bound, not a directly measured quantity. Current experiments test compositeness only through contact-interaction scales, with Lambda > ~7 TeV from early LHC dimuon data."
+  }
+}

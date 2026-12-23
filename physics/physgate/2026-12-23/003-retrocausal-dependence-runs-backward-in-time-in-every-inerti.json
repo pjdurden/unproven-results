@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "dt":    {"unit": "second", "range": [1e-6, 1e-5]},
+    "d":     {"unit": "meter", "range": [0, 290]},
+    "v":     {"unit": "meter/second", "range": [-2.968e8, 2.968e8]},
+    "gamma": {"unit": "dimensionless", "range": [1, 7.089]},
+    "dtp":   {"unit": "second", "range": [4.0e-8, 8.0e-5]}
+  },
+  "equations": [
+    {"name": "lorentz_factor", "lhs": "gamma", "rhs": "1/sqrt(1 - v**2/c**2)"},
+    {"name": "boosted_time_interval_hidden_state_to_measurement", "lhs": "dtp", "rhs": "gamma*(dt - v*d/c**2)"}
+  ],
+  "derivations": [
+    {"claim": ["dtp", "(dt - v*d/c**2)/sqrt(1 - v**2/c**2)"], "eliminate": ["gamma"]}
+  ],
+  "prediction": {
+    "expr": "gamma*(dt - v*d/c**2)",
+    "unit": "second",
+    "standard_range": [0, 1e-4],
+    "source": "Standard special relativity (Einstein 1905, Ann. Phys. 17, 891; c exact, CODATA 2018) gives this same boosted interval with the same positive sign for any timelike-separated pair of events, retrocausal or not. Here dt and d cover a Bell-test source-to-detector link of about 300 m, and |v| <= 0.99c. The Result is pure Lorentz kinematics. Price's retrocausal model (arXiv:1002.0906) is built to reproduce quantum predictions, so it gives no number that differs from standard physics. The prediction interval [~4e-8, ~8e-5] s sits inside standard_range on purpose, and the gate should FAIL: no distinguishing test exists."
+  }
+}

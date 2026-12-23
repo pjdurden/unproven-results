@@ -1,0 +1,26 @@
+{
+  "symbols": {
+    "P":      {"unit": "dimensionless", "range": [1.0, 1.0]},
+    "Q":      {"unit": "dimensionless", "range": [0.5, 0.5]},
+    "phi":    {"unit": "dimensionless", "range": [0.69314, 0.69315]},
+    "Phi_LR": {"unit": "dimensionless", "range": [0.69314, 0.69315]},
+    "Phi_RL": {"unit": "dimensionless", "range": [0.69314, 0.69315]}
+  },
+  "equations": [
+    {"name": "intact repertoire is deterministic: the swapped state has probability 1 (swC, swE)", "lhs": "P", "rhs": "1"},
+    {"name": "either directed cut turns one element into a fair coin, so that state drops to 1/2 (swC0, swE0, swC1, swE1)", "lhs": "Q", "rhs": "1/2"},
+    {"name": "intrinsic difference at the maximising state, which is also the upper bound (term_le, bigPhi_sw)", "lhs": "phi", "rhs": "P*log(P/Q)"},
+    {"name": "Phi of the swap loop in state (ON,OFF)", "lhs": "Phi_LR", "rhs": "phi"},
+    {"name": "Phi of the swap loop in state (OFF,ON), equal by the transposition isomorphism (sw_iso)", "lhs": "Phi_RL", "rhs": "phi"}
+  ],
+  "derivations": [
+    {"claim": ["phi", "log(2)"], "eliminate": ["phi", "P", "Q"]},
+    {"claim": ["Phi_LR - Phi_RL", "0"], "eliminate": ["Phi_LR", "Phi_RL", "phi"]}
+  ],
+  "prediction": {
+    "expr": "P*log(P/Q)",
+    "unit": "dimensionless",
+    "standard_range": [0.693147, 0.693148],
+    "source": "Phi is a function of the TPM alone. It is computed the same way whether or not IIT's identity claim holds, so with the hypothesis false the value is still ln 2 = 0.693147... nats. Intrinsic-difference measure: Barbosa, Marshall, Streipert, Albantakis, Tononi, 'A measure for intrinsic information', Sci. Rep. 10, 18803 (2020), doi:10.1038/s41598-020-75943-4. System-level Phi and directed cuts: Albantakis et al., 'Integrated information theory (IIT) 4.0', PLoS Comput. Biol. 19(10): e1011465 (2023), doi:10.1371/journal.pcbi.1011465. HONEST NOTE: this result makes no physical prediction that differs from standard physics. Its content is phenomenal (consciousness, equal quantity, equal quality), and standard physics has no observable for that. The predicted interval [ln2, ln2] lies inside standard_range, so the disjointness check SHOULD FAIL. That failure is correct: this hypothesis cannot pass the physics gate."
+  }
+}

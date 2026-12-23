@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "m_P":     {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "t_P":     {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "t_U":     {"unit": "second", "range": [4.3467e17, 4.3613e17]},
+    "rho_DM":  {"unit": "kilogram/meter**3", "range": [2.20e-27, 2.31e-27]},
+    "m0":      {"unit": "kilogram", "range": [2.1764e1, 1.74e11]},
+    "t_evap":  {"unit": "second", "range": [8.6e-22, 4.3613e17]},
+    "k":       {"unit": "dimensionless", "range": [1.0, 10.0]},
+    "f":       {"unit": "dimensionless", "range": [0.01, 1.0]},
+    "m_rem":   {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-7]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.20e-29, 2.31e-27]},
+    "n_rem":   {"unit": "1/meter**3", "range": [1.0e-22, 1.07e-19]},
+    "n_parent":{"unit": "1/meter**3", "range": [1.0e-22, 1.07e-19]}
+  },
+  "equations": [
+    {"name": "hawking_evaporation_time", "lhs": "t_evap", "rhs": "5120*pi*t_P*(m0/m_P)**3"},
+    {"name": "planck_scale_remnant_mass", "lhs": "m_rem", "rhs": "k*m_P"},
+    {"name": "remnant_mass_density", "lhs": "rho_rem", "rhs": "n_rem*m_rem"},
+    {"name": "remnant_dark_matter_fraction", "lhs": "rho_rem", "rhs": "f*rho_DM"},
+    {"name": "one_remnant_per_evaporated_hole", "lhs": "n_parent", "rhs": "n_rem"}
+  ],
+  "derivations": [
+    {"claim": ["n_parent", "f*rho_DM/(k*m_P)"], "eliminate": ["n_rem", "rho_rem", "m_rem", "n_parent"]},
+    {"claim": ["(m0/m_P)**3", "t_evap/(5120*pi*t_P)"], "eliminate": ["t_evap"]}
+  ],
+  "prediction": {
+    "expr": "f*rho_DM/(k*m_P)",
+    "unit": "1/meter**3",
+    "standard_range": [0, 0],
+    "source": "Hawking, Commun. Math. Phys. 43, 199 (1975): semiclassical black-hole evaporation is complete and leaves no relic, so the present number density of Planck-mass remnants of evaporated primordial holes is zero. In LambdaCDM (Planck Collaboration 2018, A&A 641, A6: Omega_c h^2 = 0.120 +/- 0.001, rho_crit/h^2 = 1.878e-26 kg/m^3), dark matter is a non-remnant component. Honesty caveat: this split depends on the model itself, not on any measurement. The remnants interact only gravitationally, so no current observation can measure a number density of about 1e-22 to 1e-19 per m^3 of Planck-mass objects. The prediction is falsifiable in principle but not testable today (Rovelli & Vidotto, arXiv:1805.03872)."
+  }
+}

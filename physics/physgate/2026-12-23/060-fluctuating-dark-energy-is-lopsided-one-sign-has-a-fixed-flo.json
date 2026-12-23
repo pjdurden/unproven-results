@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "c":         {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "hbar":      {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "G":         {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "rho_m":     {"unit": "kilogram/meter**3", "range": [2.64e-27, 2.73e-27]},
+    "t0":        {"unit": "second", "range": [4.345e17, 4.357e17]},
+    "k":         {"unit": "dimensionless", "range": [0.05, 0.5]},
+    "l_P":       {"unit": "meter", "range": [1.6160e-35, 1.6164e-35]},
+    "V4":        {"unit": "meter**4", "range": [3.0e102, 3.2e103]},
+    "V":         {"unit": "dimensionless", "range": [4.0e242, 4.9e243]},
+    "eps_m":     {"unit": "kilogram/(meter*second**2)", "range": [2.37e-10, 2.46e-10]},
+    "alpha_max": {"unit": "kilogram/(meter*second**2)", "range": [4.0e112, 2.0e113]},
+    "F":         {"unit": "kilogram/(meter*second**2)", "range": [4.0e112, 2.0e113]}
+  },
+  "equations": [
+    {"name": "planck_length", "lhs": "l_P", "rhs": "sqrt(hbar*G/c**3)"},
+    {"name": "causal_past_4volume_FRW (k ~ 0.17 for Einstein-de Sitter: 36*pi*3*B(9,4))", "lhs": "V4", "rhs": "k*c**4*t0**4"},
+    {"name": "atom_count_mean_unit_density_sprinkling", "lhs": "V", "rhs": "V4/l_P**4"},
+    {"name": "matter_energy_density", "lhs": "eps_m", "rhs": "rho_m*c**2"},
+    {"name": "hypothesis_clause2_upper_root (|alpha| <= 10 rho_M sqrt(V), lemma alpha_le)", "lhs": "alpha_max", "rhs": "10*eps_m*sqrt(V)"},
+    {"name": "result_floor_magnitude (s*rho_L >= -|alpha| >= -F, lemma floor_part)", "lhs": "F", "rhs": "alpha_max"}
+  ],
+  "derivations": [
+    {"claim": ["V", "k*c**10*t0**4/(hbar**2*G**2)"], "eliminate": ["V4", "l_P"]},
+    {"claim": ["F", "10*rho_m*sqrt(k)*c**7*t0**2/(hbar*G)"], "eliminate": ["alpha_max", "eps_m", "V", "V4", "l_P"]}
+  ],
+  "prediction": {
+    "expr": "-10*rho_m*sqrt(k)*c**7*t0**2/(hbar*G)",
+    "unit": "kilogram/(meter*second**2)",
+    "standard_range": [-1.0e200, -4.9e-10],
+    "source": "Planck 2018 results VI, Aghanim et al., A&A 641, A6 (2020), arXiv:1807.06209: Omega_Lambda = 0.6847 +/- 0.0073, H0 = 67.36 +/- 0.54 km/s/Mpc, Omega_m h^2 = 0.1430 +/- 0.0011, t0 = 13.787 +/- 0.020 Gyr. That gives rho_Lambda c^2 ~ 5.2e-10 J/m^3 (about 6.2e-10 if H0 = 73, Riess et al. 2022, ApJL 934, L7). G and hbar are from CODATA 2018 (Tiesinga et al., RMP 93, 025010, 2021). The predicted quantity is a deterministic floor on s*rho_Lambda. A constant Lambda of observed size is consistent with any floor <= -|rho_Lambda| for either sign, so standard physics allows every floor in (-inf, -4.9e-10] J/m^3. The derived floor is about -(3.5e112 to 1.1e113) J/m^3, which is Planck-order. It lies inside this range, so this result is not observationally distinguishable from standard physics. Expected gate outcome: FAIL (intervals overlap)."
+  }
+}

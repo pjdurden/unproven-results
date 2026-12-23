@@ -1,0 +1,36 @@
+{
+  "symbols": {
+    "V":       {"unit": "dimensionless", "range": [0.90, 1.00]},
+    "a0":      {"unit": "radian", "range": [-0.01, 0.01]},
+    "a1":      {"unit": "radian", "range": [1.5608, 1.5808]},
+    "b0":      {"unit": "radian", "range": [0.9173, 0.9373]},
+    "b1":      {"unit": "radian", "range": [-0.9373, -0.9173]},
+    "E00":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E01":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E10":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "E11":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "S":       {"unit": "dimensionless", "range": [-4.0, 4.0]},
+    "P00pp":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "vol_R":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "vol_set": {"unit": "dimensionless", "range": [0.2, 0.3]}
+  },
+  "equations": [
+    {"name": "Born correlation, maximally entangled state |Phi+> with XZ-plane observables and visibility V (setting pair 0,0)", "lhs": "E00", "rhs": "V*cos(a0 - b0)"},
+    {"name": "Born correlation (setting pair 0,1)", "lhs": "E01", "rhs": "V*cos(a0 - b1)"},
+    {"name": "Born correlation (setting pair 1,0)", "lhs": "E10", "rhs": "V*cos(a1 - b0)"},
+    {"name": "Born correlation (setting pair 1,1)", "lhs": "E11", "rhs": "V*cos(a1 - b1)"},
+    {"name": "CHSH combination", "lhs": "S", "rhs": "E00 + E01 + E10 - E11"},
+    {"name": "Born probability of record (0,0,+,+) with unbiased marginals", "lhs": "P00pp", "rhs": "(1 + E00)/4"},
+    {"name": "Result: Born probability = initial-data volume of region R(0,0,+,+) / volume of setting pair (0,0)", "lhs": "P00pp", "rhs": "vol_R/vol_set"}
+  ],
+  "derivations": [
+    {"claim": ["S", "V*(cos(a0 - b0) + cos(a0 - b1) + cos(a1 - b0) - cos(a1 - b1))"], "eliminate": ["E00", "E01", "E10", "E11"]},
+    {"claim": ["vol_R", "vol_set*(1 + V*cos(a0 - b0))/4"], "eliminate": ["P00pp", "E00"]}
+  ],
+  "prediction": {
+    "expr": "V*(cos(a0 - b0) + cos(a0 - b1) + cos(a1 - b0) - cos(a1 - b1))",
+    "unit": "dimensionless",
+    "standard_range": [-2.8284271247461903, 2.8284271247461903],
+    "source": "Standard quantum mechanics bounds the CHSH value by |S| <= 2*sqrt(2) (Tsirelson bound): B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). The settings here (a0=0, a1=pi/2, b0=+-atan(4/3)) are those of the Lean model and give S = 2.8*V, which is inside that bound. HONEST NOTE: the hypothesis includes QuantumStatistics, and superdeterminism reproduces the quantum predictions by construction (Hossenfelder & Palmer, Front. Phys. 8, 139 (2020), arXiv:1912.06462). The cosmic Bell test (Rauch et al., PRL 121, 080403 (2018), arXiv:1808.05966) only pushes the time of any setting correlation back; it does not give a different number. So the predicted interval sits inside standard_range and this gate is expected to FAIL on disjointness. That is the correct outcome: the Result recasts Born probabilities as volumes of initial-data regions, which cannot be observed, and it makes no new numerical prediction."
+  }
+}

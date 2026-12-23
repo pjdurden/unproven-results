@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "tau_bottle": {"unit": "second", "range": [877.0, 879.0]},
+    "tau_beam":   {"unit": "second", "range": [881.0, 893.0]},
+    "Gamma_tot":  {"unit": "1/second", "range": [1.1376e-3, 1.1403e-3]},
+    "Gamma_p":    {"unit": "1/second", "range": [1.1205e-3, 1.1347e-3]},
+    "Gamma_d":    {"unit": "1/second", "range": [5.68e-6, 1.711e-5]},
+    "B":          {"unit": "dimensionless", "range": [0.005, 0.015]},
+    "Y":          {"unit": "dimensionless", "range": [0.985, 0.995]}
+  },
+  "equations": [
+    {"name": "every decay is a proton decay or a dark decay (rate_split / total_split)", "lhs": "Gamma_tot", "rhs": "Gamma_p + Gamma_d"},
+    {"name": "hypothesis: dark branching fraction (~1%, 1/200 <= B < 3/200)", "lhs": "B", "rhs": "Gamma_d / Gamma_tot"},
+    {"name": "proton yield = proton-channel rate / total rate, since at most one proton per decay (count_le_one, rate_count)", "lhs": "Y", "rhs": "Gamma_p / Gamma_tot"},
+    {"name": "bottle method counts surviving neutrons", "lhs": "tau_bottle", "rhs": "1 / Gamma_tot"},
+    {"name": "beam method counts emitted protons", "lhs": "tau_beam", "rhs": "1 / Gamma_p"}
+  ],
+  "derivations": [
+    {"claim": ["Y", "1 - B"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_d", "tau_beam", "Y"]},
+    {"claim": ["tau_bottle / tau_beam", "1 - B"], "eliminate": ["Gamma_tot", "Gamma_p", "Gamma_d", "tau_beam", "Y"]}
+  ],
+  "prediction": {
+    "expr": "1 - B",
+    "unit": "dimensionless",
+    "standard_range": [0.99999, 1.0],
+    "source": "In the Standard Model every free-neutron decay is n -> p e- anti-nu (including radiative n -> p e- anti-nu gamma), and each one emits exactly one proton. The only proton-less visible channel is bound-state decay to a hydrogen atom, n -> H + anti-nu, with branching ratio ~4e-6: J.N. Bahcall, Phys. Rev. 124, 495 (1961); M. Faber et al., Phys. Rev. C 80, 035503 (2009), arXiv:0906.0959. So the mean proton yield is >= 1 - ~1e-5. Lifetime inputs: bottle tau = 877.75 s, F.M. Gonzalez et al. (UCNtau), Phys. Rev. Lett. 127, 162501 (2021); beam tau = 887.7 +/- 2.2 s, A.T. Yue et al., Phys. Rev. Lett. 111, 222501 (2013); hypothesis from B. Fornal and B. Grinstein, Phys. Rev. Lett. 120, 191801 (2018), arXiv:1801.01124."
+  }
+}

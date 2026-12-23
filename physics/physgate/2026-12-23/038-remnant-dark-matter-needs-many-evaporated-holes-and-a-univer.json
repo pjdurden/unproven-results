@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "hbar":        {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":           {"unit": "meter/second", "range": [299792458, 299792458]},
+    "G":           {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "m_P":         {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "t_P":         {"unit": "second", "range": [5.391187e-44, 5.391307e-44]},
+    "mu":          {"unit": "dimensionless", "range": [1e6, 1e6]},
+    "rho_DM":      {"unit": "kilogram/meter**3", "range": [2.2315e-27, 2.2765e-27]},
+    "rho_rem_min": {"unit": "kilogram/meter**3", "range": [2.2315e-29, 2.2765e-29]},
+    "m_rem_max":   {"unit": "kilogram", "range": [2.176410e-7, 2.176458e-7]},
+    "N_min":       {"unit": "1/meter**3", "range": [1.0252e-22, 1.0461e-22]},
+    "t_evap_min":  {"unit": "second", "range": [8.6716e-22, 8.6721e-22]}
+  },
+  "equations": [
+    {"name": "planck_mass", "lhs": "m_P", "rhs": "sqrt(hbar*c/G)"},
+    {"name": "planck_time", "lhs": "t_P", "rhs": "sqrt(hbar*G/c**5)"},
+    {"name": "remnant_mass_cap (hypothesis: remnant mass <= 10 m_P)", "lhs": "m_rem_max", "rhs": "10*m_P"},
+    {"name": "remnant_dm_fraction (hypothesis: rho_rem >= rho_DM/100, saturated)", "lhs": "rho_rem_min", "rhs": "rho_DM/100"},
+    {"name": "remnant_density_bound (rho_rem <= m_rem_max * N_evap, saturated)", "lhs": "rho_rem_min", "rhs": "m_rem_max*N_min"},
+    {"name": "min_hawking_lifetime (5120 pi t_P (m0/m_P)^3 at m0 = 1e6 m_P)", "lhs": "t_evap_min", "rhs": "5120*pi*t_P*mu**3"}
+  ],
+  "derivations": [
+    {"claim": ["N_min", "rho_DM/(1000*m_P)"], "eliminate": ["rho_rem_min", "m_rem_max"]},
+    {"claim": ["t_evap_min", "5120*pi*sqrt(hbar*G/c**5)*mu**3"], "eliminate": ["t_P"]}
+  ],
+  "prediction": {
+    "expr": "rho_DM/(1000*m_P)",
+    "unit": "1/meter**3",
+    "standard_range": [0.0, 1.0],
+    "source": "The predicted quantity is the minimum present number density of primordial black holes that have already evaporated, N_evap >= rho_DM/(1000 m_P), about 1.03e-22 to 1.05e-22 per m^3. Inputs: Planck 2018 Omega_c h^2 = 0.1200 +/- 0.0012 (Planck Collaboration, A&A 641, A6 (2020), arXiv:1807.06209) times rho_crit/h^2 = 1.87834e-26 kg/m^3, and CODATA 2018 m_P and t_P. Standard physics (no remnants) leaves holes that evaporated before BBN, i.e. initial mass well below 1e9 g, essentially unconstrained (Carr, Kohri, Sendouda, Yokoyama, Rep. Prog. Phys. 84, 116902 (2021), arXiv:2002.12778, Fig. 1 and Sec. 4: below about 1e9 g the only bounds on beta' come from assuming Planck relics or graviton backgrounds). So N_evap can be anywhere from 0 up to the trivial beta <= 1 ceiling. For m0 = 1e6 m_P (about 22 g), formed at t ~ G m0/c^3, that ceiling gives n/s <~ (3/4) T_form/m0 ~ 3e-10, so with s_0 = 2.89e9 m^-3 the bound is N_evap <~ 1 m^-3 (larger m0 only lowers it). This range contains the predicted value. The hypothesis is consistent with standard physics here, as Rovelli-Vidotto say ('currently untestable'), and the gate should fail on disjointness."
+  }
+}

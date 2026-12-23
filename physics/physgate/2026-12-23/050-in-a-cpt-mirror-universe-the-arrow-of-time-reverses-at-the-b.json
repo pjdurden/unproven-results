@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "k_B": {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "N_S": {"unit": "dimensionless", "range": [1.4e104, 6.1e104]},
+    "S_now": {"unit": "joule/kelvin", "range": [1.9e81, 8.5e81]},
+    "S_mirror": {"unit": "joule/kelvin", "range": [1.9e81, 8.5e81]}
+  },
+  "equations": [
+    {"name": "entropy of the observable universe today (our branch, tau_now > 0), in units of k_B", "lhs": "S_now", "rhs": "N_S*k_B"},
+    {"name": "hypothesis clause 3: entropy mirror-symmetric across the Bang, S(-tau_now) = S(tau_now)", "lhs": "S_mirror", "rhs": "S_now"}
+  ],
+  "derivations": [
+    {"claim": ["S_mirror", "N_S*k_B"], "eliminate": ["S_now"]}
+  ],
+  "prediction": {
+    "expr": "N_S*k_B",
+    "unit": "joule/kelvin",
+    "standard_range": [1.9e81, 8.5e81],
+    "source": "Egan & Lineweaver 2010, ApJ 710, 1825 (arXiv:0909.3983): observable-universe entropy S = 3.1(+3.0/-1.7)e104 k_B, i.e. 1.4e104 to 6.1e104 k_B = 1.9e81 to 8.5e81 J/K; k_B exact (SI 2019). NOTE: the Result is a purely qualitative thermodynamic statement (the arrow of time reverses at tau = 0, the Bang is the entropy minimum, and a global second law would force zero entropy production). It gives no number that standard physics forbids. The only quantity it fixes, the mirror-branch entropy, equals the measured value on our branch. So this prediction interval overlaps standard_range on purpose, and the gate should FAIL. BFT's literature predictions (a 4.8e8 GeV right-handed-neutrino dark-matter mass, a massless lightest neutrino) are not derived in this Result, and both also fall inside standard-physics-allowed ranges."
+  }
+}

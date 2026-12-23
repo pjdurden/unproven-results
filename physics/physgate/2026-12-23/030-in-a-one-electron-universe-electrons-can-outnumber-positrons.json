@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "e":       {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "N_e":     {"unit": "dimensionless", "range": [0, 1e81]},
+    "N_pos":   {"unit": "dimensionless", "range": [0, 1e81]},
+    "DeltaN":  {"unit": "dimensionless", "range": [-1, 1]},
+    "Q_lep":   {"unit": "coulomb", "range": [-1.7e62, 1.7e62]}
+  },
+  "equations": [
+    {
+      "name": "net charge carried by the electron/positron sector of the observable universe (electron charge -e, positron charge +e, CODATA 2018 exact e)",
+      "lhs": "Q_lep",
+      "rhs": "-e*(N_e - N_pos)"
+    },
+    {
+      "name": "electron excess; one-electron-universe hypothesis (Result + its positron mirror: consecutive segments alternate charge along one connected zigzag line) bounds it to |DeltaN| <= 1",
+      "lhs": "DeltaN",
+      "rhs": "N_e - N_pos"
+    }
+  ],
+  "derivations": [
+    {"claim": ["Q_lep", "-e*DeltaN"], "eliminate": ["N_e"]}
+  ],
+  "prediction": {
+    "expr": "-e*DeltaN",
+    "unit": "coulomb",
+    "standard_range": [-1.7e62, -1.6e60],
+    "source": "Standard physics (hypothesis false): the electron/positron sector's net charge in the observable universe is -e*(N_e - N_pos). Positrons are negligible, and charge neutrality ties N_e to the proton count. Planck 2018 results VI (Planck Collaboration, A&A 641, A6 (2020)) gives Omega_b h^2 = 0.0224 +/- 0.0001, so n_b ~ 0.25 m^-3. The comoving radius of the observable universe is ~46.5 Gly ~ 4.4e26 m (Gott et al., ApJ 624, 463 (2005)), so V ~ 3.6e80 m^3 and N_b ~ 9e79. BBN/PDG Review of Big-Bang Nucleosynthesis gives a primordial helium mass fraction Y_p ~ 0.245, so ~0.88 electrons per baryon and N_e ~ 8e79. The honest range N_e in [1e79, 1e81] covers volume, Omega_b and ionization uncertainties, giving Q_lep in [-1.602e62, -1.602e60] C, rounded outward to [-1.7e62, -1.6e60] C. The hypothesis predicts |Q_lep| <= e ~ 1.6e-19 C, about 79 orders of magnitude away."
+  }
+}

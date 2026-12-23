@@ -1,0 +1,24 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "Lambda": {"unit": "joule", "range": [1.1215e-6, 1.9561e9]},
+    "r":      {"unit": "meter", "range": [1.6e-35, 2.9e-20]}
+  },
+  "equations": [
+    {
+      "name": "compositeness scale sets fermion size (r ~ hbar*c/Lambda); Lambda from the 7 TeV LHC contact-interaction bound up to the Planck energy sqrt(hbar*c^5/G) = 1.956e9 J",
+      "lhs": "r",
+      "rhs": "hbar*c/Lambda"
+    }
+  ],
+  "derivations": [
+    {"claim": ["r*Lambda", "hbar*c"], "eliminate": ["r"]}
+  ],
+  "prediction": {
+    "expr": "hbar*c/Lambda",
+    "unit": "meter",
+    "standard_range": [0, 0],
+    "source": "Standard Model: quarks and leptons are pointlike elementary fields (radius exactly 0). PDG, R.L. Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01, review 'Searches for Quark and Lepton Compositeness' (no compositeness seen; contact-interaction limits of Lambda >~ 10-40 TeV, i.e. r <~ 1e-20 m). Hypothesis side: Lambda between 7 TeV = 1.1215e-6 J (the early-LHC dimuon bound from the hypothesis source; current limits are higher, which only makes r smaller) and the Planck energy 1.956e9 J. Caveat: the gap from the SM value of 0 depends on assuming Lambda <= Planck scale. The hypothesis puts no upper limit on Lambda, so the predicted size can be made as small as you like and cannot be ruled out by experiment."
+  }
+}

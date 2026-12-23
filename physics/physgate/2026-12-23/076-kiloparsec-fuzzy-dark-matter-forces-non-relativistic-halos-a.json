@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c": {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV": {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_eV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam": {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v": {"unit": "meter/second", "range": [120, 1.21e6]},
+    "tau": {"unit": "second", "range": [2.5e12, 2.6e18]}
+  },
+  "equations": [
+    {"name": "non-relativistic de Broglie wavelength, m = m_eV*eV/c^2", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(m_eV*eV*v)"},
+    {"name": "coherence time of the halo wave", "lhs": "tau", "rhs": "lam/v"}
+  ],
+  "derivations": [
+    {"claim": ["tau", "m_eV*eV*lam**2/(2*pi*hbar*c**2)"], "eliminate": ["v"]},
+    {"claim": ["v", "2*pi*hbar*c**2/(m_eV*eV*lam)"], "eliminate": ["tau"]}
+  ],
+  "prediction": {
+    "expr": "m_eV*eV*lam**2/(2*pi*hbar*c**2)",
+    "unit": "second",
+    "standard_range": [1e-40, 1e5],
+    "source": "Standard (non-ultralight) dark matter: coherence time tau = 2*pi*hbar/(m v^2) with halo speed v ~ 1e5-2.2e5 m/s (standard halo model). Masses run from QCD axions with m >= ~1e-12 eV (black-hole superradiance bounds, Arvanitaki, Baryakhtar & Huang, arXiv:1411.2263; axion coherence time ~1e6 oscillation periods, Foster, Rodd & Safdi, arXiv:1711.10489) up to WIMPs and Planck-scale relics (~1e28 eV). That gives tau from ~1e-37 s up to ~4e4 s. Caveat: if the hypothesis is false only because m sits just above 1e-20 eV (still ultralight), tau can reach ~1e12 s, so this range assumes standard CDM in the sense of non-ultralight particle dark matter. Fuzzy-DM review: Hui, Ostriker, Tremaine & Witten, arXiv:1610.08297."
+  }
+}

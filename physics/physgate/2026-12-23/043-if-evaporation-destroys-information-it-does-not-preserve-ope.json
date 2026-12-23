@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "M":     {"unit": "kilogram", "range": [5.96e30, 1.99e32]},
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar":  {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "k_B":   {"unit": "joule/kelvin", "range": [1.380649e-23, 1.380649e-23]},
+    "r":     {"unit": "dimensionless", "range": [1.0, 1.5]},
+    "S_BH":  {"unit": "joule/kelvin", "range": [1.3e55, 1.5e58]},
+    "S_rad": {"unit": "joule/kelvin", "range": [1.3e55, 2.3e58]}
+  },
+  "equations": [
+    {"name": "bekenstein_hawking_entropy", "lhs": "S_BH", "rhs": "4*pi*G*M**2*k_B/(hbar*c)"},
+    {"name": "hypothesis_final_radiation_fine_grained_entropy_equals_thermal_entropy", "lhs": "S_rad", "rhs": "r*S_BH"}
+  ],
+  "derivations": [
+    {"claim": ["S_rad/k_B", "4*pi*r*G*M**2/(hbar*c)"], "eliminate": ["S_rad", "S_BH"]}
+  ],
+  "prediction": {
+    "expr": "S_rad/k_B",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Quantity: fine-grained (von Neumann) entropy of the complete radiation, in units of k_B, after a 3 to 100 solar-mass black hole formed from a pure state has fully evaporated. Standard range: unitary evolution sends a pure state to a pure state, so the final entropy is exactly 0 (Page curve). See D. N. Page, Phys. Rev. Lett. 71, 3743 (1993), arXiv:hep-th/9306083, and Almheiri, Hartman, Maldacena, Shaghoulian and Tajdini, Rev. Mod. Phys. 93, 035002 (2021), arXiv:2006.06872. Hypothesis value: under information loss (Hawking, Phys. Rev. D 14, 2460 (1976); Unruh and Wald, Rep. Prog. Phys. 80, 092002 (2017), arXiv:1703.02140) the final state is thermal, with entropy r*S_BH. The ratio r runs from 1 (reversible lower bound) to about 1.5: 4/3 in Zurek, Phys. Rev. Lett. 49, 1683 (1982); about 1.48 for photon and graviton emission in Page, Phys. Rev. Lett. 50, 1013 (1983). CAVEAT: the numbers are disjoint, but this is not a test that can be run. The fine-grained entropy of radiation from an astrophysical black hole cannot be measured: the evaporation time is over 1e67 years, and the full quantum state of the radiation can never be collected. The Lean Result (evap does not preserve squares) is structural and has no measurable number of its own. Passing this gate does not make the hypothesis testable, which agrees with its stated status of currently untestable."
+  }
+}

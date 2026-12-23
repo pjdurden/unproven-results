@@ -1,0 +1,30 @@
+{
+  "symbols": {
+    "G":     {"unit": "meter**3/(kilogram*second**2)", "range": [6.67430e-11, 6.67445e-11]},
+    "c":     {"unit": "meter/second", "range": [299792458, 299792458]},
+    "kappa": {"unit": "meter**2/kilogram", "range": [0.02, 0.2]},
+    "m":     {"unit": "kilogram", "range": [1e25, 1e26]},
+    "lam":   {"unit": "dimensionless", "range": [0.1, 1.0]},
+    "Lnuc":  {"unit": "watt", "range": [3.0e26, 4.5e26]},
+    "Lgrav": {"unit": "watt", "range": [-1e24, 1e24]},
+    "Ledd":  {"unit": "watt", "range": [1e24, 2e27]},
+    "Lacc":  {"unit": "watt", "range": [1e23, 2e27]},
+    "L":     {"unit": "watt", "range": [2.9e26, 2.5e27]}
+  },
+  "equations": [
+    {"name": "eddington_luminosity_of_core_hole", "lhs": "Ledd", "rhs": "4*pi*G*c*m/kappa"},
+    {"name": "accretion_power_at_eddington_ratio_lam (hypothesis: hole in core, 0 < Lacc <= Ledd)", "lhs": "Lacc", "rhs": "lam*Ledd"},
+    {"name": "energy_balance_surface_luminosity", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"}
+  ],
+  "derivations": [
+    {"claim": ["Lacc", "lam*4*pi*G*c*m/kappa"], "eliminate": ["Ledd"]},
+    {"claim": ["L - Lnuc - Lgrav", "lam*4*pi*G*c*m/kappa"], "eliminate": ["L", "Lacc", "Ledd"]},
+    {"claim": ["L/(Lnuc + Lgrav)", "1 + lam*4*pi*G*c*m/(kappa*(Lnuc + Lgrav))"], "eliminate": ["L", "Lacc", "Ledd"]}
+  ],
+  "prediction": {
+    "expr": "1 + lam*4*pi*G*c*m/(kappa*(Lnuc + Lgrav))",
+    "unit": "dimensionless",
+    "standard_range": [0.999, 1.001],
+    "source": "Without a hole, energy conservation in the standard solar model requires the photon luminosity to equal nuclear plus gravothermal power. The present-day gravothermal term is far below 0.1% of L, so L/Lnuc stays within about 1e-3 of 1. See J. N. Bahcall, 'The luminosity constraint on solar neutrino fluxes', Phys. Rev. C 65, 025801 (2002), arXiv:hep-ph/0108148. The measured check is much looser: Borexino Collaboration, Nature 562, 505 (2018), found the neutrino-inferred luminosity matches the photon luminosity to about 10%."
+  }
+}

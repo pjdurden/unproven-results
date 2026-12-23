@@ -1,0 +1,7 @@
+prediction interval: [0.922153, 1.0] dimensionless
+FAIL algebra: derivation 1 does not follow: acc = lam*4*pi*G*m/(kappa*eff*c)
+FAIL algebra: derivation 2 does not follow: dm_dt = (1 - eff)*lam*4*pi*G*m/(kappa*eff*c)
+FAIL algebra: derivation 3 does not follow: drs_dt = 2*G*(1 - eff)*acc/c**2
+FAIL algebra: derivation 4 does not follow: drs_dt = 8*pi*G**2*(1 - eff)*lam*m/(kappa*eff*c**3)
+FAIL prediction [0.922153, 1.0] overlaps standard physics [0.96, 1.11]: not testable against it
+PHYS GATE FAILED

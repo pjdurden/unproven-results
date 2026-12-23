@@ -1,0 +1,21 @@
+{
+  "symbols": {
+    "V": {"unit": "dimensionless", "range": [0.90, 1.0]},
+    "theta": {"unit": "dimensionless", "range": [0.7853, 0.7854]},
+    "E": {"unit": "dimensionless", "range": [0.636, 0.708]},
+    "S": {"unit": "dimensionless", "range": [2.54, 2.83]}
+  },
+  "equations": [
+    {"name": "singlet_correlation_born_rule (World.agrees: the retrocausal hidden-state model reproduces quantum statistics, here a singlet with visibility V and relative analyser angle theta)", "lhs": "E", "rhs": "V*cos(theta)"},
+    {"name": "chsh_combination_at_equally_spaced_settings (angles 0, theta, 2*theta, 3*theta)", "lhs": "S", "rhs": "3*E - V*cos(3*theta)"}
+  ],
+  "derivations": [
+    {"claim": ["S", "3*V*cos(theta) - V*cos(3*theta)"], "eliminate": ["E"]}
+  ],
+  "prediction": {
+    "expr": "3*V*cos(theta) - V*cos(3*theta)",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 2.8285],
+    "source": "Tsirelson bound |S| <= 2*sqrt(2) for quantum mechanics without retrocausality: B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). Measured value S = 2.42 +/- 0.20 (B. Hensen et al., Nature 526, 682 (2015)). The overlap is real and expected. The retrocausal hidden-state account (Price, arXiv:1002.0906; Lean field World.agrees) is built to reproduce the Born statistics exactly. The derived Result is a purely measure-theoretic equivalence: setting dependence of the hidden law is the same as setting dependence of one rational threshold probability. It makes no new numerical prediction, so this gate should FAIL the disjointness test."
+  }
+}

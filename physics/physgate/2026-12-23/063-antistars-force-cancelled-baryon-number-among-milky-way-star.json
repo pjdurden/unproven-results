@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "M":    {"unit": "kilogram", "range": [1.59e30, 2.39e30]},
+    "rho":  {"unit": "kilogram/meter**3", "range": [5.0e-24, 1.7e-19]},
+    "v":    {"unit": "meter/second", "range": [1.0e4, 1.0e5]},
+    "f":    {"unit": "dimensionless", "range": [0.2, 0.6]},
+    "Mdot": {"unit": "kilogram/second", "range": [7.0e2, 6.0e10]},
+    "L":    {"unit": "kilogram*meter**2/second**3", "range": [2.0e19, 6.0e27]}
+  },
+  "equations": [
+    {"name": "Bondi-Hoyle accretion of ordinary ISM onto a star of mass M moving at v through gas of density rho (known physics; used by Dupourque et al. 2021)", "lhs": "Mdot", "rhs": "4*pi*G**2*M**2*rho/v**3"},
+    {"name": "Hypothesis (star is antimatter): accreted matter annihilates with an equal mass of antimatter, fraction f of 2*Mdot*c**2 leaves as gamma rays (Lean `annihilation`)", "lhs": "L", "rhs": "2*f*Mdot*c**2"}
+  ],
+  "derivations": [
+    {"claim": ["L", "8*pi*f*G**2*M**2*rho*c**2/v**3"], "eliminate": ["Mdot"]}
+  ],
+  "prediction": {
+    "expr": "8*pi*f*G**2*M**2*rho*c**2/v**3",
+    "unit": "kilogram*meter**2/second**3",
+    "standard_range": [0, 1.0e12],
+    "source": "If the hypothesis is false, a Sun-like star (0.8-1.2 M_sun) has no matter-antimatter annihilation luminosity: L_ann = 0. Its total gamma-ray output above 100 MeV comes only from cosmic rays hitting the star. For the quiet Sun, Fermi-LAT measured a disk flux of about 4.6e-7 photons cm^-2 s^-1 above 100 MeV (Abdo et al. 2011, ApJ 734, 116, arXiv:1104.2093). That flux corresponds to about 1e10-1e11 W. The 1e12 W upper bound leaves more than a decade of headroom for solar-cycle variation and for other Sun-like stars. The Bondi-Hoyle accretion model and the annihilation-luminosity framing follow Dupourque, Tibaldo & von Ballmoos 2021, PRD 103, 083016 (arXiv:2103.10073). ISM density range: n = 0.003-100 cm^-3, from the hot ionized medium to dense cold clouds. Stellar velocity range relative to the gas: 10-100 km/s. Gamma fraction range for p-pbar annihilation (mostly through pi0 decays): f = 0.2-0.6."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "symbols": {
+    "G":      {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11], "source": "CODATA 2022: G = 6.67430(15)e-11, 1-sigma interval"},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458], "source": "Exact by SI definition"},
+    "kappa":  {"unit": "meter**2/kilogram", "range": [0.02, 0.2], "note": "Opacity that sets the Eddington limit near the hole. The low end is electron scattering, 0.02(1+X) with X about 0.35 to 0.7. The high end is about the solar central Rosseland opacity (about 1 to 2 cm^2/g, standard solar models)."},
+    "m":      {"unit": "kilogram", "range": [1e20, 2e25], "note": "Hole mass at time t. The lower end is the top of the asteroid-mass PBH window. Below it, Lacc/L < 1e-8, which no observation can see. This lower cut is a modelling choice: the Lean hypothesis allows any m > 0, and the gate's disjointness depends on this cut. The upper end is where Eddington-limited accretion would supply a large fraction of a solar luminosity, so the star would stop looking ordinary. See Bellinger et al. 2023, arXiv:2312.07647."},
+    "lam":    {"unit": "dimensionless", "range": [0.01, 1], "note": "Eddington ratio Lacc/L_Edd(m). The upper bound of 1 is the Lean eddington axiom. In a solar core the Bondi rate exceeds the Eddington rate by many orders of magnitude, so near-Eddington accretion is expected (Bellinger et al. 2023). The lower end of 0.01 allows for suppression by feedback or convection."},
+    "eff":    {"unit": "dimensionless", "range": [0.01, 0.42], "note": "Radiative efficiency, below 1 per the Lean axiom eff_lt. The upper end is the extremal-Kerr ISCO value. The lower end allows for radiatively inefficient quasi-spherical inflow."},
+    "acc":    {"unit": "kilogram/second", "range": [30, 3e11], "note": "Rest-mass accretion rate. The range follows from lam*4*pi*G*m/(kappa*c*eff) over the ranges above."},
+    "Lacc":   {"unit": "kilogram*meter**2/second**3", "range": [0, 7.7e26]},
+    "L":      {"unit": "kilogram*meter**2/second**3", "range": [1.9e26, 7.7e26], "note": "Surface luminosity of an ordinary-looking sunlike main-sequence star, 0.5 to 2 L_sun. L_sun = 3.828e26 W (IAU 2015 Resolution B3)."},
+    "Lnuc":   {"unit": "kilogram*meter**2/second**3", "range": [0, 7.7e26], "note": "Net nuclear heating, after neutrino losses, as in the Lean energy-balance axiom."},
+    "Lgrav":  {"unit": "kilogram*meter**2/second**3", "range": [-4e24, 4e24], "note": "Thermal plus gravitational power. This is about 1e-3 L or less for main-sequence sunlike stars."},
+    "X":      {"unit": "dimensionless", "range": [0, 1], "note": "Fractional luminosity excess (L - Lnuc - Lgrav)/L"}
+  },
+  "equations": [
+    {"name": "accretion_power", "lhs": "Lacc", "rhs": "eff*acc*c**2"},
+    {"name": "eddington_ratio", "lhs": "Lacc", "rhs": "lam*4*pi*G*c*m/kappa"},
+    {"name": "energy_balance", "lhs": "L", "rhs": "Lnuc + Lgrav + Lacc"},
+    {"name": "excess_fraction", "lhs": "X", "rhs": "(L - Lnuc - Lgrav)/L"}
+  ],
+  "derivations": [
+    {"claim": ["X", "4*pi*G*c*lam*m/(kappa*L)"], "eliminate": ["Lacc", "Lnuc", "X", "acc"]},
+    {"claim": ["acc", "4*pi*G*lam*m/(kappa*c*eff)"], "eliminate": ["Lacc", "Lnuc", "X", "acc"]}
+  ],
+  "prediction": {
+    "expr": "4*pi*G*c*lam*m/(kappa*L)",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "Standard stellar structure: the luminosity equation dl/dm = eps_nuc - eps_nu + eps_grav. With no central hole, the surface luminosity equals net nuclear power plus thermal/gravitational power exactly, so the fractional excess (L - Lnuc - Lgrav)/L is identically 0. Kippenhahn, Weigert & Weiss, Stellar Structure and Evolution, 2nd ed. (Springer, 2012), Ch. 4, energy conservation equation. Observational check for the Sun: the solar-neutrino-inferred luminosity is L_nu-inferred/L_sun = 1.04 (+0.07, -0.08) (Bergstrom et al. 2016, JHEP 03, 132, arXiv:1601.00972). This is consistent with 0 but does not rule out excesses below about 10 percent.",
+    "note": "The Lean Result only bounds the excess: 0 < excess < nH*L_Edd(M). The predicted interval is about [1.6e-9, 1.3], and it is disjoint from the standard value 0 only because of the chosen lower cuts on m and lam. With the hypothesis as formalised, the excess can be arbitrarily small. Excesses below about 0.1 are not yet distinguishable from the standard model with current solar-neutrino data."
+  }
+}

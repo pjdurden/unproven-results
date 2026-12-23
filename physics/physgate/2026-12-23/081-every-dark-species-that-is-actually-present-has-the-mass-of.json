@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "m_DM": {"unit": "kilogram", "range": [1.67355e-27, 1.67357e-27]},
+    "m_H":  {"unit": "kilogram", "range": [1.67355e-27, 1.67357e-27]},
+    "m_p":  {"unit": "kilogram", "range": [1.6726219254e-27, 1.6726219265e-27]},
+    "m_e":  {"unit": "kilogram", "range": [9.1093837111e-31, 9.1093837167e-31]},
+    "E_b":  {"unit": "joule", "range": [2.1786860e-18, 2.1786880e-18]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]}
+  },
+  "equations": [
+    {"name": "mirror_twin_mass (hypothesis + Result: the abundant dark species, mirror hydrogen, has the mass of its visible partner, ordinary hydrogen)", "lhs": "m_DM", "rhs": "m_H"},
+    {"name": "hydrogen_atom_mass (known physics: constituent masses minus binding energy over c^2)", "lhs": "m_H", "rhs": "m_p + m_e - E_b/c**2"}
+  ],
+  "derivations": [
+    {"claim": ["m_DM", "m_p + m_e - E_b/c**2"], "eliminate": ["m_H"]}
+  ],
+  "prediction": {
+    "expr": "m_p + m_e - E_b/c**2",
+    "unit": "kilogram",
+    "standard_range": [3.6e-57, 2.2e-8],
+    "source": "Without the mirror hypothesis the mass of the dominant dark-matter particle is not fixed. It runs from the Lyman-alpha bound on ultralight/fuzzy DM, about 2e-21 eV (3.6e-57 kg; Irsic et al., PRL 119, 031302 (2017); Hui et al., PRD 95, 043541 (2017)), up to about the Planck mass, 2.18e-8 kg, for elementary particle candidates (PDG 2024 Review of Particle Physics, 'Dark Matter' review by L. Baudis and S. Profumo, Phys. Rev. D 110, 030001 (2024)). Constants are CODATA 2022. Note: the predicted value of about 1.6736e-27 kg lies inside this range, so the gate should honestly FAIL. The equal-mass result does not separate the mirror hypothesis from standard physics by the DM particle mass alone."
+  }
+}

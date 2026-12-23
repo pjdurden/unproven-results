@@ -1,0 +1,20 @@
+{
+  "symbols": {
+    "S": {"unit": "dimensionless", "range": [2.0648, 2.0846]},
+    "X": {"unit": "dimensionless", "range": [0.0648, 0.0846]},
+    "Delta_min": {"unit": "dimensionless", "range": [0.0108, 0.0141]}
+  },
+  "equations": [
+    {"name": "quantum_excess_over_local_bound", "lhs": "X", "rhs": "S - 2"},
+    {"name": "superdeterministic_setting_shift_bound", "lhs": "Delta_min", "rhs": "X/6"}
+  ],
+  "derivations": [
+    {"claim": ["Delta_min", "(S - 2)/6"], "eliminate": ["X"]}
+  ],
+  "prediction": {
+    "expr": "(S - 2)/6",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (hypothesis false): settings are statistically independent of any hidden variable (measurement independence, J. S. Bell, Physics 1, 195 (1964); see M. J. W. Hall, PRL 105, 250404 (2010), arXiv:1007.5518), so the setting-conditioned law of lambda does not shift: |P(lambda in s|p,q) - P(lambda in s|i,j)| = 0 exactly. S is the measured loophole-free CHSH value S = 2.0747 +/- 0.0033 (range taken as +/-3 sigma), Storz et al., Nature 617, 265 (2023), arXiv:2304.00911. Hypothesis sources: arXiv:1912.06462, arXiv:1808.05966."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "symbols": {
+    "mP":      {"unit": "kilogram", "range": [2.176410e-8, 2.176458e-8]},
+    "lP":      {"unit": "meter", "range": [1.616237e-35, 1.616273e-35]},
+    "rhoDM":   {"unit": "kilogram/meter**3", "range": [2.18e-27, 2.33e-27]},
+    "m0":      {"unit": "kilogram", "range": [2.176410e-2, 2.176458e-2]},
+    "M_rem":   {"unit": "kilogram", "range": [2.176410e-7, 2.176458e-7]},
+    "V_rem":   {"unit": "meter**3", "range": [4.2219e-81, 4.2223e-81]},
+    "rho_rem": {"unit": "kilogram/meter**3", "range": [2.18e-29, 2.33e-29]},
+    "n":       {"unit": "1/meter**3", "range": [1.00e-22, 1.08e-22]},
+    "V_int":   {"unit": "dimensionless", "range": [4.2e-103, 4.53e-103]}
+  },
+  "equations": [
+    {"name": "smallest macroscopic primordial hole (Lean: macroscopic, at the bound m0 = 10^6 mP)", "lhs": "m0", "rhs": "10**6*mP"},
+    {"name": "Rovelli-Vidotto remnant interior volume, at its lower bound (m0/mP)^4 lP^3", "lhs": "V_rem", "rhs": "(m0/mP)**4*lP**3"},
+    {"name": "Planck-scale remnant mass, at its upper bound 10 mP", "lhs": "M_rem", "rhs": "10*mP"},
+    {"name": "remnant mass density from present number density", "lhs": "rho_rem", "rhs": "n*M_rem"},
+    {"name": "remnants are at least 1% of dark matter, at the bound", "lhs": "rho_rem", "rhs": "rhoDM/100"},
+    {"name": "hidden interior volume per unit cosmic volume", "lhs": "V_int", "rhs": "n*V_rem"}
+  ],
+  "derivations": [
+    {"claim": ["V_int", "10**21*lP**3*rhoDM/mP"], "eliminate": ["m0", "V_rem", "M_rem", "rho_rem", "n", "V_int"]},
+    {"claim": ["M_rem/V_rem", "10**(-23)*mP/lP**3"], "eliminate": ["m0", "V_rem", "M_rem"]}
+  ],
+  "prediction": {
+    "expr": "10**21*lP**3*rhoDM/mP",
+    "unit": "dimensionless",
+    "standard_range": [0, 0],
+    "source": "If the hypothesis is false, standard semiclassical Hawking evaporation leaves no remnant, so evaporated holes hide no interior volume and V_int = 0: S. W. Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975). Constant values: CODATA 2018 for mP = 2.176434(24)e-8 kg and lP = 1.616255(18)e-35 m; rhoDM = Omega_c h^2 * rho_crit/h^2 = 0.1200(12) * 1.87834e-26 kg/m^3 (3 sigma) from Planck Collaboration 2018 VI, A&A 641, A6 (2020), arXiv:1807.06209. Caveat: the gap between the predicted lower bound (~4e-103) and the standard value of 0 holds by construction. V_int is a hidden interior volume and cannot be observed directly, so no measurement currently tells the two apart."
+  }
+}

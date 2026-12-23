@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "q":     {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p_zx":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "p_xz":  {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "Delta": {"unit": "dimensionless", "range": [-1.0, 1.0]}
+  },
+  "equations": [
+    {"name": "hypothesis_z_then_x_reads_joint_distribution", "lhs": "p_zx", "rhs": "q"},
+    {"name": "hypothesis_x_then_z_reads_same_joint_distribution", "lhs": "p_xz", "rhs": "q"},
+    {"name": "order_gap_definition", "lhs": "Delta", "rhs": "p_zx - p_xz"}
+  ],
+  "derivations": [
+    {"claim": ["Delta", "0"], "eliminate": ["Delta", "p_zx", "p_xz"]}
+  ],
+  "prediction": {
+    "expr": "0*q",
+    "unit": "dimensionless",
+    "standard_range": [0.225, 0.25],
+    "source": "Measured quantity: Delta = P(z=+ first, then x=+) - P(x=+ first, then z=+) from sequential projective spin measurements on a spin-1/2 prepared along +z with polarization P in [0.9, 1]. Under the hypothesis the Result says all pointer observables commute at all times, so both orders read one joint distribution q and Delta = 0. In standard QM (Born rule plus projection postulate): z first gives (1+P)/2 * 1/2, x first gives 1/2 * 1/2, so Delta = P/4, which lies in [0.225, 0.25]. Sequential Stern-Gerlach analysis: J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 3rd ed. (Cambridge University Press, 2020), Sec. 1.1 (sequential Stern-Gerlach experiments) and Sec. 1.4 (measurements, observables, uncertainty relations)."
+  }
+}

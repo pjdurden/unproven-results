@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "alpha0": {"unit": "dimensionless", "range": [7.2973525632e-3, 7.2973525654e-3]},
+    "A":      {"unit": "dimensionless", "range": [0.55e-5, 1.41e-5]},
+    "cth":    {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "alpha_n":{"unit": "dimensionless", "range": [7.29725e-3, 7.29746e-3]},
+    "alpha_m":{"unit": "dimensionless", "range": [7.29725e-3, 7.29746e-3]},
+    "Delta":  {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "P":      {"unit": "dimensionless", "range": [6.4e-15, 4.3e-14]},
+    "c1":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c2":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "c3":     {"unit": "dimensionless", "range": [-1.0, 1.0]},
+    "D1":     {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "D2":     {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "D3":     {"unit": "dimensionless", "range": [-2.1e-7, 2.1e-7]},
+    "e":      {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "eps0":   {"unit": "farad/meter", "range": [8.8541878174e-12, 8.8541878202e-12]},
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571818e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458.0, 299792458.0]}
+  },
+  "equations": [
+    {"name": "fine_structure_definition", "lhs": "alpha0", "rhs": "e**2/(4*pi*eps0*hbar*c)"},
+    {"name": "dipole_law_at_n", "lhs": "alpha_n", "rhs": "alpha0*(1 + A*cth)"},
+    {"name": "dipole_law_at_minus_n", "lhs": "alpha_m", "rhs": "alpha0*(1 - A*cth)"},
+    {"name": "antipodal_asymmetry", "lhs": "Delta", "rhs": "alpha_n - alpha_m"},
+    {"name": "anisotropy_budget", "lhs": "P", "rhs": "4*alpha0**2*A**2"},
+    {"name": "orthonormal_frame_projection_sum", "lhs": "c1**2 + c2**2 + c3**2", "rhs": "1"},
+    {"name": "asymmetry_axis_1", "lhs": "D1", "rhs": "2*alpha0*A*c1"},
+    {"name": "asymmetry_axis_2", "lhs": "D2", "rhs": "2*alpha0*A*c2"},
+    {"name": "asymmetry_axis_3", "lhs": "D3", "rhs": "2*alpha0*A*c3"}
+  ],
+  "derivations": [
+    {"claim": ["Delta", "2*alpha0*A*cth"], "eliminate": ["alpha_n", "alpha_m", "Delta"]},
+    {"claim": ["Delta**2", "P*cth**2"], "eliminate": ["alpha_n", "alpha_m", "Delta", "P"]},
+    {"claim": ["D1**2 + D2**2 + D3**2", "P"], "eliminate": ["D1", "D2", "D3", "c3", "P"]}
+  ],
+  "prediction": {
+    "expr": "4*alpha0**2*A**2",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 0.0],
+    "source": "Standard physics (Einstein equivalence principle / local position invariance, Standard Model with constant couplings): alpha is the same in every direction, so alpha(n) - alpha(-n) = 0 and the anisotropy budget P = 0. See J.-P. Uzan, 'Varying Constants, Gravitation and Cosmology', Living Rev. Relativ. 14, 2 (2011), arXiv:1009.5514; alpha0 = 7.2973525643(11)e-3 from CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002 (2025)). Hypothesis values: dipole amplitude A = 0.97(+0.22/-0.20)e-5 from Webb et al., PRL 107, 191101 (2011), arXiv:1008.3907; the 2-sigma range is used here, and the authors warn about possible undetected systematics."
+  }
+}

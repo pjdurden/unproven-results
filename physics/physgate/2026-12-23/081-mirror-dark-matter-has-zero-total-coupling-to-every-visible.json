@@ -1,0 +1,28 @@
+{
+  "symbols": {
+    "e":         {"unit": "coulomb", "range": [1.602176634e-19, 1.602176634e-19]},
+    "m_p":       {"unit": "kilogram", "range": [1.67262192e-27, 1.67262193e-27]},
+    "rho_DM":    {"unit": "kilogram/meter**3", "range": [3.5e-22, 1.1e-21]},
+    "rho_twin":  {"unit": "kilogram/meter**3", "range": [3.5e-22, 1.1e-21]},
+    "rho_other": {"unit": "kilogram/meter**3", "range": [0.0, 1.1e-21]},
+    "q_twin":    {"unit": "dimensionless", "range": [0.0, 0.0]},
+    "q_other":   {"unit": "dimensionless", "range": [0.0, 1.0]},
+    "kappa":     {"unit": "coulomb/kilogram", "range": [0.0, 1.0e8]}
+  },
+  "equations": [
+    {"name": "dm_def: dark-matter density is the sum over all non-ordinary species (twins + any others)", "lhs": "rho_DM", "rhs": "rho_twin + rho_other"},
+    {"name": "saturation: mirror twins make up all of the dark matter", "lhs": "rho_twin", "rhs": "rho_DM"},
+    {"name": "blindness: twins carry zero charge (in units of e) under the visible photon", "lhs": "q_twin", "rhs": "0"},
+    {"name": "abundance-weighted dark charge-to-mass ratio (twin masses equal ordinary masses, nucleon mass scale m_p)", "lhs": "kappa", "rhs": "e*(rho_twin*q_twin + rho_other*q_other)/(m_p*rho_DM)"}
+  ],
+  "derivations": [
+    {"claim": ["kappa", "e*q_twin/m_p"], "eliminate": ["kappa", "rho_twin", "rho_other"]},
+    {"claim": ["kappa", "0"], "eliminate": ["kappa", "rho_twin", "rho_other", "q_twin"]}
+  ],
+  "prediction": {
+    "expr": "e*q_twin/m_p",
+    "unit": "coulomb/kilogram",
+    "standard_range": [0.0, 1.0e2],
+    "source": "If the hypothesis is false, standard physics does not fix the dark matter's visible charge. Electrically neutral dark matter (WIMPs, axions, sterile neutrinos) gives exactly 0. Millicharged dark matter is allowed up to roughly epsilon ~ 1e-6 near the GeV mass scale (epsilon*e/m_p ~ 1e2 C/kg); the bound depends on mass and is set by CMB/BBN and direct-detection limits. See S. L. Dubovsky, D. S. Gorbunov, G. I. Rubtsov, JETP Lett. 79 (2004) 1, arXiv:hep-ph/0311189; S. D. McDermott, H.-B. Yu, K. M. Zurek, Phys. Rev. D 83, 063509 (2011), arXiv:1011.2907. HONEST NOTE: the hypothesis predicts exactly 0, and 0 is inside the standard range, so the intervals overlap. The gate should FAIL. This result is not a prediction that tells the two apart, because neutral dark matter is already standard. Also, real mirror models allow photon–mirror-photon kinetic mixing (epsilon ~ 1e-10 to 1e-9, Foot, arXiv:1401.3965), which this Lean hypothesis's strict blindness clause rules out."
+  }
+}

@@ -1,0 +1,7 @@
+prediction interval: [9.56993e-24, 9.56993e-24] joule/kelvin
+FAIL algebra: derivation 1 does not follow: Phi = log(2)
+FAIL algebra: derivation 2 does not follow: Q_exp = log(2)
+FAIL algebra: derivation 3 does not follow: S_exp = k_B*log(2)
+FAIL units: prediction is not in joule/kelvin
+FAIL prediction [9.56993e-24, 9.56993e-24] overlaps standard physics [9.5699e-24, 9.57e-24]: not testable against it
+PHYS GATE FAILED

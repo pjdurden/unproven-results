@@ -1,0 +1,23 @@
+{
+  "symbols": {
+    "Gamma": {"unit": "1/(meter**3*second)", "range": [3.7e-616, 3.8e-608]},
+    "c":     {"unit": "meter/second", "range": [299792458.0, 299792458.0]},
+    "tau":   {"unit": "second", "range": [3.15576e145, 3.15576e147]},
+    "T":     {"unit": "second", "range": [6.31152e17, 6.31152e17]},
+    "N":     {"unit": "dimensionless", "range": [1.5e-519, 1.7e-511]}
+  },
+  "equations": [
+    {"name": "hypothesis: vacuum lifetime defined by one expected bubble per tau^4 four-volume (Gamma*c^3*tau^4 = 1), tau in [1e138, 1e140] Julian years", "lhs": "Gamma*c**3*tau**4", "rhs": "1"},
+    {"name": "expected number of bubble nucleations in a four-volume c^3*T^4 with T = 2e10 Julian years", "lhs": "N", "rhs": "Gamma*c**3*T**4"}
+  ],
+  "derivations": [
+    {"claim": ["N", "(T/tau)**4"], "eliminate": ["Gamma"]},
+    {"claim": ["log(N, 10)", "4*log(T/tau, 10)"], "eliminate": ["Gamma"]}
+  ],
+  "prediction": {
+    "expr": "4*log(T/tau, 10)",
+    "unit": "dimensionless",
+    "standard_range": [-1e300, 0.0],
+    "source": "Predicted quantity: log10 of the expected number of vacuum-decay bubbles in a (2e10 yr)^4 four-volume. If the hypothesis is false, there are two cases. (a) The vacuum is stable, so Gamma = 0 and log10 N = -infinity; the lower bound -1e300 stands in for that. (b) The vacuum is metastable with some other lifetime; then the only empirical limit is that our past light cone has not decayed, which needs N <~ 1, so log10 N <~ 0. That limit is observational and model-independent; see Coleman & De Luccia, Phys. Rev. D 21, 3305 (1980) and Turner & Wilczek, Nature 298, 633 (1982). The Standard Model's own estimate covers the predicted interval too: Andreassen, Frost & Schwartz, Phys. Rev. D 97, 056006 (2018), arXiv:1707.08124, give a lifetime of 10^(161 +160 -59) yr, i.e. roughly 10^102 to 10^321 yr, which means log10 N between about -1243 and -367. The predicted interval, about [-518.8, -510.8], lies inside what standard physics allows, so it is NOT disjoint and the gate should fail. No observation can tell N ~ 1e-515 from N = 0."
+  }
+}

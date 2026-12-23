@@ -1,0 +1,5 @@
+prediction interval: [2.4691, 2.85543] dimensionless
+FAIL algebra: derivation 1 does not follow: S = V*(cos(a0 - b0) + cos(a0 - b1) + cos(a1 - b0) - cos(a1 - b1))
+FAIL algebra: derivation 2 does not follow: vol_R = vol_set*(1 + V*cos(a0 - b0))/4
+FAIL prediction [2.4691, 2.85543] overlaps standard physics [-2.8284271247461903, 2.8284271247461903]: not testable against it
+PHYS GATE FAILED

@@ -1,0 +1,4 @@
+prediction interval: [-1.92593e-34, 2.00002e-26] dimensionless
+FAIL units: first light from the nucleation edge reaches an observer at distance R: Dimension(time, T) vs Dimension(1)
+FAIL units: advance warning before the wall arrives at time T: Dimension(time, T) vs Dimension(1)
+PHYS GATE FAILED

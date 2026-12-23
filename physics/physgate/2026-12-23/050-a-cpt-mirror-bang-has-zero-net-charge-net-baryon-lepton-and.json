@@ -1,0 +1,25 @@
+{
+  "symbols": {
+    "a_p":     {"unit": "dimensionless", "range": [1e-30, 1.0]},
+    "a_m":     {"unit": "dimensionless", "range": [-1.0, -1e-30]},
+    "B_p":     {"unit": "1/meter**3",    "range": [0.247, 0.254]},
+    "B_m":     {"unit": "1/meter**3",    "range": [-0.254, -0.247]},
+    "B_0":     {"unit": "1/meter**3",    "range": [0.0, 0.0]},
+    "n_gamma": {"unit": "1/meter**3",    "range": [4.10e8, 4.12e8]}
+  },
+  "equations": [
+    {"name": "hypothesis_scale_factor_odd_a(-tau)=-a(tau)", "lhs": "a_m", "rhs": "-a_p"},
+    {"name": "hypothesis_density_map_through_conj_gives_B(-tau)=-B(tau)", "lhs": "B_m", "rhs": "-B_p"},
+    {"name": "odd_function_at_bang_B(0)=-B(0)", "lhs": "B_0", "rhs": "-B_0"}
+  ],
+  "derivations": [
+    {"claim": ["B_0", "0"], "eliminate": ["B_0"]},
+    {"claim": ["a_m**3*B_m", "a_p**3*B_p"], "eliminate": ["a_m", "B_m"]}
+  ],
+  "prediction": {
+    "expr": "B_0/n_gamma",
+    "unit": "dimensionless",
+    "standard_range": [0.0, 6.2e-10],
+    "source": "Quantity: the primordial (initial-condition) part of the baryon-to-photon ratio, comoving net baryon density at the Bang over today's CMB photon density (n_gamma = 410.7 cm^-3, Fixsen 2009, ApJ 707, 916, arXiv:0911.1955). Under the CPT-mirror hypothesis it is exactly 0. In standard physics (hypothesis false), the initial asymmetry is not fixed. Inflation dilutes any pre-existing asymmetry to essentially 0, and the observed asymmetry comes from later baryogenesis (Kolb & Turner, The Early Universe, 1990, ch. 6). The value is bounded above by the observed total eta = 273.9e-10 * Omega_b h^2 = 6.13e-10 for Omega_b h^2 = 0.02237 +/- 0.00015 (Planck 2018 VI, A&A 641, A6, arXiv:1807.06209). Standard physics therefore allows [0, 6.2e-10], and that range includes the hypothesis's value of 0. The gate is EXPECTED TO FAIL the disjointness check. This Result (B(0)=L(0)=H_nu(0)=0, and a^3 B even in tau) cannot be told apart from standard inflationary cosmology. The distinctive Boyle-Finn-Turok prediction (a right-handed-neutrino dark-matter mass of about 4.8e8 GeV, arXiv:1803.08928) is not derived in this Result, so it is not used here."
+  }
+}

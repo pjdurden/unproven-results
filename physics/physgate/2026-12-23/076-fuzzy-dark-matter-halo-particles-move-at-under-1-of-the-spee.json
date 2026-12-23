@@ -1,0 +1,22 @@
+{
+  "symbols": {
+    "hbar":   {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":      {"unit": "meter/second", "range": [299792458, 299792458]},
+    "eV":     {"unit": "joule", "range": [1.602176634e-19, 1.602176634e-19]},
+    "massEV": {"unit": "dimensionless", "range": [1e-22, 1e-20]},
+    "lam":    {"unit": "meter", "range": [3.0856775814913673e18, 3.0856775814913673e20]},
+    "v":      {"unit": "meter/second", "range": [1.0, 299792458]}
+  },
+  "equations": [
+    {"name": "nonrelativistic de Broglie wavelength, m = massEV*eV/c**2", "lhs": "lam", "rhs": "2*pi*hbar*c**2/(massEV*eV*v)"}
+  ],
+  "derivations": [
+    {"claim": ["v", "2*pi*hbar*c**2/(massEV*eV*lam)"], "eliminate": ["v"]}
+  ],
+  "prediction": {
+    "expr": "2*pi*hbar*c**2/(massEV*eV*lam)",
+    "unit": "meter/second",
+    "standard_range": [2e3, 4e6],
+    "source": "Standard CDM halo particle speeds (hypothesis false). At the low end, ultra-faint dwarf velocity dispersions are a few km/s: Segue 1 has sigma = 3.7 km/s (Simon et al. 2011, ApJ 733, 46, arXiv:1007.4198). In the middle, the Milky Way escape speed is about 533 km/s (Piffl et al. 2014, A&A 562, A91, arXiv:1309.4293). At the high end, massive-cluster dispersions are about 1000-1500 km/s and Bullet Cluster infall is about 3000 km/s (Springel & Farrar 2007, MNRAS 380, 911, arXiv:astro-ph/0703232). Honesty note: over the hypothesis windows the predicted halo speed runs from about 1.2e2 to 1.2e6 m/s. That interval overlaps this standard range, so the gate should FAIL. The Result is a self-consistency bound (v < c/100), not a prediction that tells fuzzy dark matter apart from standard physics."
+  }
+}

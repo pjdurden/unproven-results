@@ -1,0 +1,34 @@
+{
+  "symbols": {
+    "M":    {"unit": "kilogram", "range": [1e14, 1e20]},
+    "G":    {"unit": "meter**3/(kilogram*second**2)", "range": [6.67415e-11, 6.67445e-11]},
+    "hbar": {"unit": "joule*second", "range": [1.054571817e-34, 1.054571817e-34]},
+    "c":    {"unit": "meter/second", "range": [299792458, 299792458]},
+    "P":    {"unit": "watt", "range": [3.5e-8, 3.6e4]},
+    "t":    {"unit": "second", "range": [8.3e25, 8.5e43]}
+  },
+  "equations": [
+    {
+      "name": "Hawking luminosity of a Schwarzschild black hole (photon-only blackbody approximation, the same approximation as the Lean lifetime model)",
+      "lhs": "P",
+      "rhs": "hbar*c**6/(15360*pi*G**2*M**2)"
+    },
+    {
+      "name": "Evaporation lifetime from integrating c**2 dM/dt = -P with P proportional to M**-2: t = M c**2 / (3 P)",
+      "lhs": "t",
+      "rhs": "M*c**2/(3*P)"
+    }
+  ],
+  "derivations": [
+    {
+      "claim": ["t", "5120*pi*G**2*M**3/(hbar*c**4)"],
+      "eliminate": ["P"]
+    }
+  ],
+  "prediction": {
+    "expr": "5120*pi*G**2*M**3/(hbar*c**4)",
+    "unit": "second",
+    "standard_range": [5.0e18, 1e308],
+    "source": "If the hypothesis is false, dark matter is a stable or long-lived particle. Its lifetime has no upper bound in standard physics: a stable particle has lifetime infinity, written here as 1e308. The observational lower bound on the lifetime, for decay into invisible or dark radiation, is about 160 Gyr ≈ 5e18 s from CMB plus large-scale structure (Poulin, Serpico & Lesgourgues, JCAP 08 (2016) 036, arXiv:1606.02073). Decays into visible products have stronger limits of about 1e26 to 1e28 s (e.g. Cohen et al., PRL 119 (2017) 021102, arXiv:1612.05638). None of these bounds rules out a lifetime between 1e25 and 1e45 s. So this interval honestly overlaps the prediction [~8.4e25, ~8.4e43] s, and the gate should FAIL: an expiry window this far in the future cannot be told apart from standard dark matter. Note also that the 5120*pi formula leaves out greybody factors and extra particle species. Including them (Page, PRD 13 (1976) 198) shortens the real lifetimes by a factor of order a few to tens. That shift does not change the overlap."
+  }
+}
