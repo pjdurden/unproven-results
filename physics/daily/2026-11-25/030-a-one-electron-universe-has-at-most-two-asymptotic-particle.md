@@ -4,6 +4,7 @@
 - Date: 2026-11-25
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); Lean also proves a world where the result fails, so the modelling assumptions alone do not give it; not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [030-a-one-electron-universe-has-at-most-two-asymptotic-particle.lean](030-a-one-electron-universe-has-at-most-two-asymptotic-particle.lean)
+- Paper (preprint): [030-a-one-electron-universe-has-at-most-two-asymptotic-particle.pdf](030-a-one-electron-universe-has-at-most-two-asymptotic-particle.pdf) ([LaTeX source](030-a-one-electron-universe-has-at-most-two-asymptotic-particle.tex)), DOI [10.5281/zenodo.25552424](https://doi.org/10.5281/zenodo.25552424)
 
 ## Result
 Call a particle incoming if it was never created (it comes from the infinite past) and outgoing if it is never annihilated. Each such end at infinity is a leg, and an immortal particle has two legs. If all electrons and positrons are one zigzagging world line, then:

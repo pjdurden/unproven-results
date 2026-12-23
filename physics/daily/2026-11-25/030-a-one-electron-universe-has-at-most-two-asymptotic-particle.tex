@@ -1,0 +1,355 @@
+%% ZENODO-TITLE: A One-Electron Universe Has at Most Two Asymptotic Particle Legs, and Two Legs Force a Finite History of Fixed Parity
+%% ZENODO-KEYWORDS: one-electron universe; Feynman-Stueckelberg interpretation; world lines; positrons; asymptotic particles; formal verification; Lean
+%% ZENODO-ABSTRACT: Wheeler's one-electron universe holds that all electrons and positrons are segments of one world line zigzagging in time. We formalize it for classical charged world lines in Minkowski spacetime. Call a particle incoming if it was never created and outgoing if it is never annihilated; each such end at infinity is a leg. Under the hypothesis a universe has at most two legs. An incoming and an outgoing particle have equal charge and mass, and the whole history then contains finitely many particles, an odd number of them. Two distinct incoming, or two distinct outgoing, particles have opposite charge and equal mass, and the total is finite and even. The proof orders the segments along the line: a leg can only sit on the first or last segment, and the charge alternates. The Lean 4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result, using only Lean's standard axioms; the physical reading is not machine-checked, and the hypothesis is assumed, not claimed to be true. The work was produced by an automated AI pipeline and has not been refereed by a human.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Menlo may lack some mathematical symbols used in the Lean source
+% (angle brackets, bijection sign, blackboard letters, top/bottom, double bar);
+% take these glyphs from Latin Modern Math.
+\usepackage{newunicodechar}
+\newfontfamily\leanfallback{latinmodern-math.otf}[Scale=0.82]
+\newunicodechar{⟨}{{\leanfallback\char"27E8}}
+\newunicodechar{⟩}{{\leanfallback\char"27E9}}
+\newunicodechar{≃}{{\leanfallback\char"2243}}
+\newunicodechar{ℕ}{{\leanfallback\char"2115}}
+\newunicodechar{ℝ}{{\leanfallback\char"211D}}
+\newunicodechar{ℤ}{{\leanfallback\char"2124}}
+\newunicodechar{⊤}{{\leanfallback\char"22A4}}
+\newunicodechar{⊥}{{\leanfallback\char"22A5}}
+\newunicodechar{‖}{{\leanfallback\char"2016}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ms}{\operatorname{m}}
+\newcommand{\bt}{\operatorname{b}}
+\newcommand{\dt}{\operatorname{d}}
+\newcommand{\eR}{\overline{\mathbb{R}}}
+\newcommand{\paperdoi}{10.5281/zenodo.25552424}
+
+\title{\textbf{A One-Electron Universe Has at Most Two Asymptotic Particle Legs,\\and Two Legs Force a Finite History of Fixed Parity}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026 (result generated 25 November 2026)\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Wheeler's one-electron universe holds that all electrons and positrons are segments of one world line zigzagging in time. We formalize it for classical charged world lines in Minkowski spacetime. Call a particle \emph{incoming} if it was never created and \emph{outgoing} if it is never annihilated; each such end at infinity is a \emph{leg}. Under the hypothesis a universe has at most two legs. An incoming and an outgoing particle have equal charge and mass, and the whole history then contains finitely many particles, an odd number of them. Two distinct incoming, or two distinct outgoing, particles have opposite charge and equal mass, and the total is finite and even. The proof orders the segments along the line: a leg can only sit on the first or last segment, and the charge alternates. The Lean~4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result, using only Lean's standard axioms; the physical reading is not machine-checked, and the hypothesis is assumed, not claimed to be true. The work was produced by an automated AI pipeline and has not been refereed by a human.
+\end{abstract}
+
+\noindent\textbf{Keywords:} one-electron universe, Feynman--Stueckelberg interpretation, world lines, positrons, asymptotic particles, formal verification, Lean.
+
+\section{Introduction}
+
+In his Nobel lecture Feynman recalled a telephone call from John Wheeler, received while he was a graduate student at Princeton, in which Wheeler said that he knew why all electrons have the same charge and the same mass: because they are all the same electron~\cite{feynman1966}. In Wheeler's picture a single world line winds back and forth through spacetime. Where it runs forward in time an observer sees an electron; where it runs backward the observer sees a positron, since an electron travelling backward in time behaves like a particle of opposite charge. Each turning point of the line appears to the observer as a pair creation or a pair annihilation. Feynman objected that there are not as many positrons as electrons, and Wheeler suggested that the positrons might be hidden in the protons~\cite{feynman1966}. A general history of the period is Schweber's account of quantum electrodynamics~\cite{schweber1994}.
+
+The single-electron idea did not survive as physics, but its by-product did. Stueckelberg~\cite{stueckelberg1941} discussed pair creation of particles in relativity theory, and Feynman's theory of positrons~\cite{feynman1949} replaces hole theory by a reinterpretation of solutions of the Dirac equation in which a positron is treated as an electron propagating backward in time. Nambu~\cite{nambu1950} studied the use of the proper time in quantum electrodynamics. The one-electron universe itself is not part of current physics; a brief encyclopedic account, including Wheeler's suggestion about the missing positrons, is~\cite{wiki}. The observed universe contains far more matter than antimatter~\cite{canetti2012}, which is the quantitative form of Feynman's objection.
+
+This paper asks a narrow question: \emph{what does the one-electron hypothesis, taken literally for a classical configuration of world lines, imply about the particles that exist in the far past and the far future?}
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{A formal model} (Section~\ref{sec:prelim}) of the electron and positron content of a universe, in which no relation between different particles is assumed, together with a formal statement of Wheeler's hypothesis as a bijection between all particles and the successive segments of one open or closed line.
+\item \textbf{Main theorem} (Theorem~\ref{thm:main}). Under the hypothesis, there are at most two legs. One incoming and one outgoing particle have equal charge and mass and force an odd, finite total; two distinct incoming, or two distinct outgoing, particles have opposite charge and equal mass and force an even, finite total. An eternal particle forces the universe to contain nothing else (by part (2) with $p=q$).
+\item \textbf{Formal proof.} The implication from the formal hypothesis to the formal statement of Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, using no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{Supporting material, proved on paper only and not machine-checked}: universality of mass and charge magnitude under the hypothesis (Proposition~\ref{prop:universal}), explicit worlds realizing both parities (Examples~\ref{ex:z} and~\ref{ex:ann}), and explicit worlds showing that several lines instead of one destroy the conclusion (Section~\ref{sec:why}).
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human physicist has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below.
+
+\section{The model}\label{sec:prelim}
+
+We work in Minkowski spacetime in a fixed inertial frame, in units with $c=1$. Write $\eR=[-\infty,+\infty]$ for the extended real line.
+
+\begin{definition}[World]\label{def:world}
+A \emph{world} $w$ consists of
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item a nonempty set $\cP\subseteq\mathbb N$ of particle labels;
+\item for each label $p$, a charge $\ch(p)\in\mathbb R$, a mass $\ms(p)\in\mathbb R$, a creation time $\bt(p)\in\eR$, an annihilation time $\dt(p)\in\eR$, and a trajectory $x_p:\mathbb R\to\mathbb R^3$,
+\end{itemize}
+such that for every $p\in\cP$: $\ch(p)\neq0$; $\ms(p)>0$; $\bt(p)<\dt(p)$; $\|x_p(s)-x_p(t)\|<|s-t|$ for all distinct real $s,t$ in the closed lifetime $\{t\in\mathbb R:\bt(p)\le t\le\dt(p)\}$; and for every real $R$ only finitely many $p\in\cP$ satisfy $|t|\le R$ and $\|x_p(t)\|\le R$ for some $t$ in their closed lifetime.
+\end{definition}
+
+Physically, a particle is a piece of world line between its creation and its annihilation, as an ordinary observer would count it. Negative charge means electron, positive charge means positron; nothing else in the structure distinguishes the two, and the charge magnitudes and masses of different particles may differ. The value $\bt(p)=-\infty$ means that $p$ has always existed, and $\dt(p)=+\infty$ that it will never be annihilated. The chord condition says that any two events on a world line are timelike separated; it permits kinks from scattering. It is not equivalent to a pointwise speed bound $|\dot x_p|<1$: it neither requires differentiability nor excludes light-speed curved motion (motion at exactly light speed along a curved path satisfies it, since every chord is shorter than the corresponding arc). The last condition is local finiteness: only finitely many particles visit any bounded region of spacetime, although the world may contain infinitely many particles in total.
+
+The model makes strong idealizations. Particles are classical point world lines; there is no quantum field, no interaction law, no conservation law, and no requirement that creation and annihilation happen in pairs or that world lines be disjoint. Nor is maximality enforced: nothing prevents one physical piece of world line from being split into two labels, one dying at the event where the other is born. Values of the data at labels outside $\cP$ are irrelevant. The correspondence between this structure and real electrons and positrons is an interpretation and is not machine-checked.
+
+\begin{definition}[Joined]\label{def:joined}
+Two particles $p,q$ \emph{meet in the future} if $\dt(p)=\dt(q)=t$ for some real $t$ and $x_p(t)=x_q(t)$; they \emph{meet in the past} if the same holds with $\bt$ in place of $\dt$. We say $p$ is \emph{joined} to $q$, written $p\to q$, if
+\[
+\ch(q)=-\ch(p),\qquad \ms(q)=\ms(p),
+\]
+and either $\ch(p)<0$ and $p,q$ meet in the future, or $\ch(p)>0$ and $p,q$ meet in the past.
+\end{definition}
+
+The relation $p\to q$ says that a single world line, after running through $p$, next runs through $q$ and reverses its time direction. An electron is traversed forward in time, so the line leaves it at its annihilation event; a positron is traversed backward in time, so the line leaves it at its creation event. Being one object, the line keeps its mass, and its apparent charge flips. Note that $p\to p$ never holds, because $\ch(p)\neq0$.
+
+\begin{definition}[One-electron hypothesis]\label{def:hyp}
+A world $w$ satisfies the \emph{one-electron hypothesis} if at least one of the following holds.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(O)] \emph{Open line.} There are a set $I\subseteq\mathbb Z$ without gaps (if $i<k<j$ with $i,j\in I$ then $k\in I$) and a bijection $e:I\to\cP$ such that $e(i)\to e(i+1)$ whenever $i,i+1\in I$.
+\item[(C)] \emph{Closed line.} There are $n\ge1$ and a bijection $e:\mathbb Z/n\mathbb Z\to\cP$ such that $e(i)\to e(i+1)$ for all $i$.
+\end{enumerate}
+A pair $(I,e)$ as in (O) is an \emph{(O) witness}; a pair $(n,e)$ as in (C) is a \emph{(C) witness}.
+\end{definition}
+
+So every electron and every positron is one segment of one line, each traversed exactly once. The index set $I$ may be finite, a half-line or all of $\mathbb Z$. The disjunction is not exclusive. Two features of this formalization should be kept in mind. First, case (C) is redundant: cutting a cycle gives case (O). Second, nothing is required at the ends of an open line, so a terminal segment may begin or end at a finite event with no partner there; in particular every one-particle world satisfies the hypothesis vacuously. Both features only weaken the hypothesis, so the theorem below holds a fortiori for stricter readings.
+
+\begin{definition}[Legs]\label{def:legs}
+A particle $p\in\cP$ is \emph{incoming} if $\bt(p)=-\infty$ and \emph{outgoing} if $\dt(p)=+\infty$. A \emph{leg} is a pair $(p,\mathrm{past})$ with $p$ incoming or a pair $(p,\mathrm{future})$ with $p$ outgoing.
+\end{definition}
+
+An eternal particle, both incoming and outgoing, contributes two legs. Incoming and outgoing refer to coordinate time, not to the direction in which the line traverses the particle.
+
+\section{Main theorem}
+
+\begin{theorem}\label{thm:main}
+Let $w$ be a world satisfying the one-electron hypothesis. Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item[(1)] $w$ has at most two legs.
+\item[(2)] If $p$ is incoming and $q$ is outgoing, then $\ch(q)=\ch(p)$, $\ms(q)=\ms(p)$, $\cP$ is finite and $|\cP|$ is odd. If moreover $p=q$, then $|\cP|=1$.
+\item[(3)] If $p\neq q$ are both incoming, or both outgoing, then $\ch(q)=-\ch(p)$, $\ms(q)=\ms(p)$, $\cP$ is finite and $|\cP|$ is even.
+\end{enumerate}
+\end{theorem}
+
+In words: two observations at infinity determine whether the whole history of the universe contains an odd or an even number of particles, and they rule out an infinite history. If one electron has existed forever and will exist forever, it is the only particle there ever was.
+
+The proof sorts legs according to the direction of traversal.
+
+\begin{definition}
+A particle $p\in\cP$ is a \emph{start} if it is an incoming electron or an outgoing positron, and a \emph{stop} if it is an outgoing electron or an incoming positron.
+\end{definition}
+
+Following the line in its own direction, a start is a segment that the line enters from infinity, and a stop is a segment by which it leaves to infinity.
+
+\begin{lemma}\label{lem:noin}
+If $p\to q$ then $q$ is not a start, and $p$ is not a stop.
+\end{lemma}
+\begin{proof}
+Suppose $p\to q$. If $\ch(p)<0$, then $\ch(q)>0$, and $p,q$ meet in the future, so $\dt(p)$ and $\dt(q)$ are real. Then $q$ is a positron with finite annihilation time, so it is not a start, and $p$ is an electron with finite annihilation time, so it is not a stop. If $\ch(p)>0$, then $\ch(q)<0$ and $\bt(p),\bt(q)$ are real. Then $q$ is an electron with finite creation time, not a start, and $p$ is a positron with finite creation time, not a stop.
+\end{proof}
+
+\begin{lemma}\label{lem:ends}
+Let $(I,e)$ be an \textup{(O)} witness. If $p$ is a start then $e^{-1}(p)=\min I$, and if $p$ is a stop then $e^{-1}(p)=\max I$. If a \textup{(C)} witness exists, there are neither starts nor stops. Consequently a world satisfying the hypothesis has at most one start and at most one stop.
+\end{lemma}
+\begin{proof}
+Let $p$ be a start and $a=e^{-1}(p)$. If some $i\in I$ had $i<a$, then $a-1\in I$ because $I$ has no gaps, and $e(a-1)\to e(a)=p$, contradicting Lemma~\ref{lem:noin}. The stop case is symmetric, using $a+1$. Given a (C) witness $(n,e)$, every particle $e(i)$ has a predecessor $e(i-1)\to e(i)$ and a successor $e(i)\to e(i+1)$, so Lemma~\ref{lem:noin} excludes starts and stops. For the last claim: if the hypothesis is witnessed by a (C) witness there is nothing to prove; otherwise fix an (O) witness $(I,e)$. Two starts are both sent by $e^{-1}$ to $\min I$, so they coincide by injectivity of $e^{-1}$; likewise for stops and $\max I$.
+\end{proof}
+
+\begin{lemma}[Alternation]\label{lem:chain}
+Let $(I,e)$ be an \textup{(O)} witness. If $i\in I$, $k\in\mathbb N$ and $i+k\in I$, then $\ch(e(i+k))=(-1)^k\ch(e(i))$ and $\ms(e(i+k))=\ms(e(i))$.
+\end{lemma}
+\begin{proof}
+Induction on $k$. For $k=0$ there is nothing to prove. For the step from $k$ to $k+1$, $i+k\in I$ because $I$ has no gaps, the induction hypothesis applies to $i+k$, and $e(i+k)\to e(i+k+1)$ flips the charge and preserves the mass.
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:core}
+Suppose the hypothesis holds, $p$ is a start and $q$ is a stop. Then there is $N\in\mathbb N$ with $\cP$ finite, $|\cP|=N+1$, $\ch(q)=(-1)^N\ch(p)$ and $\ms(q)=\ms(p)$; and $p=q$ implies $N=0$.
+\end{lemma}
+\begin{proof}
+Since a start exists, Lemma~\ref{lem:ends} shows that no (C) witness exists. As the hypothesis is a disjunction, it therefore provides an (O) witness; fix one, $(I,e)$. By Lemma~\ref{lem:ends}, $a=e^{-1}(p)$ and $b=e^{-1}(q)$ are the least and greatest elements of $I$. Put $N=b-a\ge0$. Then $I=\{a,a+1,\dots,a+N\}$, so $k\mapsto e(a+k)$ is a bijection from $\{0,\dots,N\}$ onto $\cP$ and $|\cP|=N+1$. Lemma~\ref{lem:chain} with $i=a$, $k=N$ gives the charge and mass relations. If $p=q$ then $a=b$ by injectivity of $e^{-1}$, so $N=0$.
+\end{proof}
+
+\begin{lemma}[Parity]\label{lem:parity}
+Under the assumptions of Lemma~\ref{lem:core}: if $\ch(p)\ch(q)>0$ then $\ch(q)=\ch(p)$ and $|\cP|$ is odd; if $\ch(p)\ch(q)<0$ then $\ch(q)=-\ch(p)$ and $|\cP|$ is even.
+\end{lemma}
+\begin{proof}
+If $N$ were odd in the first case, then $\ch(p)\ch(q)=-\ch(p)^2<0$; so $N$ is even, $\ch(q)=\ch(p)$, and $|\cP|=N+1$ is odd. If $N$ were even in the second case, then $\ch(p)\ch(q)=\ch(p)^2>0$; so $N$ is odd, $\ch(q)=-\ch(p)$, and $|\cP|$ is even.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Classification of legs.} By definition, a leg $(p,\mathrm{past})$ is on a start if $p$ is an electron and on a stop if $p$ is a positron; a leg $(p,\mathrm{future})$ is on a stop if $p$ is an electron and on a start if $p$ is a positron. Hence among legs whose particle is a start, the tag is $\mathrm{future}$ exactly when the charge is positive; among legs whose particle is a stop, the tag is $\mathrm{future}$ exactly when the charge is negative.
+
+\emph{Part (1).} Given three legs, two of them are of the same kind (both on starts, or both on stops). By Lemma~\ref{lem:ends} they carry the same particle, and by the classification the tag is then determined by the sign of its charge, so the two legs coincide.
+
+\emph{Part (2).} Let $p$ be incoming and $q$ outgoing, and split by charge signs. If both are electrons, $p$ is a start, $q$ is a stop, and Lemmas~\ref{lem:core} and~\ref{lem:parity} give the claims, including $|\cP|=N+1=1$ when $p=q$. If both are positrons, $q$ is a start and $p$ is a stop, and the same lemmas apply with the roles exchanged. If $p$ is an electron and $q$ a positron, both are starts, so $p=q$ by Lemma~\ref{lem:ends}, which contradicts their opposite signs. If $p$ is a positron and $q$ an electron, both are stops, with the same contradiction.
+
+\emph{Part (3).} Let $p\neq q$ be both incoming. If they had the same sign they would both be starts (electrons) or both stops (positrons), and Lemma~\ref{lem:ends} would give $p=q$. So one is an incoming electron (a start) and the other an incoming positron (a stop), and Lemmas~\ref{lem:core} and~\ref{lem:parity} with $\ch(p)\ch(q)<0$ give the claims; the order of $p,q$ is immaterial because the conclusions are symmetric. The case of two outgoing particles is identical, with outgoing positrons as starts and outgoing electrons as stops.
+\end{proof}
+
+\begin{remark}
+On an open line with two legs the number of joints is $|\cP|-1$, so Theorem~\ref{thm:main} also fixes the parity of the number of turning points of the line, that is, of the pair creations plus pair annihilations seen by an observer, provided each joint is counted as one such event. In case (C) there are no legs: part (1) of Theorem~\ref{thm:main} still holds, trivially, and parts (2) and (3) are vacuous, so the theorem gives no information about the particle number or the charges. More generally, with zero or one leg, parts (2) and (3) are vacuous.
+\end{remark}
+
+\subsection{Supporting results (not machine-checked)}
+
+The following statements are proved here on paper only; they are not part of the Lean statement.
+
+\begin{proposition}[Wheeler's observation]\label{prop:universal}
+If $w$ satisfies the one-electron hypothesis, then all particles of $w$ have the same mass and the same absolute value of charge, and the charge sign alternates along the line.
+\end{proposition}
+\begin{proof}
+Suppose first that $(I,e)$ is an (O) witness. Any two particles can be written as $e(i)$ and $e(i+k)$ with $i\in I$ and $k\ge0$, so Lemma~\ref{lem:chain} gives the claim. Suppose next that $(n,e)$ is a (C) witness. The induction in the proof of Lemma~\ref{lem:chain} gives
+\[
+\ch(e(i+k))=(-1)^k\ch(e(i)),\qquad \ms(e(i+k))=\ms(e(i))
+\]
+for all $i\in\mathbb Z/n\mathbb Z$ and all $k\in\mathbb N$. Every element of $\mathbb Z/n\mathbb Z$ has the form $i+k$, which proves the claim in this case too.
+\end{proof}
+
+This is the content of Wheeler's remark that all electrons have the same charge and mass because they are the same electron~\cite{feynman1966}; in the model it is immediate, because mass preservation and charge reversal are built into Definition~\ref{def:joined}. The same induction shows that a closed line has an even number $n\ge2$ of segments: going once around the cycle gives $\ch(e(i))=(-1)^n\ch(e(i))$ with $\ch(e(i))\neq0$, and $n=1$ would require $e(0)\to e(0)$.
+
+\begin{example}[An odd history]\label{ex:z}
+Let $\cP=\{0,1,2\}$, all at rest at the origin, with masses $1$ and
+\[
+\ch=(-1,+1,-1),\qquad (\bt,\dt)=\bigl((-\infty,1),\ (0,1),\ (0,+\infty)\bigr).
+\]
+Particle $0$ is an incoming electron annihilated at $t=1$, particle $1$ a positron created at $t=0$ and annihilated at $t=1$, particle $2$ an electron created at $t=0$ that lives forever. The chord condition holds since $0<|s-t|$, and local finiteness holds since $\cP$ is finite. We have $0\to1$ (electron, common annihilation event at $t=1$ at the origin) and $1\to2$ (positron, common creation event at $t=0$ at the origin), so case (O) holds with $I=\{0,1,2\}$. The legs are $(0,\mathrm{past})$ and $(2,\mathrm{future})$, with equal charges and $|\cP|=3$, as Theorem~\ref{thm:main}(2) requires. This is a Z-shaped trajectory of the kind used in the Feynman--Stueckelberg picture, idealized so that the three segments coincide in space.
+\end{example}
+
+\begin{example}[An even history]\label{ex:ann}
+Let $\cP=\{0,1\}$ at rest at the origin, masses $1$, $\ch=(-1,+1)$, $\bt\equiv-\infty$ and $\dt\equiv0$. An incoming electron and an incoming positron annihilate at the origin at $t=0$; $0\to1$ holds, so case (O) holds with $I=\{0,1\}$. The two legs are on the past side, and $|\cP|=2$, as Theorem~\ref{thm:main}(3) requires.
+\end{example}
+
+\section{Why the hypothesis is needed}\label{sec:why}
+
+The definition of a world alone relates no two particles. Two eternal electrons at rest at distinct points form a legitimate world with four legs. It violates all three parts of Theorem~\ref{thm:main}: it has four legs, against (1); taking $p=q=0$, which is both incoming and outgoing, part (2) would require $|\cP|=1$, but $|\cP|=2$; and the distinct incoming particles $0,1$ have equal rather than opposite charges, against (3). This world is \texttt{twoElectrons} in the Lean file, where it is shown to violate the hypothesis (theorem \texttt{notAlways}) and to violate the result (theorem \texttt{needs}). The Lean theorem \texttt{needs} establishes only the violation of part (3); the violations of parts (1) and (2) are checked here on paper. A world may also contain infinitely many particles, for example infinitely many static electrons placed farther and farther apart, so finiteness of history is not a background assumption.
+
+\paragraph{Several lines instead of one (not machine-checked).} What the proof uses is exactly the single line: the uniqueness of the first and the last segment bounds the number of legs, having both a first and a last segment makes the index set a bounded interval, and alternation along the line gives the charge and parity relations. Suppose the hypothesis is weakened to \emph{several} zigzag lines, each obeying Definition~\ref{def:joined}, which together contain every particle. Let $Z$ be the world of Example~\ref{ex:z}, with legs $(0,\mathrm{past})$ and $(2,\mathrm{future})$, and relabel any added particles by unused natural numbers.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{An extra leg.} Add an electron $r$ at rest at $(0,-5,0)$ with $\bt(r)=-\infty$ and $\dt(r)=0$, which dies alone. By itself it is an open line with one segment, for which the joining condition is vacuous. The union has three distinct legs, against part (1); with $p=0$ and $q=2$ it has $|\cP|=4$, even, against part (2); and $0$ and $r$ are distinct incoming electrons of equal charge, against part (3). Adding instead any second open line with a leg, for instance a single eternal electron, likewise gives more than two legs.
+\item \emph{Infinitely many particles.} Add the following bi-infinite line, indexed by all of $\mathbb Z$, in the slab $0\le t\le1$. For $k\in\mathbb Z$ put $u_k=(k,5,0)$ and $v_k=(k+\tfrac12,5,0)$. The electron $\varepsilon_k$ is created at $t=0$ at $u_k$ and annihilated at $t=1$ at $v_k$, moving with velocity $(\tfrac12,0,0)$; the positron $\pi_k$ is created at $t=0$ at $u_{k+1}$ and annihilated at $t=1$ at $v_k$, moving with velocity $(-\tfrac12,0,0)$. All masses are $1$. Then $\varepsilon_k\to\pi_k$ (common annihilation event $(1,v_k)$) and $\pi_k\to\varepsilon_{k+1}$ (common creation event $(0,u_{k+1})$); the chord condition holds because all speeds are $\tfrac12$; and local finiteness holds because a bounded region meets only finitely many of these segments. This line has no legs. In the union, $0$ is incoming and $2$ is outgoing while $\cP$ is infinite, against part (2).
+\end{itemize}
+Ordinary local pair creation and annihilation, with many independent lines, therefore does not give Theorem~\ref{thm:main}. By contrast, adding a disjoint \emph{closed} line does not break the conclusion: a closed line has no legs, and it has an even number of segments (see the remark after Proposition~\ref{prop:universal}), so the leg count, the finiteness and the parity of $|\cP|$ are unchanged. Charge reversal and mass equality at a joint are part of the hypothesis, as the formal rendering of ``the same particle, reversed in time''.
+
+\paragraph{What the proof does not use.} Several modelling ingredients play no role in the proof: the chord condition, local finiteness and the trajectories. Of the joint condition, the proof uses the charge and mass relations and the fact that a joint occurs at a finite (real) coordinate time; the requirement that the two segments are at a common spatial point at that time is never used (the Lean lemmas \texttt{no\_into} and \texttt{no\_out} use only that the joint time is a real number). The mathematical core is elementary: a path has at most two ends, a set of integers without gaps that has a least and a greatest element is finite, and signs alternate along a path. Finiteness also depends on indexing segments by integers, which is the natural meaning of ``successive segments of one line''.
+
+\paragraph{Relation to the standard objection.} The usual objection to the one-electron universe concerns a single time slice: if the line crosses a slice back and forth, electrons and positrons on that slice should be nearly equal in number, whereas the observed universe is dominated by matter~\cite{feynman1966,canetti2012}. Theorem~\ref{thm:main} is of a different type. It is a statement about the whole history, controlled by the asymptotic data, and it does not by itself give a slice count. We have not proved, within this model, that the electron excess on every time slice is at most one in absolute value; see Question~\ref{q:slice}.
+
+\paragraph{Related work.} Single-worldline dynamics has been studied in an algebraic setting by Kassandrov and coauthors. Kassandrov and Khasanov~\cite{kassandrov2013} consider identical point particles located on one worldline that is defined implicitly by polynomial equations, without equations of motion or Lagrangians. Kassandrov, Khasanov and Markova~\cite{kassandrov2014}, presenting their approach as an algebraic version of the Stueckelberg, Wheeler and Feynman ideas, obtain conservation laws for total momentum, angular momentum and an analogue of mechanical energy from the Vieta formulas. Land~\cite{land2016} calculates pair production from bremsstrahlung as a classical effect in Stueckelberg--Horwitz--Piron electrodynamics, a framework in which, according to its abstract, the Feynman--Stueckelberg interpretation of pair creation and annihilation can be implemented in classical mechanics. We did not consult these works in full and do not claim they lack the present statement. Part (1) of Theorem~\ref{thm:main} is essentially the folklore remark that one uncut line has at most two open ends. Literature searches combining the one-electron universe with asymptotic particles, net charge, parity of the number of segments and finiteness of history did not find the combined statement of Theorem~\ref{thm:main}; given how simple the argument is, it may well be known informally.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} (toolchain \path{leanprover/lean4:v4.36.0}) with Mathlib~\cite{mathlib} at commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{physics/formal/H030.lean}. Its core is reproduced below verbatim, with docstrings removed:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+abbrev Space3 : Type := EuclideanSpace ℝ (Fin 3)
+
+structure World : Type where
+  particles : Set ℕ
+  nonempty : particles.Nonempty
+  charge : ℕ → ℝ
+  charge_ne : ∀ p ∈ particles, charge p ≠ 0
+  mass : ℕ → ℝ
+  mass_pos : ∀ p ∈ particles, 0 < mass p
+  birth : ℕ → EReal
+  death : ℕ → EReal
+  birth_lt_death : ∀ p ∈ particles, birth p < death p
+  pos : ℕ → ℝ → Space3
+  subluminal : ∀ p ∈ particles, ∀ s t : ℝ, s ≠ t →
+    birth p ≤ (s : EReal) → (s : EReal) ≤ death p →
+    birth p ≤ (t : EReal) → (t : EReal) ≤ death p →
+    ‖pos p s - pos p t‖ < |s - t|
+  locally_finite : ∀ R : ℝ,
+    {p : ℕ | p ∈ particles ∧ ∃ t : ℝ, |t| ≤ R ∧ birth p ≤ (t : EReal) ∧
+      (t : EReal) ≤ death p ∧ ‖pos p t‖ ≤ R}.Finite
+
+def MeetFuture (w : World) (p q : ℕ) : Prop :=
+  ∃ t : ℝ, w.death p = (t : EReal) ∧ w.death q = (t : EReal) ∧ w.pos p t = w.pos q t
+
+def MeetPast (w : World) (p q : ℕ) : Prop :=
+  ∃ t : ℝ, w.birth p = (t : EReal) ∧ w.birth q = (t : EReal) ∧ w.pos p t = w.pos q t
+
+def Joined (w : World) (p q : ℕ) : Prop :=
+  w.charge q = -w.charge p ∧ w.mass q = w.mass p ∧
+    ((w.charge p < 0 ∧ MeetFuture w p q) ∨ (0 < w.charge p ∧ MeetPast w p q))
+
+def Hypothesis (w : World) : Prop :=
+  (∃ (I : Set ℤ) (_ : I.OrdConnected) (e : I ≃ w.particles),
+      ∀ i j : I, j.1 = i.1 + 1 → Joined w (e i).1 (e j).1) ∨
+  (∃ (n : ℕ) (_ : n ≠ 0) (e : ZMod n ≃ w.particles),
+      ∀ i : ZMod n, Joined w (e i).1 (e (i + 1)).1)
+\end{Verbatim}
+
+The docstrings appear in Appendix~\ref{app:lean}. The fields of \texttt{World} are those of Definition~\ref{def:world}: \texttt{particles} is $\cP$; \texttt{charge}, \texttt{mass}, \texttt{birth}, \texttt{death} and \texttt{pos} are $\ch$, $\ms$, $\bt$, $\dt$ and $x_p$; \texttt{EReal} is $\eR$, with $\bot=-\infty$ and $\top=+\infty$; \texttt{Space3} is $\mathbb R^3$ with the Euclidean norm; \texttt{subluminal} is the chord condition; \texttt{locally\_finite} is local finiteness. \texttt{Joined} is Definition~\ref{def:joined}, and \texttt{Hypothesis} is Definition~\ref{def:hyp}: \texttt{OrdConnected} means ``without gaps'', \texttt{≃} is a bijection, and \texttt{n ≠ 0} is $n\ge1$. The frozen block also defines the static worlds \texttt{oneElectron} and \texttt{twoElectrons} and proves that the hypothesis is satisfiable (\texttt{sat}) and not always true (\texttt{notAlways}). The result, verbatim with docstrings removed, is
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def Incoming (w : World) (p : ℕ) : Prop := p ∈ w.particles ∧ w.birth p = ⊥
+
+def Outgoing (w : World) (p : ℕ) : Prop := p ∈ w.particles ∧ w.death p = ⊤
+
+def IsLeg (w : World) (x : ℕ × Bool) : Prop :=
+  (x.2 = false ∧ Incoming w x.1) ∨ (x.2 = true ∧ Outgoing w x.1)
+
+def Result (w : World) : Prop :=
+  (∀ x y z : ℕ × Bool, IsLeg w x → IsLeg w y → IsLeg w z → x = y ∨ y = z ∨ x = z) ∧
+  (∀ p q : ℕ, Incoming w p → Outgoing w q →
+    w.charge q = w.charge p ∧ w.mass q = w.mass p ∧ Finite w.particles ∧
+      Odd (Nat.card w.particles) ∧ (p = q → Nat.card w.particles = 1)) ∧
+  (∀ p q : ℕ, p ≠ q →
+    ((Incoming w p ∧ Incoming w q) ∨ (Outgoing w p ∧ Outgoing w q)) →
+    w.charge q = -w.charge p ∧ w.mass q = w.mass p ∧ Finite w.particles ∧
+      Even (Nat.card w.particles))
+
+theorem main : ∀ w : World, Hypothesis w → Result w
+\end{Verbatim}
+
+\paragraph{How the formal statement matches the English.} A leg is encoded as a pair \texttt{(p, b)} with \texttt{b = false} for the past end and \texttt{b = true} for the future end, so an eternal particle gives two legs, as in Definition~\ref{def:legs}. ``Never created'' is \texttt{birth p = ⊥} and ``never annihilated'' is \texttt{death p = ⊤}. The first conjunct of \texttt{Result} says that among any three legs two coincide, which is part (1). The second and third conjuncts are parts (2) and (3). Finiteness is stated separately because \texttt{Nat.card} of an infinite type is $0$, which is even; in part (3) the conjunct \texttt{Finite} is therefore essential, while in part (2) it is implied by oddness.
+
+The proof (Appendix~\ref{app:lean}) follows Section~3 closely: \texttt{Start} and \texttt{Stop} are the starts and stops, \texttt{no\_into} and \texttt{no\_out} are Lemma~\ref{lem:noin}, \texttt{start\_first}, \texttt{stop\_last}, \texttt{closed\_no\_start}, \texttt{closed\_no\_stop}, \texttt{start\_unique} and \texttt{stop\_unique} are Lemma~\ref{lem:ends}, \texttt{chain} is Lemma~\ref{lem:chain}, \texttt{core} is Lemma~\ref{lem:core} (with an explicit bijection from \texttt{Fin (N+1)}), \texttt{same\_sign} and \texttt{opp\_sign} are Lemma~\ref{lem:parity}, and \texttt{leg\_type} is the classification of legs. The file also proves \texttt{needs}: the world \texttt{twoElectrons} violates the third conjunct of \texttt{Result}, so the result does not follow from the definition of \texttt{World} alone.
+
+\paragraph{Build.} The Lean file has three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib} (the statement module imports the hypothesis module, and the proof module imports the statement module), together with \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore contains no import line by design; it builds with toolchain \path{leanprover/lean4:v4.36.0} at the pinned Mathlib commit above. A later independent verification run rebuilt it from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel. The repository records the commit of each result.
+
+\paragraph{What is and is not certified.} The Lean kernel checks only \texttt{theorem main : ∀ w : World, Hypothesis w → Result w}, an implication between formal statements. The physical reading of \texttt{World}, \texttt{Joined} and \texttt{Hypothesis} as a description of electrons, positrons and Wheeler's single line is an interpretation, argued in Section~\ref{sec:prelim}, and is not machine-checked. Proposition~\ref{prop:universal}, Examples~\ref{ex:z} and~\ref{ex:ann}, and the worlds of Section~\ref{sec:why} other than \texttt{twoElectrons} are treated on paper only. Nothing here asserts that the one-electron hypothesis is true.
+
+\section{Conclusion}
+
+Taken literally for classical world lines, Wheeler's one-electron universe forces a strong asymptotic constraint: at most two ends of particles reach infinity, and once two ends are present the entire history is finite, with the parity of its particle number fixed by whether the ends lie on the same side of time. One eternal electron would leave room for nothing else. The argument is elementary and the formal proof is short; its interest lies in making precise what a single line implies, in contrast with the many-line Feynman--Stueckelberg picture of ordinary pair processes.
+
+\begin{question}\label{q:slice}
+Within this model, does the one-electron hypothesis imply that on every time slice the number of electrons minus the number of positrons alive is at most one in absolute value (and equal to the signed count of legs on one side)? Which extra regularity of the world lines, if any, is needed?
+\end{question}
+
+\begin{question}
+What is the analogue of Theorem~\ref{thm:main} when the single line is allowed to branch, or when several particle species are joined by one line? Does a version with charge conservation at each vertex, imposed independently of the hypothesis, give stronger constraints?
+\end{question}
+
+\paragraph{Data availability.} The Lean source and the result write-up are at \url{https://github.com/pjdurden/unproven-results}, in the folder \path{physics/daily/2026-11-25/}; the frozen hypothesis is \path{physics/formal/H030.lean}. The result was generated on 25 November 2026, which is the date of the folder and the write-up; this preprint was prepared from it in December 2026. The build uses toolchain \path{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, as pinned by the checker; the result folder itself contains only the Lean file and the write-up, and the repository records the commit of each result. No experimental or observational data were generated.
+
+\begin{thebibliography}{99}
+\bibitem{canetti2012} L.~Canetti, M.~Drewes and M.~Shaposhnikov. Matter and antimatter in the universe. \emph{New J.\ Phys.} 14 (2012), 095012. arXiv:1204.4186. doi:10.1088/1367-2630/14/9/095012.
+\bibitem{feynman1949} R.~P.~Feynman. The theory of positrons. \emph{Phys.\ Rev.} 76 (1949), 749--759. doi:10.1103/PhysRev.76.749.
+\bibitem{feynman1966} R.~P.~Feynman. The development of the space-time view of quantum electrodynamics. Nobel lecture, Stockholm, 11 December 1965. Reprinted in \emph{Physics Today} 19(8) (1966), 31.
+\bibitem{kassandrov2013} V.~V.~Kassandrov and I.~Sh.~Khasanov. Algebraic roots of Newtonian mechanics: correlated dynamics of particles on a unique worldline. \emph{J.\ Phys.\ A: Math.\ Theor.} 46 (2013), 175206. arXiv:1211.7002.
+\bibitem{kassandrov2014} V.~V.~Kassandrov, I.~Sh.~Khasanov and N.~V.~Markova. Algebraic dynamics on a single worldline: Vieta formulas and conservation laws. \emph{Bulletin of Peoples' Friendship University of Russia (Mathematics. Information Sciences. Physics)}, No.~2 (2014), 169--180. arXiv:1402.6158.
+\bibitem{land2016} M.~Land. Pair production in classical Stueckelberg--Horwitz--Piron electrodynamics. arXiv:1604.01625 (2016).
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{nambu1950} Y.~Nambu. The use of the proper time in quantum electrodynamics~I. \emph{Prog.\ Theor.\ Phys.} 5 (1950), 82--94. doi:10.1143/ptp/5.1.82.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{schweber1994} S.~S.~Schweber. \emph{QED and the Men Who Made It: Dyson, Feynman, Schwinger, and Tomonaga}. Princeton University Press (1994).
+\bibitem{stueckelberg1941} E.~C.~G.~Stueckelberg. Remarque \`a propos de la cr\'eation de paires de particules en th\'eorie de relativit\'e. \emph{Helv.\ Phys.\ Acta} 14 (1941), 588 ff. doi:10.5169/seals-111201.
+\bibitem{wiki} Wikipedia contributors. One-electron universe. \url{https://en.wikipedia.org/wiki/One-electron_universe} (accessed December 2026).
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled (the file \path{030-a-one-electron-universe-has-at-most-two-asymptotic-particle.lean} in the folder \path{physics/daily/2026-11-25/}). The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof. As explained in Section~\ref{sec:lean}, the file has no import line by design. The docstrings are reproduced as written: the phrases ``maximal pieces of world line'' and ``trajectories are timelike'' are not enforced by the formalization, as explained in Section~\ref{sec:prelim}.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{030-a-one-electron-universe-has-at-most-two-asymptotic-particle.lean}
+
+\end{document}
