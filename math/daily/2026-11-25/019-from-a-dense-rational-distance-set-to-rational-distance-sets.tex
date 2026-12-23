@@ -1,0 +1,326 @@
+%% ZENODO-TITLE: A Dense Rational-Distance Set Implies Locally Dense Rational-Distance Sets with Arbitrarily Small p-adic Distances
+%% ZENODO-KEYWORDS: Erdős–Ulam problem; rational distance sets; p-adic absolute value; Bombieri–Lang conjecture; formal verification; Lean
+%% ZENODO-ABSTRACT: The Erdős–Ulam problem asks whether the plane contains a dense set all of whose pairwise distances are rational. The Bombieri–Lang conjecture and the abc conjecture each imply that it does not. Assuming that such a set exists, we show that for every prime p, every real R and every rational ε > 0 there is a set whose closure contains the disc of radius R about the origin and whose pairwise distances are all rational with p-adic absolute value below ε. The hypothesis by itself gives no control over the powers of p in denominators. The proof picks three non-collinear points of the set and uses a Gram-determinant identity to bound the p-adic size of each distance by the dominant p-adic heights of its endpoints. It then colours the set by which of four heights dominates, inverts a somewhere-dense colour class at the matching centre, and rescales by a power of p. The Lean 4 kernel, with Mathlib, checks only the implication from the hypothesis to this statement. The work was produced by an AI pipeline and has not been refereed by a human mathematician.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}[Scale=0.80]
+\usepackage{newunicodechar}
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Glyphs that may be missing from the monospaced font: typeset them from the math font.
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{ᶜ}{\textsuperscript{c}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{⋃}{\ensuremath{\bigcup}}
+\newunicodechar{⊢}{\ensuremath{\vdash}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{hypothesis}{Hypothesis H}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\operatorname{d}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\pn}[1]{|#1|_p}
+\newcommand{\paperdoi}{10.5281/zenodo.25553387}
+
+\title{\textbf{A Dense Rational-Distance Set Implies Locally Dense\\Rational-Distance Sets with Arbitrarily Small $p$-adic Distances}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{December 2026 (result obtained 25 November 2026)\\[4pt]\small Preprint. Main theorem machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The Erd\H{o}s--Ulam problem asks whether the plane contains a dense set all of whose pairwise distances are rational. The Bombieri--Lang conjecture and the $abc$ conjecture each imply that it does not. Assuming that such a set exists, we show that for every prime $p$, every real $R$ and every rational $\varepsilon>0$ there is a set whose closure contains the disc of radius $R$ about the origin and whose pairwise distances are all rational with $p$-adic absolute value below~$\varepsilon$. The hypothesis by itself gives no control over the powers of $p$ in denominators. The proof picks three non-collinear points of the set and uses a Gram-determinant identity to bound the $p$-adic size of each distance by the dominant $p$-adic heights of its endpoints. It then colours the set by which of four heights dominates, inverts a somewhere-dense colour class at the matching centre, and rescales by a power of~$p$. The Lean~4 kernel, with Mathlib, checks only the implication from the hypothesis to this statement. The work was produced by an AI pipeline and has not been refereed by a human mathematician.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Erd\H{o}s--Ulam problem, rational distance sets, $p$-adic absolute value, Bombieri--Lang conjecture, formal verification, Lean.\\
+\textbf{MSC 2020:} 52C10 (primary); 11D09, 11G35, 68V15.
+
+\section{Introduction}
+
+A set $S$ in the Euclidean plane is a \emph{rational distance set} if the distance $\dd(x,y)$ is a rational number for all $x,y\in S$. Ulam asked in 1945 whether a rational distance set can be dense in the plane~\cite{sdz}, and Erd\H{o}s conjectured that it cannot~\cite{makhul,shaffaf,wiki}. The question is still open. We work with the affirmative statement as a hypothesis.
+
+\begin{hypothesis}[the affirmative Erd\H{o}s--Ulam statement]
+There is a dense subset $S\subseteq\R^2$ such that $\dd(x,y)\in\Q$ for all $x,y\in S$.
+\end{hypothesis}
+
+We do \emph{not} claim that Hypothesis~H is true, and nothing here supports it. Shaffaf~\cite{shaffaf} and, independently, Tao~\cite{tao} showed that the Bombieri--Lang conjecture implies that no dense rational distance set exists. Pasten~\cite{pasten} showed that the $abc$ conjecture also implies a negative answer. A dense rational distance set would therefore refute both conjectures. Unconditional work restricts where large rational distance sets can lie. By Solymosi and de Zeeuw~\cite{sdz}, no irreducible algebraic curve other than a line or a circle contains an infinite rational distance set. Under Lang's conjecture, rational distance sets in general position have uniformly bounded size~\cite{abt}, extending an idea of Makhul and Shaffaf~\cite{makhul}.
+
+This paper records a consequence of Hypothesis~H. It is a statement that any counterexample to the Erd\H{o}s--Ulam conjecture would satisfy automatically, but that the hypothesis does not visibly contain. Fix a prime $p$ and write $\pn{\cdot}$ for the $p$-adic absolute value on $\Q$. A dense rational distance set may have distances whose denominators contain unbounded powers of~$p$, and no single rescaling clears infinitely many denominators at once. Our main result says that such unbounded denominators can always be avoided. After passing to a suitable subset and transforming it, one gets a rational distance set that is still dense in a disc, now as large as we like, and whose distances all have $p$-adic absolute value as small as we like.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional theorem} (Theorem~\ref{thm:main}). Assume Hypothesis~H. Then for every prime $p$, every real $R$ and every rational $\varepsilon>0$ there is a set $T\subseteq\R^2$ whose closure contains the open disc of radius $R$ about the origin, such that every distance between points of $T$ is a rational number $q$ with $\pn{q}<\varepsilon$.
+\item \textbf{Formal proof.} The implication Hypothesis~H $\Rightarrow$ Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib. It uses no axioms beyond Lean's standard ones (Section~\ref{sec:lean} and Appendix~\ref{app:lean}).
+\item \textbf{A uniform bound} (Lemma~\ref{lem:core}). In a rational distance set containing three non-collinear points $o,a,b$, every distance satisfies $\pn{\dd(z,w)}^2\le K\,m(z)^2m(w)^2$, where $K$ depends only on $p,o,a,b$ and $m(z)$, $m(w)$ are the dominant $p$-adic heights of $z$ and of $w$ relative to $o,a,b$. Equivalently, $\pn{\dd(z,w)}$ is at most $\sqrt K$ times $m(z)m(w)$.
+\item \textbf{Reformulation and limits} (Section~\ref{sec:limits}, not machine-checked). The parameters $R$ and $\varepsilon$ only cost a rescaling (Proposition~\ref{prop:equiv}). Unconditionally, no set dense in a disc has rational distances that are $p$-adically bounded at all primes at once (Proposition~\ref{prop:allp}).
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human mathematician has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}. The other results are proved on paper below.
+
+\section{Preliminaries}
+
+We identify the Euclidean plane with $\R^2$, with the usual inner product $x\cdot y$, norm $|x|$ and distance $\dd(x,y)=|x-y|$. The open disc of radius $\rho$ about $e$ is $B(e,\rho)$. For a set $A$, $\cl A$ is its closure and $\inter A$ its interior. We call $A$ \emph{somewhere dense} if $\inter\cl A\neq\emptyset$, that is, if $A$ is dense in some nonempty open disc.
+
+For a prime $p$ and $q\in\Q\setminus\{0\}$, write $q=p^{k}m/n$ with $m,n$ prime to $p$ and set $\pn{q}=p^{-k}$; also $\pn{0}=0$. Then $\pn{\cdot}$ is multiplicative, satisfies $\pn{x+y}\le\pn{x}+\pn{y}$ (it even satisfies the ultrametric inequality, which we shall not need), and $\pn{p}=p^{-1}$. If $\pn{q}<1$ then $p$ divides the numerator of $q$ in lowest terms. If $\pn{q}\le1$ the denominator is prime to~$p$.
+
+\begin{lemma}[Finite unions]\label{lem:finite}
+If finitely many closed sets $F_1,\dots,F_k\subseteq\R^2$ cover $\R^2$, then some $F_i$ has nonempty interior.
+\end{lemma}
+\begin{proof}
+We show by induction on $k$ that if $F_1\cup\dots\cup F_k$ contains a nonempty open set $V$, then some $F_i$ has nonempty interior. For $k=1$ this is clear. For $k>1$, suppose $F_k$ has empty interior. Then $V\setminus F_k$ is open and nonempty, and it is contained in $F_1\cup\dots\cup F_{k-1}$, so the induction hypothesis applies.
+\end{proof}
+
+\begin{lemma}[Inversion]\label{lem:inv}
+For $c\in\R^2$ let $\iota_c(x)=c+(x-c)/|x-c|^2$ for $x\neq c$. Then:
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item $\iota_c$ is a continuous involution of $\R^2\setminus\{c\}$, and $\dd(\iota_c(x),c)=1/\dd(x,c)$;
+\item $\dd(\iota_c(z),\iota_c(w))=\dfrac{\dd(z,w)}{\dd(z,c)\,\dd(w,c)}$ for $z,w\neq c$;
+\item if $A\subseteq\R^2\setminus\{c\}$ is somewhere dense, then so is $\iota_c(A)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is immediate from the definition. For (b), put $X=z-c$ and $Y=w-c$. Then
+\[
+|\iota_c(z)-\iota_c(w)|^2=\Bigl|\frac{X}{|X|^2}-\frac{Y}{|Y|^2}\Bigr|^2=\frac{1}{|X|^2}-\frac{2X\cdot Y}{|X|^2|Y|^2}+\frac1{|Y|^2}=\frac{|X-Y|^2}{|X|^2|Y|^2}.
+\]
+For (c), let $U=\inter\cl A\ne\emptyset$. Since $U$ is open, nonempty and contained in $\cl A$, there is $z\in A\cap U$. The set $V=\{x\neq c:\iota_c(x)\in U\}$ is open by continuity, and it contains $\iota_c(z)$ because $\iota_c(\iota_c(z))=z$. Let $x\in V$. Then $\iota_c(x)\in\cl A$, and $\iota_c$ is continuous at $\iota_c(x)\neq c$, so $x=\iota_c(\iota_c(x))\in\cl\iota_c(A)$. Hence $V\subseteq\cl\iota_c(A)$ and $\inter\cl\iota_c(A)\supseteq V\neq\emptyset$.
+\end{proof}
+
+\begin{lemma}[Gram identity]\label{lem:gram}
+Let $o,a,b\in\R^2$ with $a-o$ and $b-o$ linearly independent. Put
+\[
+A=\dd(a,o)^2,\quad B=\dd(b,o)^2,\quad G=\tfrac12\bigl(A+B-\dd(a,b)^2\bigr),\quad \Delta=AB-G^2.
+\]
+Then $\Delta\neq0$. For $z,w\in\R^2$ put $r=\dd(z,o)^2$, $s=\dd(z,a)^2$, $t=\dd(z,b)^2$, $\alpha=r+A-s$, $\beta=r+B-t$, and define $r',s',t',\alpha',\beta'$ in the same way from $w$. Then
+\begin{equation}\label{eq:gram}
+\dd(z,w)^2=r+r'-\frac{B\alpha\alpha'-G(\alpha\beta'+\beta\alpha')+A\beta\beta'}{2\Delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $e_1=a-o$, $e_2=b-o$, $X=z-o$, $Y=w-o$. Then $A=e_1\cdot e_1$, $B=e_2\cdot e_2$, $G=e_1\cdot e_2$, and $\Delta=(e_1^{(1)}e_2^{(2)}-e_1^{(2)}e_2^{(1)})^2\neq0$ is the Gram determinant. Expanding $|X-e_1|^2$ gives $\alpha=2X\cdot e_1$, and likewise $\beta=2X\cdot e_2$, $\alpha'=2Y\cdot e_1$, $\beta'=2Y\cdot e_2$. Let $E$ be the matrix with columns $e_1,e_2$ and $M=E^{\mathsf T}E$ the Gram matrix. Since $E^{\mathsf T}X=\xi:=(\alpha/2,\beta/2)^{\mathsf T}$ and $E^{\mathsf T}Y=\eta:=(\alpha'/2,\beta'/2)^{\mathsf T}$,
+\[
+X\cdot Y=\xi^{\mathsf T}M^{-1}\eta,\qquad M^{-1}=\frac1\Delta\begin{pmatrix}B&-G\\-G&A\end{pmatrix},
+\]
+so $4\Delta\,X\cdot Y=B\alpha\alpha'-G(\alpha\beta'+\beta\alpha')+A\beta\beta'$. Finally, $\dd(z,w)^2=|X|^2+|Y|^2-2X\cdot Y$.
+\end{proof}
+
+All quantities in~\eqref{eq:gram} are rational when the six distances involved and $\dd(a,o),\dd(b,o),\dd(a,b)$ are rational. The point of the identity is that $\dd(z,w)^2$ is a fixed bilinear expression, with rational coefficients depending only on $o,a,b$, in the vectors $(1,r,s,t)$ and $(1,r',s',t')$.
+
+\section{The main theorem}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+Assume Hypothesis~H. Let $p$ be a prime, $R\in\R$, and $\varepsilon\in\Q$ with $\varepsilon>0$. Then there is a set $T\subseteq\R^2$ with $B(0,R)\subseteq\cl T$ such that for all $x,y\in T$ the distance $\dd(x,y)$ is a rational number with $\pn{\dd(x,y)}<\varepsilon$.
+\end{theorem}
+
+For $R\le0$ the disc is empty and $T=\emptyset$ works, so the content lies in $R>0$. Then $T$ is a rational distance set dense in $B(0,R)$. Taking $\varepsilon\le p^{-k}$ makes every nonzero distance have denominator prime to $p$ and numerator divisible by $p^{k+1}$.
+
+Fix for the rest of the section a dense rational distance set $S$ as in Hypothesis~H and a prime~$p$.
+
+\paragraph{Step 1: three non-collinear points.} Since $S$ is dense, there are $o,a,b\in S$ within $1/10$ in each coordinate of $(0,0)$, $(1,0)$ and $(0,1)$ respectively. Write $a-o=(P,r_0)$ and $b-o=(s_0,Q)$. Then $P,Q>4/5$ and $|r_0|,|s_0|<1/5$, so $PQ-r_0s_0>16/25-1/25>0$. Hence $a-o$ and $b-o$ are linearly independent, and Lemma~\ref{lem:gram} applies, with $A,B,G,\Delta\in\Q$ and $\Delta\neq0$.
+
+\paragraph{Step 2: heights and the uniform bound.} For $z\in S$ define the four \emph{heights}
+\[
+h_0(z)=1,\quad h_1(z)=\dd(z,o),\quad h_2(z)=\dd(z,a),\quad h_3(z)=\dd(z,b),
+\]
+all rational, and the dominant height $m(z)=\max_{0\le j\le3}\pn{h_j(z)}\ \ge1$.
+
+\begin{lemma}\label{lem:core}
+There is a constant $K\ge0$, depending only on $p,o,a,b$, such that
+\[
+\pn{\dd(z,w)}^2\le K\,m(z)^2\,m(w)^2\qquad\text{for all }z,w\in S.
+\]
+\end{lemma}
+\begin{proof}
+Put $\lambda_1=-B/(2\Delta)$, $\lambda_2=G/(2\Delta)$, $\lambda_3=-A/(2\Delta)\in\Q$. By~\eqref{eq:gram},
+\[
+\dd(z,w)^2=r+r'+\lambda_1\alpha\alpha'+\lambda_2(\alpha\beta'+\beta\alpha')+\lambda_3\beta\beta',
+\]
+an identity in $\Q$. Write $X=m(z)^2\ge1$ and $X'=m(w)^2\ge1$. Since $r=h_1(z)^2$, $s=h_2(z)^2$, $t=h_3(z)^2$, we have $\pn{r},\pn{s},\pn{t}\le X$, and the same holds with primes and $X'$. By the triangle inequality and $X\ge1$,
+\[
+\pn{\alpha}\le\pn{r}+\pn{A}+\pn{s}\le(2+\pn{A})X,\qquad \pn{\beta}\le(2+\pn{B})X,
+\]
+and likewise $\pn{\alpha'}\le(2+\pn{A})X'$ and $\pn{\beta'}\le(2+\pn{B})X'$. Also $\pn{r+r'}\le X+X'\le2XX'$. By multiplicativity and the triangle inequality, $\pn{\dd(z,w)^2}\le K\,XX'$ with
+\[
+K=2+\pn{\lambda_1}(2+\pn{A})^2+2\pn{\lambda_2}(2+\pn{A})(2+\pn{B})+\pn{\lambda_3}(2+\pn{B})^2.
+\]
+Finally $\pn{\dd(z,w)^2}=\pn{\dd(z,w)}^2$.
+\end{proof}
+
+The lemma holds in any rational distance set containing three non-collinear points. Density of $S$ is used only to find $o,a,b$, and in Step~3.
+
+\paragraph{Step 3: colouring by the dominant height.} For $i\in\{0,1,2,3\}$ let
+\[
+T_i=\{z\in S:\ \pn{h_j(z)}\le\pn{h_i(z)}\text{ for all }j\},
+\]
+the points whose dominant height is the $i$-th. Every $z\in S$ lies in some $T_i$, so $S=T_0\cup T_1\cup T_2\cup T_3$, and
+\[
+\cl T_0\cup\cl T_1\cup\cl T_2\cup\cl T_3=\cl S=\R^2.
+\]
+By Lemma~\ref{lem:finite} some colour class $T_i$ is somewhere dense. Fix such an~$i$.
+
+\paragraph{Step 4: normalising by inversion.} We produce a somewhere-dense rational distance set $T'$ all of whose distances have $p$-adic size at most $K+1$. We use the elementary fact that $u\ge0$ and $u^2\le K$ imply $u\le(1+u^2)/2\le(1+K)/2\le K+1$.
+
+\emph{Case $i=0$.} For $z\in T_0$ all heights have $p$-adic size at most $\pn{1}=1$, so $m(z)=1$. By Lemma~\ref{lem:core}, $\pn{\dd(z,w)}^2\le K$ for $z,w\in T_0$. Put $T'=T_0$.
+
+\emph{Case $i\in\{1,2,3\}$.} Let $c$ be $o$, $a$ or $b$ respectively, so $h_i(z)=\dd(z,c)$ and $\pn{\dd(z,c)}=m(z)\ge1$ for $z\in T_i$. In particular $\dd(z,c)\neq0$, so $c\notin T_i$. Put $T'=\iota_c(T_i)$. By Lemma~\ref{lem:inv}(c), $T'$ is somewhere dense. By Lemma~\ref{lem:inv}(b), for $z,w\in T_i$,
+\[
+\dd(\iota_c(z),\iota_c(w))=\frac{\dd(z,w)}{\dd(z,c)\,\dd(w,c)}\in\Q,\qquad
+\Bigl|\frac{\dd(z,w)}{\dd(z,c)\dd(w,c)}\Bigr|_p=\frac{\pn{\dd(z,w)}}{m(z)m(w)}\le\sqrt K,
+\]
+again by Lemma~\ref{lem:core}.
+
+In both cases every distance in $T'$ is a rational number of $p$-adic size at most $K+1$, and there are $e\in\R^2$ and $\rho>0$ with $B(e,\rho)\subseteq\cl T'$.
+
+\paragraph{Step 5: rescaling by a power of $p$.} Choose $n_1,n_2\ge0$ with $p^{n_1}>R/\rho$ and $p^{n_2}>(K+1)/\varepsilon$, and put $L=p^{n_1+n_2}$ and $\varphi(x)=L(x-e)$. Let $T=\varphi(T')$. Distances in $T$ are $L$ times distances in $T'$. They are therefore rational, with
+\[
+\pn{L\,\dd(x,y)}=p^{-(n_1+n_2)}\pn{\dd(x,y)}\le p^{-n_2}(K+1)<\varepsilon.
+\]
+If $|x|<R$ then, since $L\ge p^{n_1}$,
+\[
+\frac{|x|}{L}\le\frac{|x|}{p^{n_1}}<\frac{R}{p^{n_1}}<\rho,
+\]
+so $e+x/L\in B(e,\rho)\subseteq\cl T'$. By continuity of $\varphi$, $x=\varphi(e+x/L)\in\cl\varphi(T')=\cl T$. Hence $B(0,R)\subseteq\cl T$, which proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+The real density of $T$ comes directly from $S$, through one inversion and one similarity. The new content is the uniform $p$-adic bound on the distances of a somewhere-dense subset, obtained from a \emph{finite} colouring. A naive attempt would split $S$ by the $p$-adic size of distances to a fixed point. That gives countably many classes, and a countable dense set can be a countable union of nowhere dense sets, so no class need be somewhere dense. The Gram bound of Lemma~\ref{lem:core} reduces the number of classes to four.
+\end{remark}
+
+\section{Reformulation and limits}\label{sec:limits}
+
+The following statements are proved on paper only. They are not part of the Lean development and are not machine-checked.
+
+\begin{proposition}\label{prop:equiv}
+The conclusion of Theorem~\ref{thm:main}, for all $p$, $R$ and $\varepsilon$, is equivalent to the following: for every prime $p$ there is a rational distance set $T_p$ that is dense in some nonempty open disc and whose distances have bounded $p$-adic absolute value.
+\end{proposition}
+\begin{proof}
+Taking $R=1$ and $\varepsilon=1$ in Theorem~\ref{thm:main} gives such a $T_p$, with bound~$1$. Conversely, given $T_p$ dense in $B(e,\rho)$ with all distances of $p$-adic size at most $C$, Step~5 above with $K+1$ replaced by $C$ produces the set required by Theorem~\ref{thm:main}.
+\end{proof}
+
+So the words ``arbitrarily large disc'' and ``arbitrarily small $p$-adic distances'' add nothing beyond a rescaling. The essential statement is a somewhere-dense rational distance set with $p$-adically bounded distances. The theorem controls one prime at a time, and the set may depend on $p$. The next proposition shows, unconditionally, that some such restriction is unavoidable.
+
+\begin{proposition}[unconditional]\label{prop:allp}
+Let $T\subseteq\R^2$ be a somewhere-dense rational distance set and let $C>0$. Then there are a prime $p$ and points $x,y\in T$ with $\pn{\dd(x,y)}>C$.
+\end{proposition}
+\begin{proof}
+Suppose instead that $\pn{\dd(x,y)}\le C$ for all primes $p$ and all $x,y\in T$. Let $q=\dd(x,y)\neq0$. For $p>C$, $\pn{q}$ is a power of $p$ that is at most $C<p$, so $\pn{q}\le1$. For $p\le C$ we have $v_p(q)\ge-\lfloor\log_p C\rfloor$. Hence $Dq\in\Z$ for $D=\prod_{p\le C}p^{\lfloor\log_pC\rfloor}$ (an empty product if $C<2$), and the set $DT$ has all distances integral. A somewhere-dense set is infinite and is not contained in a line, since a line has empty interior. By the theorem of Anning and Erd\H{o}s~\cite{anning}, an infinite set of points in the plane with all mutual distances integral lies on a line. This is a contradiction.
+\end{proof}
+
+In particular, for $R>0$ no single set satisfies the conclusion of Theorem~\ref{thm:main} for one $\varepsilon$ and all primes $p$ simultaneously: such a set would be somewhere dense, contradicting Proposition~\ref{prop:allp}. (For $R\le0$ the empty set works for every prime.) Whether finitely many primes can be handled simultaneously is open to us (Question~\ref{q:fin}).
+
+\section{Why the hypothesis is needed, and related work}\label{sec:why}
+
+\paragraph{The conclusion is not known unconditionally.} For any $R>0$, the set $T$ of Theorem~\ref{thm:main} is a rational distance set dense in a disc. We know of no unconditional construction of such a set. The conditional theorems of Shaffaf~\cite{shaffaf}, Tao~\cite{tao} and Pasten~\cite{pasten} are stated for sets dense in the whole plane. A set dense in a disc is Zariski dense, and we expect those arguments to rule out such sets as well under the same conjectures, but we have not checked this in detail. Either way, the conclusion is at least as hard as a local form of the Erd\H{o}s--Ulam problem, and it cannot be expected to follow from known mathematics.
+
+\paragraph{The conclusion is not a restatement of the hypothesis.} Hypothesis~H gives real density and rationality but says nothing about denominators. Restricting $S$ to a disc and rescaling does not bound the $p$-adic sizes of its distances, which may be unbounded on every open set. The argument obtains the bound in three steps: the Gram estimate (Lemma~\ref{lem:core}), the finite colouring, and inversion at the centre matching the colour. Conversely, Theorem~\ref{thm:main} does not visibly imply Hypothesis~H, because its sets are dense only in a disc and vary with $R$ (Question~\ref{q:loc}).
+
+\paragraph{Honest assessment.} The argument is short and uses only elementary tools; inversion is a standard device for rational distance sets~\cite{sdz}. The result may be known to specialists or be folklore. Since Hypothesis~H is widely expected to be false, the implication is most likely vacuous. Its possible interest is structural: any counterexample to the Erd\H{o}s--Ulam conjecture would automatically produce somewhere-dense rational distance sets that are $p$-integral, and even $p$-adically small, at any one prescribed prime.
+
+\paragraph{Related work.} The Erd\H{o}s--Ulam problem and its conditional negative answers are discussed in~\cite{shaffaf,tao,pasten,wiki}. Uniform bounds for rational distance sets, under uniformity conjectures for rational points, appear in~\cite{makhul,abt}. Rational distance sets on curves are treated in~\cite{sdz}. Berry~\cite{berry} studied points at rational distance from the three vertices of a triangle; rationality of the three heights $h_1,h_2,h_3$ alone is a much weaker condition than Hypothesis~H, whose strength lies in the rationality of all mutual distances. For integral distances, the Anning--Erd\H{o}s theorem~\cite{anning} forces infinite sets onto a line, and Greenfeld, Iliopoulou and Peluse~\cite{gip} show that an integer distance set in a box $[-N,N]^2$ either has few points or has almost all of its points on a single line or circle. Guy's collection~\cite[Problem D20]{guy} discusses problems on points at rational distances. Literature searches combining the Erd\H{o}s--Ulam problem with $p$-adic valuations of distances, denominators prime to $p$, $p$-integrality and inversion did not find the statement of Theorem~\ref{thm:main}. Some of the works above were not consulted in full.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main}, as an implication from Hypothesis~H, was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The toolchain is \texttt{leanprover/lean4:v4.36.0} and the Mathlib commit is \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{math/formal/H019.lean}:
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def Hypothesis : Prop :=
+  ∃ S : Set (EuclideanSpace ℝ (Fin 2)),
+    Dense S ∧ ∀ x ∈ S, ∀ y ∈ S, ∃ q : ℚ, dist x y = (q : ℝ)
+\end{Verbatim}
+
+\noindent The result and the checked theorem are
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def Result : Prop :=
+  ∀ p : ℕ, p.Prime → ∀ (R : ℝ) (ε : ℚ), 0 < ε →
+    ∃ S : Set (EuclideanSpace ℝ (Fin 2)), Metric.ball 0 R ⊆ closure S ∧
+      ∀ x ∈ S, ∀ y ∈ S, ∃ q : ℚ, dist x y = (q : ℝ) ∧ padicNorm p q < ε
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+\paragraph{Matching the English.} \texttt{EuclideanSpace ℝ (Fin 2)} carries the Euclidean ($L^2$) distance, and the lemma \texttt{dsq} spells it out in coordinates. \texttt{Hypothesis} is exactly Hypothesis~H: $S$ is topologically dense, and every distance equals the image of a rational number. In \texttt{Result} the set may depend on $p$, $R$ and $\varepsilon$, as in Theorem~\ref{thm:main}; nothing asks for one set for all $R$, all $\varepsilon$ or several primes. The condition \texttt{Metric.ball 0 R ⊆ closure S} is $B(0,R)\subseteq\cl T$. It does not require $T$ to lie inside the disc, but intersecting $T$ with the open disc would lose nothing. For $R\le0$ the condition is vacuous. The rational $q$ is the actual distance, since $\Q\to\R$ is injective, and \texttt{padicNorm p q} is the usual $\pn{q}$, with \texttt{padicNorm p 0 = 0}, so the diagonal $x=y$ is harmless. The hypothesis \texttt{p.Prime} excludes the degenerate values of \texttt{padicNorm} at $p=0,1$. Taking $\varepsilon$ rational rather than real is no loss, since every positive real exceeds some positive rational.
+
+\paragraph{Structure of the proof.} The proof (Appendix~\ref{app:lean}) follows Section~\ref{sec:main}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{near} and \texttt{triple} are Step~1, with \texttt{gram} expressing the Gram determinant as a square;
+\item \texttt{alg} is the polynomial form of Lemma~\ref{lem:gram}, verified by \texttt{ring};
+\item \texttt{solveD}, \texttt{lin}, \texttt{mulb}, \texttt{bnd}, \texttt{sqb} and \texttt{core} give Lemma~\ref{lem:core};
+\item \texttt{ginv} and its lemmas give Lemma~\ref{lem:inv}, with \texttt{invStep} as part~(c);
+\item \texttt{hh} and \texttt{TT} are the heights and colour classes of Step~3;
+\item \texttt{main} performs Steps~3 to~5.
+\end{itemize}
+The finite covering argument uses the Mathlib lemma \path{nonempty_interior_of_iUnion_of_closed}. The $p$-adic norm enters as an \texttt{AbsoluteValue} equal to \texttt{padicNorm p}. Essentially only multiplicativity, the triangle inequality and $\pn{p}=p^{-1}$ are used; the proof also invokes the standard consequences \texttt{map\_div₀}, \texttt{map\_one} and \texttt{map\_zero}.
+
+\paragraph{Build.} The \texttt{.lean} file consists of three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib}, where the statement module imports the hypothesis module and the proof module imports the statement module. Each module also gets \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. For this reason the file has no import line, by design. It builds at the pinned Mathlib commit above. A final verification run rebuilt the result from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel. The repository records the commit of each result.
+
+\paragraph{What is and is not checked.} The Lean kernel checks only \texttt{theorem main : Hypothesis → Result}. It does not check that Hypothesis~H is true, and we do not claim it is. Lemmas~\ref{lem:finite} to~\ref{lem:core} in their paper form, Propositions~\ref{prop:equiv} and~\ref{prop:allp}, and the remarks are not machine-checked; their Lean counterparts, where they exist, are auxiliary lemmas inside the proof of \texttt{main}.
+
+\section{Conclusion and open questions}
+
+If a dense rational distance set exists, then for every prime $p$ there are rational distance sets dense in arbitrarily large discs whose distances are all $p$-adically as small as we like. The proof is a finite colouring by the dominant $p$-adic height, enabled by a Gram-determinant bound, followed by inversion and rescaling. Unconditionally, no somewhere-dense rational distance set can be $p$-adically bounded at all primes at once.
+
+\begin{question}\label{q:fin}
+Assume Hypothesis~H. For two distinct primes $p_1,p_2$, is there a somewhere-dense rational distance set whose distances are bounded both $p_1$-adically and $p_2$-adically? The colouring argument does not extend directly, because the centre attaining the dominant height may depend on the prime, and inversion at one centre normalises only one of them.
+\end{question}
+
+\begin{question}\label{q:loc}
+Does the existence of a rational distance set dense in some disc imply Hypothesis~H?
+\end{question}
+
+\begin{question}
+Can the $p$-adic integrality given by Theorem~\ref{thm:main}, for instance via reduction modulo~$p$ of the configuration, be combined with known arithmetic results to contradict Hypothesis~H outright?
+\end{question}
+
+\paragraph{Data availability.} The Lean source of this result is in the repository \url{https://github.com/pjdurden/unproven-results}, in the folder \path{math/daily/2026-11-25/}; the frozen hypothesis is \path{math/formal/H019.lean}. The folder name is the date on which the result was obtained and recorded (25 November 2026); this preprint was written up in December 2026. The build uses toolchain \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The repository records the commit of each result.
+
+\begin{thebibliography}{99}
+\bibitem{anning} N.~H.~Anning and P.~Erd\H{o}s. Integral distances. \emph{Bull.\ Amer.\ Math.\ Soc.} 51 (1945), 598--600. doi:10.1090/S0002-9904-1945-08407-9.
+\bibitem{abt} K.~Ascher, L.~Braune and A.~Turchet. The Erd\H{o}s--Ulam problem, Lang's conjecture and uniformity. \emph{Bull.\ Lond.\ Math.\ Soc.} 52 (2020), 1053--1063. doi:10.1112/blms.12381. arXiv:1901.02616.
+\bibitem{berry} T.~G.~Berry. Points at rational distance from the vertices of a triangle. \emph{Acta Arith.} 62 (1992), 391--398. doi:10.4064/aa-62-4-391-398.
+\bibitem{gip} R.~Greenfeld, M.~Iliopoulou and S.~Peluse. On integer distance sets. Preprint, arXiv:2401.10821 (2024, revised 2025). We did not find a published journal version.
+\bibitem{guy} R.~K.~Guy. \emph{Unsolved Problems in Number Theory}, 3rd ed. Springer (2004). Problem D20.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{makhul} M.~Makhul and J.~Shaffaf. On uniform boundedness of a rational distance set in the plane. \emph{C.\ R.\ Math.\ Acad.\ Sci.\ Paris} 350 (2012), 121--124. doi:10.1016/j.crma.2012.01.010.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{pasten} H.~Pasten. Definability of Frobenius orbits and a result on rational distance sets. \emph{Monatsh.\ Math.} 182 (2017), 99--126. doi:10.1007/s00605-016-0973-2.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\bibitem{shaffaf} J.~Shaffaf. A solution of the Erd\H{o}s--Ulam problem on rational distance sets assuming the Bombieri--Lang conjecture. \emph{Discrete Comput.\ Geom.} 60 (2018), 283--293. arXiv:1501.00159.
+\bibitem{sdz} J.~Solymosi and F.~de~Zeeuw. On a question of Erd\H{o}s and Ulam. \emph{Discrete Comput.\ Geom.} 43 (2010), 393--401. doi:10.1007/s00454-009-9179-x. arXiv:0806.3095.
+\bibitem{tao} T.~Tao. The Erd\H{o}s--Ulam problem, varieties of general type, and the Bombieri--Lang conjecture. Blog post, \emph{What's new}, 20 December 2014. \url{https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/}
+\bibitem{wiki} Wikipedia contributors. Erd\H{o}s--Ulam problem. \url{https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Ulam_problem}
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled. It is in the folder \path{math/daily/2026-11-25/} of the repository, under the name \path{019-from-a-dense-rational-distance-set-to-rational-distance-sets.lean}. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof. The file has no import line by design (Section~\ref{sec:lean}).
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{019-from-a-dense-rational-distance-set-to-rational-distance-sets.lean}
+
+\end{document}

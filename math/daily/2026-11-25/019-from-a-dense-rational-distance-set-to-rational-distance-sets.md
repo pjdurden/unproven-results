@@ -4,6 +4,7 @@
 - Date: 2026-11-25
 - Status: PROVED IN LEAN from the hypothesis (no extra axioms); proof attempts without the hypothesis failed (evidence, not proof); not reviewed by a human; rebuilt and re-read at 9pm
 - Lean: [019-from-a-dense-rational-distance-set-to-rational-distance-sets.lean](019-from-a-dense-rational-distance-set-to-rational-distance-sets.lean)
+- Paper (preprint): [019-from-a-dense-rational-distance-set-to-rational-distance-sets.pdf](019-from-a-dense-rational-distance-set-to-rational-distance-sets.pdf) ([LaTeX source](019-from-a-dense-rational-distance-set-to-rational-distance-sets.tex)), DOI [10.5281/zenodo.25553387](https://doi.org/10.5281/zenodo.25553387)
 
 ## Result
 
