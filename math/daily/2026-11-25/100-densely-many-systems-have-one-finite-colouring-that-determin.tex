@@ -1,0 +1,365 @@
+%% ZENODO-TITLE: A Topological Form of Palis's Finitude Conjecture Implies That Densely Many Systems Have Finitely Many Terminal Energies
+%% ZENODO-KEYWORDS: Palis conjecture; finitude of attractors; Lyapunov functions; generic dynamics; formal verification; Lean
+%% ZENODO-ABSTRACT: Call a continuous function V on a closed manifold M an energy for a self-map f if V(f(x)) ≤ V(x) for all x. Say that f has finitely many terminal energies if one colouring of M with N colours and one Lebesgue-null set E, fixed before any energy, are such that for every energy V the limit of V(f^m(x)) depends only on the colour of x, for x outside E. Assuming a topological form of Palis's global finitude conjecture, we prove that such systems are C^r dense among diffeomorphisms and among C^r self-maps of every closed manifold, for every r ≥ 1 including r = ∞. The key step, which is short and close to folklore, is that an energy is constant on every compact set A with f(A) = A containing a dense forward orbit; colouring each point by an attractor whose basin contains it then suffices. The Lean 4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result; we do not claim that the hypothesis is true. The work was produced by an AI pipeline and has not been refereed by a human mathematician.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}[Scale=0.80]
+\usepackage{newunicodechar}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\usepackage{fancyvrb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\paperdoi}{10.5281/zenodo.25552969}
+
+\title{\textbf{A Topological Form of Palis's Finitude Conjecture Implies\\That Densely Many Systems Have Finitely Many Terminal Energies}}
+\author{Prajjwal Chittori\\[2pt]
+\small Independent researcher\\
+\small ORCID: \href{https://orcid.org/0009-0000-7410-8290}{0009-0000-7410-8290}}
+\date{25 November 2026\\[4pt]\small Preprint. The implication from the formal hypothesis to the formal result is machine-checked in Lean~4. Not peer reviewed.\\\small DOI: \href{https://doi.org/\paperdoi}{\paperdoi}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Call a continuous function $V$ on a closed manifold $M$ an \emph{energy} for a self-map $f$ if $V(f(x))\le V(x)$ for all $x$. Say that $f$ has \emph{finitely many terminal energies} if one colouring of $M$ with $N$ colours and one Lebesgue-null set $E$, fixed before any energy, are such that for every energy $V$ the limit of $V(f^m(x))$ depends only on the colour of $x$, for $x\notin E$. Assuming a topological form of Palis's global finitude conjecture, we prove that such systems are $C^r$ dense among diffeomorphisms and among $C^r$ self-maps of every closed manifold, for every $r\ge1$ including $r=\infty$. The key step, which is short and close to folklore, is that an energy is constant on every compact set $A$ with $f(A)=A$ containing a dense forward orbit; colouring each point by an attractor whose basin contains it then suffices. The Lean~4 kernel, with Mathlib, checks only the implication from the formal hypothesis to the formal result; we do not claim that the hypothesis is true. The work was produced by an AI pipeline and has not been refereed by a human mathematician.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Palis conjecture, finitude of attractors, Lyapunov functions, generic dynamics, formal verification, Lean.\\
+\textbf{MSC 2020:} 37C20 (primary); 37C70, 37B25, 37B35, 68V15.
+
+\section{Introduction}
+
+A central aim of smooth dynamics is to describe the long-run behaviour of \emph{typical} systems. Palis proposed a global conjecture of this kind~\cite{palis2000,palis2005}: systems having only finitely many attractors, with the union of their basins of full Lebesgue measure, are dense. Palis's formulations include further requirements, such as stochastic stability of the attractors~\cite{palis2005}. In this paper we use only a topological core of the conjecture, in the form fixed by the formal statement of Section~\ref{sec:lean}.
+
+\begin{conjecture}[Palis global finitude conjecture, topological form]\label{conj:palis}
+Let $M$ be a closed smooth manifold and $r\in\{1,2,\dots,\infty\}$. In the $C^r$ topology, the following three sets are dense:
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item the $C^r$ diffeomorphisms of $M$ having finitely many attractors whose basins cover $M$ up to a Lebesgue-null set;
+\item the $C^r$ self-maps of $M$ with the same property;
+\item the $C^r$ vector fields $X$ for which there \emph{exists} a global flow $\varphi$ of $X$ (that is, $\varphi_0=\mathrm{id}$ and each $t\mapsto\varphi_t(p)$ is an integral curve of $X$) having finitely many flow attractors whose basins cover $M$ up to a null set. Here a flow attractor is a nonempty compact set $A$ with $\varphi_t(A)=A$ for \emph{all} real $t$, containing a point $x$ whose forward half-orbit $\{\varphi_t(x):t\ge0\}$ is dense in $A$, and whose basin has positive Lebesgue measure.
+\end{enumerate}
+\end{conjecture}
+
+The word \emph{attractor} in parts (1) and (2) is used in the weak sense of Definition~\ref{def:attr}: a nonempty compact set $A$ with $f(A)=A$, containing a point whose forward orbit is dense in $A$, and whose basin has positive Lebesgue measure. The property in parts (1) and (2) is called \emph{property (FA)} below. This is close in spirit to Milnor's notion of attractor, which is based on the probable long-term behaviour of orbits~\cite{milnor1985}. Part (2), for noninvertible self-maps, and the use of a dense forward orbit as the transitivity condition are formalization choices of this paper; we do not claim that Palis states the conjecture in exactly this form. Half of our conclusion (the self-map case) rests on part (2).
+
+The conjecture is open. For $C^r$ diffeomorphisms of surfaces, $r\ge2$, Newhouse showed that there are open sets in which a residual subset has infinitely many sinks~\cite{newhouse1974,newhouse1979}. The extension of this phenomenon to higher dimensions is due to Palis and Viana~\cite{pv1994} and Romero~\cite{romero1995}. In the $C^1$ topology and in dimension at least three, Bonatti and D\'iaz showed that having infinitely many sinks or infinitely many sources is \emph{locally} generic, that is, it holds on a residual subset of certain open sets~\cite{bd1999}. Berger constructed generic families with robustly infinitely many sinks~\cite{berger2016,berger2017}. None of these results contradicts density. They show that density, if true, must come from approximating locally generic systems by non-generic ones.
+
+This paper records a consequence of the conjecture that does not mention attractors, transitivity or basins. It concerns the most elementary monotone quantities of a system. An \emph{energy} for $f$ is a continuous $V:M\to\R$ that never increases along orbits. Conserved quantities and Lyapunov functions are examples, and $V$ need not be strict anywhere. For every point $x$ the sequence $V(f^m(x))$ is nonincreasing and bounded, so it has a terminal value. We ask when one finite colouring of the phase space, chosen once and for all, determines the terminal value of \emph{every} energy simultaneously, off a single null set. A consequence whose statement is purely topological, although its proof passes through the Lebesgue-null set above, is the following. Let $\tau(f)$ be the maximal number of trapping regions of $f$ with pairwise disjoint trapped sets. Under parts (1) and (2), the systems with $\tau(f)<\infty$ are $C^r$ dense (Corollary~\ref{cor:trapped}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Conditional density} (Theorem~\ref{thm:main}). Assuming Conjecture~\ref{conj:palis} in the form of Section~\ref{sec:lean}, systems with finitely many terminal energies (Definition~\ref{def:fmte}) are $C^r$ dense among diffeomorphisms and among self-maps of every closed manifold, for every $r\ge1$ including $r=\infty$.
+\item \textbf{A pointwise lemma} (Lemma~\ref{lem:const}). An energy is constant on every set $A$ with $f(A)=A$ that contains a dense forward orbit. The set $A$ need not be minimal or attracting.
+\item \textbf{Formal proof.} The implication from the formal hypothesis to the conclusion of Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, using no axioms beyond Lean's standard ones.
+\item \textbf{Consequences} (Section~\ref{sec:cons}). A system with finitely many terminal energies and $N$ colours satisfies $\tau(f)\le N$ (Proposition~\ref{prop:trapped}); under parts (1) and (2) of the conjecture, systems with $\tau(f)<\infty$ are therefore dense (Corollary~\ref{cor:trapped}). The identity map of a nonempty manifold of positive dimension never has finitely many terminal energies (Proposition~\ref{prop:id}).
+\item \textbf{Discussion} (Section~\ref{sec:why}) of why the hypothesis is needed and of how the result relates to Conley theory and to the known obstructions.
+\end{enumerate}
+
+\paragraph{Disclosure of method.} The statement, the proof and the Lean formalization were produced by an automated AI pipeline that derives conditional results from open hypotheses. The Lean proof was compiled in a clean build, passed an axiom check and was replayed by the kernel, and the text was re-read by separate AI agents. \textbf{No human mathematician has refereed this work.} The Lean kernel certifies only the formal implication shown in Section~\ref{sec:lean}; the other results are proved on paper below.
+
+\section{Preliminaries}
+
+Throughout, $M$ is a compact Hausdorff topological space. In the main theorem it is a closed smooth manifold of dimension $n$, and $f:M\to M$ is continuous. We write $f^m$ for the $m$-th iterate, with $f^0=\mathrm{id}$, and $\mathcal O^+(x)=\{f^m(x):m\ge0\}$ for the forward orbit of $x$.
+
+\begin{definition}[Null sets]\label{def:null}
+On a smooth manifold $M$ modelled on $\R^n$, a set $S\subseteq M$ is \emph{Lebesgue-null} if $\varphi(S\cap\mathrm{dom}\,\varphi)$ has Lebesgue outer measure zero for every chart $\varphi$ of the maximal smooth atlas of $M$. Subsets of null sets are null. A nonempty open set $S$ is never null: if $x\in S$ and $\varphi$ is a chart at $x$, then $\varphi(S\cap\mathrm{dom}\,\varphi)$ is a nonempty open subset of $\R^n$. This also holds for $n=0$, where every point has measure~$1$.
+\end{definition}
+
+The formal version tests only one preferred chart $\varphi_x$ (Mathlib's \texttt{chartAt}) at each point $x$. Under the \texttt{IsManifold} instance the charts of the given atlas are pairwise smoothly compatible, so each $\varphi_x$ lies in the maximal smooth atlas; in Mathlib this is the lemma \texttt{StructureGroupoid.chart\_mem\_maximalAtlas}. The two notions of null set agree. One direction is immediate, because every preferred chart is a chart of the maximal atlas. For the other, since $M$ is compact, finitely many preferred chart domains $\mathrm{dom}\,\varphi_{x_1},\dots,\mathrm{dom}\,\varphi_{x_k}$ cover $M$. Given any chart $\psi$ of the maximal atlas, $\psi(S\cap\mathrm{dom}\,\psi)$ is the union of the finitely many sets $\psi\circ\varphi_{x_i}^{-1}\bigl(\varphi_{x_i}(S\cap\mathrm{dom}\,\varphi_{x_i}\cap\mathrm{dom}\,\psi)\bigr)$. Since $\psi$ and $\varphi_{x_i}$ both lie in the maximal atlas, each transition map $\psi\circ\varphi_{x_i}^{-1}$ is smooth on an open subset of $\R^n$, hence locally Lipschitz, and such maps send sets of outer measure zero to sets of outer measure zero.
+
+\begin{definition}[Omega-limit sets, basins, attractors, property (FA)]\label{def:attr}
+The \emph{omega-limit set} $\omega(x)$ is the set of cluster points of the sequence $(f^m(x))_{m\ge0}$. Since $M$ is compact, $\omega(x)\ne\emptyset$. The \emph{basin} of a set $A$ is $B(A)=\{x:\omega(x)\subseteq A\}$. An \emph{attractor} is a set $A\subseteq M$ such that
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item $A$ is nonempty and compact, and $f(A)=A$;
+\item there is $x\in A$ with $A\subseteq\cl{\mathcal O^+(x)}$;
+\item $B(A)$ is not Lebesgue-null.
+\end{enumerate}
+The map $f$ has \emph{property (FA)} (finitely many attractors with almost-full basins) if there is a finite family $\mathcal F$ of attractors with $M\setminus\bigcup_{A\in\mathcal F}B(A)$ Lebesgue-null.
+\end{definition}
+
+Property (FA) asks for a finite \emph{covering} family, not for finiteness of the set of all attractors: a map with property (FA) may have infinitely many attractors in the weak sense above. The members of $\mathcal F$ need not be disjoint, and no attracting neighbourhood is required. For example, $A=M$ is an attractor whenever $f$ is surjective with a dense forward orbit.
+
+\begin{definition}[Energy]\label{def:energy}
+A function $V:M\to\R$ is an \emph{energy} for $f$ if $V$ is continuous and $V(f(x))\le V(x)$ for every $x\in M$.
+\end{definition}
+
+\begin{definition}[Finitely many terminal energies]\label{def:fmte}
+A map $f$ has \emph{finitely many terminal energies} if there exist $N\in\N$, a map $c:M\to\{1,\dots,N\}$ and a Lebesgue-null set $E\subseteq M$ with the following property. For every energy $V$ for $f$ there are reals $v(1),\dots,v(N)$ such that
+\[
+\lim_{m\to\infty}V(f^m(x))=v(c(x))\qquad\text{for every }x\in M\setminus E.
+\]
+(The Lean statement uses the colours $\texttt{Fin N}=\{0,\dots,N-1\}$; the shift by one is immaterial.)
+\end{definition}
+
+The order of quantifiers matters. $N$, $c$ and $E$ are fixed before $V$, and only the table $v$ depends on $V$. The limit itself always exists: $V$ is bounded on the compact space $M$ and $m\mapsto V(f^m(x))$ is nonincreasing. The content of the definition is that, off the null set $E$, the limit depends only on the colour of $x$, with one exceptional null set for all energies at once.
+
+\section{The conditional density theorem}\label{sec:main}
+
+We first prove four lemmas about a single continuous map. Lemmas~\ref{lem:mono}--\ref{lem:limit} and Proposition~\ref{prop:finite} correspond to the Lean lemmas \texttt{energy\_antitone}, \texttt{iterate\_preimage}, \texttt{energy\_const}, \texttt{energy\_tendsto} and \texttt{finite\_energy}, which are checked as part of the proof of \texttt{main}.
+
+\begin{lemma}\label{lem:mono}
+If $V$ satisfies $V\circ f\le V$, then $m\mapsto V(f^m(x))$ is nonincreasing for every $x$.
+\end{lemma}
+\begin{proof}
+$V(f^{m+1}(x))=V(f(f^m(x)))\le V(f^m(x))$.
+\end{proof}
+
+\begin{lemma}\label{lem:pre}
+If $f(A)=A$, then for every $T\ge0$ and every $a\in A$ there is $b\in A$ with $f^T(b)=a$.
+\end{lemma}
+\begin{proof}
+Induction on $T$. The case $T=0$ is trivial. If $f^T(b)=a$ with $b\in A$, then $b\in f(A)$, so $b=f(d)$ for some $d\in A$, and $f^{T+1}(d)=a$.
+\end{proof}
+
+\begin{lemma}[Energies are constant on attractors]\label{lem:const}
+Let $f$ be continuous and $V$ an energy for $f$. Let $A$ satisfy $f(A)=A$, and let $x\in A$ satisfy $A\subseteq\cl{\mathcal O^+(x)}$. Then $V(a)=V(x)$ for every $a\in A$.
+\end{lemma}
+\begin{proof}
+Fix $T\ge0$. The set $S_T=\{z:V(f^T(z))\le V(f^T(x))\}$ is closed, since $V\circ f^T$ is continuous. For $z=f^m(x)$ we have $V(f^T(z))=V(f^{T+m}(x))\le V(f^T(x))$ by Lemma~\ref{lem:mono}. Hence $\mathcal O^+(x)\subseteq S_T$, so $A\subseteq\cl{\mathcal O^+(x)}\subseteq S_T$. This gives
+\begin{equation}\label{eq:le}
+V(f^T(a))\le V(f^T(x))\qquad\text{for all }a\in A,\ T\ge0.
+\end{equation}
+By Lemma~\ref{lem:pre} there is $b\in A$ with $f^T(b)=x$. Applying~\eqref{eq:le} to $b$ gives $V(x)\le V(f^T(x))$. Hence $V(x)\le V(z)$ for every $z\in\mathcal O^+(x)$. The set $\{z:V(x)\le V(z)\}$ is closed, so it contains $A$. Together with~\eqref{eq:le} for $T=0$, this gives $V(a)=V(x)$ for $a\in A$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:const} uses only continuity of $f$ and $V$ and the two set-theoretic properties of $A$. Neither $A$ nor $M$ needs to be compact, and the Lean lemma \texttt{energy\_const} assumes neither.
+\end{remark}
+
+\begin{lemma}[Terminal values on a basin]\label{lem:limit}
+Let $M$ be compact and $V$ an energy for $f$. Suppose $V\equiv\rho$ on a set $A$ and $x\in B(A)$. Then $V(f^m(x))\to\rho$.
+\end{lemma}
+\begin{proof}
+The sequence $V(f^m(x))$ is nonincreasing (Lemma~\ref{lem:mono}) and bounded below by $\min_M V$, so it converges to some $L$. By compactness the sequence $f^m(x)$ has a cluster point $y$. Then $y\in\omega(x)\subseteq A$, so $V(y)=\rho$. Since $V$ is continuous, $V(y)$ is a cluster point of $V(f^m(x))$, which converges to $L$, so $V(y)=L$. Hence $L=\rho$.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+Let $M$ be a compact manifold and $f:M\to M$ continuous. If $f$ has property (FA), then $f$ has finitely many terminal energies.
+\end{proposition}
+\begin{proof}
+Let $\mathcal F=\{A_1,\dots,A_k\}$ be as in Definition~\ref{def:attr}, and let $E=M\setminus\bigcup_iB(A_i)$, which is null. Take $N=k+1$ colours. For $x\notin E$, let $c(x)$ be some $i$ with $x\in B(A_i)$, and let $c(x)=k+1$ for $x\in E$. Neither $c$ nor $E$ depends on any energy.
+
+Let $V$ be an energy. By Lemma~\ref{lem:const}, applied with the point given by (ii), $V$ takes a constant value $v(i)$ on $A_i$; put $v(k+1)=0$. If $x\notin E$ then $x\in B(A_{c(x)})$, and Lemma~\ref{lem:limit} gives $V(f^m(x))\to v(c(x))$.
+\end{proof}
+
+The $C^r$ topologies used below are the standard ones, described in charts in Section~\ref{sec:lean}.
+
+\begin{theorem}[machine-checked as the implication \texttt{Hypothesis}~$\to$~\texttt{Result}]\label{thm:main}
+Assume Conjecture~\ref{conj:palis} in the form of Section~\ref{sec:lean}, that is, all three parts, for every closed manifold and every $r\ge1$. Let $M$ be a closed smooth manifold and $r\in\{1,2,\dots,\infty\}$. Then the systems with finitely many terminal energies are $C^r$ dense among the $C^r$ diffeomorphisms of $M$, and $C^r$ dense among the $C^r$ self-maps of $M$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal D$ be the set of $C^r$ diffeomorphisms with property (FA), and let $\mathcal T$ be the set of $C^r$ diffeomorphisms with finitely many terminal energies. Every $f\in\mathcal D$ is continuous, so $\mathcal D\subseteq\mathcal T$ by Proposition~\ref{prop:finite}. By part (1) of the hypothesis $\mathcal D$ is dense, and a set containing a dense set is dense. The self-map case is identical, using part (2).
+\end{proof}
+
+\begin{remark}\label{rem:parts12}
+The proof uses part (1) for diffeomorphisms and part (2) for self-maps, never the flow part (3), and it uses no property of $f$ beyond continuity: the hypothesis supplies only the density. So the conclusion already follows from parts (1) and (2). The formal theorem, however, assumes the full three-part \texttt{Hypothesis}, and no two-part version was checked.
+\end{remark}
+
+\section{Consequences proved on paper}\label{sec:cons}
+
+The results of this section are proved here and are not machine-checked.
+
+\begin{definition}[Trapping regions]
+A \emph{trapping region} for a continuous $f$ is a nonempty open $U\subseteq M$ with $f(\cl U)\subseteq U$. Its \emph{trapped set} is $K_U=\bigcap_{m\ge0}f^m(\cl U)$, and its \emph{domain} is $D(U)=\bigcup_{j\ge0}f^{-j}(U)$, which is open. We write $\tau(f)\in\N\cup\{\infty\}$ for the supremum of the integers $k$ for which there are trapping regions $U_1,\dots,U_k$ of $f$ with pairwise disjoint trapped sets.
+\end{definition}
+
+\begin{lemma}\label{lem:trap}
+Let $M$ be compact Hausdorff and $U$ a trapping region. Then $K_U$ is nonempty and compact, and $\emptyset\ne\omega(x)\subseteq K_U$ for every $x\in D(U)$.
+\end{lemma}
+\begin{proof}
+Each $f^m(\cl U)$ is compact, hence closed, and nonempty. The sets are nested, because $f^{m+1}(\cl U)=f^m(f(\cl U))\subseteq f^m(U)\subseteq f^m(\cl U)$. So $K_U$ is a nonempty compact set. Let $f^J(x)\in U$. For $m\ge0$ and $k\ge J+m$ we have $f^k(x)\in f^{k-J}(U)\subseteq f^m(\cl U)$. Every cluster point of $(f^k(x))$ therefore lies in the closed set $f^m(\cl U)$ for every $m$, that is, in $K_U$.
+\end{proof}
+
+\begin{lemma}[An energy separating a trapping domain]\label{lem:sepenergy}
+Let $M$ be compact Hausdorff and $U$ a trapping region for $f$. There is an energy $V:M\to[0,1]$ with the following properties. If $x\in D(U)$, then $V(f^m(x))=0$ for all large $m$. If $x\notin D(U)$, then $V(f^m(x))=1$ for all $m$.
+\end{lemma}
+\begin{proof}
+The closed sets $C_0=f(\cl U)$ and $C_1=M\setminus U$ are disjoint. By Urysohn's lemma there is a continuous $\phi:M\to[0,1]$ with $\phi|_{C_0}=0$ and $\phi|_{C_1}=1$. Put $V(x)=\sup_{k\ge0}\phi(f^k(x))$. Then $V(f(x))=\sup_{k\ge1}\phi(f^k(x))\le V(x)$.
+
+Note that $f(C_0)\subseteq f(U)\subseteq C_0$. If $f^j(x)\in U$, then $f^k(x)\in C_0$ for all $k\ge j+1$. So on the open set $f^{-j}(U)$ we have $V=\max_{0\le k\le j}\phi\circ f^k$, which is continuous. Hence $V$ is continuous on $D(U)$, and $V(f^m(x))=0$ for $m\ge j+1$.
+
+If $x\notin D(U)$, then $f^k(x)\in C_1$ for all $k$, so $V(x)=1$. Since $D(U)$ is backward invariant, $f^m(x)\notin D(U)$ and $V(f^m(x))=1$ for all $m$. For continuity at such $x$, let $\varepsilon>0$ and choose a neighbourhood $W$ of $x$ on which $\phi>1-\varepsilon$. On $W$ we have $1\ge V\ge\phi>1-\varepsilon$.
+\end{proof}
+
+\begin{proposition}\label{prop:trapped}
+Let $M$ be a closed manifold, and let $f$ have finitely many terminal energies with $N$ colours. If $U_1,\dots,U_k$ are trapping regions whose trapped sets $K_{U_1},\dots,K_{U_k}$ are pairwise disjoint, then $k\le N$. In particular $\tau(f)\le N$.
+\end{proposition}
+\begin{proof}
+If $N=0$, then $c$ maps $M$ to the empty set, so $M=\emptyset$; then no trapping region exists, and $k=0$. Assume from now on that $N\ge1$.
+
+The domains $D(U_i)$ are pairwise disjoint: if $x\in D(U_i)\cap D(U_j)$ with $i\ne j$, then by Lemma~\ref{lem:trap} $\emptyset\ne\omega(x)\subseteq K_{U_i}\cap K_{U_j}=\emptyset$. Each $D(U_i)$ contains the nonempty open set $U_i$, so it is not null (Definition~\ref{def:null}) and is not contained in $E$. Choose $x_i\in D(U_i)\setminus E$.
+
+Suppose $k>N$. Then $k\ge N+1\ge2$, and by the pigeonhole principle $c(x_i)=c(x_j)$ for some $i\ne j$. Let $V$ be the energy given by Lemma~\ref{lem:sepenergy} for $U_i$. Its terminal value at $x_i$ is $0$. Its terminal value at $x_j\notin D(U_i)$ is $1$. Both must equal $v(c(x_i))$, which is a contradiction.
+\end{proof}
+
+\begin{corollary}[conditional]\label{cor:trapped}
+Assume parts (1) and (2) of Conjecture~\ref{conj:palis}. For every closed manifold $M$ and every $r\ge1$, the systems $f$ with $\tau(f)<\infty$ are $C^r$ dense among the $C^r$ diffeomorphisms of $M$, and among the $C^r$ self-maps.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:trapped} the set in question contains the set of systems with finitely many terminal energies, which is dense under parts (1) and (2) by the proof of Theorem~\ref{thm:main} (Remark~\ref{rem:parts12}).
+\end{proof}
+
+\begin{remark}
+A hyperbolic attracting periodic orbit (a sink) $\mathcal O$ of a $C^1$ map is the trapped set of a small trapping region, built from balls for an adapted norm around the points of $\mathcal O$, and distinct sinks are disjoint. We do not reprove this standard fact here. Granting it, the number of sinks of $f$ is at most $\tau(f)$, and Corollary~\ref{cor:trapped} says that, under parts (1) and (2) of the hypothesis, systems with finitely many sinks are $C^r$ dense on every closed manifold. This includes the Newhouse open sets of surface diffeomorphisms, where a residual subset has infinitely many sinks~\cite{newhouse1974,newhouse1979}, and their higher-dimensional analogues~\cite{pv1994,romero1995}.
+\end{remark}
+
+\begin{proposition}\label{prop:id}
+Let $M$ be a nonempty closed manifold of dimension $n\ge1$. The identity map of $M$ does not have finitely many terminal energies.
+\end{proposition}
+\begin{proof}
+For $f=\mathrm{id}$ every continuous $V$ is an energy, and its terminal value at $x$ is $V(x)$. Suppose $N$, $c$ and $E$ exist. Since $M\ne\emptyset$ and $c:M\to\{1,\dots,N\}$, we have $N\ge1$. The set $M\setminus E$ is infinite. Otherwise $E$ would contain $M$ minus a finite set, which is a nonempty open set when $n\ge1$, and that set is not null. Choose $N+1\ge2$ distinct points of $M\setminus E$. Two of them, $x\ne y$, share a colour. By Urysohn's lemma there is a continuous $V$ with $V(x)=0$ and $V(y)=1$. Then $v(c(x))=0$ and $v(c(y))=1$ although $c(x)=c(y)$, which is a contradiction.
+\end{proof}
+
+\section{Is the hypothesis needed?}\label{sec:why}
+
+We do not know an unconditional proof of the conclusion of Theorem~\ref{thm:main}. Below we record why the natural approaches stop short. This is evidence, not a proof that the statement is open.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \emph{Single systems versus density.} Lemmas~\ref{lem:mono}--\ref{lem:limit} and Proposition~\ref{prop:finite} concern one system that already has property (FA). They give no way to produce such a system near a given one. In the proof, only Conjecture~\ref{conj:palis} supplies that.
+\item \emph{The property is not automatic.} Proposition~\ref{prop:id} shows that the identity fails it. By Proposition~\ref{prop:trapped}, so does every system with $\tau(f)=\infty$, for instance one with infinitely many sinks. For surface diffeomorphisms, by the Newhouse phenomenon~\cite{newhouse1974,newhouse1979}, such systems form a residual subset of certain $C^r$ open sets, $r\ge2$; Palis and Viana~\cite{pv1994} and Romero~\cite{romero1995} extended this to higher dimensions. Inside these open sets, Theorem~\ref{thm:main} asks that the residual set of systems with infinitely many sinks be approximated by systems with the property. In the $C^1$ topology and dimension at least three, Bonatti and D\'iaz~\cite{bd1999} showed that infinitely many sinks or infinitely many sources is locally generic. Only the branch with infinitely many sinks is an obstruction for $f$ itself by Proposition~\ref{prop:trapped}; we do not show that a system with infinitely many sources but finitely many sinks fails the property.
+\item \emph{Generic $C^1$ theory.} Pujals and Sambarino~\cite{ps2000} proved that, for $C^1$ diffeomorphisms of compact surfaces, those in the complement of the closure of the hyperbolic ones can be $C^1$-approximated by diffeomorphisms with a homoclinic tangency. Bonatti, D\'iaz and Pujals~\cite{bdp2003} obtained a $C^1$-generic dichotomy between weak forms of hyperbolicity and infinitely many sinks or sources. Bonatti and Crovisier~\cite{bc2004} proved a $C^1$ connecting lemma for pseudo-orbits with consequences for $C^1$-generic dynamics. As far as we can see, none of these yields density of systems with finitely many terminal energies. The dichotomies leave open the branch with infinitely many sinks, and they make no Lebesgue-almost-everywhere statement about where orbits go.
+\item \emph{Families and parameters.} Berger~\cite{berger2016} constructed open sets of families in which a Baire generic family has infinitely many sinks at every small parameter, and~\cite{berger2017} gives sufficient conditions for an open set of families to contain a Baire generic set of families with infinitely many sinks at every parameter. This concerns typicality in parameter space. It does not contradict density for individual systems, but it does show that finiteness is not typical in that sense.
+\end{itemize}
+
+\paragraph{Relation to Conley theory.} Lyapunov functions are a basic tool of Conley's theory of isolated invariant sets~\cite{conley1978}. Hurley~\cite{hurley1998} constructed Lyapunov functions for attractors of continuous maps on arbitrary metric spaces, and complete Lyapunov functions on separable metric spaces. For continuous flows on compact metric spaces that are uniformly Lipschitz on compact time intervals, Bernardi and Florio construct a Lipschitz continuous Lyapunov function whose neutral set is exactly the strong chain recurrent set~\cite{bernardi2019}, and Li constructs Morse--Lyapunov functions for Morse decompositions of attractors of semiflows on complete metric spaces and develops a Morse theory of attractors~\cite{li2010}; we could consult these two papers only in part, and we cite them only for these main constructions. These works construct Lyapunov functions for a given system. Our statement goes the other way: it controls \emph{all} weak energies at once, through one finite colouring and one null set. Chain recurrence alone does not give this: for the identity map every point is chain recurrent, yet by Proposition~\ref{prop:id} no finite colouring works. Lemma~\ref{lem:sepenergy} is a version of the classical attractor Lyapunov function, adapted to give exact terminal values.
+
+\paragraph{Strength of the result.} The conclusion of Theorem~\ref{thm:main} is a weakening of the diffeomorphism and self-map parts of Conjecture~\ref{conj:palis}, not a restatement. The step from property (FA) to finitely many terminal energies is short, and a specialist may regard it as folklore. Its interest lies in the form of the conclusion. That form refers only to continuous monotone observables and Lebesgue measure, and through Proposition~\ref{prop:trapped} it still bounds $\tau(f)$.
+
+\begin{question}
+Can the density of systems with finitely many terminal energies (the conclusion of Theorem~\ref{thm:main}) be proved unconditionally, at least in the $C^1$ topology on surfaces? Conversely, does density of systems with finitely many terminal energies imply density of systems with property (FA), in the sense of Definition~\ref{def:attr}?
+\end{question}
+
+\paragraph{Related work and novelty.} Literature searches combining Palis's conjecture with Lyapunov functions, finitely many limit values, density of systems with finitely many sinks or attractors, and non-strict Lyapunov functions did not find the statement of Theorem~\ref{thm:main} or of Corollary~\ref{cor:trapped}. The ingredients are standard, so the result may be implicit in existing work on attractors and Lyapunov functions. We make no stronger claim of novelty.
+
+\section{Formal verification}\label{sec:lean}
+
+The implication of Theorem~\ref{thm:main} was proved in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}. The toolchain is \texttt{leanprover/lean4:v4.36.0}, and the Mathlib commit is \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The hypothesis is stated once and frozen in the repository~\cite{repo} as \path{math/formal/H100.lean}. Its central definitions and the frozen \texttt{Hypothesis} are reproduced verbatim below. The chart-based $C^r$ topologies \texttt{crTopology}, \texttt{crMapTopology} and \texttt{crVecTopology}, the type \texttt{VecR} of vector fields, and the flow notions are given in full in Appendix~\ref{app:lean}.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def LebesgueNull (n : ℕ) {M : Type} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    (S : Set M) : Prop :=
+  ∀ x : M, MeasureTheory.volume
+    ((fun p => chartAt (Eu n) x p) '' (S ∩ (chartAt (Eu n) x).source)) = 0
+
+def omegaSet {M : Type} [TopologicalSpace M] (f : M → M) (x : M) : Set M :=
+  {y | MapClusterPt y Filter.atTop (fun m : ℕ => f^[m] x)}
+
+def basin {M : Type} [TopologicalSpace M] (f : M → M) (A : Set M) : Set M :=
+  {x | omegaSet f x ⊆ A}
+
+def IsPalisAttractor (n : ℕ) {M : Type} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    (f : M → M) (A : Set M) : Prop :=
+  A.Nonempty ∧ IsCompact A ∧ f '' A = A ∧
+  (∃ x ∈ A, A ⊆ closure (Set.range (fun m : ℕ => f^[m] x))) ∧
+  ¬ LebesgueNull n (basin f A)
+
+def FiniteAttractors (n : ℕ) {M : Type} [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    (f : M → M) : Prop :=
+  ∃ F : Set (Set M), F.Finite ∧ (∀ A ∈ F, IsPalisAttractor n f A) ∧
+    LebesgueNull n {x : M | ∀ A ∈ F, x ∉ basin f A}
+
+def Hypothesis : Prop :=
+  ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    [IsManifold (modelWithCornersSelf ℝ (Eu n)) ((⊤ : ℕ∞) : WithTop ℕ∞) M]
+    [CompactSpace M] [T2Space M] (r : ℕ∞), 1 ≤ r →
+    (@Dense (DiffR n M r) (crTopology n M r)
+      {f : DiffR n M r | FiniteAttractors n (fun p : M => f p)}) ∧
+    (@Dense (MapR n M r) (crMapTopology n M r)
+      {f : MapR n M r | FiniteAttractors n f.1}) ∧
+    (@Dense (VecR n M r) (crVecTopology n M r)
+      {X : VecR n M r | ∃ φ : ℝ → M → M,
+        IsFlowOf n X.toField φ ∧ FlowFiniteAttractors n φ})
+\end{Verbatim}
+
+This is Conjecture~\ref{conj:palis}, all three parts, with Definition~\ref{def:attr}; \texttt{FiniteAttractors} is property (FA). The manifold $M$ is a compact Hausdorff $C^\infty$ manifold without boundary, modelled on $\R^n$; compactness together with local Euclideanity gives second countability, so this is the usual notion of a closed manifold. The statement quantifies over \texttt{M : Type}, that is, over types in the lowest universe. This is harmless: by the Whitney embedding theorem every closed manifold embeds in some Euclidean space, so it is represented by a type in that universe. The parameter $r$ ranges over $\{1,2,\dots\}\cup\{\infty\}$, where $\top$ means $C^\infty$. Each $C^r$ topology is generated by the following sets. Fix a map $f$, points $x,y\in M$, a compact set $K\subseteq\mathrm{dom}\,\varphi_x$ with $f(K)\subseteq\mathrm{dom}\,\varphi_y$, an integer $k\le r$ and $\varepsilon>0$. The set consists of the maps $g$ with $g(K)\subseteq\mathrm{dom}\,\varphi_y$ whose $k$-th derivative in the charts $\varphi_x$ and $\varphi_y$ is $\varepsilon$-close to that of $f$ at every point of $\varphi_x(K)$. (The condition on $K$ and $f$ is part of \texttt{crTopology} and \texttt{crMapTopology}; the condition $g(K)\subseteq\mathrm{dom}\,\varphi_y$ is the first clause of \texttt{CloseOn}.) This is the weak (compact-open) $C^r$ topology, which on a compact manifold is the usual one. In the flow part, \texttt{IsFlowOf} asks that $\varphi_0=\mathrm{id}$ and that each $t\mapsto\varphi_t(p)$ be an integral curve of $X$, and \texttt{IsFlowAttractor} asks for $\varphi_t(A)=A$ for all real $t$ and for a dense forward half-orbit, as in part (3) of Conjecture~\ref{conj:palis}. The degenerate cases $n=0$ and $M=\emptyset$ are included and are harmless. The result is stated as follows.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+def IsEnergy {M : Type} [TopologicalSpace M] (f : M → M) (V : M → ℝ) : Prop :=
+  Continuous V ∧ ∀ x, V (f x) ≤ V x
+
+def FinitelyManyTerminalEnergies (n : ℕ) {M : Type} [TopologicalSpace M]
+    [ChartedSpace (Eu n) M] (f : M → M) : Prop :=
+  ∃ (N : ℕ) (c : M → Fin N) (E : Set M), LebesgueNull n E ∧
+    ∀ V : M → ℝ, IsEnergy f V → ∃ v : Fin N → ℝ, ∀ x : M, x ∉ E →
+      Filter.Tendsto (fun m : ℕ => V (f^[m] x)) Filter.atTop (nhds (v (c x)))
+
+def Result : Prop :=
+  ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [ChartedSpace (Eu n) M]
+    [IsManifold (modelWithCornersSelf ℝ (Eu n)) ((⊤ : ℕ∞) : WithTop ℕ∞) M]
+    [CompactSpace M] [T2Space M] (r : ℕ∞), 1 ≤ r →
+    (@Dense (DiffR n M r) (crTopology n M r)
+      {f : DiffR n M r | FinitelyManyTerminalEnergies n (fun p : M => f p)}) ∧
+    (@Dense (MapR n M r) (crMapTopology n M r)
+      {f : MapR n M r | FinitelyManyTerminalEnergies n f.1})
+
+theorem main : Hypothesis → Result
+\end{Verbatim}
+
+\texttt{IsEnergy} is Definition~\ref{def:energy}, and \texttt{FinitelyManyTerminalEnergies} is Definition~\ref{def:fmte}, with colours \texttt{Fin N} in place of $\{1,\dots,N\}$. The quantifiers $\exists N\,c\,E$ come before $\forall V$, and $\exists v$ comes after, as in the English definition. \texttt{Result} is the conclusion of Theorem~\ref{thm:main}, and \texttt{main} is Theorem~\ref{thm:main} with its full three-part hypothesis. Flows are not claimed in \texttt{Result}.
+
+The proof (Appendix~\ref{app:lean}) follows Section~\ref{sec:main}. \texttt{energy\_antitone} is Lemma~\ref{lem:mono}, \texttt{iterate\_preimage} is Lemma~\ref{lem:pre}, \texttt{energy\_const} is Lemma~\ref{lem:const}, \texttt{energy\_tendsto} is Lemma~\ref{lem:limit}, and \texttt{finite\_energy} is Proposition~\ref{prop:finite}. In \texttt{finite\_energy} the colours are \texttt{Option F}, with \texttt{none} for the uncovered null set, transported to \texttt{Fin N} by an equivalence. \texttt{main} applies \texttt{Dense.mono}.
+
+\paragraph{Build.} The \texttt{.lean} file consists of three blocks, marked \texttt{-- @@ Hyp}, \texttt{-- @@ Stmt} and \texttt{-- @@ Proof}. The checker compiles each block as its own module with the header \texttt{import Mathlib}, where \texttt{Stmt} imports \texttt{Hyp} and \texttt{Proof} imports \texttt{Stmt}. Each module also gets \texttt{set\_option autoImplicit false}, \texttt{noncomputable section} and \texttt{namespace Wild}. The file therefore has no import line by design, and it builds at the pinned Mathlib commit above. A final verification run on 25 November 2026 rebuilt it from a clean state, ran an axiom check that allows only Lean's standard axioms, and replayed the proof in the kernel; all three passed. The repository records the commit of each result.
+
+\paragraph{Scope of the check.} The Lean kernel checks only \texttt{theorem main :} \texttt{Hypothesis}~$\to$~\texttt{Result}, together with the auxiliary lemmas used in its proof. It does not check that \texttt{Hypothesis} is true, and we do not claim that it is. If \texttt{Hypothesis} were refuted, \texttt{main} would remain a valid theorem but would become vacuous, saying nothing about \texttt{Result}. Remark~\ref{rem:parts12} and Section~\ref{sec:cons} lie outside the formal statement.
+
+\section{Conclusion}
+
+If the topological form of Palis's finitude conjecture stated here holds, then densely many systems, on every closed manifold and in every $C^r$ topology with $r\ge1$, have the following property: one finite colouring of phase space, together with one null set, determines the terminal value of every continuous energy. The step from the conjecture is short. The conclusion still bounds $\tau(f)$, and hence the number of sinks, and we know no unconditional proof of it or of that consequence. Whether the converse holds, and whether the $C^1$ surface theory suffices for an unconditional proof, remain open questions.
+
+\paragraph{Data availability.} The Lean source of this result is in the repository \url{https://github.com/pjdurden/unproven-results}, in the folder \path{math/daily/2026-11-25/}; the frozen hypothesis is \path{math/formal/H100.lean}. The repository records the commit of each result. The build uses \texttt{leanprover/lean4:v4.36.0} and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+
+\begin{thebibliography}{99}
+\bibitem{berger2016} P.~Berger. Generic family with robustly infinitely many sinks. \emph{Invent.\ Math.} 205 (2016), 121--172. doi:10.1007/s00222-015-0632-6. arXiv:1411.6441.
+\bibitem{berger2017} P.~Berger. Emergence and non-typicality of the finiteness of the attractors in many topologies. \emph{Proc.\ Steklov Inst.\ Math.} 297 (2017), 1--27. doi:10.1134/S0081543817040010. arXiv:1609.08803.
+\bibitem{bernardi2019} O.~Bernardi and A.~Florio. Existence of Lipschitz continuous Lyapunov functions strict outside the strong chain recurrent set. \emph{Dynamical Systems} 34 (2019), no.~1, 71--92. doi:10.1080/14689367.2018.1465891. arXiv:1708.08757.
+\bibitem{bc2004} C.~Bonatti and S.~Crovisier. R\'ecurrence et g\'en\'ericit\'e. \emph{Invent.\ Math.} 158 (2004), 33--104. doi:10.1007/s00222-004-0368-1. arXiv:math/0306383.
+\bibitem{bd1999} C.~Bonatti and L.~J.~D\'iaz. Connexions h\'et\'eroclines et g\'en\'ericit\'e d'une infinit\'e de puits et de sources. \emph{Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4)} 32 (1999), 135--150. doi:10.1016/S0012-9593(99)80012-3.
+\bibitem{bdp2003} C.~Bonatti, L.~J.~D\'iaz and E.~R.~Pujals. A $C^1$-generic dichotomy for diffeomorphisms: weak forms of hyperbolicity or infinitely many sinks or sources. \emph{Ann.\ of Math.\ (2)} 158 (2003), no.~2, 355--418. doi:10.4007/annals.2003.158.355. arXiv:math/0610527.
+\bibitem{conley1978} C.~Conley. \emph{Isolated Invariant Sets and the Morse Index}. CBMS Regional Conference Series in Mathematics 38, American Mathematical Society (1978). doi:10.1090/cbms/038.
+\bibitem{hurley1998} M.~Hurley. Lyapunov functions and attractors in arbitrary metric spaces. \emph{Proc.\ Amer.\ Math.\ Soc.} 126 (1998), 245--256. doi:10.1090/S0002-9939-98-04500-6.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer (2021), 625--635.
+\bibitem{li2010} D.~Li. Morse theory of attractors via Lyapunov functions. arXiv:1003.0305.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{milnor1985} J.~Milnor. On the concept of attractor. \emph{Comm.\ Math.\ Phys.} 99 (1985), 177--195. doi:10.1007/BF01212280.
+\bibitem{newhouse1974} S.~E.~Newhouse. Diffeomorphisms with infinitely many sinks. \emph{Topology} 13 (1974), 9--18. doi:10.1016/0040-9383(74)90034-2.
+\bibitem{newhouse1979} S.~E.~Newhouse. The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms. \emph{Publ.\ Math.\ IH\'ES} 50 (1979), 101--151. doi:10.1007/BF02684771.
+\bibitem{palis2000} J.~Palis. A global view of dynamics and a conjecture on the denseness of finitude of attractors. \emph{Ast\'erisque} 261 (2000), 335--347.
+\bibitem{palis2005} J.~Palis. A global perspective for non-conservative dynamics. \emph{Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire} 22 (2005), 485--507. doi:10.1016/j.anihpc.2005.01.001.
+\bibitem{pv1994} J.~Palis and M.~Viana. High dimension diffeomorphisms displaying infinitely many periodic attractors. \emph{Ann.\ of Math.\ (2)} 140 (1994), 207--250. doi:10.2307/2118546.
+\bibitem{ps2000} E.~R.~Pujals and M.~Sambarino. Homoclinic tangencies and hyperbolicity for surface diffeomorphisms. \emph{Ann.\ of Math.\ (2)} 151 (2000), no.~3, 961--1023. doi:10.2307/121127. arXiv:math/0005303.
+\bibitem{romero1995} N.~Romero. Persistence of homoclinic tangencies in higher dimensions. \emph{Ergodic Theory Dynam.\ Systems} 15 (1995), no.~4, 735--757. doi:10.1017/S0143385700008634.
+\bibitem{repo} P.~Chittori. unproven-results: conditional results from open hypotheses, with Lean~4 proofs (2026). \url{https://github.com/pjdurden/unproven-results}
+\end{thebibliography}
+
+\appendix
+\section{Lean source}\label{app:lean}
+
+The complete Lean file for this result, as compiled. It is the file ending in \texttt{.lean} in the folder \path{math/daily/2026-11-25/}. The blocks marked \texttt{@@ Hyp}, \texttt{@@ Stmt} and \texttt{@@ Proof} are the frozen hypothesis, the statement and the proof.
+
+\VerbatimInput[fontsize=\scriptsize,numbers=left,numbersep=4pt]{100-densely-many-systems-have-one-finite-colouring-that-determin.lean}
+
+\end{document}
